@@ -1,6 +1,6 @@
-# Controle de Acesso de Veículos
+# 🚗 Controle de Acesso de Veículos
 
-Bem-vindo(a) à Wiki do Projeto Integrador – Controle de Acesso de Veículos.
+### 📍Bem-vindo(a) à Wiki do Projeto Integrador – Controle de Acesso de Veículos.
 
 ## Sobre o projeto:
 
@@ -15,7 +15,7 @@ Esta wiki centraliza toda a documentação do projeto integrador: visão, requis
 
 ---
 
-## Equipe do Projeto
+## 👥 Equipe do Projeto
 
 | Nome | Função | Responsabilidades |
 |------|--------|-------------------|
@@ -24,7 +24,7 @@ Esta wiki centraliza toda a documentação do projeto integrador: visão, requis
 
 ---
 
-## Documentação
+## 📄 Documentação
 
 ### Projeto
 - [[Visao-do-Projeto]]
