@@ -15,7 +15,16 @@ Esta wiki centraliza toda a documentação do projeto integrador: visão, requis
 
 ---
 
-## Navegação
+## Equipe do Projeto
+
+| Nome | Função | Responsabilidades |
+|------|--------|-------------------|
+| **Raíssa Beatriz** | Front-end / UX/UI e DevOps / Infra / QA | Desenvolvimento da interface, organização da experiência do usuário, apoio na infraestrutura, automação de processos, testes e validação das entregas. |
+| **José Ernandes** | Back-end / DB e DevOps / Infra / QA | Desenvolvimento da API, modelagem e integração com o banco de dados, apoio na infraestrutura, automação de processos, testes e validação das entregas. |
+
+---
+
+## Documentação
 
 ### Projeto
 - [[Visao-do-Projeto]]
