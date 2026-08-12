@@ -31,6 +31,7 @@ Esta wiki centraliza toda a documentação do projeto integrador: visão, requis
 - [Visão do Projeto](Visao-do-Projeto)
 - [Status do Projeto](Status-do-Projeto)
 - [Requisitos e Backlog](Requisitos-e-Backlog)
+- [Processo Atual da Portaria](Processo-Atual-da-Portaria)
 
 ### Produto
 
