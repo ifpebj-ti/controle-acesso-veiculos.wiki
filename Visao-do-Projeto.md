@@ -6,7 +6,7 @@
 
 **Instituição:** Instituto Federal de Pernambuco — Campus Belo Jardim
 
-**Disciplina:** Projeto Integrador 7 — Práticas Reais de Software e Segurança
+**Disciplina:** Projeto Integrador — Práticas Reais de Software e Segurança
 
 **Equipe:**
 
