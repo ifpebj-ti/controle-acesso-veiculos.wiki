@@ -13,7 +13,7 @@
 - José Ernandes Gonçalves Costa
 - Raíssa Beatriz Marinho dos Santos
 
-**Responsável:** Eurico Lopes
+**Cliente inicial:** Eurico Lopes
 
 **Status do documento:** Versão preliminar
 
