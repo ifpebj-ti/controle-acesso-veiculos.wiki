@@ -11,9 +11,9 @@
 **Equipe:**
 
 - José Ernandes Gonçalves Costa
-- Raissa Beatriz
+- Raíssa Beatriz Marinho dos Santos
 
-**Responsável ou cliente inicial:** João Almeida
+**Responsável:** Eurico Lopes
 
 **Status do documento:** Versão preliminar
 
