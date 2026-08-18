@@ -2,69 +2,173 @@
 
 ## 1. Objetivo
 
-Este documento descreve o funcionamento atual, preliminarmente levantado, do controle de acesso de pessoas e veículos na portaria do IFPE Campus Belo Jardim.
+Este documento descreve o funcionamento atual do controle de acesso e movimentação de pessoas e veículos na portaria do IFPE Campus Belo Jardim.
 
-As informações foram obtidas por meio de uma conversa com um porteiro da instituição. Portanto, este documento representa o entendimento inicial da equipe e ainda deverá ser validado com o cliente, o coordenador do projeto e os demais responsáveis pelo processo.
+As informações foram obtidas inicialmente por meio de conversa com um porteiro e posteriormente complementadas por reunião com Eurico Lopes, representante do Setor de Transporte.
+
+O documento representa o levantamento atual da equipe, mas ainda deverá ser complementado pela análise dos sete formulários utilizados pelo setor e pelos procedimentos institucionais relacionados.
 
 ## 2. Status do levantamento
 
-**Status:** Levantamento preliminar.
+**Status:** Levantamento preliminar complementado por reunião com o Setor de Transporte.
 
-**Versão:** 0.1.
+**Versão:** 0.2.
 
-**Fonte principal:** Conversa com um porteiro da portaria.
+**Fontes principais:**
 
-**Validação formal:** Pendente.
+- Conversa com um porteiro da portaria.
+- Reunião com Eurico Lopes, do Setor de Transporte.
+- Informações preliminares fornecidas pelos responsáveis pelo processo.
 
-Este documento não representa ainda uma regra oficial da instituição. Algumas informações foram relatadas pelo porteiro, enquanto outras são interpretações preliminares ou dúvidas que precisam ser confirmadas.
+**Validação dos formulários:** Pendente.
+
+**Validação formal completa:** Pendente.
+
+Este documento não representa uma regra institucional definitiva. Algumas informações foram confirmadas durante a reunião, enquanto outras ainda dependem da análise dos formulários e da confirmação dos responsáveis.
 
 ## 3. Classificação das informações
 
-Para evitar que informações preliminares sejam confundidas com regras definitivas, este documento utiliza as seguintes classificações:
+Para diferenciar fatos, interpretações e pendências, este documento utiliza as seguintes classificações:
 
 | Classificação | Significado |
 |---|---|
-| Observado | Informação percebida diretamente pela equipe durante o levantamento. |
-| Informado | Informação relatada pelo porteiro ou por outro participante do processo. |
+| Confirmado em reunião | Informação validada verbalmente por um responsável pelo processo. |
+| Informado | Informação relatada por um participante, mas que ainda pode precisar de confirmação adicional. |
+| Observado | Informação percebida diretamente pela equipe. |
 | Preliminar | Entendimento inicial da equipe sobre o funcionamento do processo. |
 | Pendente | Informação que ainda precisa ser confirmada. |
-| Proposta | Ideia relacionada a uma possível solução futura, não pertencente ao processo atual. |
+| Proposta | Ideia relacionada a uma solução futura, não pertencente ao processo atual. |
 
 ## 4. Forma atual de controle
 
-O controle de acesso é realizado manualmente, utilizando pranchetas e registros em papel.
+O controle de acesso é realizado principalmente por meio de formulários impressos, preenchidos manualmente na portaria.
 
-Durante o levantamento, foi informado que existem diferentes pranchetas para registrar categorias ou situações específicas de acesso. O responsável pela portaria realiza as anotações relacionadas à entrada e à saída das pessoas e dos veículos.
+O porteiro realiza o preenchimento inicial das informações. Durante a troca de turno, o vigilante assume a continuidade do processo.
 
-Até o momento deste levantamento, não foi confirmada a existência de um sistema digital integrado para:
+Posteriormente, os formulários são encaminhados ao Setor de Transporte, que realiza a conferência e o arquivamento dos documentos.
 
-- Cadastrar pessoas.
-- Cadastrar veículos.
-- Validar autorizações.
-- Registrar automaticamente as entradas.
-- Registrar automaticamente as saídas.
+Foi informado que existem sete tipos de formulários, cada um relacionado a uma situação ou categoria específica de acesso.
+
+Até o momento do levantamento, não foi identificada uma solução digital integrada para:
+
+- Registrar entradas e saídas.
+- Consultar rapidamente os acessos.
+- Pesquisar veículos ou pessoas.
+- Controlar autorizações.
+- Acompanhar veículos que permanecem no campus.
 - Gerar alertas.
-- Consultar rapidamente o histórico de acessos.
+- Manter histórico digital de alterações.
+- Facilitar a identificação de motoristas em situações posteriores.
 
-## 5. Participantes identificados
+## 5. Responsáveis pelo processo
 
-Foram identificados ou mencionados os seguintes participantes e grupos relacionados ao processo:
+### 5.1. Porteiro
 
-- Porteiro ou responsável pela portaria.
-- Condutores de veículos.
+O porteiro é responsável pelo preenchimento inicial dos formulários na portaria.
+
+Entre as atividades identificadas estão:
+
+- Registrar a entrada de pessoas e veículos.
+- Registrar a saída de pessoas e veículos.
+- Preencher o formulário correspondente à situação.
+- Registrar o objetivo do acesso.
+- Autorizar determinados acessos conforme as orientações recebidas.
+- Informar restrições aos usuários.
+- Registrar acessos de mototáxis durante a semana.
+- Identificar possíveis erros nos registros.
+
+### 5.2. Vigilante
+
+Durante a troca de turno, o vigilante assume a continuidade do processo realizado na portaria.
+
+O vigilante pode:
+
+- Continuar o preenchimento dos formulários.
+- Registrar entradas e saídas.
+- Registrar veículos que permanecem no campus.
+- Apoiar o controle de eventos, treinos e jogos.
+- Abrir e fechar a quadra quando aplicável.
+
+Foi relatado que o preenchimento realizado pelo vigilante ocorre como apoio operacional. As responsabilidades formais de cada função ainda deverão ser confirmadas.
+
+### 5.3. Setor de Transporte
+
+O Setor de Transporte possui as seguintes responsabilidades identificadas:
+
+- Autorizar acessos conforme as regras institucionais.
+- Receber os formulários preenchidos.
+- Conferir os registros.
+- Arquivar os documentos.
+- Consultar informações históricas.
+- Apoiar a identificação de responsáveis por veículos.
+- Corrigir ou solicitar correções quando identificar inconsistências.
+
+Eurico Lopes é o contato inicial relacionado ao Setor de Transporte.
+
+### 5.4. SEGAI
+
+O SEGAI é responsável pelo controle relacionado aos discentes que residem no alojamento do campus.
+
+Esse controle inclui os veículos utilizados pelos alunos internos.
+
+O fluxo detalhado entre SEGAI, Setor de Transporte e portaria ainda precisa ser confirmado.
+
+### 5.5. Setor de Segurança
+
+O Setor de Segurança comunica à portaria as informações e restrições relacionadas a:
+
+- Eventos.
+- Treinos.
+- Jogos.
+- Caminhadas.
+- Atividades especiais.
+- Funcionários de plantão.
+- Áreas autorizadas para circulação.
+
+### 5.6. Responsável pelo evento
+
+O responsável pelo evento deve informar previamente:
+
+- Pessoas que precisarão acessar o campus.
+- Veículos necessários.
+- Data e horário.
+- Área utilizada.
+- Limite de veículos, quando aplicável.
+- Outras necessidades relacionadas ao acesso.
+
+## 6. Formulários utilizados
+
+Foi informado que existem sete tipos de formulários utilizados no controle atual.
+
+Cada formulário representa uma situação ou categoria diferente, como:
+
 - Visitantes.
-- Discentes que utilizam veículos.
-- Servidores.
 - Terceirizados.
 - Terceirizados federais.
-- Responsáveis por veículos institucionais.
-- Possíveis responsáveis por autorizar entradas.
+- Veículos institucionais.
+- Outras situações específicas ainda não identificadas.
 
-A participação, as permissões e as responsabilidades de cada grupo ainda precisam ser confirmadas.
+Os formulários são preenchidos na portaria, recebidos pelo Setor de Transporte, conferidos e arquivados.
 
-## 6. Prancheta geral
+A equipe ainda aguarda o recebimento dos sete modelos para realizar uma análise detalhada.
 
-Segundo o relato obtido durante o levantamento, a prancheta geral registra informações relacionadas ao condutor, ao veículo e à finalidade do acesso.
+Após o recebimento, deverão ser identificados:
+
+- Nome de cada formulário.
+- Finalidade.
+- Responsável pelo preenchimento.
+- Responsável pela conferência.
+- Campos existentes.
+- Campos obrigatórios.
+- Campos repetidos.
+- Relação com outros formulários.
+- Prazo de arquivamento.
+- Forma de consulta.
+- Possibilidade de unificação no sistema digital.
+
+## 7. Prancheta ou formulário geral
+
+Segundo o levantamento inicial com o porteiro, o formulário geral registra informações relacionadas ao condutor, ao veículo e ao objetivo do acesso.
 
 Os campos mencionados foram:
 
@@ -77,18 +181,18 @@ Os campos mencionados foram:
 - Horário de saída.
 - Objetivo da ida ao campus.
 
-Ainda não foi confirmado:
+Ainda precisa ser confirmado:
 
 - Se todos os campos são obrigatórios.
-- Se o RG ou CPF é sempre registrado.
-- Se o documento utilizado é RG, CPF ou outro identificador.
-- Se a prancheta é utilizada para todos os tipos de acesso.
+- Se RG ou CPF é realmente necessário.
+- Qual documento deve ser utilizado.
+- Se o formulário é utilizado para todos os visitantes.
 - Se existem campos adicionais.
-- Se o objetivo da entrada é escrito livremente ou segue opções predefinidas.
+- Se o objetivo é preenchido livremente ou selecionado a partir de opções.
 
-## 7. Registro de terceirizados
+## 8. Registro de terceirizados
 
-Segundo o relato do porteiro, existe uma prancheta específica para terceirizados.
+Foi informado que existe um formulário específico para terceirizados.
 
 Os dados mencionados foram:
 
@@ -99,17 +203,17 @@ Os dados mencionados foram:
 Ainda precisa ser confirmado se também são registrados:
 
 - Empresa contratada.
-- Função ou serviço realizado.
+- Função.
 - Documento de identificação.
 - Veículo utilizado.
-- Placa do veículo.
+- Placa.
 - Setor ou local de destino.
-- Responsável pelo contrato.
 - Motivo da entrada.
+- Responsável pelo contrato.
 
-## 8. Registro de terceirizados federais
+## 9. Registro de terceirizados federais
 
-Segundo o relato obtido, existe uma prancheta separada para terceirizados federais.
+Foi informado que existe um formulário separado para terceirizados federais.
 
 Os dados mencionados foram:
 
@@ -123,235 +227,471 @@ Também precisa ser confirmado:
 
 - Por que os registros são separados.
 - Quais pessoas pertencem a cada categoria.
-- Se existem regras de acesso diferentes.
-- Se os dados registrados são diferentes.
-- Se essa separação deverá existir no sistema futuro.
+- Se existem regras diferentes.
+- Se os campos são diferentes.
+- Se a separação deverá existir no sistema futuro.
 
-## 9. Veículos institucionais
+## 10. Veículos institucionais
 
-Segundo o relato do porteiro, os veículos da instituição possuem um controle específico.
+Os veículos institucionais possuem um controle específico.
 
-Os dados mencionados foram:
+Os dados preliminarmente identificados foram:
 
-- Nome do responsável ou condutor.
+- Nome do motorista ou responsável.
+- Veículo.
+- Placa, caso aplicável.
+- Horário de saída.
+- Horário de retorno.
 - Quilometragem de entrada.
 - Quilometragem de saída.
-- Possivelmente a placa do veículo.
+- Objetivo ou destino da viagem, caso aplicável.
+
+Foi informado que o motorista que sai com o veículo institucional fica associado à responsabilidade por infrações ou multas relacionadas à utilização do veículo.
+
+Foi relatado um caso em que uma multa do ano anterior exigiu esforço significativo para localizar o motorista responsável, devido ao processo manual e à dificuldade de encontrar os documentos arquivados.
+
+Esse caso demonstra a necessidade de localizar registros por:
+
+- Motorista.
+- Veículo.
+- Placa.
+- Data.
+- Horário.
+- Viagem.
+- Ocorrência ou multa.
 
 Ainda precisa ser confirmado:
 
+- A finalidade exata do registro de quilometragem.
 - Se a placa é obrigatória.
-- Se o modelo ou identificação patrimonial é registrado.
-- Se o destino do veículo é informado.
-- Se o motivo da utilização é registrado.
+- Se o veículo possui identificação patrimonial.
+- Se o destino deve ser registrado.
+- Se o motivo da viagem deve ser registrado.
 - Quem pode conduzir o veículo.
-- Qual é a finalidade do controle de quilometragem.
-- Se a quilometragem é utilizada para manutenção.
-- Se a quilometragem é utilizada para prestação de contas.
-- Se existe outro controle administrativo relacionado ao veículo.
+- Como as multas são relacionadas aos registros.
 
-## 10. Possível fluxo atual de entrada
+## 11. Veículos de discentes residentes
 
-Com base no relato obtido durante o levantamento, o fluxo de entrada é compreendido preliminarmente da seguinte forma:
+Os veículos de internos são veículos utilizados por alunos que residem no alojamento do campus.
 
-1. Uma pessoa ou um veículo chega à portaria.
-2. O responsável pela portaria identifica o tipo de acesso.
-3. O responsável verifica quais informações devem ser registradas.
-4. A prancheta correspondente é utilizada.
-5. As informações são anotadas manualmente.
-6. O horário de entrada é registrado.
-7. Quando aplicável, o objetivo da entrada é anotado.
-8. A entrada é liberada conforme o procedimento adotado na portaria.
+O controle desses estudantes e de seus veículos está relacionado ao SEGAI.
 
-Esse fluxo ainda precisa ser confirmado por meio de observação direta ou de uma nova conversa com os responsáveis pela portaria.
+Foi informado que, em caso de incidente envolvendo esses alunos ou seus veículos, existe uma responsabilidade relacionada ao campus.
 
-## 11. Possível fluxo atual de saída
+Ainda precisa ser confirmado:
 
-Segundo as informações fornecidas durante o levantamento, o fluxo de saída é compreendido preliminarmente da seguinte forma:
+- Quem cadastra o aluno.
+- Quem cadastra o veículo.
+- Quem autoriza o acesso.
+- Quais dados são registrados.
+- Se o veículo permanece no campus.
+- Se há autorização permanente.
+- Como são tratadas ocorrências.
+- Como SEGAI, Setor de Transporte e portaria compartilham informações.
 
-1. A pessoa ou o veículo chega à saída da portaria.
+## 12. Fluxo preliminar de entrada
+
+Com base nas informações obtidas, o fluxo atual de entrada é compreendido da seguinte forma:
+
+1. A pessoa ou o veículo chega à portaria.
+2. O porteiro identifica a situação de acesso.
+3. O formulário correspondente é selecionado.
+4. O porteiro solicita ou verifica as informações necessárias.
+5. Os dados são preenchidos manualmente.
+6. O objetivo do acesso é registrado quando aplicável.
+7. O porteiro autoriza ou recusa o acesso conforme as orientações recebidas.
+8. A pessoa ou o veículo entra no campus.
+9. Durante a troca de turno, o vigilante assume a continuidade do processo.
+
+Esse fluxo ainda será complementado após a análise dos sete formulários.
+
+## 13. Fluxo preliminar de saída
+
+O fluxo atual de saída é compreendido preliminarmente da seguinte forma:
+
+1. A pessoa ou o veículo chega à portaria.
 2. O responsável identifica a pessoa ou o veículo.
-3. O registro correspondente é localizado ou consultado na prancheta.
-4. O horário de saída é anotado.
-5. Quando aplicável, a quilometragem de saída é registrada.
-6. O registro permanece armazenado na prancheta ou no arquivo físico utilizado pela instituição.
+3. O formulário ou registro correspondente é localizado.
+4. O horário de saída é preenchido.
+5. Para veículos institucionais, a quilometragem de saída pode ser registrada.
+6. O formulário permanece no conjunto de documentos que será encaminhado ao Setor de Transporte.
+7. O Setor de Transporte confere e arquiva o registro.
 
 Ainda precisa ser confirmado como o processo funciona quando:
 
-- O registro de entrada não é localizado.
+- O registro de entrada não é encontrado.
 - A pessoa esquece de registrar a saída.
-- O horário foi anotado incorretamente.
-- O veículo sai sem registrar a saída.
-- O veículo permanece no campus após o horário esperado.
-- O registro possui informações incompletas.
+- O horário está incorreto.
+- O veículo sai sem registro.
+- O veículo permanece no campus.
+- O formulário possui informação incompleta.
 
-## 12. Catraca da portaria
+## 14. Troca de turno
 
-Foi informado que a catraca existente na portaria está sem motor e funciona manualmente.
+Durante a troca de turno, o vigilante assume a continuidade do processo iniciado pelo porteiro.
 
-Atualmente, a catraca precisa ser levantada manualmente pelo responsável pela portaria.
+Essa situação pode gerar dificuldades relacionadas a:
 
-Essa condição representa uma limitação operacional do processo atual.
+- Informações pendentes.
+- Pessoas ou veículos ainda dentro do campus.
+- Registros em andamento.
+- Autorizações recebidas anteriormente.
+- Veículos que precisam permanecer no campus.
+- Eventos ou atividades em andamento.
+
+Ainda precisa ser confirmado como as informações são transmitidas entre o porteiro e o vigilante.
+
+## 15. Horários de pico
+
+Foi informado que os horários de pico geram dificuldades operacionais.
+
+Nesses períodos, pode ocorrer:
+
+- Aumento do número de pessoas e veículos.
+- Maior tempo de atendimento.
+- Preenchimento incompleto.
+- Maior possibilidade de erros.
+- Dificuldade para localizar formulários.
+- Acúmulo de pessoas na portaria.
+
+Ainda precisa ser levantado:
+
+- Quais são os horários de pico.
+- Qual é o volume aproximado de acessos.
+- Quais formulários são mais utilizados nesses períodos.
+- Qual é o tempo médio de preenchimento.
+
+## 16. Conferência e arquivamento
+
+Os formulários são recebidos pelo Setor de Transporte durante a manhã.
+
+O setor realiza a conferência dos documentos e posteriormente faz o arquivamento.
+
+Foi informado que:
+
+- Existem sete tipos de formulários.
+- Os formulários permanecem arquivados por cinco anos.
+- A localização de informações antigas é demorada.
+- A conferência e o arquivamento são realizados manualmente.
+
+O prazo de cinco anos ainda precisa ser confirmado quanto à sua origem:
+
+- Norma institucional.
+- Obrigação administrativa.
+- Procedimento interno.
+- Prática relacionada ao acúmulo de papel.
+
+Com a digitalização, o prazo de retenção deverá ser definido formalmente pela instituição.
+
+## 17. Volume de papel
+
+Foi informado que são utilizadas, no mínimo, doze folhas impressas por dia.
+
+Esse volume pode representar:
+
+- Custo recorrente de impressão.
+- Necessidade de espaço físico.
+- Trabalho de conferência.
+- Trabalho de arquivamento.
+- Dificuldade de consulta.
+- Risco de perda ou deterioração dos registros.
+
+Ainda precisa ser confirmado se essas doze folhas representam:
+
+- Todos os formulários.
+- Apenas dias de maior movimento.
+- Uma média aproximada.
+- Um volume mínimo ou habitual.
+
+## 18. Veículos que permanecem no campus
+
+Veículos que permanecem na instituição devem ser registrados pelos vigilantes.
+
+Um exemplo informado foi o caso de carro ou motocicleta que apresenta problema e precisa permanecer no campus.
+
+O registro deve conter, quando aplicável:
+
+- Pessoa responsável.
+- Veículo.
+- Placa.
+- Data de entrada.
+- Motivo da permanência.
+- Data prevista de saída.
+- Data efetiva de saída.
+- Observações.
 
 Ainda precisa ser confirmado:
 
-- Se a catraca controla apenas veículos ou também pessoas.
-- Se existe algum plano de instalação de motor.
+- Quem autoriza a permanência.
+- Quem deve ser comunicado.
+- Qual área pode ser utilizada.
+- Por quanto tempo o veículo pode permanecer.
+- Como é feita a retirada.
+
+## 19. Eventos
+
+Para eventos, o responsável deve informar previamente à direção as necessidades de acesso.
+
+O fluxo preliminar é:
+
+```text
+Responsável pelo evento
+        ↓
+Direção
+        ↓
+Setor de Segurança
+        ↓
+Portaria
+```
+
+As informações podem incluir:
+
+- Nome do evento.
+- Responsável.
+- Data.
+- Horário.
+- Pessoas autorizadas.
+- Veículos autorizados.
+- Limite de veículos.
+- Local do evento.
+- Áreas permitidas.
+- Orientações especiais.
+
+Alguns eventos possuem limite de veículos, como o exemplo informado de trinta veículos.
+
+O uso de crachá foi mencionado como uma possibilidade de facilitar o reconhecimento, mas o controle de crachás não faz parte do escopo principal deste projeto, que está focado no controle de veículos.
+
+## 20. Eventos públicos
+
+Em eventos públicos, a entrada pode ser liberada de forma mais ampla.
+
+Os participantes devem ser orientados a permanecer no perímetro destinado ao evento.
+
+Um exemplo informado foi a utilização da quadra, com acesso limitado à área correspondente.
+
+Ainda precisa ser confirmado:
+
+- Quem define o perímetro.
+- Quem comunica as restrições.
+- Como os veículos são controlados.
+- Se existe limite de veículos.
+- Como situações excepcionais são registradas.
+
+## 21. Treinos e jogos
+
+Treinos e jogos realizados na quadra são comunicados previamente à portaria.
+
+Os registros podem envolver:
+
+- Responsável pela atividade.
+- Data.
+- Horário.
+- Participantes.
+- Veículos.
+- Área autorizada.
+
+Os vigilantes são responsáveis por abrir e fechar a quadra quando aplicável.
+
+O termo informal “racha” foi utilizado para se referir a um jogo de futsal realizado na quadra do campus.
+
+## 22. Caminhadas
+
+As caminhadas realizadas no campus precisam ser comunicadas e registradas.
+
+Os participantes devem fornecer informações para o preenchimento do formulário.
+
+Foi informado que algumas pessoas já estão cadastradas.
+
+Os participantes são orientados a permanecer na área autorizada, correspondente ao campo e ao entorno destinado à caminhada.
+
+Ainda precisa ser confirmado:
+
+- Quais dados são registrados.
+- Quem autoriza a caminhada.
+- Como os participantes já cadastrados são identificados.
+- Como são tratadas crianças e acompanhantes.
+- Como são registradas ocorrências.
+
+## 23. Mototáxis
+
+Durante a semana, mototáxis podem acessar o campus mediante autorização do porteiro.
+
+O mototáxi pode:
+
+- Levar um aluno até determinado bloco.
+- Buscar um aluno em determinado local.
+- Levar um funcionário até seu destino.
+- Buscar um funcionário em uma área autorizada.
+
+O acesso deve ser temporário e relacionado ao objetivo informado.
+
+O porteiro deve registrar, quando aplicável:
+
+- Condutor do mototáxi.
+- Passageiro.
+- Veículo.
+- Placa.
+- Objetivo.
+- Local de destino.
+- Horário de entrada.
+- Horário de saída ou encerramento do acesso.
+
+O mototáxi não deve permanecer no campus após concluir o deslocamento autorizado.
+
+Nos finais de semana, o acesso de mototáxis é proibido, conforme a orientação informada na reunião.
+
+Essa regra ainda precisa ser formalizada, incluindo:
+
+- Dias e horários.
+- Áreas permitidas.
+- Responsável pela autorização.
+- Procedimento de saída.
+- Tratamento de descumprimentos.
+- Possibilidade de autorização excepcional.
+
+## 24. Catraca da portaria
+
+Foi informado que a catraca existente na portaria está sem motor e funciona manualmente.
+
+Atualmente, ela precisa ser levantada pelo responsável pela portaria.
+
+Essa condição representa uma restrição operacional do processo atual.
+
+Ainda precisa ser confirmado:
+
+- Se a catraca controla veículos, pessoas ou ambos.
 - Se existe sensor de passagem.
-- Se existe algum mecanismo de travamento.
-- Como funciona a liberação em situações de emergência.
-- O que ocorre quando a catraca apresenta problema físico.
-- Se a catraca poderá receber integração com um sistema futuro.
+- Se existe previsão de instalação de motor.
+- Como funciona a liberação emergencial.
+- Se existe mecanismo de travamento.
+- Se a catraca poderá ser integrada a um sistema futuro.
 
-## 13. Categorias identificadas preliminarmente
+## 25. Dificuldades identificadas
 
-Durante o levantamento, foram identificadas ou mencionadas as seguintes categorias:
+O processo manual pode dificultar:
 
-- Acesso geral ou visitante.
-- Discente.
-- Terceirizado.
-- Terceirizado federal.
-- Servidor.
-- Veículo institucional.
-- Prestador de serviço.
-- Outro acesso autorizado.
-
-A existência de regras específicas para cada categoria ainda precisa ser confirmada.
-
-Também deverá ser esclarecido se a categoria representa:
-
-- O vínculo da pessoa com o campus.
-- O tipo de veículo.
-- O motivo do acesso.
-- O tipo de autorização.
-- Ou uma combinação desses elementos.
-
-## 14. Discentes e veículos
-
-Foi levantada a possibilidade de discentes utilizarem carros, motocicletas ou outros veículos para acessar o campus.
-
-Essa informação ainda precisa ser confirmada com o cliente e os responsáveis pelo processo.
-
-Também precisa ser confirmado:
-
-- Se discentes podem entrar com veículos.
-- Se discentes podem estacionar dentro do campus.
-- Se existe área específica para estacionamento.
-- Se existe cadastro prévio de veículos de discentes.
-- Se há limite de vagas.
-- Se existe alguma regra de horário.
-- Se visitantes ou transportes por aplicativo podem entrar.
-- Se há algum procedimento específico para desembarque de discentes.
-
-Essas informações não devem ser consideradas regras definitivas até serem validadas.
-
-## 15. Problemas ou dificuldades possíveis
-
-O uso de pranchetas e registros manuais pode dificultar:
-
-- A localização de registros antigos.
-- A leitura de informações manuscritas.
-- A padronização dos dados.
-- A consulta rápida de um veículo.
-- A identificação de veículos que ainda estão no campus.
+- A localização de documentos antigos.
+- A leitura das informações.
+- A padronização dos registros.
+- A consulta de veículos.
+- A identificação de quem está dentro do campus.
 - A conferência dos horários.
 - A identificação de registros incompletos.
 - A geração de relatórios.
-- A identificação de alterações ou correções.
-- A preservação dos registros físicos.
-- A análise da quantidade de acessos por período.
+- A rastreabilidade de alterações.
+- A associação entre motorista, veículo e multa.
+- A continuidade durante a troca de turno.
+- O atendimento nos horários de pico.
+- A preservação dos documentos físicos.
 
-Esses pontos representam dificuldades possíveis do processo manual e deverão ser confirmados com os usuários do processo.
+Foi relatado que a identificação de um motorista relacionado a uma multa antiga foi dificultada pela organização manual dos documentos.
 
-## 16. Informações ainda não confirmadas
+## 26. Informações ainda não confirmadas
 
-Os seguintes pontos permanecem pendentes:
+Permanecem pendentes:
 
+- Nome e finalidade de cada um dos sete formulários.
+- Campos obrigatórios de cada formulário.
 - Diferença entre terceirizado comum e terceirizado federal.
-- Dados obrigatórios para cada categoria.
 - Necessidade de registrar RG ou CPF.
-- Necessidade de registrar a placa em todos os casos.
+- Necessidade de registrar placa em todas as situações.
 - Finalidade do registro de quilometragem.
-- Regras para acesso de discentes.
-- Regras para estacionamento de discentes.
-- Regras para visitantes.
-- Regras para prestadores de serviço.
-- Regras para mototáxis e veículos de transporte por aplicativo.
-- Existência de autorizações temporárias.
-- Regras para entrada de veículos não cadastrados.
+- Fluxo completo de veículos de discentes residentes.
+- Responsabilidades específicas do SEGAI.
+- Fluxo de autorização de eventos.
+- Limites de veículos por evento.
+- Regras oficiais para mototáxis.
+- Procedimento para veículos não cadastrados.
+- Procedimento para veículos que permanecem no campus.
 - Situações que permitem recusar uma entrada.
-- Pessoas ou setores autorizados a liberar exceções.
+- Responsáveis por autorizar exceções.
 - Procedimento quando não há registro de saída.
-- Volume médio diário de acessos.
+- Volume diário e horários de pico.
 - Existência de mais de uma portaria.
-- Existência de relatórios ou conferências periódicas.
-- Prazo de armazenamento dos registros.
-- Forma de correção de erros nos registros físicos.
-- Existência de câmeras na portaria.
-- Possibilidade de automatizar a catraca.
+- Prazo formal de retenção dos dados digitais.
+- Necessidade de impressão de relatórios.
+- Forma de correção dos registros.
+- Permissões de porteiros, vigilantes e Setor de Transporte.
+- Existência e qualidade das câmeras.
+- Possibilidade de automatização da catraca.
 
-## 17. Soluções futuras não pertencentes ao processo atual
+## 27. Soluções futuras
 
-Os itens abaixo são ideias preliminares para uma possível solução futura e não representam o funcionamento atual da portaria:
+Os itens abaixo são possibilidades de solução futura e não fazem parte do processo atual:
 
 - Cadastro digital de pessoas.
 - Cadastro digital de veículos.
-- Autorização prévia de veículos.
+- Substituição dos formulários físicos.
+- Autorizações digitais.
 - Autorizações temporárias.
+- Alertas de permanência.
 - Reconhecimento automático de placas.
 - Liberação automática da catraca.
-- Alertas de permanência excedida.
-- Termo digital de responsabilidade.
-- Controle de vagas.
-- Relatórios automáticos.
 - Integração com câmeras.
 - Integração com sensores.
+- Controle de vagas.
+- Relatórios automáticos.
+- Histórico digital de alterações.
 - Integração com catraca motorizada.
 
-Essas possibilidades deverão ser analisadas depois que o processo atual for validado e os requisitos forem definidos com o cliente.
+Essas possibilidades deverão ser avaliadas somente após a validação do processo atual, a análise dos sete formulários e a definição dos requisitos com o cliente.
 
-## 18. Próxima etapa do levantamento
+## 28. Próxima etapa
 
-A próxima etapa será validar este documento com:
+A próxima etapa será receber e analisar os sete formulários utilizados pelo Setor de Transporte.
 
-- Cliente do projeto.
-- Coordenador responsável.
-- Porteiros ou responsáveis pela portaria.
-- Setor de transporte, caso participe do processo.
-- Responsáveis pela segurança do campus.
-- Setores envolvidos na autorização de acessos.
-- Representantes dos grupos que utilizam veículos.
+A análise deverá identificar:
 
-Após a validação, as informações deverão ser separadas em:
+- Finalidade de cada formulário.
+- Campos existentes.
+- Campos obrigatórios.
+- Campos repetidos.
+- Diferenças entre situações.
+- Responsáveis pelo preenchimento.
+- Responsáveis pela conferência.
+- Relação entre os registros.
+- Possibilidades de digitalização.
 
-- Processo confirmado.
-- Processo preliminar.
-- Regras de negócio.
-- Requisitos funcionais.
-- Dúvidas pendentes.
-- Possíveis melhorias.
+Depois da análise, a equipe deverá atualizar:
 
-## 19. Observação sobre a validação
+- Visão do Projeto.
+- Requisitos e Backlog.
+- Regras de Negócio.
+- Arquitetura e Modelagem de Dados.
+- Segurança e Privacidade.
+- Estratégia de Testes.
 
-Este documento foi criado antes da validação formal com o cliente.
+## 29. Observação sobre a validação
 
-As informações aqui registradas foram obtidas de forma preliminar e podem ser alteradas, complementadas ou removidas após novas entrevistas, observações e reuniões.
+Este documento foi elaborado a partir de levantamentos preliminares e reuniões com participantes do processo.
 
-A equipe deverá evitar transformar hipóteses em requisitos definitivos antes da confirmação dos responsáveis pelo processo.
+As informações podem ser alteradas, complementadas ou removidas após:
 
-## 20. Status do documento
+- Recebimento dos sete formulários.
+- Observação direta do processo.
+- Entrevistas com porteiros e vigilantes.
+- Validação com o Setor de Transporte.
+- Validação com o Setor de Segurança.
+- Validação com o SEGAI.
+- Aprovação do cliente e do coordenador.
 
-**Status:** Levantamento preliminar.
+A equipe deve evitar transformar hipóteses em requisitos definitivos antes da confirmação dos responsáveis.
 
-**Versão:** 0.1.
+## 30. Status do documento
 
-**Fonte:** Conversa inicial com um porteiro da portaria.
+**Status:** Levantamento preliminar complementado.
 
-**Validação formal:** Pendente.
+**Versão:** 0.2.
+
+**Fonte:** Conversa com porteiro e reunião com o Setor de Transporte.
+
+**Validação dos formulários:** Pendente.
+
+**Validação formal completa:** Pendente.
 
 **Responsáveis pela documentação:**
 
 - José Ernandes Gonçalves Costa.
-- Raissa Beatriz.
+- Raíssa Beatriz Marinho dos Santos.
 
-Este documento descreve o processo manual conhecido até o momento e deverá ser atualizado conforme novas informações forem obtidas.
+Este documento descreve o processo conhecido até o momento e deverá ser atualizado conforme os formulários forem analisados e novas informações forem validadas.
