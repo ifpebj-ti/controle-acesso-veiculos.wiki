@@ -2,7 +2,7 @@
 
 ## Situação atual
 
-O projeto está na fase inicial de levantamento e organização da documentação.
+O projeto está na fase de levantamento, validação do processo atual e organização da documentação técnica.
 
 ## Atividades concluídas
 
@@ -12,27 +12,41 @@ O projeto está na fase inicial de levantamento e organização da documentaçã
 - Wiki criada.
 - GitHub Project configurado.
 - Visão preliminar do projeto documentada.
-- Processo atual da portaria documentado preliminarmente.
-- Conversa inicial realizada com um porteiro da instituição.
+- Processo atual da portaria documentado.
+- Levantamento inicial realizado com porteiro.
+- Reunião realizada com o Setor de Transporte.
+- Principais dores operacionais identificadas.
+- Stakeholders preliminares identificados.
+- Necessidade de análise dos sete formulários identificada.
 
 ## Atividades em andamento
 
-- Validação das informações levantadas.
-- Organização dos requisitos preliminares.
-- Preparação para reunião com o cliente e o coordenador.
-- Definição do escopo inicial.
+- Recebimento dos sete formulários.
+- Análise dos campos e dos tipos de registro.
+- Atualização dos requisitos preliminares.
+- Atualização das regras de negócio.
+- Definição dos perfis de acesso.
+- Organização das issues no GitHub Project.
+- Definição do escopo inicial do sistema.
 
 ## Pendências
 
-- Confirmar regras de acesso de discentes.
-- Confirmar diferença entre terceirizados e terceirizados federais.
-- Confirmar regras para veículos institucionais.
-- Confirmar necessidade de cadastro prévio.
-- Confirmar possibilidade de uso de câmeras.
-- Confirmar possibilidade de automatização da catraca.
-- Definir a stack tecnológica.
-- Criar arquitetura e modelagem de dados após a validação dos requisitos.
+- Receber os sete formulários.
+- Confirmar todas as regras institucionais.
+- Confirmar o fluxo dos veículos de internos.
+- Confirmar as permissões de porteiros, vigilantes e Setor de Transporte.
+- Confirmar o prazo de retenção dos dados digitais.
+- Definir o MVP.
+- Escolher a stack do backend.
+- Documentar a arquitetura.
+- Criar a modelagem de dados.
+- Elaborar a modelagem de ameaças.
+- Definir a estratégia de testes.
 
-## Próximo passo
+## Próximo marco
 
-Realizar uma reunião de validação com o cliente, o coordenador e os responsáveis pelo processo de controle de acesso.
+O próximo marco do projeto será analisar os sete formulários e transformar o processo atual em requisitos e regras de negócio validados.
+
+## Observação
+
+As ideias de digitalização, autorizações temporárias, alertas, reconhecimento de placas e integração com equipamentos físicos são possibilidades de evolução. Elas não devem ser consideradas requisitos definitivos antes da validação.
