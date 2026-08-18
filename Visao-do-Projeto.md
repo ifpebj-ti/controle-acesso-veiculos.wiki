@@ -13,449 +13,684 @@
 - José Ernandes Gonçalves Costa
 - Raíssa Beatriz Marinho dos Santos
 
-**Cliente inicial:** Eurico Lopes
+**Cliente inicial:** Eurico Lopes — Setor de Transporte
 
 **Status do documento:** Versão preliminar
 
+**Última atualização:** Agosto de 2026
+
 ## 2. Contexto
 
-O IFPE Campus Belo Jardim possui um fluxo de entrada e saída de pessoas e veículos pela portaria. Atualmente, parte desse controle é realizada de forma manual, utilizando pranchetas e registros em papel.
+O IFPE Campus Belo Jardim possui um processo de controle de entrada, saída e permanência de pessoas e veículos nas dependências do campus.
 
-Durante o levantamento inicial realizado com um porteiro da instituição, foram identificados diferentes tipos de registros, incluindo informações de condutores, veículos, horários de entrada e saída, objetivo da visita, terceirizados, terceirizados federais e veículos institucionais.
+Atualmente, parte desse processo é realizada manualmente, por meio de formulários impressos preenchidos na portaria. Segundo as informações levantadas, o porteiro realiza o preenchimento inicial dos registros. Durante a troca de turno, o vigilante assume a continuidade do processo.
 
-Também foi observado que a catraca existente na portaria está sem motor e funciona manualmente, sendo levantada pelo responsável pela portaria.
+Posteriormente, os formulários são encaminhados ao Setor de Transporte, onde são conferidos e arquivados.
 
-Além de visitantes, outros grupos podem utilizar veículos para acessar o campus, como:
+Durante o levantamento inicial realizado com um porteiro e, posteriormente, em reunião com o responsável pelo Setor de Transporte, foram identificados diferentes tipos de registros para situações específicas, como:
 
-- Discentes.
-- Servidores.
+- Visitantes.
 - Terceirizados.
-- Prestadores de serviço.
-- Condutores de veículos institucionais.
-- Visitantes e demais pessoas autorizadas.
+- Terceirizados federais.
+- Veículos institucionais.
+- Discentes.
+- Discentes residentes no campus.
+- Eventos.
+- Treinos e jogos.
+- Caminhadas.
+- Veículos que permanecem no campus.
+- Acessos temporários ou excepcionais.
 
-A participação de cada grupo, suas regras de acesso e suas permissões ainda precisam ser confirmadas com o cliente e com os responsáveis pelo processo.
+Foi informado que existem sete tipos de formulários utilizados atualmente. Os modelos ainda serão analisados pela equipe para identificar os campos, as finalidades e as diferenças entre cada tipo de registro.
 
-## 3. Problema
+Também foi informado que a catraca existente na portaria está sem motor e funciona manualmente, sendo levantada pelo responsável pela portaria.
 
-O controle manual por meio de pranchetas pode dificultar:
+## 3. Problema identificado
 
-- A localização de registros antigos.
-- A conferência dos horários de entrada e saída.
-- A identificação dos veículos presentes no campus.
-- A consulta do responsável por determinado veículo.
-- O controle de veículos autorizados.
-- O tratamento de acessos temporários.
-- A identificação de veículos que permanecem no campus além do período esperado.
-- A geração de relatórios e informações para a administração.
-- A padronização dos registros realizados na portaria.
-- A rastreabilidade de alterações ou correções nos registros.
+O controle baseado em formulários físicos gera dificuldades operacionais e administrativas.
 
-O processo atual também pode dificultar a tomada de decisão em situações nas quais um veículo não esteja previamente cadastrado ou quando seja necessário autorizar uma entrada excepcional.
+Entre os principais problemas identificados estão:
 
-## 4. Objetivo geral
+- Dificuldade para localizar registros de períodos antigos.
+- Conferência manual dos formulários.
+- Dependência de documentos físicos.
+- Grande quantidade de papéis arquivados.
+- Dificuldade durante a troca de turno.
+- Sobrecarga nos horários de pico.
+- Participação de vigilantes no preenchimento como apoio operacional.
+- Possibilidade de registros incompletos ou ilegíveis.
+- Dificuldade para identificar veículos que entraram ou permaneceram no campus.
+- Dificuldade para consultar o responsável por determinado veículo.
+- Dificuldade para relacionar um motorista a uma viagem ou ocorrência.
+- Dificuldade para corrigir e rastrear alterações nos registros.
+- Dificuldade para gerar informações para o Setor de Transporte e a administração.
 
-Desenvolver uma solução para auxiliar o controle de acesso e o cadastro de veículos no IFPE Campus Belo Jardim, apoiando a portaria e os responsáveis pela segurança na organização, consulta e acompanhamento dos registros de entrada e saída.
+Foi informado que são utilizadas, no mínimo, doze folhas impressas por dia. Os registros físicos permanecem arquivados por cinco anos, conforme a prática atualmente adotada.
 
-A solução deverá considerar o processo atual da instituição, a existência de veículos pertencentes a diferentes grupos e a possibilidade de evolução para mecanismos automatizados de identificação de veículos.
+Também foi relatado um caso em que uma multa recebida no ano anterior exigiu um esforço significativo para localizar o motorista responsável, devido ao processo manual e à organização dos documentos físicos.
 
-## 5. Objetivos específicos
+Esse caso demonstra a importância de uma solução que permita pesquisar registros por pessoa, veículo, placa, data, horário e situação.
 
-- Registrar pessoas responsáveis por veículos.
+## 4. Dores operacionais
+
+Durante as reuniões, foram identificadas as seguintes dores:
+
+### 4.1. Troca de turno
+
+Quando o porteiro encerra o turno, o vigilante assume a continuidade do processo.
+
+Essa troca pode dificultar a transmissão de informações e a continuidade dos registros, especialmente quando existem acessos em andamento, situações excepcionais ou informações pendentes.
+
+### 4.2. Horários de pico
+
+Os horários de maior movimento podem aumentar a dificuldade de preenchimento e conferência dos formulários.
+
+Esse cenário pode provocar:
+
+- Filas.
+- Registros incompletos.
+- Maior possibilidade de erro.
+- Demora no atendimento.
+- Dificuldade para localizar rapidamente uma informação.
+
+### 4.3. Arquivamento físico
+
+Os formulários são conferidos e arquivados pelo Setor de Transporte.
+
+O arquivamento em papel aumenta a dificuldade para localizar informações antigas e exige espaço físico, organização manual e consulta aos documentos armazenados.
+
+### 4.4. Identificação de motoristas
+
+Em situações como multas ou infrações, pode ser necessário identificar quem estava conduzindo determinado veículo em uma data específica.
+
+O processo atual pode tornar essa identificação demorada, principalmente quando é necessário consultar documentos de períodos antigos.
+
+## 5. Objetivo geral
+
+Desenvolver uma solução digital para substituir ou apoiar o processo atual de controle de acesso e movimentação de veículos no IFPE Campus Belo Jardim.
+
+A solução deverá centralizar os registros atualmente realizados em formulários físicos, facilitar a consulta das informações, apoiar a conferência pelo Setor de Transporte e melhorar a rastreabilidade dos acessos, movimentações e responsáveis.
+
+## 6. Objetivos específicos
+
+- Digitalizar os registros atualmente realizados em formulários físicos.
+- Centralizar os diferentes tipos de registros utilizados pelo campus.
+- Registrar pessoas, condutores e responsáveis por veículos.
 - Cadastrar veículos utilizados para acesso ao campus.
-- Associar veículos aos seus respectivos responsáveis.
-- Diferenciar os tipos de vínculo ou categoria de acesso.
-- Registrar entradas e saídas de veículos.
-- Registrar horários de entrada e saída.
-- Registrar o objetivo ou a finalidade do acesso.
-- Controlar veículos de discentes, servidores, terceirizados, visitantes e da instituição.
-- Registrar dados específicos de veículos institucionais, incluindo quilometragem, quando confirmado como necessário.
-- Permitir autorizações permanentes ou de longa duração.
-- Permitir autorizações temporárias para acessos específicos.
-- Identificar acessos não previstos ou não cadastrados.
-- Apoiar o responsável pela portaria na decisão de liberar ou não um acesso.
-- Gerar alertas para situações que necessitem de verificação.
-- Facilitar a consulta dos veículos que estão ou estiveram no campus.
-- Manter histórico organizado dos registros.
-- Considerar segurança, privacidade e controle de acesso aos dados armazenados.
-- Permitir evolução futura para integração com câmeras, sensores ou catracas automatizadas.
+- Associar veículos aos seus responsáveis.
+- Registrar entradas e saídas.
+- Registrar o objetivo ou a finalidade de cada acesso.
+- Diferenciar as categorias e situações de acesso.
+- Apoiar o trabalho de porteiros e vigilantes.
+- Facilitar a continuidade do processo durante a troca de turno.
+- Permitir ao Setor de Transporte consultar e conferir os registros.
+- Facilitar a localização de registros antigos.
+- Apoiar a identificação do motorista relacionado a viagens, multas ou ocorrências.
+- Registrar veículos institucionais e informações relacionadas à quilometragem, caso confirmado.
+- Registrar veículos de discentes residentes no campus.
+- Registrar acessos relacionados a eventos, treinos, jogos e caminhadas.
+- Registrar veículos que permanecem no campus por motivos excepcionais.
+- Registrar acessos temporários, quando aplicável.
+- Permitir correções controladas nos registros.
+- Manter histórico das alterações realizadas.
+- Gerar informações e relatórios para os setores autorizados.
+- Considerar segurança, privacidade e controle de acesso aos dados.
+- Permitir futuras evoluções tecnológicas, como reconhecimento de placas e integração com equipamentos físicos.
 
-## 6. Visão preliminar da solução
+## 7. Stakeholders identificados
 
-Como solução preliminar, o sistema poderá utilizar um cadastro de pessoas, veículos e autorizações de acesso.
+### 7.1. Setor de Transporte
 
-Veículos pertencentes a discentes, servidores, terceirizados, prestadores ou à própria instituição poderão ser cadastrados previamente. Cada veículo poderá ser associado a uma pessoa responsável, a uma categoria de acesso e a regras específicas de validade ou utilização.
+O Setor de Transporte é o cliente inicial e possui responsabilidades relacionadas a:
 
-Em uma possível evolução, câmeras poderão ser utilizadas para reconhecer a placa e identificar o tipo geral do veículo que se aproxima da entrada. O sistema poderá consultar a placa reconhecida e verificar se existe uma autorização válida para aquele veículo.
+- Autorizar acessos, conforme as regras institucionais.
+- Receber os formulários preenchidos.
+- Conferir os registros.
+- Arquivar os documentos.
+- Consultar informações históricas.
+- Apoiar a identificação de responsáveis por veículos.
+- Possivelmente corrigir registros quando necessário.
 
-A liberação automática da catraca ou de uma cancela poderá ocorrer somente quando:
+### 7.2. Porteiro
 
-- A placa for reconhecida com segurança suficiente.
-- O veículo estiver cadastrado.
-- A autorização estiver ativa.
-- O horário estiver dentro do período permitido.
-- Não existir bloqueio ou impedimento registrado.
-- As demais regras definidas pelo campus forem atendidas.
+O porteiro realiza o preenchimento inicial dos registros e participa do controle de entrada e saída.
 
-Essa integração com câmeras e catracas ainda é uma possibilidade preliminar. Sua adoção dependerá da infraestrutura física, dos equipamentos disponíveis, das regras institucionais, da viabilidade técnica e da validação com o cliente.
+Também pode:
 
-## 7. Autorizações permanentes
+- Consultar informações necessárias para o atendimento.
+- Autorizar determinados acessos conforme as regras vigentes.
+- Registrar objetivos de entrada.
+- Informar restrições aos usuários.
+- Registrar entradas de mototáxis durante a semana.
+- Identificar erros nos registros.
 
-Os veículos utilizados regularmente por pessoas vinculadas ao campus poderão possuir uma autorização previamente cadastrada.
+### 7.3. Vigilante
+
+O vigilante assume a continuidade do processo durante a troca de turno do porteiro.
+
+Também pode:
+
+- Realizar registros de apoio.
+- Registrar veículos que permanecem no campus.
+- Controlar a abertura e o fechamento da quadra.
+- Apoiar o controle de eventos, treinos e jogos.
+- Consultar informações necessárias para a segurança.
+
+As permissões formais do vigilante ainda deverão ser detalhadas.
+
+### 7.4. SEGAI
+
+O SEGAI é responsável pelo controle relacionado aos discentes residentes no alojamento do campus.
+
+Esse controle inclui os veículos utilizados por alunos internos, conforme as regras institucionais.
+
+O fluxo de autorização, registro e comunicação entre o SEGAI, o Setor de Transporte e a portaria ainda deverá ser detalhado.
+
+### 7.5. Setor de Segurança
+
+O Setor de Segurança comunica à portaria informações relacionadas a:
+
+- Eventos.
+- Treinos.
+- Jogos.
+- Caminhadas.
+- Outras atividades autorizadas.
+- Restrições de circulação.
+
+### 7.6. Responsável pelo evento
+
+O responsável pelo evento deve informar previamente:
+
+- Pessoas que precisarão acessar o campus.
+- Veículos necessários.
+- Limite de veículos, quando aplicável.
+- Data e horário do evento.
+- Área ou local utilizado.
+
+### 7.7. Condutor ou responsável pelo veículo
+
+O condutor ou responsável pelo veículo fornece as informações necessárias para o registro do acesso e pode ser associado a:
+
+- Veículo.
+- Entrada.
+- Saída.
+- Finalidade.
+- Ocorrência.
+- Autorização.
+
+## 8. Visão preliminar da solução
+
+A solução preliminar consiste em substituir os formulários físicos por registros digitais centralizados.
+
+O sistema poderá ser utilizado pelos responsáveis autorizados da portaria, pelos vigilantes e pelo Setor de Transporte, respeitando diferentes níveis de acesso.
+
+A primeira solução deverá priorizar:
+
+- Cadastro e consulta de pessoas.
+- Cadastro e consulta de veículos.
+- Registro de entrada.
+- Registro de saída.
+- Consulta de registros.
+- Conferência pelo Setor de Transporte.
+- Controle das diferentes situações de acesso.
+- Localização de registros históricos.
+- Histórico de alterações.
+- Apoio à identificação de responsáveis por veículos.
+
+O sistema deverá permitir que o processo seja realizado digitalmente, sem depender da impressão dos formulários físicos como principal forma de registro.
+
+A necessidade de manter cópias físicas ou realizar impressões deverá ser definida com o Setor de Transporte e com os responsáveis institucionais.
+
+## 9. Tipos de registros preliminares
+
+Com base nas informações levantadas, o sistema deverá considerar diferentes situações de registro.
+
+### 9.1. Visitantes
+
+Poderão ser registrados dados como:
+
+- Nome.
+- Documento, se confirmado como necessário.
+- Veículo.
+- Placa.
+- Horário de entrada.
+- Horário de saída.
+- Objetivo da visita.
+
+### 9.2. Terceirizados
+
+Poderão ser registrados:
+
+- Nome.
+- Empresa, se aplicável.
+- Horário de entrada.
+- Horário de saída.
+- Veículo, se aplicável.
+- Objetivo do acesso.
+
+### 9.3. Terceirizados federais
+
+Existe um formulário separado para essa categoria.
+
+A diferença entre terceirizado comum e terceirizado federal ainda precisa ser confirmada, assim como os campos e as regras específicas.
+
+### 9.4. Veículos institucionais
+
+Poderão ser registrados:
+
+- Veículo.
+- Placa.
+- Condutor.
+- Responsável.
+- Horário de saída.
+- Horário de retorno.
+- Quilometragem de entrada.
+- Quilometragem de saída.
+- Destino.
+- Objetivo da utilização.
+
+A obrigatoriedade desses campos ainda deverá ser confirmada por meio da análise dos formulários.
+
+### 9.5. Veículos de discentes residentes
+
+Os veículos de internos são veículos utilizados por discentes que residem no alojamento do campus.
+
+O controle desses veículos está relacionado ao SEGAI.
+
+Ainda deverão ser confirmados:
+
+- Dados necessários.
+- Responsável pela autorização.
+- Validade da autorização.
+- Regras de permanência.
+- Procedimento em caso de incidente.
+- Relação entre SEGAI, Setor de Transporte e portaria.
+
+### 9.6. Eventos
+
+Para eventos, poderão ser registrados:
+
+- Nome do evento.
+- Responsável.
+- Data.
+- Horário.
+- Pessoas autorizadas.
+- Veículos autorizados.
+- Limite de veículos.
+- Área de acesso.
+- Observações.
+
+O responsável pelo evento informa previamente as necessidades, o Setor de Segurança comunica as orientações e a portaria realiza o controle.
+
+### 9.7. Treinos e jogos
+
+Treinos e jogos realizados na quadra são comunicados previamente à portaria.
+
+Poderão ser registrados:
+
+- Atividade.
+- Responsável.
+- Data.
+- Horário.
+- Participantes.
+- Veículos.
+- Área autorizada.
+
+Os vigilantes podem ser responsáveis por abrir e fechar a quadra.
+
+### 9.8. Caminhadas
+
+Para caminhadas, os participantes devem fornecer informações para o preenchimento do registro.
+
+Algumas pessoas podem já estar cadastradas.
+
+O acesso deverá respeitar a área autorizada para a caminhada, relacionada ao campo e ao seu entorno.
+
+### 9.9. Veículos que permanecem no campus
+
+Veículos que permanecem na instituição por motivo excepcional devem ser registrados pelos vigilantes.
 
 Exemplos:
 
-- Veículo de discente.
-- Veículo de servidor.
-- Veículo de terceirizado.
-- Veículo institucional.
-- Veículo de prestador autorizado.
+- Carro quebrado.
+- Motocicleta quebrada.
+- Necessidade excepcional de permanência.
 
-Uma autorização poderá conter:
-
-- Pessoa responsável.
-- Veículo autorizado.
-- Placa.
-- Tipo de veículo.
-- Categoria ou vínculo.
-- Finalidade do acesso.
-- Data de início.
-- Data de término, quando aplicável.
-- Horários permitidos, quando necessário.
-- Setor responsável pela autorização.
-- Situação da autorização.
-
-A existência de uma placa no cadastro não deverá ser suficiente, por si só, para garantir a liberação. A autorização deverá ser analisada de acordo com sua situação, validade e demais regras definidas pelo campus.
-
-## 8. Autorizações temporárias
-
-O sistema poderá permitir o registro de autorizações temporárias para veículos que não possuem acesso permanente.
-
-Esse recurso poderá ser utilizado em situações como:
-
-- Mototáxi ou transporte por aplicativo levando um discente.
-- Visitante autorizado.
-- Prestador de serviço.
-- Entrega de materiais.
-- Atendimento emergencial.
-- Veículo não cadastrado previamente, mas autorizado por um setor responsável.
-- Acesso autorizado pela secretaria, coordenação ou direção.
-
-Uma autorização temporária poderá conter:
-
-- Placa prevista.
-- Tipo de veículo.
-- Nome do condutor, quando disponível.
-- Pessoa ou setor relacionado ao acesso.
-- Motivo da entrada.
-- Local ou bloco de destino, quando necessário.
-- Horário previsto de entrada.
-- Horário esperado de saída.
-- Prazo de validade.
-- Responsável pela autorização.
-- Situação da autorização.
-
-O prazo de permanência deverá ser configurável e validado com o cliente. O período de dez minutos é apenas um exemplo inicial para situações de desembarque rápido e não constitui uma regra definitiva do sistema.
-
-## 9. Controle de permanência e alertas
-
-Quando uma autorização temporária possuir horário esperado de saída, o sistema poderá acompanhar a permanência do veículo.
-
-As situações possíveis poderão incluir:
-
-- Autorização agendada.
-- Autorização ativa.
-- Veículo dentro do prazo.
-- Prazo próximo do vencimento.
-- Prazo excedido.
-- Saída registrada.
-- Autorização encerrada.
-- Autorização cancelada.
-- Situação em análise.
-
-Caso o veículo permaneça no campus além do prazo autorizado, o sistema poderá gerar um alerta para a equipe responsável pela segurança.
-
-O alerta não deverá representar automaticamente uma irregularidade. O responsável poderá:
-
-- Verificar a situação.
-- Registrar uma justificativa.
-- Prorrogar o prazo.
-- Encerrar o alerta.
-- Registrar uma ocorrência.
-- Encaminhar a situação para outro setor.
-
-## 10. Acessos não cadastrados
-
-Quando um veículo não possuir uma autorização previamente cadastrada, o sistema poderá encaminhar o acesso para análise do responsável pela portaria.
-
-O fluxo preliminar poderá ser:
-
-1. Identificação da placa ou comunicação da chegada do veículo.
-2. Verificação de que não existe autorização válida.
-3. Notificação ao responsável pela portaria.
-4. Identificação do motivo do acesso.
-5. Registro dos dados necessários.
-6. Confirmação de um responsável ou setor autorizador.
-7. Criação de uma autorização excepcional ou temporária.
-8. Liberação ou recusa do acesso.
-9. Registro da decisão e da justificativa.
-
-Possíveis motivos para uma autorização excepcional:
-
-- Visitante previamente autorizado.
-- Atendimento de setor.
-- Prestação de serviço.
-- Entrega.
-- Transporte de discente.
-- Emergência.
-- Autorização da secretaria.
-- Autorização da coordenação.
-- Autorização da direção.
-- Outro motivo justificado.
-
-As regras de autorização, recusa e exceção ainda precisam ser confirmadas com o cliente.
-
-## 11. Funcionamento da catraca
-
-A catraca da portaria atualmente funciona de forma manual, pois está sem motor. Por isso, a solução deverá considerar dois possíveis modos de funcionamento.
-
-### 11.1. Modo manual
-
-No modo manual:
-
-1. O sistema analisa ou registra o acesso.
-2. O sistema informa ao responsável se o acesso está autorizado, pendente ou bloqueado.
-3. O responsável pela portaria realiza a liberação física.
-4. A passagem pode ser confirmada manualmente.
-5. O sistema registra a decisão e, quando possível, a confirmação da passagem.
-
-### 11.2. Modo automatizado
-
-Em uma evolução futura:
-
-1. A câmera identifica o veículo.
-2. O sistema consulta a autorização.
-3. A autorização é aprovada.
-4. O sistema envia um comando ao equipamento de controle.
-5. A catraca ou cancela é liberada.
-6. Um sensor ou confirmação do operador registra a passagem.
-
-A automação física dependerá da instalação de motor, sensores, controlador, rede e demais equipamentos compatíveis.
-
-O sistema também deverá considerar procedimentos de contingência para situações como:
-
-- Falha da câmera.
-- Falha de conexão.
-- Falha do sistema.
-- Falta de energia.
-- Falha da catraca.
-- Necessidade de liberação emergencial.
-- Operação manual autorizada.
-
-## 12. Termo de responsabilidade
-
-Como possibilidade de controle administrativo, o sistema poderá registrar a ciência do responsável pelo veículo em relação às regras de acesso, circulação, estacionamento e segurança do campus.
-
-O termo poderá estar relacionado a:
+O registro poderá conter:
 
 - Pessoa responsável.
 - Veículo.
-- Versão do documento.
-- Data e hora do aceite.
-- Validade do aceite.
-- Situação do termo.
-- Forma de registro do aceite.
+- Placa.
+- Motivo.
+- Data de entrada.
+- Data prevista de saída.
+- Data efetiva de saída.
+- Observações.
 
-O conteúdo jurídico do termo deverá ser elaborado e validado pelo setor competente da instituição.
+## 10. Acessos temporários e mototáxis
 
-O termo não deverá ser utilizado para afirmar previamente que toda responsabilidade por qualquer ocorrência será automaticamente atribuída ao proprietário ou responsável pelo veículo. As responsabilidades aplicáveis dependerão das regras institucionais e da legislação pertinente.
+Durante a semana, mototáxis podem acessar o campus mediante autorização do porteiro.
 
-Uma formulação preliminar para o projeto é:
+O acesso deve possuir uma finalidade específica, como:
 
-> O responsável pelo veículo deverá declarar ciência das normas de acesso, circulação, estacionamento e segurança do campus, conforme termo aprovado pela instituição e observada a legislação aplicável.
+- Levar um aluno ou funcionário até determinado bloco.
+- Buscar um aluno ou funcionário em determinado local.
+- Realizar um deslocamento autorizado dentro do campus.
 
-## 13. Categorias preliminares
+O porteiro deve registrar, quando aplicável:
 
-As categorias abaixo foram identificadas ou levantadas preliminarmente:
+- Condutor.
+- Passageiro.
+- Veículo.
+- Placa.
+- Objetivo.
+- Horário de entrada.
+- Horário de saída ou encerramento do acesso.
 
-- Discente.
-- Servidor.
-- Terceirizado.
-- Terceirizado federal.
-- Visitante.
-- Prestador de serviço.
-- Veículo institucional.
-- Outro acesso autorizado.
+O mototáxi deve permanecer no campus somente pelo tempo necessário para concluir o deslocamento autorizado.
 
-A diferença entre terceirizado e terceirizado federal ainda precisa ser confirmada.
+Nos finais de semana, o acesso de mototáxis é proibido, conforme a orientação informada durante o levantamento.
 
-Também deverá ser confirmado se a categoria representa:
+A regra deverá ser validada e detalhada, incluindo:
 
-- O vínculo da pessoa com o campus.
-- O tipo de veículo.
-- O motivo do acesso.
-- O tipo de autorização.
-- Ou uma combinação dessas informações.
+- Dias e horários.
+- Áreas permitidas.
+- Pessoas autorizadas a liberar o acesso.
+- Forma de registrar a saída.
+- Tratamento de descumprimentos.
+- Possibilidade de autorização excepcional.
 
-## 14. Escopo preliminar
+## 11. Arquivamento e retenção
 
-### 14.1. Possível escopo inicial
+Atualmente, os formulários físicos são conferidos e arquivados pelo Setor de Transporte.
 
-A primeira versão do sistema poderá contemplar:
+Foi informado que os documentos permanecem arquivados por cinco anos.
 
+Ainda não foi confirmado se esse prazo:
+
+- É definido por uma norma institucional.
+- Decorre de uma obrigação administrativa.
+- É apenas uma prática de organização.
+- Está relacionado ao acúmulo de papel.
+
+Com a digitalização, o prazo de retenção deverá ser definido formalmente pela instituição.
+
+O sistema deverá considerar:
+
+- Busca por período.
+- Controle de acesso.
+- Histórico de alterações.
+- Backup.
+- Recuperação de dados.
+- Exportação autorizada.
+- Política de retenção.
+- Descarte seguro, quando aplicável.
+
+A digitalização não autoriza automaticamente a alteração do prazo de retenção. Essa decisão deverá ser validada pelo setor responsável.
+
+## 12. Controle de acesso e permissões
+
+Os perfis preliminares são:
+
+- Porteiro.
+- Vigilante.
+- Setor de Transporte.
+- Setor de Segurança.
+- SEGAI.
+- Administrador do sistema.
+
+As permissões ainda deverão ser detalhadas.
+
+Uma proposta inicial é:
+
+| Perfil | Possíveis permissões |
+|---|---|
+| Porteiro | Registrar entradas e saídas, consultar informações necessárias e autorizar acessos permitidos |
+| Vigilante | Registrar acessos durante a troca de turno, permanências e ocorrências |
+| Setor de Transporte | Autorizar, consultar, conferir e corrigir registros |
+| Setor de Segurança | Consultar atividades, eventos, restrições e ocorrências |
+| SEGAI | Consultar e gerenciar registros relacionados aos internos |
+| Administrador | Gerenciar usuários, perfis e configurações |
+
+Essa matriz é preliminar e deve ser validada com os responsáveis.
+
+## 13. Correção e rastreabilidade
+
+O sistema deverá permitir a correção de registros quando um erro for identificado.
+
+A correção deverá, preferencialmente, registrar:
+
+- Usuário que realizou a alteração.
+- Data e horário.
+- Campo alterado.
+- Valor anterior.
+- Novo valor.
+- Motivo da alteração.
+
+O registro original não deve ser simplesmente apagado sem histórico, especialmente em situações relacionadas a multas, ocorrências ou responsabilidades administrativas.
+
+## 14. Possível evolução tecnológica
+
+Após a validação do processo digital, poderão ser avaliadas evoluções como:
+
+- Autorizações temporárias digitais.
+- Alertas de permanência excedida.
+- Reconhecimento automático de placas.
+- Classificação auxiliar do tipo de veículo.
+- Integração com câmeras existentes.
+- Integração com catraca ou cancela.
+- Sensores de passagem.
+- Controle de vagas.
+- Relatórios gerenciais.
+- Integração com outros sistemas institucionais.
+
+A câmera e a automação da catraca não fazem parte da primeira definição obrigatória do projeto. Essas funcionalidades dependerão de:
+
+- Infraestrutura disponível.
+- Equipamentos compatíveis.
+- Rede.
+- Orçamento.
+- Regras institucionais.
+- Validação do cliente.
+- Análise de segurança e privacidade.
+
+## 15. Escopo preliminar
+
+### 15.1. Possível primeira versão
+
+A primeira versão poderá contemplar:
+
+- Cadastro de usuários.
+- Controle de perfis e permissões.
 - Cadastro de pessoas.
 - Cadastro de veículos.
 - Associação entre pessoas e veículos.
-- Cadastro de categorias de acesso.
-- Cadastro de autorizações.
-- Registro de entrada.
-- Registro de saída.
-- Registro de finalidade do acesso.
-- Autorizações temporárias.
-- Consulta de veículos no campus.
-- Alertas de permanência excedida.
-- Registro de decisões da portaria.
+- Registro de entradas.
+- Registro de saídas.
+- Consulta de registros.
+- Busca por pessoa, veículo, placa e período.
+- Classificação do tipo de acesso.
+- Registro de objetivos.
+- Registro de veículos institucionais.
+- Registro de quilometragem, caso confirmado.
+- Consulta de veículos que ainda não registraram saída.
 - Registro de ocorrências.
-- Registro de quilometragem para veículos institucionais, caso confirmado.
-- Controle de usuários e permissões.
+- Correção controlada de registros.
+- Histórico de alterações.
+- Consulta pelo Setor de Transporte.
 
-### 14.2. Possíveis evoluções
+### 15.2. Evoluções futuras
 
-Como evoluções futuras, poderão ser avaliados:
-
-- Reconhecimento automático de placas.
-- Classificação auxiliar do tipo de veículo.
-- Integração com catraca ou cancela.
+- Autorizações temporárias avançadas.
+- Alertas automáticos.
+- Reconhecimento de placas.
+- Integração com catraca.
 - Sensores de passagem.
-- QR Code ou crachá.
-- Aplicação para solicitação de autorização.
 - Controle de vagas.
-- Relatórios gerenciais.
-- Integração com câmeras existentes.
-- Observabilidade e monitoramento operacional.
+- Aplicação para solicitação de acesso.
+- Relatórios gerenciais avançados.
+- Integração com câmeras.
+- Integração com sistemas institucionais.
 
-## 15. Limites preliminares
+## 16. Limites preliminares
 
-O sistema não deverá ser considerado, inicialmente, como:
+O projeto não deverá ser considerado inicialmente como:
 
-- Um sistema de vigilância completa do campus.
-- Um sistema de reconhecimento facial.
-- Um substituto para as decisões administrativas da instituição.
-- Uma garantia absoluta de identidade do condutor.
-- Uma solução jurídica definitiva para responsabilidade sobre veículos.
-- Um mecanismo automático de punição.
-- Um sistema que dependa obrigatoriamente de câmera ou catraca motorizada para funcionar.
+- Sistema completo de vigilância do campus.
+- Sistema de reconhecimento facial.
+- Substituto da decisão administrativa dos responsáveis.
+- Garantia absoluta da identidade do condutor.
+- Solução jurídica definitiva sobre responsabilidade por veículos.
+- Mecanismo automático de punição.
+- Sistema limitado obrigatoriamente à utilização de câmeras.
+- Sistema responsável pelo controle de crachás de eventos.
 
-A solução deverá apoiar a tomada de decisão dos responsáveis e manter alternativas manuais para situações de exceção ou falha.
+O controle de crachás não faz parte do escopo inicial da equipe e poderá ser tratado como responsabilidade de outro processo ou projeto.
 
-## 16. Segurança e privacidade
+## 17. Segurança e privacidade
 
 O sistema poderá tratar dados como:
 
 - Nome.
 - Matrícula ou identificação institucional.
+- Documento, caso seja confirmado como necessário.
 - Placa.
 - Tipo de veículo.
-- Horários de entrada e saída.
-- Finalidade do acesso.
-- Dados de autorização.
+- Horários.
+- Objetivo do acesso.
+- Responsável pelo veículo.
+- Dados de eventos.
 - Registros de ocorrências.
-- Imagens, caso a integração com câmeras seja adotada.
+- Histórico de alterações.
+- Imagens, caso as câmeras sejam adotadas.
 
 O tratamento desses dados deverá observar:
 
 - Finalidade definida.
 - Coleta mínima.
 - Controle de acesso por perfil.
-- Proteção das credenciais.
+- Proteção de credenciais.
 - Registro de ações relevantes.
 - Política de retenção.
-- Proteção contra acesso indevido.
-- Uso restrito das imagens, caso sejam armazenadas.
-- Revisão das permissões dos usuários.
-- Procedimentos de backup e recuperação.
+- Proteção contra acessos indevidos.
+- Uso restrito de imagens.
+- Backup protegido.
+- Recuperação de dados.
+- Descarte ou anonimização quando aplicável.
 
-A necessidade de armazenar imagens, documentos pessoais e outros dados deverá ser confirmada antes da implementação.
+A necessidade de armazenar RG, CPF, imagens e outros dados deverá ser confirmada antes da implementação.
 
-## 17. Premissas
+## 18. Premissas
 
-- O processo atual utiliza registros manuais na portaria.
-- A catraca atualmente funciona de forma manual.
-- Existem veículos utilizados por discentes.
-- Existem veículos institucionais.
-- Existem diferentes categorias de pessoas e acessos.
-- O cliente ainda precisa validar o processo e as regras.
-- A stack tecnológica ainda não foi definida.
-- A integração com câmeras é uma possibilidade, não uma decisão final.
-- A integração com a catraca depende da infraestrutura física disponível.
-- O sistema deverá possuir uma alternativa manual ou de contingência.
+- O processo atual utiliza formulários físicos.
+- O porteiro realiza o preenchimento inicial.
+- O vigilante assume o processo durante a troca de turno.
+- O Setor de Transporte confere e arquiva os formulários.
+- Existem sete tipos de formulários.
+- O Setor de Transporte é responsável por autorizações relacionadas ao processo.
+- O SEGAI está relacionado ao controle de veículos de discentes residentes.
+- Eventos devem informar previamente pessoas e veículos.
+- O Setor de Segurança comunica orientações à portaria.
+- A catraca funciona manualmente.
+- A digitalização dos registros é uma necessidade identificada.
+- A câmera é uma possibilidade de evolução.
+- A stack tecnológica ainda será definida pela equipe e pelos professores.
 
-## 18. Restrições
+## 19. Restrições
 
-- O projeto depende da validação dos responsáveis pelo processo.
+- Os sete formulários ainda precisam ser analisados.
+- Nem todas as regras institucionais foram formalmente recebidas.
+- As permissões de cada perfil ainda precisam ser validadas.
+- O prazo digital de retenção ainda não foi definido.
 - A infraestrutura da portaria pode limitar a automação.
 - A catraca está sem motor.
-- O volume diário de acessos ainda não foi levantado.
-- As regras de autorização ainda não foram formalizadas.
-- A diferença entre terceirizado e terceirizado federal ainda não foi esclarecida.
-- A necessidade de armazenamento de RG ou CPF ainda não foi confirmada.
-- A disponibilidade e a qualidade das câmeras ainda não foram verificadas.
+- O volume total de acessos ainda precisa ser medido.
+- A diferença entre terceirizado comum e terceirizado federal ainda precisa ser confirmada.
+- A obrigatoriedade de RG ou CPF ainda não foi confirmada.
+- As regras formais para mototáxis ainda precisam ser documentadas.
+- O fluxo completo de veículos de internos ainda precisa ser detalhado.
 - A stack e o ambiente de implantação ainda não foram definidos.
 
-## 19. Questões em aberto
+## 20. Questões em aberto
 
-- O objetivo principal será controlar a entrada, o estacionamento ou ambos?
-- Discentes poderão entrar com carros e motos?
-- Discentes precisarão de autorização prévia?
-- Um discente poderá cadastrar mais de um veículo?
-- Um veículo poderá ser associado a mais de uma pessoa?
-- A autorização será permanente, periódica ou deverá ser renovada?
-- Visitantes poderão estacionar?
-- Como funcionará o acesso de mototáxis e transportes por aplicativo?
-- O prazo de permanência temporária será configurável?
-- Quem poderá criar uma autorização temporária?
-- Quem poderá autorizar uma exceção?
-- Quais setores poderão autorizar acessos não cadastrados?
-- Quais situações permitem recusar uma entrada?
-- Como será confirmada a saída do veículo?
-- O que acontecerá se o veículo sair sem registrar a saída?
-- Haverá mais de uma portaria?
-- Quem poderá consultar os registros?
-- Quem poderá editar ou corrigir um registro?
-- Será necessário armazenar RG ou CPF?
-- Será necessário armazenar imagens das câmeras?
-- As câmeras existentes possuem qualidade suficiente para reconhecimento de placas?
-- A instituição possui orçamento ou infraestrutura para automação?
+- Quais são os sete formulários utilizados atualmente?
+- Qual é a finalidade de cada formulário?
+- Quais campos são obrigatórios em cada formulário?
+- Quais campos são repetidos?
+- Quais formulários podem ser unificados digitalmente?
+- Quem pode criar uma autorização?
+- Quem pode aprovar uma autorização?
+- Quem pode cancelar uma autorização?
+- Quem pode corrigir um registro após a conferência?
+- O vigilante terá as mesmas permissões do porteiro?
+- Qual é o prazo oficial de retenção digital?
+- O prazo atual de cinco anos é obrigatório?
+- Quais dados precisam ser armazenados?
+- RG ou CPF é realmente necessário?
+- Como funciona o controle dos veículos de internos?
+- Quais são as permissões do SEGAI?
+- Como são autorizados os eventos?
+- Qual é o prazo para envio das informações de um evento?
+- Como é definido o limite de veículos?
+- Quais áreas são permitidas para cada atividade?
+- Quais são as regras oficiais para mototáxis?
+- Como deve ser registrada a saída do mototáxi?
+- O que ocorre quando um veículo permanece no campus?
+- Quem deve ser avisado sobre uma ocorrência?
+- O sistema substituirá totalmente os formulários físicos?
+- Será necessária impressão de relatórios?
+- Existe infraestrutura para um computador ou tablet na portaria?
+- Existem câmeras adequadas para reconhecimento de placas?
 - A catraca poderá receber motor e integração?
-- Qual será o prazo de retenção dos registros?
-- O termo de responsabilidade será obrigatório?
-- Qual setor deverá validar o conteúdo do termo?
+- O objetivo inclui controle de estacionamento?
+- Haverá mais de uma portaria?
+- Qual será o volume diário de acessos?
+- Quais relatórios o Setor de Transporte precisa consultar?
 
-## 20. Resultado esperado
+## 21. Resultado esperado
 
-Espera-se que o projeto resulte em uma solução capaz de organizar e apoiar o controle de acesso de veículos no IFPE Campus Belo Jardim.
+Espera-se que o projeto resulte em uma solução digital capaz de substituir ou apoiar os formulários físicos e melhorar a organização do controle de acesso e movimentação de veículos no IFPE Campus Belo Jardim.
 
-A solução deverá permitir maior visibilidade sobre:
+A solução deverá facilitar:
 
-- Quem está associado ao veículo.
-- Quais veículos estão autorizados.
-- Quais veículos entraram e saíram.
-- Quais acessos são temporários.
-- Quais autorizações estão ativas ou expiradas.
-- Quais veículos permanecem além do prazo esperado.
-- Quais acessos exigiram decisão ou intervenção da portaria.
+- O registro de entradas e saídas.
+- A consulta de informações antigas.
+- A conferência realizada pelo Setor de Transporte.
+- A continuidade do processo durante a troca de turno.
+- A identificação de motoristas.
+- A consulta de veículos e responsáveis.
+- O controle de eventos e acessos especiais.
+- O acompanhamento de veículos que permanecem no campus.
+- A correção rastreável de registros.
+- A geração de informações para os setores autorizados.
 
-A solução deverá ser desenvolvida de forma incremental, permitindo começar com o registro digital e evoluir posteriormente para reconhecimento de placas, alertas avançados e integração com equipamentos físicos.
+A solução deverá ser desenvolvida de forma incremental, começando pela digitalização e centralização dos registros e permitindo evoluções futuras para autorizações avançadas, alertas, reconhecimento de placas e integração com equipamentos físicos.
 
-## 21. Status do documento
+## 22. Origem das informações
 
-Este documento representa uma visão preliminar do projeto e foi elaborado a partir:
+Este documento foi elaborado a partir de:
 
-- Do material apresentado na disciplina.
-- Das primeiras informações levantadas com o porteiro.
-- Das discussões iniciais da equipe.
-- Das hipóteses de solução debatidas antes da validação formal com o cliente.
+- Material apresentado nas disciplinas do Projeto Integrador.
+- Levantamento preliminar realizado com um porteiro da portaria.
+- Reunião com Eurico Lopes, do Setor de Transporte.
+- Informações sobre os formulários, a conferência e o arquivamento.
+- Informações sobre troca de turno, vigilantes e horários de pico.
+- Informações sobre veículos institucionais e identificação de motoristas.
+- Informações sobre eventos, caminhadas, treinos, jogos e mototáxis.
+- Discussões preliminares da equipe sobre possíveis soluções.
 
-As informações deste documento não devem ser consideradas requisitos definitivos até serem validadas com o cliente, o coordenador do projeto e os responsáveis pelo processo de controle de acesso.
+## 23. Status e validação
 
-O documento deverá ser atualizado após as próximas entrevistas, reuniões, demonstrações e validações.
+Este documento representa uma visão preliminar e consolidada do projeto.
+
+As informações relacionadas ao processo atual foram ampliadas após a reunião com o Setor de Transporte, mas ainda dependem da análise dos sete formulários e da validação formal das regras institucionais.
+
+As informações deste documento não devem ser consideradas requisitos definitivos até que sejam:
+
+- Confirmadas pelos responsáveis.
+- Relacionadas aos formulários correspondentes.
+- Priorizadas com o cliente.
+- Transformadas em requisitos com critérios de aceite.
+- Aprovadas pela equipe e pelos professores responsáveis.
+
+O documento deverá ser atualizado após novas reuniões, análise dos formulários, definição do MVP e validação dos requisitos.
