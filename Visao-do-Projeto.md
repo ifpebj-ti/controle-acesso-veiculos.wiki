@@ -23,30 +23,172 @@
 
 O IFPE Campus Belo Jardim possui um processo de controle de entrada, saída e permanência de pessoas e veículos nas dependências do campus.
 
-Atualmente, parte desse processo é realizada manualmente, por meio de formulários impressos preenchidos na portaria. Segundo as informações levantadas, o porteiro realiza o preenchimento inicial dos registros. Durante a troca de turno, o vigilante assume a continuidade do processo.
+Atualmente, parte desse processo é realizada manualmente, por meio de formulários impressos preenchidos na portaria. O porteiro realiza o preenchimento inicial dos registros e, durante a troca de turno, o vigilante assume a continuidade do processo.
 
 Posteriormente, os formulários são encaminhados ao Setor de Transporte, onde são conferidos e arquivados.
 
-Durante o levantamento inicial realizado com porteiros e em reuniões com o responsável pelo Setor de Transporte, foram identificados diferentes situações de registro relacionadas principalmente ao acesso e à movimentação de veículos, como:
+Durante os levantamentos realizados com profissionais da portaria e em reunião com o responsável pelo Setor de Transporte, foram identificados sete formulários utilizados no processo atual.
 
-- Visitantes que chegam em veículos.
-- Terceirizados.
-- Terceirizados federais.
-- Veículos institucionais.
-- Discentes que utilizam veículos.
-- Veículos de discentes residentes no campus.
-- Eventos com veículos autorizados.
-- Treinos e jogos com acesso de veículos.
-- Caminhadas com veículos relacionados à atividade.
-- Veículos que permanecem no campus.
-- Acessos temporários ou excepcionais.
-- Mototáxis autorizados durante a semana.
+Dois formulários estão diretamente relacionados ao controle de veículos:
 
-Foi informado que existem sete tipos de formulários utilizados atualmente. Os modelos ainda serão analisados pela equipe para identificar os campos, as finalidades e as diferenças entre cada tipo de registro.
+- Formulário nº 01: controle de saída e entrada dos veículos do campus.
+- Formulário nº 02: controle geral de entrada e saída de veículos no campus.
 
-Também foi informado que a catraca existente na portaria está sem motor, empenada e quebrada, funcionando de forma manual quando possível. Essa condição representa uma limitação operacional do processo atual.
+Os outros cinco formulários estão relacionados ao controle de pessoas sem veículo:
 
-## 3. Problema identificado
+- Formulário nº 03: controle de entrada e saída de pedestres.
+- Formulário nº 04: controle de entrada e saída de pedestres para caminhada ou atividade física.
+- Formulário nº 05: controle de entrada e saída de visitantes.
+- Formulário nº 06: controle de entrada e saída de servidores.
+- Formulário nº 07: controle de entrada e saída de terceirizados.
+
+O foco inicial deste projeto será o controle e a movimentação de veículos, utilizando principalmente os Formulários nº 01 e nº 02 como referência para o levantamento dos requisitos.
+
+Os Formulários nº 03 a nº 07 serão considerados como contexto do processo geral do Setor de Transporte e Vigilância e poderão ser tratados futuramente por outro módulo, projeto ou integração.
+
+Também foi informado que a catraca existente na portaria está sem motor, empenada e quebrada, funcionando manualmente quando possível. Essa condição representa uma limitação operacional do processo atual.
+
+## 3. Formulários analisados
+
+A equipe recebeu e analisou os sete formulários utilizados atualmente.
+
+### 3.1. Formulário nº 01 — Veículos do campus
+
+O formulário é denominado:
+
+> Controle de saída e entrada dos veículos do Campus Belo Jardim.
+
+Campos identificados:
+
+- Data.
+- Porteiro.
+- Assinatura do porteiro.
+- Veículo.
+- Placa.
+- Quilometragem de saída.
+- Horário de saída.
+- Quilometragem de entrada.
+- Horário de entrada.
+- Motorista.
+- Itinerário.
+
+Esse formulário representa o controle de veículos institucionais ou veículos relacionados à operação do campus.
+
+### 3.2. Formulário nº 02 — Entrada e saída geral de veículos
+
+O formulário é denominado:
+
+> Controle geral de entrada e saída de veículos no Campus Belo Jardim.
+
+Campos identificados:
+
+- Data.
+- Porteiro.
+- Assinatura do porteiro.
+- Nome completo do condutor.
+- Número de RG ou CPF.
+- Veículo.
+- Placa.
+- Horário de entrada.
+- Horário de saída.
+- Objetivo.
+
+Esse formulário representa o principal fluxo geral de entrada e saída de veículos.
+
+### 3.3. Formulário nº 03 — Pedestres
+
+O formulário é denominado:
+
+> Controle de entrada e saída de pedestres no Campus Belo Jardim.
+
+Campos identificados:
+
+- Data.
+- Porteiro.
+- Assinatura do porteiro.
+- Nome completo.
+- Número de RG ou CPF.
+- Horário de entrada.
+- Horário de saída.
+- Objetivo.
+
+### 3.4. Formulário nº 04 — Caminhada ou atividade física
+
+O formulário é denominado:
+
+> Controle de entrada e saída de pedestres para caminhada ou atividade física.
+
+Campos identificados:
+
+- Data.
+- Porteiro.
+- Assinatura do porteiro.
+- Nome completo.
+- Número de RG ou CPF.
+- Horário de entrada.
+- Horário de saída.
+- Objetivo.
+
+### 3.5. Formulário nº 05 — Visitantes
+
+O formulário é denominado:
+
+> Controle de entrada e saída de visitantes no Campus Belo Jardim.
+
+Campos identificados:
+
+- Data.
+- Porteiro.
+- Assinatura do porteiro.
+- Nome completo.
+- Número de RG ou CPF.
+- Horário de entrada.
+- Horário de saída.
+- Objetivo.
+
+### 3.6. Formulário nº 06 — Servidores
+
+O formulário é denominado:
+
+> Controle de entrada e saída de servidores.
+
+Campos identificados:
+
+- Data.
+- Porteiro.
+- Assinatura do porteiro.
+- Funcionário.
+- Entrada pela manhã.
+- Saída pela manhã.
+- Entrada à tarde.
+- Saída à tarde.
+- Entrada à noite.
+- Saída à noite.
+- Assinatura.
+- Data da assinatura.
+
+### 3.7. Formulário nº 07 — Terceirizados
+
+O formulário é denominado:
+
+> Controle de entrada e saída de terceirizados.
+
+Campos identificados:
+
+- Data.
+- Porteiro ou porteira.
+- Assinatura do porteiro.
+- Funcionário.
+- Entrada pela manhã.
+- Saída pela manhã.
+- Entrada à tarde.
+- Saída à tarde.
+- Entrada à noite.
+- Saída à noite.
+- Assinatura.
+- Data da assinatura.
+
+## 4. Problema identificado
 
 O controle baseado em formulários físicos gera dificuldades operacionais e administrativas.
 
@@ -67,18 +209,18 @@ Entre os principais problemas identificados estão:
 - Dificuldade para gerar informações para o Setor de Transporte e a administração.
 - Dificuldade para manter atualizadas as listas de pessoas autorizadas relacionadas aos veículos.
 - Dependência da memória ou de consultas manuais pelos porteiros.
-- Dúvidas sobre o preenchimento de campos, como o tipo de veículo.
+- Dúvidas sobre o preenchimento do campo “veículo”.
 - Necessidade de refazer formulários quando ocorre um erro, pois os documentos não podem ser rasurados.
 
 Foi informado que são utilizadas, no mínimo, doze folhas impressas por dia. Os registros físicos permanecem arquivados por cinco anos, conforme a prática atualmente adotada.
 
 Também foi relatado um caso em que uma multa recebida no ano anterior exigiu um esforço significativo para localizar o motorista responsável, devido ao processo manual e à organização dos documentos físicos.
 
-Esse caso demonstra a importância de uma solução que permita pesquisar registros por pessoa relacionada ao veículo, veículo, placa, data, horário e situação.
+Esse caso demonstra a importância de uma solução que permita pesquisar registros por motorista, veículo, placa, data, horário, itinerário e situação.
 
-## 4. Dores operacionais
+## 5. Dores operacionais
 
-### 4.1. Troca de turno
+### 5.1. Troca de turno
 
 Quando o porteiro encerra o turno, o vigilante assume a continuidade do processo.
 
@@ -91,7 +233,7 @@ Essa troca pode dificultar a transmissão de informações e a continuidade dos 
 - Eventos ou atividades em andamento.
 - Veículos que precisam permanecer na instituição.
 
-### 4.2. Horários de pico
+### 5.2. Horários de pico
 
 Os horários de maior movimento podem aumentar a dificuldade de preenchimento e conferência dos formulários.
 
@@ -104,7 +246,7 @@ Esse cenário pode provocar:
 - Dificuldade para localizar rapidamente uma informação.
 - Aumento da necessidade de apoio dos vigilantes.
 
-### 4.3. Arquivamento físico
+### 5.3. Arquivamento físico
 
 Os formulários são conferidos e arquivados pelo Setor de Transporte.
 
@@ -116,13 +258,13 @@ O arquivamento em papel aumenta a dificuldade para localizar informações antig
 - Consulta aos arquivos.
 - Manutenção dos formulários por vários anos.
 
-### 4.4. Identificação de motoristas
+### 5.4. Identificação de motoristas
 
 Em situações como multas ou infrações, pode ser necessário identificar quem estava conduzindo determinado veículo em uma data específica.
 
 O processo atual pode tornar essa identificação demorada, principalmente quando é necessário consultar documentos de períodos antigos.
 
-### 4.5. Operação por novos porteiros
+### 5.5. Operação por novos porteiros
 
 Foi relatado por uma porteira que está iniciando suas atividades que é difícil memorizar o nome de todos os funcionários do campus.
 
@@ -132,7 +274,7 @@ Também foi informado que algumas pessoas que não trabalham mais na instituiç�
 
 Esse problema indica a necessidade de manter atualizadas as informações relacionadas às pessoas e aos veículos autorizados, sem transformar o projeto em um sistema geral de controle de pessoas.
 
-### 4.6. Erros nos formulários
+### 5.6. Erros nos formulários
 
 Foi informado que os formulários físicos não podem ser rasurados, pois são documentos oficiais do processo.
 
@@ -144,30 +286,30 @@ Quando ocorre um erro de preenchimento, é necessário refazer o formulário, o 
 - Possibilidade de perda de informações.
 - Dificuldade para corrigir dados mantendo o histórico.
 
-## 5. Objetivo geral
+## 6. Objetivo geral
 
 Desenvolver uma solução digital para substituir ou apoiar o processo atual de controle de acesso e movimentação de veículos no IFPE Campus Belo Jardim.
 
-A solução deverá centralizar os registros atualmente realizados em formulários físicos, facilitar a consulta das informações, apoiar a conferência pelo Setor de Transporte e melhorar a rastreabilidade dos acessos, movimentações e responsáveis relacionados aos veículos.
+A solução deverá centralizar os registros atualmente realizados nos Formulários nº 01 e nº 02, facilitar a consulta das informações, apoiar a conferência pelo Setor de Transporte e melhorar a rastreabilidade dos acessos, movimentações e responsáveis relacionados aos veículos.
 
-## 6. Objetivos específicos
+## 7. Objetivos específicos
 
-- Digitalizar os registros atualmente realizados em formulários físicos.
-- Centralizar os diferentes tipos de registros relacionados a veículos.
+- Digitalizar os registros veiculares atualmente realizados em formulários físicos.
+- Centralizar os dados do Formulário nº 01 e do Formulário nº 02.
 - Registrar condutores e responsáveis por veículos.
 - Cadastrar veículos utilizados para acesso ao campus.
 - Associar veículos aos seus responsáveis.
 - Registrar entradas e saídas de veículos.
 - Registrar o objetivo ou a finalidade do acesso veicular.
-- Diferenciar categorias e situações de acesso de veículos.
+- Registrar motorista, quilometragem e itinerário de veículos institucionais.
+- Diferenciar categorias e situações de acesso veicular.
 - Apoiar o trabalho de porteiros e vigilantes.
 - Facilitar a continuidade do processo durante a troca de turno.
 - Permitir ao Setor de Transporte consultar e conferir os registros.
 - Facilitar a localização de registros antigos.
 - Apoiar a identificação do motorista relacionado a viagens, multas ou ocorrências.
-- Registrar veículos institucionais e informações relacionadas à quilometragem, caso confirmado.
 - Registrar veículos de discentes residentes no campus.
-- Registrar veículos relacionados a eventos, treinos, jogos e caminhadas.
+- Registrar veículos relacionados a eventos, treinos, jogos e caminhadas quando aplicável.
 - Registrar veículos que permanecem no campus por motivos excepcionais.
 - Registrar acessos temporários de veículos, quando aplicável.
 - Permitir correções controladas nos registros.
@@ -177,7 +319,7 @@ A solução deverá centralizar os registros atualmente realizados em formulári
 - Considerar segurança, privacidade e controle de acesso aos dados armazenados.
 - Permitir futuras evoluções tecnológicas, como reconhecimento de placas e integração com equipamentos físicos.
 
-## 7. Limite de escopo relacionado a pessoas
+## 8. Limite de escopo relacionado a pessoas
 
 O foco principal deste projeto é o controle de acesso e movimentação de veículos.
 
@@ -188,6 +330,8 @@ O projeto não tem como objetivo principal controlar todos os acessos de pessoas
 - Participantes de atividades esportivas sem veículo.
 - Visitantes que precisam apenas apresentar documentação para acesso a pé.
 - Controle geral de pessoas que circulam pelo campus sem relação com veículo.
+- Controle geral de servidores sem relação com veículos.
+- Controle geral de terceirizados sem relação com veículos.
 
 Essas situações podem ser consideradas como contexto ou dependência externa, mas não constituem o núcleo do sistema.
 
@@ -203,9 +347,9 @@ Uma pessoa poderá ser registrada no sistema quando houver relação direta com 
 
 O controle geral de visitantes e pessoas sem veículos poderá ser tratado futuramente por outro sistema, módulo ou projeto institucional.
 
-## 8. Stakeholders identificados
+## 9. Stakeholders identificados
 
-### 8.1. Setor de Transporte
+### 9.1. Setor de Transporte
 
 O Setor de Transporte é o cliente inicial e possui responsabilidades relacionadas a:
 
@@ -216,8 +360,9 @@ O Setor de Transporte é o cliente inicial e possui responsabilidades relacionad
 - Consultar informações históricas.
 - Apoiar a identificação de responsáveis por veículos.
 - Possivelmente corrigir registros quando necessário.
+- Apoiar a definição dos requisitos do sistema.
 
-### 8.2. Porteiro
+### 9.2. Porteiro
 
 O porteiro realiza o preenchimento inicial dos registros e participa do controle de entrada e saída de veículos.
 
@@ -230,8 +375,9 @@ Também pode:
 - Registrar entradas de mototáxis durante a semana.
 - Identificar erros nos registros.
 - Registrar motivos de recusa de acesso, caso aplicável.
+- Informar a data e identificar-se como responsável pelo preenchimento.
 
-### 8.3. Vigilante
+### 9.3. Vigilante
 
 O vigilante assume a continuidade do processo durante a troca de turno do porteiro.
 
@@ -245,7 +391,7 @@ Também pode:
 
 As permissões formais do vigilante ainda deverão ser detalhadas.
 
-### 8.4. SEGAI
+### 9.4. SEGAI
 
 O SEGAI é responsável pelo controle relacionado aos discentes residentes no alojamento do campus.
 
@@ -253,7 +399,7 @@ Esse controle inclui os veículos utilizados por alunos internos, conforme as re
 
 O fluxo de autorização, registro e comunicação entre o SEGAI, o Setor de Transporte e a portaria ainda deverá ser detalhado.
 
-### 8.5. Setor de Segurança
+### 9.5. Setor de Segurança
 
 O Setor de Segurança comunica à portaria informações relacionadas a:
 
@@ -265,7 +411,7 @@ O Setor de Segurança comunica à portaria informações relacionadas a:
 - Restrições de circulação.
 - Funcionários autorizados para plantões.
 
-### 8.6. Responsável pelo evento
+### 9.6. Responsável pelo evento
 
 O responsável pelo evento deve informar previamente:
 
@@ -277,7 +423,7 @@ O responsável pelo evento deve informar previamente:
 
 O controle de crachás não faz parte do escopo principal deste projeto.
 
-### 8.7. Condutor ou responsável pelo veículo
+### 9.7. Condutor ou responsável pelo veículo
 
 O condutor ou responsável pelo veículo fornece as informações necessárias para o registro do acesso e pode ser associado a:
 
@@ -288,7 +434,7 @@ O condutor ou responsável pelo veículo fornece as informações necessárias p
 - Ocorrência.
 - Autorização.
 
-## 9. Visão preliminar da solução
+## 10. Visão preliminar da solução
 
 A solução preliminar consiste em substituir os formulários físicos por registros digitais centralizados relacionados ao acesso e à movimentação de veículos.
 
@@ -301,6 +447,9 @@ A primeira solução deverá priorizar:
 - Associação entre pessoas e veículos.
 - Registro de entrada.
 - Registro de saída.
+- Registro de veículos institucionais.
+- Registro de quilometragem.
+- Registro de itinerário.
 - Consulta de registros.
 - Conferência pelo Setor de Transporte.
 - Controle das diferentes situações de acesso veicular.
@@ -313,9 +462,9 @@ O sistema deverá permitir que o processo seja realizado digitalmente, sem depen
 
 A necessidade de manter cópias físicas ou realizar impressões deverá ser definida com o Setor de Transporte e com os responsáveis institucionais.
 
-## 10. Tipos de registros preliminares
+## 11. Tipos de registros preliminares
 
-### 10.1. Veículo de visitante
+### 11.1. Veículo de visitante
 
 Poderão ser registrados:
 
@@ -329,9 +478,9 @@ Poderão ser registrados:
 
 O controle de visitantes que entram a pé não faz parte do escopo principal deste projeto.
 
-### 10.2. Veículos de terceirizados
+### 11.2. Veículos de terceirizados
 
-Poderão ser registrados:
+Caso um terceirizado utilize um veículo para acessar o campus, poderão ser registrados:
 
 - Nome do condutor.
 - Empresa, se aplicável.
@@ -341,31 +490,33 @@ Poderão ser registrados:
 - Horário de saída.
 - Objetivo do acesso.
 
-### 10.3. Terceirizados federais
+O Formulário nº 07 registra terceirizados sem campos de veículos. A relação entre esse formulário e o controle veicular ainda deverá ser confirmada.
 
-Existe um formulário separado para essa categoria.
+### 11.3. Terceirizados federais
 
-A diferença entre terceirizado comum e terceirizado federal ainda precisa ser confirmada, assim como os campos e as regras específicas relacionadas aos veículos.
+A existência de um fluxo veicular específico para terceirizados federais ainda não foi confirmada.
 
-### 10.4. Veículos institucionais
+A diferença entre terceirizado comum e terceirizado federal, bem como suas regras relacionadas a veículos, deverá ser validada com o Setor de Transporte.
+
+### 11.4. Veículos institucionais
 
 Poderão ser registrados:
 
 - Veículo.
 - Placa.
-- Condutor.
-- Responsável.
+- Motorista.
+- Responsável, se aplicável.
 - Horário de saída.
-- Horário de retorno.
-- Quilometragem de entrada.
+- Horário de entrada ou retorno.
 - Quilometragem de saída.
-- Destino.
-- Objetivo da utilização.
+- Quilometragem de entrada.
+- Itinerário.
+- Objetivo ou destino da utilização.
 - Ocorrências relacionadas à viagem.
 
-A obrigatoriedade desses campos ainda deverá ser confirmada por meio da análise dos formulários.
+Os campos de quilometragem, motorista e itinerário foram identificados diretamente no Formulário nº 01.
 
-### 10.5. Veículos de discentes residentes
+### 11.5. Veículos de discentes residentes
 
 Os veículos de internos são veículos utilizados por discentes que residem no alojamento do campus.
 
@@ -380,7 +531,7 @@ Ainda deverão ser confirmados:
 - Procedimento em caso de incidente.
 - Relação entre SEGAI, Setor de Transporte e portaria.
 
-### 10.6. Veículos relacionados a eventos
+### 11.6. Veículos relacionados a eventos
 
 Para eventos, poderão ser registrados:
 
@@ -395,7 +546,7 @@ Para eventos, poderão ser registrados:
 
 O responsável pelo evento informa previamente as necessidades, o Setor de Segurança comunica as orientações e a portaria realiza o controle dos veículos.
 
-### 10.7. Veículos relacionados a treinos e jogos
+### 11.7. Veículos relacionados a treinos e jogos
 
 Treinos e jogos realizados na quadra são comunicados previamente à portaria.
 
@@ -410,7 +561,7 @@ Poderão ser registrados:
 
 Os vigilantes podem ser responsáveis por abrir e fechar a quadra.
 
-### 10.8. Veículos relacionados a caminhadas
+### 11.8. Veículos relacionados a caminhadas
 
 O acesso de pessoas a pé para caminhadas não é o foco principal deste projeto.
 
@@ -418,7 +569,7 @@ Entretanto, veículos relacionados à atividade poderão ser registrados quando 
 
 O acesso deverá respeitar a área autorizada para a caminhada, relacionada ao campo e ao seu entorno.
 
-### 10.9. Veículos que permanecem no campus
+### 11.9. Veículos que permanecem no campus
 
 Veículos que permanecem na instituição por motivo excepcional devem ser registrados pelos vigilantes.
 
@@ -439,7 +590,7 @@ O registro poderá conter:
 - Data efetiva de saída.
 - Observações.
 
-## 11. Acessos temporários e mototáxis
+## 12. Acessos temporários e mototáxis
 
 Durante a semana, mototáxis podem acessar o campus mediante autorização do porteiro.
 
@@ -456,6 +607,7 @@ O porteiro deve registrar, quando aplicável:
 - Veículo.
 - Placa.
 - Objetivo.
+- Local de destino.
 - Horário de entrada.
 - Horário de saída ou encerramento do acesso.
 
@@ -472,7 +624,7 @@ A regra deverá ser validada e detalhada, incluindo:
 - Tratamento de descumprimentos.
 - Possibilidade de autorização excepcional.
 
-## 12. Arquivamento e retenção
+## 13. Arquivamento e retenção
 
 Atualmente, os formulários físicos são conferidos e arquivados pelo Setor de Transporte.
 
@@ -500,7 +652,7 @@ O sistema deverá considerar:
 
 A digitalização não autoriza automaticamente a alteração do prazo de retenção. Essa decisão deverá ser validada pelo setor responsável.
 
-## 13. Controle de acesso e permissões
+## 14. Controle de acesso e permissões
 
 Os perfis preliminares são:
 
@@ -526,7 +678,7 @@ Uma proposta inicial é:
 
 Essa matriz é preliminar e deve ser validada com os responsáveis.
 
-## 14. Correção e rastreabilidade
+## 15. Correção e rastreabilidade
 
 O sistema deverá permitir a correção de registros quando um erro for identificado.
 
@@ -541,7 +693,7 @@ A correção deverá, preferencialmente, registrar:
 
 O registro original não deve ser simplesmente apagado sem histórico, especialmente em situações relacionadas a multas, ocorrências ou responsabilidades administrativas.
 
-## 15. Possível evolução tecnológica
+## 16. Possível evolução tecnológica
 
 Após a validação do processo digital, poderão ser avaliadas evoluções como:
 
@@ -566,9 +718,9 @@ A câmera e a automação da catraca não fazem parte da primeira definição ob
 - Validação do cliente.
 - Análise de segurança e privacidade.
 
-## 16. Escopo preliminar
+## 17. Escopo preliminar
 
-### 16.1. Possível primeira versão
+### 17.1. Possível primeira versão
 
 A primeira versão poderá contemplar:
 
@@ -584,15 +736,17 @@ A primeira versão poderá contemplar:
 - Classificação do tipo de acesso veicular.
 - Registro de objetivos.
 - Registro de veículos institucionais.
-- Registro de quilometragem, caso confirmado.
-- Consulta de veículos que ainda não registraram saída.
+- Registro de quilometragem de saída e entrada.
+- Registro de motorista.
+- Registro de itinerário.
+- Consulta de veículos que ainda não registraram saída ou retorno.
 - Registro de ocorrências relacionadas a veículos.
 - Correção controlada de registros.
 - Histórico de alterações.
 - Consulta pelo Setor de Transporte.
 - Registro de recusas de acesso veicular, caso confirmado.
 
-### 16.2. Fora do escopo inicial
+### 17.2. Fora do escopo inicial
 
 Não fazem parte do foco principal da primeira versão:
 
@@ -602,8 +756,10 @@ Não fazem parte do foco principal da primeira versão:
 - Gestão de crachás.
 - Controle completo de circulação de pessoas no campus.
 - Sistema geral de identificação pessoal.
+- Controle independente de servidores sem relação com veículos.
+- Controle independente de terceirizados sem relação com veículos.
 
-### 16.3. Evoluções futuras
+### 17.3. Evoluções futuras
 
 - Autorizações temporárias avançadas.
 - Alertas automáticos.
@@ -615,8 +771,9 @@ Não fazem parte do foco principal da primeira versão:
 - Relatórios gerenciais avançados.
 - Integração com câmeras.
 - Integração com sistemas institucionais.
+- Expansão para os fluxos de pessoas sem veículos.
 
-## 17. Limites preliminares
+## 18. Limites preliminares
 
 O projeto não deverá ser considerado inicialmente como:
 
@@ -629,10 +786,11 @@ O projeto não deverá ser considerado inicialmente como:
 - Mecanismo automático de punição.
 - Sistema limitado obrigatoriamente à utilização de câmeras.
 - Sistema responsável pelo controle de crachás de eventos.
+- Sistema responsável inicialmente pelos Formulários nº 03 a nº 07.
 
-O controle geral de pessoas e o controle de crachás poderão ser tratados por outro processo, módulo ou projeto institucional.
+O controle geral de pessoas e os formulários não veiculares poderão ser tratados por outro processo, módulo ou projeto institucional.
 
-## 18. Segurança e privacidade
+## 19. Segurança e privacidade
 
 O sistema poderá tratar dados como:
 
@@ -644,6 +802,7 @@ O sistema poderá tratar dados como:
 - Horários.
 - Objetivo do acesso.
 - Responsável pelo veículo.
+- Itinerário de veículo institucional.
 - Dados de eventos relacionados a veículos.
 - Registros de ocorrências.
 - Histórico de alterações.
@@ -665,13 +824,14 @@ O tratamento desses dados deverá observar:
 
 A necessidade de armazenar documentos e imagens deverá ser confirmada antes da implementação.
 
-## 19. Premissas
+## 20. Premissas
 
 - O processo atual utiliza formulários físicos.
 - O porteiro realiza o preenchimento inicial.
 - O vigilante assume o processo durante a troca de turno.
 - O Setor de Transporte confere e arquiva os formulários.
-- Existem sete tipos de formulários.
+- Foram identificados sete tipos de formulários.
+- Os Formulários nº 01 e nº 02 são os principais documentos relacionados ao controle de veículos.
 - O Setor de Transporte é responsável por autorizações relacionadas ao processo.
 - O SEGAI está relacionado ao controle de veículos de discentes residentes.
 - Eventos devem informar previamente os veículos necessários.
@@ -681,10 +841,11 @@ A necessidade de armazenar documentos e imagens deverá ser confirmada antes da 
 - A câmera é uma possibilidade de evolução.
 - A stack tecnológica ainda será definida pela equipe e pelos professores.
 - O foco principal do projeto é o controle de veículos.
+- Os Formulários nº 03 a nº 07 fazem parte do contexto institucional, mas não do núcleo inicial.
 
-## 20. Restrições
+## 21. Restrições
 
-- Os sete formulários ainda precisam ser analisados.
+- Os formulários foram analisados, mas os requisitos ainda precisam ser validados.
 - Nem todas as regras institucionais foram formalmente recebidas.
 - As permissões de cada perfil ainda precisam ser validadas.
 - O prazo digital de retenção ainda não foi definido.
@@ -696,14 +857,20 @@ A necessidade de armazenar documentos e imagens deverá ser confirmada antes da 
 - As regras formais para mototáxis ainda precisam ser documentadas.
 - O fluxo completo de veículos de internos ainda precisa ser detalhado.
 - A stack e o ambiente de implantação ainda não foram definidos.
+- A relação entre o Formulário nº 02 e visitantes que chegam em veículos ainda precisa ser confirmada.
+- O significado exato do campo “veículo” do Formulário nº 02 ainda precisa ser confirmado.
+- A obrigatoriedade do RG ou CPF no fluxo veicular ainda precisa ser validada.
 
-## 21. Questões em aberto
+## 22. Questões em aberto
 
-- Quais são os sete formulários utilizados atualmente?
-- Qual é a finalidade de cada formulário?
-- Quais campos são obrigatórios em cada formulário?
-- Quais campos são repetidos?
-- Quais formulários podem ser unificados digitalmente?
+- Quais são as regras institucionais definitivas para os Formulários nº 01 e nº 02?
+- Quais campos são obrigatórios no Formulário nº 01?
+- Quais campos são obrigatórios no Formulário nº 02?
+- O campo “veículo” representa tipo, modelo, identificação patrimonial ou outra informação?
+- RG ou CPF é realmente necessário no registro de veículos?
+- Quais documentos devem ser aceitos?
+- O objetivo deve ser texto livre ou uma lista de opções?
+- O itinerário deve registrar destino ou trajeto completo?
 - Quem pode criar uma autorização veicular?
 - Quem pode aprovar uma autorização?
 - Quem pode cancelar uma autorização?
@@ -711,8 +878,6 @@ A necessidade de armazenar documentos e imagens deverá ser confirmada antes da 
 - O vigilante terá as mesmas permissões do porteiro?
 - Qual é o prazo oficial de retenção digital?
 - O prazo atual de cinco anos é obrigatório?
-- Quais dados precisam ser armazenados para cada acesso veicular?
-- É necessário armazenar RG ou CPF em cada situação?
 - Como funciona o controle dos veículos de internos?
 - Quais são as permissões do SEGAI?
 - Como são autorizados os eventos?
@@ -736,14 +901,19 @@ A necessidade de armazenar documentos e imagens deverá ser confirmada antes da 
 - Quais são as regras formais para entrada de motociclistas sem capacete?
 - Quais situações devem gerar recusa de acesso?
 - Como deve ser registrada uma recusa?
+- Os Formulários nº 03 a nº 07 serão integrados futuramente?
+- O projeto deverá manter um único cadastro de pessoas para os fluxos veiculares e não veiculares?
 
-## 22. Resultado esperado
+## 23. Resultado esperado
 
 Espera-se que o projeto resulte em uma solução digital capaz de substituir ou apoiar os formulários físicos e melhorar a organização do controle de acesso e movimentação de veículos no IFPE Campus Belo Jardim.
 
 A solução deverá facilitar:
 
 - O registro de entradas e saídas.
+- O controle da saída e do retorno de veículos institucionais.
+- O registro de quilometragem.
+- O registro de itinerários.
 - A consulta de informações antigas.
 - A conferência realizada pelo Setor de Transporte.
 - A continuidade do processo durante a troca de turno.
@@ -755,9 +925,9 @@ A solução deverá facilitar:
 - O registro de recusas e exceções.
 - A geração de informações para os setores autorizados.
 
-A solução deverá ser desenvolvida de forma incremental, começando pela digitalização e centralização dos registros veiculares e permitindo evoluções futuras para autorizações avançadas, alertas, reconhecimento de placas e integração com equipamentos físicos.
+A solução deverá ser desenvolvida de forma incremental, começando pela digitalização e centralização dos registros veiculares dos Formulários nº 01 e nº 02 e permitindo evoluções futuras para autorizações avançadas, alertas, reconhecimento de placas, integração com equipamentos físicos e possível expansão para outros formulários.
 
-## 23. Origem das informações
+## 24. Origem das informações
 
 Este documento foi elaborado a partir de:
 
@@ -765,23 +935,28 @@ Este documento foi elaborado a partir de:
 - Levantamento preliminar realizado com porteiros da portaria.
 - Conversas com profissionais que atuam na portaria.
 - Reunião com Eurico Lopes, do Setor de Transporte.
+- Formulários nº 01 a nº 07 disponibilizados pelo Setor de Transporte.
 - Informações sobre os formulários, a conferência e o arquivamento.
 - Informações sobre troca de turno, vigilantes e horários de pico.
 - Informações sobre veículos institucionais e identificação de motoristas.
 - Informações sobre eventos, caminhadas, treinos, jogos e mototáxis.
 - Discussões preliminares da equipe sobre possíveis soluções.
 
-## 24. Status e validação
+## 25. Status e validação
 
 Este documento representa uma visão preliminar e consolidada do projeto.
 
-As informações relacionadas ao processo atual foram ampliadas após reuniões com o Setor de Transporte e profissionais da portaria, mas ainda dependem:
+As informações relacionadas ao processo atual foram ampliadas após reuniões com o Setor de Transporte, conversas com profissionais da portaria e análise dos sete formulários recebidos.
 
-- Da análise dos sete formulários.
+As informações ainda dependem:
+
 - Da validação formal das regras institucionais.
 - Da definição das permissões dos usuários.
 - Da confirmação do escopo com o cliente.
 - Da priorização do primeiro incremento.
+- Da confirmação da necessidade de cada campo.
+- Da definição do tratamento dos dados pessoais.
+- Da validação dos requisitos com os responsáveis.
 
 As informações deste documento não devem ser consideradas requisitos definitivos até que sejam:
 
@@ -791,4 +966,4 @@ As informações deste documento não devem ser consideradas requisitos definiti
 - Transformadas em requisitos com critérios de aceite.
 - Aprovadas pela equipe e pelos professores responsáveis.
 
-O documento deverá ser atualizado após novas reuniões, análise dos formulários, definição do MVP e validação dos requisitos.
+O documento deverá ser atualizado após novas reuniões, validação dos formulários, definição do MVP e aprovação dos requisitos.
