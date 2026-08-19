@@ -786,39 +786,6 @@ Essa matriz é preliminar. O acesso deve observar o princípio do menor privilé
 - José Ernandes Gonçalves Costa.
 - Raíssa Beatriz Marinho dos Santos.
 
-## 20. Mensagem de commit sugerida
-
-```text
-docs: add preliminary data model v0.2
-```
-
-## 21. Comentário sugerido para a Issue #10
-
-```markdown
-## Atualização
-
-O Modelo de Dados preliminar foi elaborado e revisado tecnicamente.
-
-O documento contempla:
-
-- Entidades principais do MVP.
-- Pessoas e veículos.
-- Relação entre pessoas e veículos.
-- Registros de entrada e saída.
-- Veículos institucionais.
-- Quilometragem e itinerário.
-- Categorias de acesso.
-- Usuários e perfis.
-- Auditoria.
-- Relacionamentos e cardinalidades.
-- Regras de integridade.
-- Modelo conceitual em Mermaid.
-- Modelo lógico preliminar.
-- Dicionário de dados.
-- Dados pessoais e controles de acesso.
-- Rastreabilidade com requisitos e regras de negócio.
-- Pendências de validação.
-
 **Versão:** 0.2.
 
 **Status:** Preliminar — revisão técnica pendente de validação.
