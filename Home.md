@@ -39,7 +39,6 @@ Esta wiki centraliza toda a documentação do projeto integrador: visão, requis
 ### Produto
 
 - [Análise de Concorrência](Analise-de-Concorrencia)
-- [Modelo de Dados](Modelo-de-Dados)
 
 ### Arquitetura
 
