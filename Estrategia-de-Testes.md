@@ -1,3 +1,4 @@
+```markdown
 # Estratégia de Testes
 
 **Projeto:** Controle de Acesso de Veículos  
@@ -5,10 +6,10 @@
 **Disciplina:** Projeto Integrador — Práticas Reais de Software e Segurança  
 **Equipe:** José Ernandes Gonçalves Costa; Raíssa Beatriz Marinho dos Santos  
 **Cliente inicial:** Eurico Lopes — Setor de Transporte  
-**Versão:** 0.2  
-**Status:** Preliminar — pendente de validação pela equipe, pelos professores e pelos responsáveis pelo processo  
+**Versão:** 0.3  
+**Status:** Preliminar — decisões de stack confirmadas pela equipe, pendente de validação pelos professores e pelos responsáveis pelo processo  
 **Data de referência:** Agosto de 2026  
-**Documentos relacionados:** MVP e Fluxo Digital v0.1; Requisitos e Backlog v0.3; Regras de Negócio v0.1; Modelo de Dados v0.3; Arquitetura de Software — arc42 v0.1; Segurança e Privacidade v0.1  
+**Documentos relacionados:** MVP e Fluxo Digital v0.1; Requisitos e Backlog v0.3; Regras de Negócio v0.1; Modelo de Dados v0.3; Arquitetura de Software — arc42 v0.2; Segurança e Privacidade v0.1; Decisão de Stack Tecnológica v0.2; Guia de Execução, Configuração, Deploy e Operação v0.2  
 **Issue relacionada:** #12 — Criar estratégia de testes  
 
 ---
@@ -20,6 +21,8 @@ Este documento define a estratégia preliminar de testes para o sistema de Contr
 O objetivo é orientar como o projeto deverá verificar a qualidade do sistema antes, durante e após a implementação do MVP, considerando os fluxos de entrada e saída de veículos, os veículos institucionais, as consultas, as permissões, a auditoria, a segurança, a privacidade e a contingência.
 
 A estratégia não declara que testes, pipelines, cobertura, ambiente de homologação ou implantação já existem. Ela define o planejamento para que essas práticas sejam adotadas durante a implementação.
+
+A estratégia foi atualizada para refletir as decisões técnicas confirmadas pela equipe, sem tratar ferramentas, código, pipeline, cobertura ou ambientes como já implementados.
 
 ---
 
@@ -105,14 +108,62 @@ Não fazem parte dos testes obrigatórios do primeiro incremento:
 
 ---
 
-## 4. Objetivos de qualidade
+## 4. Decisões técnicas consideradas
+
+### 4.1. Stack de aplicação
+
+| Categoria | Decisão | Situação |
+|---|---|---|
+| Frontend | React + TypeScript | Confirmada pela equipe |
+| Backend | ASP.NET Core Web API + C# | Confirmada pela equipe |
+| Versão do backend | .NET 8 LTS com target `net8.0` | Proposta baseada no SDK identificado, pendente de validação pelos professores |
+| Banco de dados | PostgreSQL | Confirmada pela equipe |
+| ORM e migrations | Entity Framework Core e Migrations | Confirmada como direcionamento técnico |
+
+### 4.2. Arquitetura
+
+| Decisão | Situação |
+|---|---|
+| Clean Architecture adaptada ao MVP | Confirmada como direcionamento arquitetural |
+| Monólito modular | Confirmada como direcionamento arquitetural |
+| Separação entre Domain, Application, Infrastructure e API | Confirmada como direcionamento arquitetural |
+
+### 4.3. Infraestrutura e entrega
+
+| Decisão | Situação |
+|---|---|
+| Docker e Docker Compose | Confirmados como direcionamento técnico |
+| GitHub Actions | Confirmado como direcionamento de CI/CD |
+| VM Linux na OCI | Confirmada como direcionamento de implantação |
+| Proxy reverso | Pendente |
+| HTTPS | Pendente |
+| Logs, métricas e traces | Pendentes |
+| Backup e recuperação | Pendentes |
+
+### 4.4. Ferramentas de teste
+
+| Área | Direcionamento | Situação |
+|---|---|---|
+| Testes backend | xUnit e ferramentas complementares | Preliminar |
+| Testes de integração | PostgreSQL e ferramenta complementar a definir | Preliminar |
+| Testes de API | Ferramentas compatíveis com ASP.NET Core | Pendente |
+| Testes frontend | Ferramenta a definir | Pendente |
+| Testes de interface ou ponta a ponta | Ferramenta a definir | Pendente |
+| Cobertura backend | Ferramenta a definir | Pendente |
+| Testes de carga | Ferramenta a definir | Futuro |
+| Lint backend | Ferramenta a definir | Pendente |
+| Lint frontend | Ferramenta a definir | Pendente |
+
+---
+
+## 5. Objetivos de qualidade
 
 A estratégia de testes deve contribuir para os objetivos de qualidade definidos na arquitetura.
 
 | Objetivo | Como será verificado | Classificação |
 |---|---|---|
 | Usabilidade | Testes manuais dos fluxos de entrada, saída e consulta com foco em clareza e quantidade de passos | Preliminar |
-| Integridade | Testes de validação, regras de consistência e auditoria | Proposta |
+| Integridade | Testes de validação, regras de consistência, PostgreSQL e auditoria | Proposta |
 | Rastreabilidade | Testes de usuário responsável, correções e histórico de alterações | Proposta |
 | Segurança | Testes de autenticação, autorização e proteção de dados | Proposta |
 | Privacidade | Testes para evitar coleta ou exposição indevida de dados pessoais | Proposta |
@@ -122,7 +173,7 @@ A estratégia de testes deve contribuir para os objetivos de qualidade definidos
 
 ---
 
-## 5. Princípios de teste
+## 6. Princípios de teste
 
 ### ET-01 — Testar antes de concluir
 
@@ -184,19 +235,35 @@ Os testes devem ser relacionados a requisitos, regras de negócio, issues, Pull 
 
 ### ET-06 — Automatizar gradualmente
 
-Os testes críticos devem ser automatizados quando a stack for definida e a implementação começar.
+Os testes críticos devem ser automatizados quando a solução backend e o frontend forem criados.
 
 Testes exploratórios, de usabilidade e validação com stakeholders continuarão exigindo execução manual.
 
 **Classificação:** Proposta.
 
+### ET-07 — Isolar regras de negócio
+
+As regras de domínio devem ser testáveis sem depender de controllers, banco de dados, HTTP ou infraestrutura externa.
+
+Esse princípio está alinhado à Clean Architecture adaptada adotada para o backend.
+
+**Classificação:** Proposta.
+
 ---
 
-## 6. Níveis de teste
+## 7. Níveis de teste
 
-### 6.1. Testes unitários
+### 7.1. Testes unitários
 
-Os testes unitários devem verificar componentes isolados, principalmente regras de negócio, validações, casos de uso e serviços.
+Os testes unitários devem verificar componentes isolados, principalmente entidades, regras de negócio, validações, casos de uso e serviços da camada de aplicação.
+
+No backend, a ferramenta preliminar é:
+
+```text
+xUnit
+```
+
+Ferramentas complementares ainda podem ser definidas.
 
 Exemplos:
 
@@ -211,26 +278,28 @@ Exemplos:
 
 **Classificação:** Proposta.
 
-### 6.2. Testes de integração
+### 7.2. Testes de integração
 
-Os testes de integração devem verificar a comunicação entre componentes, persistência e regras de aplicação.
+Os testes de integração devem verificar a comunicação entre aplicação, persistência, Entity Framework Core e PostgreSQL.
 
 Exemplos:
 
 - Criar veículo e relacionar pessoa.
-- Registrar entrada e persistir registro de acesso.
+- Registrar entrada e persistir RegistroAcesso.
 - Registrar saída e atualizar registro aberto.
 - Registrar saída institucional e persistir viagem.
 - Registrar retorno e atualizar quilometragem.
 - Criar auditoria após correção.
 - Consultar por placa e retornar registros permitidos.
 - Validar bloqueio de operação sem permissão.
+- Executar migrations em banco de teste.
+- Validar integridade referencial e relacionamentos.
 
 **Classificação:** Proposta.
 
-### 6.3. Testes de API ou camada de aplicação
+### 7.3. Testes de API ou camada de aplicação
 
-Quando houver API ou camada de aplicação exposta, devem ser testados:
+Quando a API ASP.NET Core for criada, devem ser testados:
 
 - Códigos de resposta.
 - Validação de requisições.
@@ -240,12 +309,13 @@ Quando houver API ou camada de aplicação exposta, devem ser testados:
 - Persistência correta.
 - Auditoria após operação.
 - Proteção contra alteração de campos não autorizados.
+- Exposição adequada de dados conforme perfil.
 
 **Classificação:** Proposta.
 
-### 6.4. Testes de interface
+### 7.4. Testes de interface
 
-Os testes de interface devem verificar se as telas permitem executar os fluxos de forma clara e sem expor informações desnecessárias.
+Os testes de interface devem verificar se as telas React permitem executar os fluxos de forma clara e sem expor informações desnecessárias.
 
 Exemplos:
 
@@ -260,9 +330,11 @@ Exemplos:
 - Exibição de registros abertos.
 - Ocultação de funções não permitidas ao perfil.
 
+A ferramenta de testes de interface ainda não foi definida.
+
 **Classificação:** Proposta.
 
-### 6.5. Testes de aceitação
+### 7.5. Testes de aceitação
 
 Os testes de aceitação devem verificar se os critérios definidos para cada requisito foram atendidos.
 
@@ -270,7 +342,7 @@ Eles devem ser revisados pela equipe e, quando possível, demonstrados ao client
 
 **Classificação:** Proposta.
 
-### 6.6. Testes exploratórios
+### 7.6. Testes exploratórios
 
 Testes exploratórios devem ser realizados para identificar situações não previstas nos casos automatizados.
 
@@ -286,13 +358,13 @@ Exemplos:
 
 **Classificação:** Proposta.
 
-### 6.7. Testes de segurança
+### 7.7. Testes de segurança
 
 Os testes de segurança devem verificar:
 
 - Autenticação.
 - Autorização.
-- Controle de sessão, quando definido.
+- Controle de sessão ou token, quando definido.
 - Proteção de senha.
 - Restrição de dados pessoais.
 - Auditoria de operações.
@@ -300,10 +372,12 @@ Os testes de segurança devem verificar:
 - Proteção de rotas ou operações administrativas.
 - Dependências vulneráveis.
 - Segredos expostos em código ou configurações.
+- Configuração segura de variáveis de ambiente.
+- Proteção de endpoints da API.
 
 **Classificação:** Proposta.
 
-### 6.8. Testes de carga e desempenho
+### 7.8. Testes de carga e desempenho
 
 Testes de carga devem ser planejados para a etapa em que existir ambiente funcional e o volume de acessos for conhecido.
 
@@ -321,7 +395,7 @@ As ferramentas e metas de execução ainda não foram definidas.
 
 ---
 
-## 7. Pirâmide de testes
+## 8. Pirâmide de testes
 
 A estratégia recomendada é priorizar testes unitários e de integração, mantendo uma quantidade menor de testes de interface completos.
 
@@ -341,7 +415,7 @@ A estratégia recomendada é priorizar testes unitários e de integração, mant
 | Nível | Prioridade | Objetivo |
 |---|---|---|
 | Testes unitários | Alta | Verificar regras e validações isoladas |
-| Testes de integração | Alta | Verificar comunicação entre aplicação e persistência |
+| Testes de integração | Alta | Verificar comunicação entre aplicação, EF Core e PostgreSQL |
 | Testes de API ou aplicação | Alta | Verificar operações protegidas e respostas |
 | Testes de interface | Média | Verificar fluxos críticos e usabilidade |
 | Testes de aceitação | Alta | Verificar critérios de aceite aprovados |
@@ -351,9 +425,9 @@ A estratégia recomendada é priorizar testes unitários e de integração, mant
 
 ---
 
-## 8. Fluxos críticos do MVP
+## 9. Fluxos críticos do MVP
 
-### 8.1. Registro de entrada
+### 9.1. Registro de entrada
 
 **Origem:** Formulário nº 02; MVP e Fluxo Digital; Requisitos e Backlog.
 
@@ -371,7 +445,7 @@ A estratégia recomendada é priorizar testes unitários e de integração, mant
 | CT-ENT-08 | Registrar entrada duplicada para veículo já presente | Sistema sinaliza ou aplica regra aprovada | Unitário e integração |
 | CT-ENT-09 | Registrar entrada e verificar auditoria | Usuário, data e horário ficam registrados | Integração |
 
-### 8.2. Registro de saída
+### 9.2. Registro de saída
 
 **Origem:** Formulário nº 02; Processo Atual da Portaria; MVP e Fluxo Digital.
 
@@ -387,7 +461,7 @@ A estratégia recomendada é priorizar testes unitários e de integração, mant
 | CT-SAI-06 | Registrar saída por perfil sem permissão | Operação bloqueada | Segurança |
 | CT-SAI-07 | Registrar saída e verificar auditoria | Usuário, data e horário ficam registrados | Integração |
 
-### 8.3. Consulta de veículos presentes
+### 9.3. Consulta de veículos presentes
 
 **Origem:** Processo Atual da Portaria; Requisitos e Backlog; Regras de Negócio.
 
@@ -400,7 +474,7 @@ A estratégia recomendada é priorizar testes unitários e de integração, mant
 | CT-PRE-03 | Consultar por perfil autorizado | Dados são apresentados conforme permissão | Segurança |
 | CT-PRE-04 | Consultar por perfil sem permissão | Dados são ocultados ou acesso é bloqueado | Segurança |
 
-### 8.4. Veículo institucional
+### 9.4. Veículo institucional
 
 **Origem:** Formulário nº 01; Regras de Negócio; Modelo de Dados.
 
@@ -421,7 +495,7 @@ A estratégia recomendada é priorizar testes unitários e de integração, mant
 | CT-INS-11 | Consultar motorista por período | Sistema retorna viagens relacionadas | Integração |
 | CT-INS-12 | Registrar saída ou retorno por usuário sem permissão | Operação bloqueada | Segurança |
 
-### 8.5. Consulta histórica
+### 9.5. Consulta histórica
 
 **Origem:** Caso da multa; Setor de Transporte; Requisitos e Backlog.
 
@@ -437,7 +511,7 @@ A estratégia recomendada é priorizar testes unitários e de integração, mant
 | CT-CON-06 | Consultar por combinação de filtros | Sistema respeita os filtros aplicados | Integração |
 | CT-CON-07 | Consultar dados pessoais sem permissão | Sistema limita a visualização | Segurança e privacidade |
 
-### 8.6. Correção controlada e auditoria
+### 9.6. Correção controlada e auditoria
 
 **Origem:** Impossibilidade de rasura em formulários físicos; Regras de Negócio; Segurança e Privacidade.
 
@@ -455,9 +529,9 @@ A estratégia recomendada é priorizar testes unitários e de integração, mant
 
 ---
 
-## 9. Testes de autenticação e autorização
+## 10. Testes de autenticação e autorização
 
-### 9.1. Autenticação
+### 10.1. Autenticação
 
 | Código | Cenário | Resultado esperado | Tipo |
 |---|---|---|---|
@@ -468,7 +542,7 @@ A estratégia recomendada é priorizar testes unitários e de integração, mant
 | CT-AUT-05 | Senha persistida | Banco contém somente hash, nunca texto puro | Segurança |
 | CT-AUT-06 | Tentativas repetidas de login inválido | Sistema aplica proteção conforme política futura | Pendente |
 
-### 9.2. Autorização
+### 10.2. Autorização
 
 | Código | Cenário | Resultado esperado | Tipo |
 |---|---|---|---|
@@ -482,9 +556,9 @@ A estratégia recomendada é priorizar testes unitários e de integração, mant
 
 ---
 
-## 10. Testes de segurança e privacidade
+## 11. Testes de segurança e privacidade
 
-### 10.1. Dados pessoais
+### 11.1. Dados pessoais
 
 | Código | Cenário | Resultado esperado | Classificação |
 |---|---|---|---|
@@ -494,7 +568,7 @@ A estratégia recomendada é priorizar testes unitários e de integração, mant
 | CT-PRI-04 | Exportação de registros | Sistema respeita perfil e minimização de dados | Pendente |
 | CT-PRI-05 | Erro de validação | Sistema não expõe dado pessoal ou informação técnica sensível | Proposta |
 
-### 10.2. Integridade
+### 11.2. Integridade
 
 | Código | Cenário | Resultado esperado | Classificação |
 |---|---|---|---|
@@ -504,7 +578,7 @@ A estratégia recomendada é priorizar testes unitários e de integração, mant
 | CT-INT-04 | Tentar remover veículo com registros associados | Sistema aplica inativação ou bloqueio conforme regra aprovada | Proposta |
 | CT-INT-05 | Tentar encerrar acesso já encerrado | Sistema bloqueia duplicidade | Proposta |
 
-### 10.3. Segredos e dependências
+### 11.3. Segredos e dependências
 
 | Código | Cenário | Resultado esperado | Classificação |
 |---|---|---|---|
@@ -512,16 +586,18 @@ A estratégia recomendada é priorizar testes unitários e de integração, mant
 | CT-SEG-02 | Executar varredura de segredos | Nenhum segredo conhecido é identificado | Futuro |
 | CT-SEG-03 | Verificar dependências | Vulnerabilidades conhecidas são identificadas e avaliadas antes da implantação | Proposta |
 | CT-SEG-04 | Verificar imagens de container | Imagem é analisada quando a conteinerização existir | Futuro |
+| CT-SEG-05 | Verificar configurações da API | Segredos não são gravados em `appsettings` versionado ou em código | Proposta |
+| CT-SEG-06 | Verificar variáveis da pipeline | Segredos são fornecidos por mecanismo protegido quando a pipeline existir | Futuro |
 
 ---
 
-## 11. Testes de interface e usabilidade
+## 12. Testes de interface e usabilidade
 
-### 11.1. Objetivo
+### 12.1. Objetivo
 
 Os testes de interface devem verificar se o sistema reduz a complexidade do processo atual, especialmente para porteiros e vigilantes em horários de pico.
 
-### 11.2. Cenários iniciais
+### 12.2. Cenários iniciais
 
 | Código | Cenário | Resultado esperado |
 |---|---|---|
@@ -534,7 +610,7 @@ Os testes de interface devem verificar se o sistema reduz a complexidade do proc
 | CT-UI-07 | Vigilante assume turno | Registros em aberto podem ser identificados conforme perfil |
 | CT-UI-08 | Setor de Transporte realiza consulta histórica | Filtros necessários estão disponíveis e compreensíveis |
 
-### 11.3. Validação com usuários
+### 12.3. Validação com usuários
 
 Antes da implantação, os fluxos principais devem ser demonstrados para representantes da portaria e do Setor de Transporte, quando possível.
 
@@ -552,9 +628,9 @@ O objetivo é validar:
 
 ---
 
-## 12. Testes de contingência
+## 13. Testes de contingência
 
-### 12.1. Indisponibilidade de rede
+### 13.1. Indisponibilidade de rede
 
 O procedimento definitivo ainda é pendente, mas os testes futuros devem verificar o fluxo aprovado.
 
@@ -572,7 +648,7 @@ Exemplo de cenário preliminar:
 
 **Classificação:** Pendente.
 
-### 12.2. Indisponibilidade do sistema
+### 13.2. Indisponibilidade do sistema
 
 Os testes futuros devem verificar:
 
@@ -584,11 +660,11 @@ Os testes futuros devem verificar:
 
 **Classificação:** Pendente.
 
-### 12.3. Falha de backup e recuperação
+### 13.3. Falha de backup e recuperação
 
 Quando a infraestrutura existir, devem ser realizados testes de:
 
-- Execução de backup.
+- Execução de backup do PostgreSQL.
 - Restauração de dados.
 - Validação da integridade após restauração.
 - Tempo necessário para recuperação.
@@ -598,13 +674,13 @@ Quando a infraestrutura existir, devem ser realizados testes de:
 
 ---
 
-## 13. Testes de desempenho e carga
+## 14. Testes de desempenho e carga
 
-### 13.1. Objetivo
+### 14.1. Objetivo
 
 Verificar se o sistema mantém comportamento adequado durante períodos com maior movimentação de veículos e consultas.
 
-### 13.2. Dependências
+### 14.2. Dependências
 
 Antes de definir metas de desempenho, é necessário confirmar:
 
@@ -613,12 +689,13 @@ Antes de definir metas de desempenho, é necessário confirmar:
 - Número de usuários simultâneos.
 - Infraestrutura disponível.
 - Ambiente de homologação ou implantação.
-- Banco de dados escolhido.
-- Stack tecnológica.
+- Configuração do PostgreSQL.
+- Configuração do backend ASP.NET Core.
+- Stack e ferramentas do frontend.
 
 **Classificação:** Pendente.
 
-### 13.3. Cenários futuros
+### 14.3. Cenários futuros
 
 | Cenário | Objetivo | Ferramenta ou abordagem |
 |---|---|---|
@@ -634,21 +711,23 @@ As metas de desempenho, a ferramenta de carga e o momento de execução ainda n�
 
 ---
 
-## 14. Ambientes de teste
+## 15. Ambientes de teste
 
-### 14.1. Ambiente local
+### 15.1. Ambiente local
 
 O ambiente local será utilizado inicialmente para:
 
-- Desenvolvimento.
+- Desenvolvimento do frontend React.
+- Desenvolvimento do backend ASP.NET Core.
 - Execução de testes unitários.
 - Execução de testes de integração.
 - Verificação manual dos fluxos.
+- Execução do PostgreSQL local ou containerizado.
 - Demonstração inicial para a equipe.
 
 **Classificação:** Proposta.
 
-### 14.2. Ambiente de homologação
+### 15.2. Ambiente de homologação
 
 Antes da implantação para uso real, recomenda-se um ambiente de homologação para:
 
@@ -663,12 +742,13 @@ A existência desse ambiente depende da infraestrutura e da implantação futura
 
 **Classificação:** Futuro e pendente de confirmação.
 
-### 14.3. Ambiente de produção
+### 15.3. Ambiente de produção
 
 O ambiente de produção somente deverá existir após:
 
 - Validação dos requisitos.
-- Definição de stack.
+- Validação formal da versão do .NET.
+- Definição das ferramentas pendentes.
 - Definição de infraestrutura.
 - Configuração de autenticação e autorização.
 - Configuração de backup.
@@ -680,9 +760,9 @@ O ambiente de produção somente deverá existir após:
 
 ---
 
-## 15. Dados de teste
+## 16. Dados de teste
 
-### 15.1. Princípios
+### 16.1. Princípios
 
 Dados de teste não devem utilizar informações pessoais reais sem autorização e necessidade.
 
@@ -690,7 +770,7 @@ A equipe deve utilizar dados fictícios ou anonimizados para desenvolvimento, te
 
 **Classificação:** Proposta.
 
-### 15.2. Exemplos de dados fictícios
+### 16.2. Exemplos de dados fictícios
 
 | Tipo | Exemplo |
 |---|---|
@@ -705,7 +785,7 @@ A equipe deve utilizar dados fictícios ou anonimizados para desenvolvimento, te
 
 Os exemplos devem ser ajustados conforme os formatos escolhidos, sem utilizar dados reais de servidores, alunos, visitantes ou motoristas.
 
-### 15.3. Dados pessoais
+### 16.3. Dados pessoais
 
 RG ou CPF não devem ser incluídos em massa de testes enquanto sua necessidade estiver pendente.
 
@@ -715,9 +795,9 @@ Caso a coleta seja aprovada futuramente, dados de teste devem continuar sendo fi
 
 ---
 
-## 16. Critérios de entrada e saída dos testes
+## 17. Critérios de entrada e saída dos testes
 
-### 16.1. Critérios de entrada
+### 17.1. Critérios de entrada
 
 Uma funcionalidade poderá iniciar testes quando:
 
@@ -734,7 +814,7 @@ Uma funcionalidade poderá iniciar testes quando:
 
 Esses critérios estão alinhados à Definition of Ready do projeto.
 
-### 16.2. Critérios de saída
+### 17.2. Critérios de saída
 
 Uma funcionalidade poderá ser considerada testada quando:
 
@@ -753,11 +833,11 @@ Esses critérios estão alinhados à Definition of Done do projeto.
 
 ---
 
-## 17. Cobertura de testes
+## 18. Cobertura de testes
 
-### 17.1. Meta preliminar
+### 18.1. Meta preliminar
 
-A equipe adotará uma meta preliminar de cobertura de 70% para componentes e fluxos críticos, sujeita à validação dos professores e às possibilidades da stack escolhida.
+A equipe adotará uma meta preliminar de cobertura de 70% para componentes e fluxos críticos, sujeita à validação dos professores e às possibilidades das ferramentas escolhidas.
 
 A meta deve ser aplicada principalmente a:
 
@@ -774,16 +854,16 @@ A meta deve ser aplicada principalmente a:
 
 **Classificação:** Proposta.
 
-### 17.2. Limitações atuais
+### 18.2. Limitações atuais
 
 Ainda não existe:
 
-- Stack definida.
 - Ferramenta de cobertura escolhida.
 - Código implementado.
 - Pipeline configurada.
 - Métrica real de cobertura.
 - Ambiente de homologação confirmado.
+- Testes automatizados implementados.
 
 Portanto, este documento não afirma que 70% de cobertura já foi atingida.
 
@@ -791,9 +871,9 @@ Portanto, este documento não afirma que 70% de cobertura já foi atingida.
 
 ---
 
-## 18. Integração com GitHub e qualidade
+## 19. Integração com GitHub e qualidade
 
-### 18.1. Issues
+### 19.1. Issues
 
 Cada funcionalidade implementada deve estar relacionada a uma issue com:
 
@@ -808,7 +888,7 @@ Cada funcionalidade implementada deve estar relacionada a uma issue com:
 
 **Classificação:** Proposta alinhada ao processo do projeto.
 
-### 18.2. Pull Requests
+### 19.2. Pull Requests
 
 Quando a implementação começar, Pull Requests devem incluir:
 
@@ -822,16 +902,22 @@ Quando a implementação começar, Pull Requests devem incluir:
 
 **Classificação:** Proposta.
 
-### 18.3. Pipeline
+### 19.3. Pipeline
 
 A pipeline futura deve considerar progressivamente:
 
 ```text
+Configuração do .NET e frontend
+    ↓
+Restauração de dependências
+    ↓
 lint
     ↓
 build
     ↓
 testes
+    ↓
+cobertura
     ↓
 análise de qualidade
     ↓
@@ -841,14 +927,14 @@ build de imagem, quando aplicável
     ↓
 análise de imagem, quando aplicável
     ↓
-publicação de imagem, quando definida
+publicação de imagem ou deploy, quando definido
 ```
 
 A pipeline ainda não foi criada.
 
 **Classificação:** Futuro.
 
-### 18.4. Evidências
+### 19.4. Evidências
 
 As evidências esperadas durante a implementação incluem:
 
@@ -865,7 +951,7 @@ As evidências esperadas durante a implementação incluem:
 
 ---
 
-## 19. Rastreabilidade entre requisitos e testes
+## 20. Rastreabilidade entre requisitos e testes
 
 | Área ou requisito | Fluxos de teste relacionados |
 |---|---|
@@ -879,18 +965,19 @@ As evidências esperadas durante a implementação incluem:
 | Perfis e permissões | CT-PER-01 a CT-PER-07 |
 | Privacidade | CT-PRI-01 a CT-PRI-05 |
 | Integridade | CT-INT-01 a CT-INT-05 |
-| Segredos e dependências | CT-SEG-01 a CT-SEG-04 |
+| Segredos e dependências | CT-SEG-01 a CT-SEG-06 |
 | Interface e usabilidade | CT-UI-01 a CT-UI-08 |
-| Contingência | Cenários descritos na seção 12 |
-| Desempenho e carga | Cenários descritos na seção 13 |
+| Contingência | Cenários descritos na seção 13 |
+| Desempenho e carga | Cenários descritos na seção 14 |
 
 ---
 
-## 20. Riscos e limitações
+## 21. Riscos e limitações
 
 | Risco ou limitação | Impacto | Tratamento preliminar | Classificação |
 |---|---|---|---|
-| Stack não definida | Ferramentas de teste ainda não podem ser escolhidas | Definir após discussão técnica | Pendente |
+| Versão do .NET pendente de validação | Projeto backend pode ser criado antes de orientação formal | Confirmar .NET 8 LTS antes da criação da solução | Pendente |
+| Ferramentas de teste não definidas | Não há comandos ou relatórios reais | Definir ferramentas após organizar o monorepo | Pendente |
 | Infraestrutura não confirmada | Testes de implantação e carga ficam adiados | Validar ambiente antes da implantação | Pendente |
 | Regras institucionais pendentes | Casos de teste podem mudar | Manter cenários condicionais e não implementar como regra definitiva | Pendente |
 | Volume de acessos não medido | Metas de desempenho não podem ser definidas | Levantar horários de pico e volume | Pendente |
@@ -899,45 +986,135 @@ As evidências esperadas durante a implementação incluem:
 | Catraca quebrada | Não permite testes de integração física | Não depender de automação no MVP | Informado |
 | Não há ambiente de homologação confirmado | Limita testes integrados e demonstrações | Planejar ambiente após definir infraestrutura | Pendente |
 | Código ainda não implementado | Não há execução real de testes | Usar este documento como planejamento inicial | Confirmado |
-| Pipeline ainda não criada | Não há execução automatizada em CI | Planejar configuração após definição da stack | Confirmado |
+| Pipeline ainda não criada | Não há execução automatizada em CI | Planejar configuração após organização do monorepo | Confirmado |
 | Cobertura ainda não medida | Não há indicador real de testes | Medir somente após implementação e escolha de ferramenta | Confirmado |
 
 ---
 
-## 21. Pendências para validação
+## 22. Pendências para validação
 
-- Qual stack será utilizada?
-- Quais ferramentas de testes unitários, integração e interface serão escolhidas?
-- Qual ferramenta de cobertura será utilizada?
-- Qual ambiente será utilizado para homologação?
-- Haverá ambiente de produção durante a disciplina?
-- Qual será a infraestrutura de banco de dados?
+### 22.1. Backend e dados
+
+- Confirmar formalmente o uso de .NET 8 LTS.
+- Definir autenticação.
+- Definir autorização.
+- Definir formato de erros da API.
+- Definir documentação OpenAPI.
+- Definir logging.
+- Definir tratamento de exceções.
+- Definir padrão de DTOs.
+- Definir padrão de respostas.
+- Confirmar o Modelo de Dados v0.3.
+- Definir testes de integração com PostgreSQL.
+- Definir ferramenta de cobertura backend.
+- Definir ferramenta de análise de qualidade backend.
+
+### 22.2. Frontend
+
+- Definir runtime e versão.
+- Definir gerenciador de dependências.
+- Definir ferramenta de build.
+- Definir biblioteca de componentes.
+- Definir gerenciamento de estado.
+- Definir cliente HTTP.
+- Definir validação de formulários.
+- Definir estratégia de autenticação.
+- Definir testes de interface.
+- Definir ferramenta de lint e cobertura.
+
+### 22.3. Qualidade e automação
+
+- Definir ferramentas de lint.
+- Definir ferramentas de testes.
+- Definir ferramenta de cobertura.
+- Definir scanner de dependências.
+- Definir scanner de imagem Docker.
+- Definir pipeline inicial.
+- Definir ambiente de homologação.
+- Definir teste de carga.
+- Definir observabilidade.
+
+### 22.4. Infraestrutura e operação
+
+- Onde será realizado o deploy?
+- Haverá VM institucional, VM na OCI ou outro ambiente?
+- Haverá ambiente de homologação?
+- Haverá domínio e HTTPS?
+- Como será configurado o proxy reverso?
+- Quais recursos de CPU, memória e armazenamento estarão disponíveis?
+- Como será configurada a VCN e as regras de rede na OCI?
+- Quem será responsável pelo suporte técnico?
+- Como será o acesso SSH à VM?
+- Como serão armazenados os segredos de produção?
 - Qual será a política de backup e recuperação?
-- Como será o procedimento de contingência?
-- Qual será o volume de acessos nos horários de pico?
-- Quais regras serão oficialmente aprovadas para placa, RG/CPF, mototáxi, permanência e recusas?
-- Quais perfis terão permissão para corrigir registros?
-- Quais perfis poderão consultar auditoria?
-- Quais perfis poderão exportar dados?
-- Qual será a política de retenção digital?
-- Como serão gerados dados fictícios para os testes?
-- Em qual momento serão planejados os testes de carga?
-- Quais ferramentas serão adotadas para lint, build, testes e pipeline?
+- Como funcionará a contingência?
+- Como serão tratados incidentes?
+- Quais logs deverão ser mantidos?
+- Quais métricas serão monitoradas?
 
 ---
 
-## 22. Status, validação e próximas etapas
+## 23. Status, validação e próximas etapas
 
 **Documento:** Estratégia de Testes  
-**Versão:** 0.2  
-**Status:** Preliminar — pendente de validação pela equipe, pelos professores e pelos responsáveis pelo processo  
+**Versão:** 0.3  
+**Status:** Preliminar — decisões de stack confirmadas pela equipe, pendente de validação pelos professores e pelos responsáveis pelo processo  
 **Núcleo considerado:** Formulários nº 01 e nº 02  
 **MVP:** Preliminar  
 **Issue relacionada:** #12 — Criar estratégia de testes  
-**Stack tecnológica:** Não definida  
-**Ferramentas de teste:** Não definidas  
-**Pipeline:** Ainda não criada  
-**Cobertura real:** Ainda não medida  
-**Ambiente de homologação:** Ainda não existe ou não foi confirmado  
-**Testes de carga:** Futuros  
-**Implementação:** Ainda não iniciada  
+
+### Stack e arquitetura consideradas
+
+- Frontend: React + TypeScript.
+- Backend: ASP.NET Core Web API + C#.
+- Versão do .NET: .NET 8 LTS proposta, pendente de validação pelos professores.
+- Banco de dados: PostgreSQL.
+- ORM: Entity Framework Core.
+- Migrações: Entity Framework Core Migrations.
+- Arquitetura: Clean Architecture adaptada ao MVP.
+- Estilo arquitetural: Monólito modular.
+- Infraestrutura planejada: Docker, Docker Compose, GitHub Actions e VM Linux na OCI.
+
+### Estado atual
+
+- Ferramentas de teste: Ainda não definidas completamente.
+- xUnit: Direcionamento preliminar para testes backend.
+- Pipeline: Ainda não criada.
+- Cobertura real: Ainda não medida.
+- Ambiente de homologação: Ainda não existe ou não foi confirmado.
+- Testes de carga: Futuros.
+- Código: Ainda não implementado.
+- Banco: Ainda não implementado.
+- Containers: Ainda não implementados.
+- Deploy: Ainda não realizado.
+
+### Principais alterações da versão 0.3
+
+- Atualizada a referência da Arquitetura de Software para a versão 0.2.
+- Incluídos Guia de Execução v0.2 e Decisão de Stack Tecnológica v0.2 como documentos relacionados.
+- Registrados React e TypeScript como tecnologias do frontend.
+- Registrados ASP.NET Core Web API, C# e .NET 8 LTS como direcionamento do backend.
+- Registrados PostgreSQL, Entity Framework Core e Migrations como direcionamentos de persistência.
+- Registradas Clean Architecture adaptada e monólito modular como decisões arquiteturais.
+- Registrados Docker, Docker Compose, GitHub Actions e OCI como direcionamentos de infraestrutura.
+- Incluído xUnit como ferramenta preliminar para testes unitários backend.
+- Atualizados testes de integração para considerar Entity Framework Core e PostgreSQL.
+- Incluídos cenários de segurança para `appsettings`, variáveis de ambiente e segredos de pipeline.
+- Mantido que ferramentas de teste, lint, cobertura, pipeline, homologação, testes de carga e implementação ainda não foram definidos ou criados.
+
+### Próximas etapas
+
+1. Validar o documento com os professores.
+2. Confirmar formalmente a utilização de .NET 8 LTS.
+3. Definir ferramentas de testes backend e frontend.
+4. Revisar o Modelo de Dados conforme PostgreSQL e Entity Framework Core.
+5. Atualizar o Status do Projeto.
+6. Organizar o monorepo real.
+7. Criar a solução backend somente após confirmar o .NET 8 LTS.
+8. Definir e configurar o ambiente local.
+9. Configurar PostgreSQL local ou containerizado.
+10. Criar o primeiro Docker Compose.
+11. Configurar lint, build e testes.
+12. Criar a pipeline inicial.
+13. Criar as primeiras issues técnicas.
+14. Iniciar a implementação do primeiro incremento.
