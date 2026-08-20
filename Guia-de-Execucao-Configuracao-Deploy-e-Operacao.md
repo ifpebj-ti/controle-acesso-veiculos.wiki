@@ -5,11 +5,11 @@
 **Disciplina:** Projeto Integrador — Práticas Reais de Software e Segurança  
 **Equipe:** José Ernandes Gonçalves Costa; Raíssa Beatriz Marinho dos Santos  
 **Cliente inicial:** Eurico Lopes — Setor de Transporte  
-**Versão:** 0.1  
-**Status:** Preliminar — pendente de validação pela equipe, pelos professores e pelos responsáveis pelo processo  
+**Versão:** 0.2  
+**Status:** Preliminar — decisões de stack confirmadas pela equipe, pendente de validação pelos professores e pelos responsáveis pelo processo  
 **Data de referência:** Agosto de 2026  
 **Issue relacionada:** #13 — Criar guia de execução, configuração, deploy e operação  
-**Documentos relacionados:** MVP e Fluxo Digital v0.1; Requisitos e Backlog v0.3; Modelo de Dados v0.3; Arquitetura de Software — arc42 v0.1; Segurança e Privacidade v0.1; Estratégia de Testes v0.2  
+**Documentos relacionados:** MVP e Fluxo Digital v0.1; Requisitos e Backlog v0.3; Modelo de Dados v0.3; Arquitetura de Software — arc42 v0.2; Segurança e Privacidade v0.1; Estratégia de Testes v0.2; Decisão de Stack Tecnológica v0.2  
 
 ---
 
@@ -19,7 +19,15 @@ Este documento apresenta o planejamento preliminar de execução, configuração
 
 O objetivo é orientar a equipe sobre como o ambiente de desenvolvimento deverá ser organizado, como a aplicação deverá ser configurada, como o código deverá ser versionado, como as alterações deverão passar por revisão, como a conteinerização e a pipeline deverão ser planejadas e como a solução poderá ser operada após a implementação.
 
-Este documento não afirma que a aplicação, o banco de dados, os containers, a pipeline, os ambientes, o deploy, o monitoramento ou o backup já existem. As instruções dependentes da stack utilizam placeholders e deverão ser atualizadas quando as tecnologias forem definidas.
+Este documento não afirma que a aplicação, o banco de dados, os containers, a pipeline, os ambientes, o deploy, o monitoramento ou o backup já existem. As instruções dependentes de ferramentas ainda não definidas utilizam placeholders e deverão ser atualizadas progressivamente.
+
+O documento separa explicitamente:
+
+- Stack de aplicação.
+- Decisões arquiteturais.
+- Infraestrutura e entrega.
+- Ferramentas ainda pendentes.
+- Estruturas ainda não implementadas.
 
 ---
 
@@ -54,9 +62,9 @@ Este guia aborda preliminarmente:
 ### 2.2. Fora do escopo desta versão
 
 - Implementar a aplicação.
-- Escolher definitivamente a stack.
 - Criar código de backend ou frontend.
 - Criar banco de dados real.
+- Criar migrations reais.
 - Criar imagens de container.
 - Criar pipeline funcional.
 - Executar deploy real.
@@ -65,6 +73,7 @@ Este guia aborda preliminarmente:
 - Configurar backup real.
 - Publicar segredos, credenciais, tokens ou chaves.
 - Definir URLs reais de homologação ou produção.
+- Escolher ferramentas ainda pendentes sem discussão da equipe.
 
 ---
 
@@ -100,19 +109,41 @@ Já foram produzidos documentos relacionados a:
 - Arquitetura de Software — arc42.
 - Segurança e Privacidade.
 - Estratégia de Testes.
+- Decisão de Stack Tecnológica.
 
 A implementação ainda não foi iniciada.
 
-### 4.2. Estado técnico atual
+### 4.2. Decisões técnicas registradas
+
+| Categoria | Item | Situação |
+|---|---|---|
+| Stack — Frontend | React + TypeScript | Confirmada pela equipe |
+| Stack — Backend | ASP.NET Core Web API + C# | Confirmada pela equipe |
+| Stack — Backend | .NET 8 LTS com target `net8.0` | Proposta baseada no SDK identificado; pendente de validação pelos professores |
+| Stack — Dados | PostgreSQL | Confirmada pela equipe |
+| Stack — Dados | Entity Framework Core e Migrations | Confirmada como direcionamento técnico |
+| Arquitetura | Clean Architecture adaptada ao MVP | Confirmada como direcionamento arquitetural |
+| Arquitetura | Monólito modular | Confirmada como direcionamento arquitetural |
+| Infraestrutura | Docker e Docker Compose | Confirmada como direcionamento técnico |
+| Infraestrutura | GitHub Actions | Confirmada como direcionamento técnico |
+| Infraestrutura | VM Linux na OCI | Confirmada como direcionamento de implantação |
+| Segurança | Autenticação específica | Pendente |
+| Infraestrutura | Proxy reverso e HTTPS | Pendentes |
+| Operação | Logs, métricas e traces | Pendentes |
+| Operação | Backup e recuperação | Pendentes |
+
+### 4.3. Estado técnico atual
 
 | Item | Situação |
 |---|---|
-| Stack tecnológica | Não definida |
+| SDK .NET identificado no ambiente principal | 8.0.417 |
+| Runtime ASP.NET Core identificado | 8.0.23 |
+| Target framework do backend | `net8.0` proposto, pendente de validação pelos professores |
 | Código-fonte da aplicação | Não implementado |
 | Backend | Não implementado |
 | Frontend | Não implementado |
-| Banco de dados | Não implementado |
-| Migrações | Não implementadas |
+| Banco de dados PostgreSQL | Não implementado |
+| Migrations | Não implementadas |
 | Ambiente local | Não definido tecnicamente |
 | Ambiente de homologação | Não existe ou não foi confirmado |
 | Ambiente de produção | Não definido |
@@ -126,19 +157,20 @@ A implementação ainda não foi iniciada.
 | Backup | Não configurado |
 | Deploy | Não realizado |
 
-### 4.3. Princípio de continuidade
+### 4.4. Princípio de continuidade
 
-Este guia deve ser atualizado progressivamente quando a equipe definir:
+Este guia deve ser atualizado progressivamente quando a equipe definir ou implementar:
 
-- Stack.
+- Validação formal da versão do .NET.
 - Estrutura real do monorepo.
-- Ferramentas.
-- Banco de dados.
-- Ambiente local.
-- Variáveis de ambiente.
+- Ferramentas de frontend.
+- Ferramentas de testes.
+- Ferramentas de lint.
+- Banco de dados local.
+- Variáveis de ambiente reais.
 - Docker.
 - Pipeline.
-- Infraestrutura.
+- Infraestrutura na OCI.
 - Deploy.
 - Monitoramento.
 - Backup.
@@ -154,35 +186,57 @@ Antes de iniciar a implementação, cada integrante deverá possuir:
 
 - Conta GitHub com acesso ao repositório.
 - Git instalado.
-- Editor ou IDE compatível com a stack que será definida.
 - Acesso ao GitHub Project.
 - Acesso à Wiki do repositório.
 - Conhecimento básico do fluxo de branches, commits e Pull Requests.
-- Ambiente capaz de executar containers quando a conteinerização for iniciada.
 - Ferramenta de comunicação definida pela equipe.
 - Acesso aos documentos do projeto.
+- Ambiente capaz de executar containers quando a conteinerização for iniciada.
 
 **Classificação:** Preliminar.
 
-### 5.2. Pré-requisitos dependentes da stack
+### 5.2. Pré-requisitos do backend
 
-Os requisitos abaixo serão definidos após a escolha tecnológica:
+| Item | Direcionamento atual | Situação |
+|---|---|---|
+| Sistema operacional | Windows 64 bits no ambiente principal | Confirmado no ambiente principal |
+| SDK .NET | 8.0.417 | Confirmado no ambiente principal |
+| Runtime ASP.NET Core | 8.0.23 | Confirmado no ambiente principal |
+| Versão do .NET do projeto | .NET 8 LTS | Pendente de validação pelos professores |
+| Target framework | `net8.0` | Proposto |
+| IDE ou editor backend | A definir pela equipe | Pendente |
+| Ferramenta de testes backend | xUnit e ferramentas complementares | Preliminar |
+| ORM | Entity Framework Core | Confirmado como direcionamento técnico |
+| Banco | PostgreSQL | Confirmado pela equipe |
+
+### 5.3. Pré-requisitos do frontend
+
+| Item | Direcionamento atual | Situação |
+|---|---|---|
+| Biblioteca de interface | React | Confirmada pela equipe |
+| Linguagem | TypeScript | Confirmada pela equipe |
+| Runtime JavaScript | `<RUNTIME_FRONTEND>` | Pendente |
+| Versão do runtime | `<VERSAO_RUNTIME_FRONTEND>` | Pendente |
+| Gerenciador de dependências | `<GERENCIADOR_FRONTEND>` | Pendente |
+| Ferramenta de build | `<FERRAMENTA_BUILD_FRONTEND>` | Pendente |
+| Biblioteca de componentes | `<BIBLIOTECA_COMPONENTES>` | Pendente |
+| Validação de formulários | `<FERRAMENTA_VALIDACAO_FRONTEND>` | Pendente |
+| Testes de interface | `<FERRAMENTA_TESTES_FRONTEND>` | Pendente |
+
+### 5.4. Pré-requisitos dependentes de ferramentas pendentes
 
 | Item | Placeholder |
 |---|---|
-| Runtime do backend | `<RUNTIME_BACKEND>` |
-| Versão do runtime | `<VERSAO_RUNTIME_BACKEND>` |
-| Gerenciador de dependências do backend | `<GERENCIADOR_BACKEND>` |
-| Runtime do frontend | `<RUNTIME_FRONTEND>` |
-| Versão do runtime do frontend | `<VERSAO_RUNTIME_FRONTEND>` |
-| Gerenciador de dependências do frontend | `<GERENCIADOR_FRONTEND>` |
-| Banco de dados | `<BANCO_DE_DADOS>` |
-| Ferramenta de migração | `<FERRAMENTA_MIGRACAO>` |
-| Ferramenta de testes | `<FERRAMENTA_TESTES>` |
-| Ferramenta de lint | `<FERRAMENTA_LINT>` |
-| Ferramenta de cobertura | `<FERRAMENTA_COBERTURA>` |
-| Ferramenta de container | `<FERRAMENTA_CONTAINER>` |
-| Ferramenta de orquestração local | `<FERRAMENTA_ORQUESTRACAO_LOCAL>` |
+| Ferramenta de lint backend | `<FERRAMENTA_LINT_BACKEND>` |
+| Ferramenta de lint frontend | `<FERRAMENTA_LINT_FRONTEND>` |
+| Ferramenta de cobertura backend | `<FERRAMENTA_COBERTURA_BACKEND>` |
+| Ferramenta de cobertura frontend | `<FERRAMENTA_COBERTURA_FRONTEND>` |
+| Ferramenta de testes de integração | `<FERRAMENTA_TESTES_INTEGRACAO>` |
+| Ferramenta de testes de interface | `<FERRAMENTA_TESTES_E2E>` |
+| Ferramenta de containerização | Docker |
+| Ferramenta de orquestração local | Docker Compose |
+| Ferramenta de proxy reverso | `<PROXY_REVERSO>` |
+| Ferramenta de logs e monitoramento | `<FERRAMENTA_OBSERVABILIDADE>` |
 
 **Classificação:** Pendente.
 
@@ -194,16 +248,26 @@ Os requisitos abaixo serão definidos após a escolha tecnológica:
 
 O repositório deverá utilizar uma estrutura de monorepo para centralizar código, documentação versionada, automação, configurações e arquivos de infraestrutura do projeto.
 
-A estrutura definitiva dependerá da stack escolhida, mas a organização preliminar recomendada é:
+A estrutura definitiva dependerá de decisões adicionais do frontend e do ambiente, mas a organização preliminar recomendada é:
 
 ```text
 controle-acesso-veiculos/
 ├── apps/
 │   ├── frontend/
 │   └── backend/
-├── packages/
-│   ├── shared/
-│   └── contracts/
+│       ├── src/
+│       │   ├── ControleAcessoVeiculos.Domain/
+│       │   ├── ControleAcessoVeiculos.Application/
+│       │   ├── ControleAcessoVeiculos.Infrastructure/
+│       │   └── ControleAcessoVeiculos.Api/
+│       ├── tests/
+│       │   ├── ControleAcessoVeiculos.Domain.Tests/
+│       │   ├── ControleAcessoVeiculos.Application.Tests/
+│       │   ├── ControleAcessoVeiculos.Infrastructure.Tests/
+│       │   └── ControleAcessoVeiculos.IntegrationTests/
+│       ├── ControleAcessoVeiculos.sln
+│       ├── Directory.Build.props
+│       └── Directory.Packages.props
 ├── docs/
 │   ├── arquitetura/
 │   ├── operacao/
@@ -211,6 +275,9 @@ controle-acesso-veiculos/
 │   └── qualidade/
 ├── infrastructure/
 │   ├── docker/
+│   │   ├── frontend/
+│   │   ├── backend/
+│   │   └── docker-compose.yml
 │   ├── deploy/
 │   └── monitoring/
 ├── scripts/
@@ -231,16 +298,19 @@ controle-acesso-veiculos/
 
 | Pasta ou arquivo | Responsabilidade | Situação |
 |---|---|---|
-| `apps/frontend` | Interface web do sistema | Proposta |
-| `apps/backend` | API, casos de uso, regras de negócio e persistência | Proposta |
-| `packages/shared` | Tipos, utilitários ou componentes compartilhados, se necessário | Futuro |
-| `packages/contracts` | Contratos entre frontend e backend, se necessário | Futuro |
+| `apps/frontend` | Interface web em React e TypeScript | Confirmada como direcionamento; não implementada |
+| `apps/backend` | Backend ASP.NET Core Web API | Confirmada como direcionamento; não implementada |
+| `apps/backend/src/ControleAcessoVeiculos.Domain` | Entidades, regras e contratos de domínio | Proposta arquitetural |
+| `apps/backend/src/ControleAcessoVeiculos.Application` | Casos de uso, DTOs e interfaces | Proposta arquitetural |
+| `apps/backend/src/ControleAcessoVeiculos.Infrastructure` | EF Core, PostgreSQL, migrations e repositórios | Proposta arquitetural |
+| `apps/backend/src/ControleAcessoVeiculos.Api` | Controllers, configuração, middlewares e API | Proposta arquitetural |
+| `apps/backend/tests` | Testes de domínio, aplicação, infraestrutura e integração | Proposta |
 | `docs` | Documentação versionada complementar à Wiki | Proposta |
-| `infrastructure/docker` | Arquivos de containerização | Futuro |
+| `infrastructure/docker` | Dockerfiles e Docker Compose | Futuro |
 | `infrastructure/deploy` | Configurações de deploy | Futuro |
 | `infrastructure/monitoring` | Configurações de logs, métricas e traces | Futuro |
 | `scripts` | Scripts de apoio ao desenvolvimento e manutenção | Futuro |
-| `tests/integration` | Testes de integração | Futuro |
+| `tests/integration` | Testes integrados entre componentes, quando aplicável | Futuro |
 | `tests/e2e` | Testes de ponta a ponta, se adotados | Futuro |
 | `.github/workflows` | Pipelines do GitHub Actions | Futuro |
 | `README.md` | Visão geral e instruções rápidas do repositório | Confirmado em documento da disciplina |
@@ -276,7 +346,16 @@ Exemplos previstos:
 .env.production
 ```
 
-Os nomes finais dependem da stack escolhida.
+Para o backend ASP.NET Core, a equipe também poderá utilizar:
+
+```text
+appsettings.json
+appsettings.Development.json
+appsettings.Testing.json
+appsettings.Production.json
+```
+
+A estrutura definitiva deverá ser definida depois da criação do monorepo e da confirmação das ferramentas.
 
 **Classificação:** Proposta.
 
@@ -294,28 +373,31 @@ APP_ENV=<development|test|staging|production>
 APP_NAME=controle-acesso-veiculos
 APP_URL=http://localhost:<PORTA_APP>
 
-# Backend
+# Backend ASP.NET Core
+ASPNETCORE_ENVIRONMENT=<Development|Testing|Staging|Production>
+ASPNETCORE_URLS=http://localhost:<PORTA_BACKEND>
 BACKEND_PORT=<PORTA_BACKEND>
 BACKEND_URL=http://localhost:<PORTA_BACKEND>
 
-# Frontend
+# Frontend React
 FRONTEND_PORT=<PORTA_FRONTEND>
 FRONTEND_URL=http://localhost:<PORTA_FRONTEND>
 
-# Banco de dados
-DATABASE_HOST=<HOST_BANCO>
-DATABASE_PORT=<PORTA_BANCO>
-DATABASE_NAME=<NOME_BANCO>
-DATABASE_USER=<USUARIO_BANCO>
-DATABASE_PASSWORD=<SENHA_BANCO>
+# PostgreSQL
+POSTGRES_HOST=<HOST_BANCO>
+POSTGRES_PORT=<PORTA_BANCO>
+POSTGRES_DB=<NOME_BANCO>
+POSTGRES_USER=<USUARIO_BANCO>
+POSTGRES_PASSWORD=<SENHA_BANCO>
 DATABASE_URL=<STRING_CONEXAO_BANCO>
+ConnectionStrings__DefaultConnection=<STRING_CONEXAO_BANCO>
 
 # Autenticação
 AUTH_SECRET=<SEGREDO_AUTENTICACAO>
 AUTH_TOKEN_EXPIRATION=<TEMPO_EXPIRACAO>
 
 # Logs
-LOG_LEVEL=<debug|info|warn|error>
+LOG_LEVEL=<Debug|Information|Warning|Error>
 
 # Integrações futuras
 STORAGE_URL=<URL_ARMAZENAMENTO_OPCIONAL>
@@ -335,6 +417,9 @@ Os seguintes itens nunca devem ser incluídos em commits, Pull Requests, Wiki, i
 - Certificados.
 - Dados pessoais reais usados em testes.
 - URLs privadas de infraestrutura.
+- Credenciais OCI.
+- Códigos de bypass de MFA.
+- Chaves SSH privadas da VM.
 
 O arquivo `.env.example` deve conter apenas placeholders.
 
@@ -344,7 +429,7 @@ Arquivos locais com segredos devem ser incluídos no `.gitignore`.
 
 ### 7.4. Gestão de segredos
 
-A forma de armazenar segredos em homologação, produção e pipeline será definida quando a infraestrutura e a stack forem escolhidas.
+A forma de armazenar segredos em homologação, produção e pipeline será definida quando a infraestrutura e as ferramentas forem escolhidas.
 
 Possibilidades futuras incluem:
 
@@ -352,6 +437,7 @@ Possibilidades futuras incluem:
 - Variáveis protegidas do ambiente de deploy.
 - Cofre de segredos compatível com a infraestrutura.
 - Arquivos de ambiente protegidos e não versionados.
+- Configurações seguras da OCI.
 
 **Classificação:** Futuro.
 
@@ -391,6 +477,8 @@ test/<descricao-curta>
 chore/<descricao-curta>
 refactor/<descricao-curta>
 ci/<descricao-curta>
+build/<descricao-curta>
+security/<descricao-curta>
 ```
 
 Exemplos:
@@ -404,6 +492,8 @@ test/registro-saida
 chore/configurar-editorconfig
 refactor/servico-registro-acesso
 ci/pipeline-inicial
+build/docker-compose-inicial
+security/proteger-segredos
 ```
 
 **Classificação:** Proposta.
@@ -437,7 +527,7 @@ Exemplos:
 ```text
 feat: registrar entrada de veículo
 fix: corrigir validação de quilometragem
-docs: adicionar guia de operação v0.1
+docs: adicionar guia de operação v0.2
 test: adicionar testes de saída de veículo
 ci: criar pipeline inicial de lint e testes
 build: adicionar configuração inicial do container
@@ -587,9 +677,18 @@ A revisão deve verificar, quando aplicável:
 
 ### 10.1. Situação atual
 
-A aplicação ainda não foi implementada e a stack não foi definida.
+A aplicação ainda não foi implementada.
 
-Por isso, os comandos desta seção são placeholders e deverão ser atualizados após a escolha tecnológica.
+A stack principal foi definida, mas as ferramentas complementares, o monorepo real, o banco local, os containers e os comandos de execução ainda não foram criados.
+
+Por isso, os comandos desta seção continuam como placeholders e deverão ser atualizados após:
+
+- Validação do .NET 8 LTS.
+- Criação do monorepo.
+- Definição das ferramentas do frontend.
+- Criação da solução backend.
+- Configuração do PostgreSQL.
+- Configuração do Docker Compose.
 
 **Classificação:** Confirmado.
 
@@ -600,15 +699,17 @@ Clonar repositório
     ↓
 Criar arquivo de ambiente local
     ↓
-Instalar dependências
+Instalar dependências do frontend
     ↓
-Configurar banco de dados local
+Restaurar dependências do backend
     ↓
-Executar migrações, quando existirem
+Configurar PostgreSQL local ou containerizado
     ↓
-Iniciar backend
+Executar migrations, quando existirem
     ↓
-Iniciar frontend
+Iniciar backend ASP.NET Core
+    ↓
+Iniciar frontend React
     ↓
 Acessar aplicação local
     ↓
@@ -629,30 +730,41 @@ cd controle-acesso-veiculos
 # Criar configuração local a partir do exemplo
 cp .env.example .env.local
 
-# Instalar dependências
-<COMANDO_INSTALAR_DEPENDENCIAS>
+# Instalar dependências do frontend
+<COMANDO_INSTALAR_DEPENDENCIAS_FRONTEND>
+
+# Restaurar dependências do backend
+dotnet restore
 
 # Configurar banco ou iniciar serviços locais
-<COMANDO_INICIAR_BANCO_LOCAL>
+<COMANDO_INICIAR_POSTGRES_LOCAL>
 
-# Executar migrações, quando existirem
-<COMANDO_EXECUTAR_MIGRACOES>
+# Executar migrations, quando existirem
+dotnet ef database update
 
 # Iniciar backend
-<COMANDO_INICIAR_BACKEND>
+dotnet run --project apps/backend/src/ControleAcessoVeiculos.Api
 
 # Em outro terminal, iniciar frontend
 <COMANDO_INICIAR_FRONTEND>
 
-# Executar testes
-<COMANDO_EXECUTAR_TESTES>
+# Executar testes backend
+dotnet test
+
+# Executar testes frontend
+<COMANDO_EXECUTAR_TESTES_FRONTEND>
 
 # Executar lint
 <COMANDO_EXECUTAR_LINT>
 
-# Executar build
-<COMANDO_EXECUTAR_BUILD>
+# Executar build backend
+dotnet build
+
+# Executar build frontend
+<COMANDO_EXECUTAR_BUILD_FRONTEND>
 ```
+
+Os comandos `dotnet` são direcionamentos previstos e dependem da criação futura da solução backend com .NET 8.
 
 ### 10.4. Endereços locais previstos
 
@@ -660,10 +772,11 @@ cp .env.example .env.local
 |---|---|
 | Frontend | `http://localhost:<PORTA_FRONTEND>` |
 | Backend ou API | `http://localhost:<PORTA_BACKEND>` |
-| Banco de dados | `localhost:<PORTA_BANCO>` |
+| Documentação OpenAPI, quando configurada | `http://localhost:<PORTA_BACKEND>/swagger` |
+| PostgreSQL | `localhost:<PORTA_BANCO>` |
 | Documentação local, se aplicável | `http://localhost:<PORTA_DOCS>` |
 
-**Classificação:** Pendente de stack.
+**Classificação:** Pendente de configuração.
 
 ---
 
@@ -676,13 +789,23 @@ Antes de abrir Pull Request, a equipe deverá executar os testes aplicáveis à 
 Exemplos previstos:
 
 ```bash
-<COMANDO_TESTES_UNITARIOS>
+# Backend
+dotnet test
+
+# Cobertura backend
+<COMANDO_COBERTURA_DOTNET>
+
+# Integração com PostgreSQL
 <COMANDO_TESTES_INTEGRACAO>
-<COMANDO_TESTES_INTERFACE>
-<COMANDO_COBERTURA>
+
+# Frontend
+<COMANDO_TESTES_FRONTEND>
+
+# Interface ou ponta a ponta
+<COMANDO_TESTES_E2E>
 ```
 
-Os comandos reais serão definidos após a escolha da stack.
+As ferramentas complementares e os comandos reais serão definidos após a organização do monorepo e do frontend.
 
 **Classificação:** Pendente.
 
@@ -690,13 +813,17 @@ Os comandos reais serão definidos após a escolha da stack.
 
 O lint deverá verificar padrões de código, problemas básicos e possíveis inconsistências antes da abertura de Pull Request.
 
-Exemplo:
+Exemplos previstos:
 
 ```bash
-<COMANDO_LINT>
+# Backend
+<COMANDO_LINT_DOTNET>
+
+# Frontend
+<COMANDO_LINT_FRONTEND>
 ```
 
-A ferramenta ainda não foi definida.
+As ferramentas ainda não foram definidas.
 
 **Classificação:** Pendente.
 
@@ -704,13 +831,17 @@ A ferramenta ainda não foi definida.
 
 O build deverá confirmar que os componentes do projeto podem ser compilados ou empacotados.
 
-Exemplo:
+Exemplos previstos:
 
 ```bash
-<COMANDO_BUILD>
+# Backend
+dotnet build
+
+# Frontend
+<COMANDO_BUILD_FRONTEND>
 ```
 
-A ferramenta e os artefatos de build ainda não foram definidos.
+A ferramenta e os artefatos do frontend ainda não foram definidos.
 
 **Classificação:** Pendente.
 
@@ -728,11 +859,19 @@ A cobertura real ainda não foi medida porque não existe código ou ferramenta 
 
 ### 12.1. Objetivo
 
-A aplicação deverá ser planejada para execução em containers quando a stack e os componentes forem definidos.
+A aplicação deverá ser planejada para execução em containers.
 
-A conteinerização deverá permitir que frontend, backend e banco de dados, quando aplicável, sejam executados de forma reproduzível em diferentes ambientes.
+A conteinerização deverá permitir que frontend, backend e banco de dados sejam executados de forma reproduzível em diferentes ambientes.
 
-**Classificação:** Proposta.
+A decisão de infraestrutura considera:
+
+- Docker.
+- Docker Compose.
+- Backend ASP.NET Core.
+- Frontend React.
+- PostgreSQL.
+
+**Classificação:** Confirmada como direcionamento técnico; não implementada.
 
 ### 12.2. Estrutura prevista
 
@@ -747,7 +886,7 @@ infrastructure/
     └── docker-compose.override.yml
 ```
 
-A estrutura real dependerá das tecnologias definidas.
+A estrutura real deverá ser criada após a organização do monorepo.
 
 **Classificação:** Futuro.
 
@@ -755,35 +894,36 @@ A estrutura real dependerá das tecnologias definidas.
 
 | Serviço | Responsabilidade | Situação |
 |---|---|---|
-| Frontend | Disponibilizar interface web | Futuro |
-| Backend | Expor API ou camada de aplicação | Futuro |
-| Banco de dados | Persistir registros e auditoria | Futuro |
-| Reverse proxy | Encaminhar requisições e suportar HTTPS, quando implantado | Futuro |
-| Serviço de monitoramento | Coletar logs, métricas ou traces, quando definido | Futuro |
+| Frontend React | Disponibilizar interface web | Futuro |
+| Backend ASP.NET Core | Expor API e camada de aplicação | Futuro |
+| PostgreSQL | Persistir registros e auditoria | Futuro |
+| Proxy reverso | Encaminhar requisições e suportar HTTPS | Pendente |
+| Serviço de monitoramento | Coletar logs, métricas ou traces | Futuro |
 
 ### 12.4. Comandos previstos
 
 ```bash
 # Construir imagens
-<COMANDO_BUILD_CONTAINERS>
+docker compose build
 
 # Iniciar ambiente com containers
-<COMANDO_SUBIR_CONTAINERS>
+docker compose up -d
 
 # Visualizar logs
-<COMANDO_LOGS_CONTAINERS>
+docker compose logs -f
 
 # Interromper ambiente
-<COMANDO_PARAR_CONTAINERS>
+docker compose down
 ```
 
-Os comandos reais deverão ser atualizados após a escolha da ferramenta de containerização.
+Os comandos são direcionamentos para Docker Compose e deverão ser validados quando o arquivo real existir.
 
 ### 12.5. Segurança de containers
 
 Quando a containerização for implementada, a equipe deverá considerar:
 
 - Imagens base atualizadas.
+- Imagens oficiais compatíveis com .NET 8, PostgreSQL e a ferramenta de frontend definida.
 - Dependências sem vulnerabilidades conhecidas críticas.
 - Não inclusão de segredos nas imagens.
 - Usuário não privilegiado, quando aplicável.
@@ -810,11 +950,15 @@ A pipeline ainda não foi criada.
 ```text
 Pull Request ou push em branch permitida
     ↓
-Instalação de dependências
+Configuração do ambiente .NET e frontend
+    ↓
+Instalação e restauração de dependências
     ↓
 Lint
     ↓
-Build
+Build do backend
+    ↓
+Build do frontend
     ↓
 Testes unitários
     ↓
@@ -847,6 +991,8 @@ Publicação de artefato ou imagem, quando aprovada
 
 A pipeline futura deverá:
 
+- Utilizar versão do .NET compatível com a decisão confirmada.
+- Configurar ambiente de frontend após a definição de suas ferramentas.
 - Não expor segredos em logs.
 - Executar testes aplicáveis.
 - Falhar quando houver erro de lint, build ou teste crítico.
@@ -867,8 +1013,10 @@ O ambiente de desenvolvimento será utilizado pela equipe para implementar, exec
 
 Características esperadas:
 
+- React e TypeScript no frontend.
+- ASP.NET Core Web API no backend.
+- PostgreSQL local ou containerizado.
 - Dados fictícios ou anonimizados.
-- Banco de dados local ou containerizado.
 - Variáveis de ambiente locais.
 - Ferramentas de desenvolvimento.
 - Execução de lint, build e testes.
@@ -909,6 +1057,7 @@ Características esperadas:
 - Política de retenção.
 - Processo de atualização controlado.
 - Procedimento de contingência.
+- VM Linux na OCI ou infraestrutura equivalente aprovada.
 
 O ambiente de produção ainda não foi definido.
 
@@ -922,13 +1071,15 @@ O ambiente de produção ainda não foi definido.
 
 Nenhum deploy foi realizado.
 
-Não existe servidor, VM, provedor de nuvem, domínio, proxy reverso, certificado, imagem de container ou workflow de deploy definido.
+Não existe VM configurada, rede configurada, domínio, proxy reverso, certificado, imagem de container ou workflow de deploy definido.
+
+A OCI foi identificada como infraestrutura futura, mas a VM, a VCN, as regras de rede e os serviços ainda não foram criados.
 
 **Classificação:** Confirmado.
 
 ### 15.2. Estratégia preliminar
 
-A estratégia de deploy deverá ser definida após a escolha da stack e infraestrutura.
+A estratégia de deploy deverá considerar a stack e a infraestrutura escolhidas.
 
 O cenário arquitetural preliminar considera:
 
@@ -939,30 +1090,42 @@ Navegador
     ↓
 HTTPS e proxy reverso, quando implantado
     ↓
-Aplicação web ou frontend
+Frontend React
     ↓
-API ou camada de aplicação
+Backend ASP.NET Core
     ↓
-Banco de dados relacional
+PostgreSQL
     ↓
 Backup e monitoramento
 ```
 
 **Classificação:** Proposta.
 
-### 15.3. Possibilidades futuras de hospedagem
+### 15.3. Infraestrutura futura
 
-As opções deverão ser analisadas futuramente:
+O direcionamento atual é utilizar uma VM Linux na OCI.
 
-- Servidor institucional.
-- Máquina virtual institucional.
-- Máquina virtual em nuvem pública.
-- Serviço de hospedagem compatível com containers.
-- Ambiente acadêmico disponibilizado pelos professores.
+A implantação futura deverá avaliar:
 
-Nenhuma opção foi escolhida.
+- IAM e MFA.
+- Compartments.
+- VM Compute.
+- VCN.
+- Subnets.
+- Security Lists ou Network Security Groups.
+- IP público.
+- SSH.
+- Firewall.
+- Docker e Docker Compose.
+- Proxy reverso.
+- HTTPS.
+- Backup.
+- Monitoramento.
+- Custos e limites.
 
-**Classificação:** Pendente.
+A topologia definitiva ainda não foi definida.
+
+**Classificação:** Preliminar.
 
 ### 15.4. Deploy de homologação
 
@@ -985,6 +1148,7 @@ O deploy em produção deverá ocorrer somente após:
 - Backup confirmado.
 - Configuração de segredos validada.
 - Segurança revisada.
+- HTTPS configurado, quando aplicável.
 - Aprovação da equipe e responsáveis aplicáveis.
 
 Exemplo futuro:
@@ -1107,7 +1271,7 @@ Esses recursos não estão implementados.
 
 ### 18.1. Backup
 
-A aplicação deverá possuir estratégia de backup após a definição do banco e da infraestrutura.
+A aplicação deverá possuir estratégia de backup após a definição final da infraestrutura e da configuração do PostgreSQL.
 
 A estratégia deverá definir:
 
@@ -1125,7 +1289,7 @@ A estratégia deverá definir:
 
 Em caso de falha de banco, exclusão indevida ou incidente, deverá existir procedimento de recuperação.
 
-O procedimento dependerá da tecnologia e infraestrutura escolhidas.
+O procedimento dependerá da infraestrutura escolhida, da estratégia de PostgreSQL e da política de backup.
 
 **Classificação:** Pendente.
 
@@ -1285,28 +1449,62 @@ O MVP não deve depender da catraca para operar o controle de veículos.
 
 ## 21. Pendências para validação
 
-### 21.1. Stack e ferramentas
+### 21.1. Backend e dados
 
-- Qual linguagem e framework serão usados no backend?
-- Qual tecnologia será usada no frontend?
-- Qual banco de dados será utilizado?
-- Qual ferramenta de migração será adotada?
-- Qual ferramenta de testes será utilizada?
-- Qual ferramenta de lint será utilizada?
-- Qual ferramenta de cobertura será utilizada?
-- Qual ferramenta de containerização será utilizada?
+- Confirmar formalmente o uso de .NET 8 LTS.
+- Definir autenticação.
+- Definir autorização.
+- Definir formato de erros da API.
+- Definir documentação OpenAPI.
+- Definir logging.
+- Definir tratamento de exceções.
+- Definir padrão de DTOs.
+- Definir padrão de respostas.
+- Confirmar o Modelo de Dados v0.3.
+- Definir nomes finais das tabelas.
+- Definir chaves e índices.
+- Definir política de seed.
+- Definir estratégia de migrations em Docker, homologação e OCI.
 
-### 21.2. Infraestrutura
+### 21.2. Frontend
+
+- Definir runtime e versão.
+- Definir gerenciador de dependências.
+- Definir ferramenta de build.
+- Definir biblioteca de componentes.
+- Definir gerenciamento de estado.
+- Definir cliente HTTP.
+- Definir validação de formulários.
+- Definir estratégia de autenticação.
+- Definir testes de interface.
+
+### 21.3. Qualidade e automação
+
+- Definir ferramentas de lint.
+- Definir ferramentas de testes.
+- Definir ferramenta de cobertura.
+- Definir testes de integração com PostgreSQL.
+- Definir scanner de dependências.
+- Definir scanner de imagem Docker.
+- Definir pipeline inicial.
+- Definir ambiente de homologação.
+- Definir teste de carga.
+- Definir observabilidade.
+
+### 21.4. Infraestrutura
 
 - Onde será realizado o deploy?
-- Haverá VM institucional, VM em nuvem ou outro ambiente?
+- Haverá VM institucional, VM na OCI ou outro ambiente?
 - Haverá ambiente de homologação?
 - Haverá domínio e HTTPS?
 - Como será configurado o proxy reverso?
 - Quais recursos de CPU, memória e armazenamento estarão disponíveis?
+- Como será configurada a VCN e as regras de rede na OCI?
 - Quem será responsável pelo suporte técnico?
+- Como será o acesso SSH à VM?
+- Como serão armazenados os segredos de produção?
 
-### 21.3. Operação e segurança
+### 21.5. Operação e segurança
 
 - Quem poderá administrar usuários?
 - Quem poderá redefinir senhas?
@@ -1325,22 +1523,139 @@ O MVP não deve depender da catraca para operar o controle de veículos.
 ## 22. Status, validação e próximas etapas
 
 **Documento:** Guia de Execução, Configuração, Deploy e Operação  
-**Versão:** 0.1  
-**Status:** Preliminar — pendente de validação pela equipe, pelos professores e pelos responsáveis pelo processo  
+**Versão:** 0.2  
+**Status:** Preliminar — decisões de stack confirmadas pela equipe, pendente de validação pelos professores e pelos responsáveis pelo processo  
 **Issue relacionada:** #13 — Criar guia de execução, configuração, deploy e operação  
-**Stack tecnológica:** Não definida  
-**Código:** Não implementado  
-**Banco de dados:** Não implementado  
-**Ambiente local:** Não definido tecnicamente  
-**Homologação:** Ainda não existe ou não foi confirmada  
-**Produção:** Ainda não definida  
-**Containerização:** Não implementada  
-**Pipeline:** Não criada  
-**Lint:** Não configurado  
-**Build:** Não configurado  
-**Testes automatizados:** Não implementados  
-**Cobertura real:** Não medida  
-**Monitoramento:** Não implementado  
-**Backup:** Não configurado  
-**Deploy:** Não realizado  
-**Implementação:** Não iniciada  
+
+### Stack de aplicação
+
+- Frontend: React + TypeScript.
+- Backend: ASP.NET Core Web API + C#.
+- Versão do .NET: .NET 8 LTS proposta, pendente de validação pelos professores.
+- Banco de dados: PostgreSQL.
+- ORM: Entity Framework Core.
+- Migrações: Entity Framework Core Migrations.
+
+### Arquitetura
+
+- Clean Architecture adaptada ao MVP.
+- Monólito modular.
+- API Web organizada em camadas.
+
+### Infraestrutura e entrega
+
+- Docker e Docker Compose.
+- GitHub Actions.
+- VM Linux na OCI.
+- Proxy reverso: pendente.
+- HTTPS: pendente.
+- Logs, métricas e traces: pendentes.
+- Backup e recuperação: pendentes.
+
+### Estado de implementação
+
+- Código: Ainda não implementado.
+- Banco: Ainda não implementado.
+- Migrations: Ainda não implementadas.
+- Ambiente local: Ainda não definido tecnicamente.
+- Homologação: Ainda não existe ou não foi confirmada.
+- Produção: Ainda não definida.
+- Containerização: Ainda não implementada.
+- Pipeline: Ainda não criada.
+- Lint: Ainda não configurado.
+- Build: Ainda não configurado.
+- Testes automatizados: Ainda não implementados.
+- Cobertura real: Ainda não medida.
+- Monitoramento: Ainda não implementado.
+- Backup: Ainda não configurado.
+- Deploy: Ainda não realizado.
+
+### Principais alterações da versão 0.2
+
+- Atualizada a referência da arquitetura para a versão 0.2.
+- Incluída a Decisão de Stack Tecnológica v0.2 como documento relacionado.
+- Registrados React e TypeScript como stack de frontend.
+- Registrados ASP.NET Core Web API e C# como stack de backend.
+- Registrado .NET 8 LTS como proposta baseada no SDK 8.0.417 identificado no ambiente principal, pendente de validação pelos professores.
+- Registrados PostgreSQL, Entity Framework Core e Migrations como direcionamentos de persistência.
+- Registradas Clean Architecture adaptada e monólito modular como decisões arquiteturais.
+- Registrados Docker, Docker Compose, GitHub Actions e OCI como direcionamentos de infraestrutura e entrega.
+- Atualizados os placeholders e comandos previstos para refletir o backend .NET e PostgreSQL.
+- Mantido que frontend, backend, banco, migrations, containers, pipeline, homologação, produção, monitoramento, backup e deploy ainda não foram implementados.
+
+### Próximas etapas
+
+1. Validar o documento com os professores.
+2. Confirmar formalmente a utilização de .NET 8 LTS.
+3. Atualizar a Estratégia de Testes com xUnit, testes de integração e ferramentas futuras.
+4. Revisar o Modelo de Dados conforme PostgreSQL e Entity Framework Core.
+5. Atualizar o Status do Projeto.
+6. Organizar o monorepo real.
+7. Criar a solução backend somente após confirmar o .NET 8 LTS.
+8. Definir e configurar o ambiente local.
+9. Configurar o PostgreSQL local ou containerizado.
+10. Criar o primeiro Docker Compose.
+11. Definir ferramentas de lint, testes e cobertura.
+12. Configurar lint, build e testes.
+13. Criar a pipeline inicial.
+14. Criar as primeiras issues técnicas.
+15. Iniciar a implementação do primeiro incremento.
+
+### Mensagem de commit sugerida
+
+```text
+docs: atualizar guia de execução e operação v0.2
+```
+
+### Comentário sugerido para a Issue #13
+
+```markdown
+## Atualização
+
+Foi revisado o documento **Guia de Execução, Configuração, Deploy e Operação — versão 0.2**.
+
+A atualização incorporou a decisão técnica preliminar da equipe:
+
+- React + TypeScript no frontend.
+- ASP.NET Core Web API com C# no backend.
+- .NET 8 LTS como versão proposta, pendente de validação pelos professores.
+- PostgreSQL como banco de dados.
+- Entity Framework Core e Migrations para persistência.
+- Clean Architecture adaptada e monólito modular como direcionamentos arquiteturais.
+- Docker e Docker Compose para containerização.
+- GitHub Actions para CI/CD.
+- VM Linux na OCI como infraestrutura futura.
+
+Também foram atualizados:
+
+- Estrutura prevista do monorepo.
+- Pré-requisitos do backend e frontend.
+- Variáveis de ambiente.
+- Execução local planejada.
+- Comandos previstos para .NET e PostgreSQL.
+- Planejamento de containers.
+- Pipeline futura.
+- Ambientes e deploy.
+- Pendências técnicas, de infraestrutura e operação.
+
+## Situação atual
+
+O guia permanece preliminar.
+
+Ainda não foram implementados:
+
+- Código do frontend.
+- Código do backend.
+- Banco de dados.
+- Migrations.
+- Ambiente local real.
+- Containers.
+- Pipeline.
+- Homologação.
+- Produção.
+- Monitoramento.
+- Backup.
+- Deploy.
+
+A próxima etapa é validar a decisão de .NET 8 LTS e atualizar os documentos de testes, modelo de dados e status antes de criar o monorepo e iniciar a implementação.
+```
