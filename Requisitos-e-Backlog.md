@@ -2,7 +2,7 @@
 
 ## 1. Objetivo
 
-Este documento reúne os requisitos preliminares, as histórias de usuário, os critérios de aceite, as prioridades e as pendências identificadas durante o levantamento do processo de controle de acesso e movimentação de veículos do IFPE Campus Belo Jardim.
+Este documento reúne os requisitos, histórias de usuário, critérios de aceite, prioridades, pendências e itens do backlog relacionados ao sistema de Controle de Acesso de Veículos do IFPE Campus Belo Jardim.
 
 Os requisitos foram elaborados a partir de:
 
@@ -11,15 +11,61 @@ Os requisitos foram elaborados a partir de:
 - Reunião com Eurico Lopes, do Setor de Transporte.
 - Análise dos sete formulários disponibilizados pelo Setor de Transporte.
 - Observações sobre troca de turno, horários de pico e arquivamento.
-- Discussões iniciais da equipe sobre possíveis soluções.
+- Problemas identificados no processo manual.
+- Feedback recebido após a apresentação da evolução do projeto.
+- Documento preliminar de MVP e Fluxo Digital.
+- Regras de Negócio.
+- Modelo de Dados preliminar.
 
-Os Formulários nº 01 e nº 02 são a principal referência para os requisitos iniciais do sistema de veículos.
+O foco inicial é digitalizar e melhorar o processo de controle de veículos, principalmente os fluxos representados pelos Formulários nº 01 e nº 02.
 
-Os Formulários nº 03 a nº 07 representam fluxos relacionados a pessoas sem veículo e serão considerados como contexto, possível expansão ou integração futura.
+O sistema não deverá copiar automaticamente todas as planilhas existentes. Cada campo e etapa deverá ser avaliado conforme sua finalidade, necessidade operacional, impacto no atendimento, proteção de dados e utilidade para consultas futuras.
 
-Este documento ainda é preliminar e deverá ser atualizado após novas validações com os responsáveis pelo processo.
+## 2. Feedback do cliente
 
-## 2. Escopo dos requisitos
+Após a apresentação da evolução do projeto, o levantamento foi compreendido e recebeu retorno positivo.
+
+Foi informado ou percebido que:
+
+- O funcionamento atual da portaria foi compreendido.
+- O processo manual baseado em formulários foi considerado relevante.
+- A equipe pode continuar o projeto.
+- O sistema deve começar pelo fluxo atual de veículos.
+- As outras planilhas poderão ser incorporadas futuramente.
+- Nem todas as informações existentes no papel precisam ser transferidas para o sistema.
+- A equipe deve avaliar o que realmente faz sentido digitalizar.
+- O sistema deve melhorar o processo atual, e não apenas reproduzir a burocracia dos formulários.
+- O primeiro incremento deve possuir escopo controlado.
+
+## 3. Princípios dos requisitos
+
+Os requisitos devem seguir os seguintes princípios:
+
+### PR-01 — Digitalização com finalidade
+
+Cada campo implementado deve possuir uma finalidade operacional, administrativa, de segurança, auditoria ou consulta.
+
+### PR-02 — Não copiar burocracia
+
+A existência de um campo no formulário físico não torna esse campo automaticamente obrigatório no sistema.
+
+### PR-03 — Preservar o controle necessário
+
+O sistema deve manter os dados necessários para identificar veículos, condutores, motoristas, acessos, viagens, horários e responsabilidades.
+
+### PR-04 — Simplificar o atendimento
+
+O sistema deve reduzir digitação repetida, consultas manuais, retrabalho e preenchimento desnecessário.
+
+### PR-05 — Manter rastreabilidade
+
+Correções e operações relevantes devem preservar o histórico da ação.
+
+### PR-06 — Desenvolver por etapas
+
+O primeiro incremento deve resolver o fluxo principal de veículos. Funcionalidades complementares deverão ser adicionadas depois de avaliadas e priorizadas.
+
+## 4. Escopo dos requisitos
 
 O projeto está direcionado ao controle de acesso e movimentação de veículos.
 
@@ -28,7 +74,7 @@ O sistema deverá considerar pessoas quando elas estiverem relacionadas a um ve�
 - Condutor.
 - Motorista institucional.
 - Responsável pelo veículo.
-- Passageiro.
+- Passageiro, quando necessário.
 - Responsável por uma autorização veicular.
 - Responsável por veículo de evento.
 
@@ -43,7 +89,7 @@ O sistema não terá como foco principal:
 - Gestão geral de crachás.
 - Controle completo da circulação de pessoas no campus.
 
-## 3. Formulários analisados
+## 5. Formulários analisados
 
 Foram recebidos e analisados sete formulários:
 
@@ -57,98 +103,179 @@ Foram recebidos e analisados sete formulários:
 | 06 | Controle de entrada e saída de servidores | Contexto ou expansão futura |
 | 07 | Controle de entrada e saída de terceirizados | Contexto ou expansão futura |
 
-## 4. Classificação dos requisitos
+### 5.1. Formulário nº 01
+
+Campos identificados:
+
+- Data.
+- Porteiro.
+- Assinatura do porteiro.
+- Veículo.
+- Placa.
+- Quilometragem de saída.
+- Horário de saída.
+- Quilometragem de entrada.
+- Horário de entrada.
+- Motorista.
+- Itinerário.
+
+Esse formulário é a principal referência para veículos institucionais.
+
+### 5.2. Formulário nº 02
+
+Campos identificados:
+
+- Data.
+- Porteiro.
+- Assinatura do porteiro.
+- Nome completo do condutor.
+- Número de RG ou CPF.
+- Veículo.
+- Placa.
+- Horário de entrada.
+- Horário de saída.
+- Objetivo.
+
+Esse formulário é a principal referência para o fluxo geral de entrada e saída de veículos.
+
+## 6. Definição preliminar do MVP
+
+O MVP será a primeira versão funcional capaz de resolver o problema principal da portaria: registrar e consultar entradas e saídas de veículos, controlar veículos institucionais e manter histórico das operações.
+
+### 6.1. Funcionalidades incluídas
+
+O MVP deverá contemplar preliminarmente:
+
+- Autenticação básica de usuários.
+- Perfis básicos de acesso.
+- Cadastro de veículos.
+- Cadastro de pessoas relacionadas a veículos.
+- Associação entre pessoas e veículos.
+- Registro de entrada.
+- Registro de saída.
+- Registro de placa, quando aplicável.
+- Registro de condutor.
+- Registro de motorista institucional.
+- Registro de objetivo.
+- Classificação da situação do acesso.
+- Consulta de registros.
+- Consulta por placa.
+- Consulta por veículo.
+- Consulta por condutor ou motorista.
+- Consulta por data ou período.
+- Consulta de veículos sem saída registrada.
+- Registro de veículos institucionais.
+- Registro de quilometragem de saída e entrada.
+- Registro de itinerário institucional.
+- Conferência pelo Setor de Transporte.
+- Correção controlada de registros.
+- Histórico de alterações.
+- Registro do usuário responsável pela operação.
+
+### 6.2. Resultado esperado do MVP
+
+O MVP deverá permitir que a equipe substitua ou apoie os principais registros dos Formulários nº 01 e nº 02.
+
+A solução deverá:
+
+- Reduzir a dependência de formulários físicos.
+- Reduzir o retrabalho causado por rasuras.
+- Facilitar a localização de registros.
+- Mostrar veículos que ainda não registraram saída.
+- Facilitar a identificação de motoristas.
+- Apoiar a conferência do Setor de Transporte.
+- Manter histórico das alterações.
+
+O MVP não precisa representar todos os fluxos do campus nem todas as planilhas existentes.
+
+## 7. Funcionalidades parcialmente previstas
+
+As funcionalidades abaixo poderão ser incluídas de forma simples se forem validadas e não aumentarem excessivamente o escopo:
+
+- Registro de recusa de acesso.
+- Registro de permanência excepcional.
+- Registro básico de mototáxi.
+- Registro básico de eventos com veículos.
+- Registro básico de veículos de discentes residentes.
+- Registro de ocorrência associada a um acesso.
+
+Caso esses fluxos exijam regras complexas, deverão ser transferidos para uma versão posterior.
+
+## 8. Fora do MVP
+
+Não fazem parte do primeiro incremento:
+
+- Controle geral de pedestres.
+- Controle geral de visitantes sem veículo.
+- Controle de caminhadas sem veículo.
+- Controle de pessoas que entram para jogar bola sem veículo.
+- Controle geral de servidores sem relação com veículos.
+- Controle geral de terceirizados sem relação com veículos.
+- Gestão geral de crachás.
+- Reconhecimento facial.
+- Reconhecimento automático de placas.
+- Integração com câmeras.
+- Integração com sensores.
+- Integração com catraca ou cancela.
+- Liberação automática da portaria.
+- Controle de vagas.
+- Sistema completo de eventos.
+- Sistema completo de ocorrências.
+- Relatórios gerenciais avançados.
+- Integração com outros sistemas institucionais.
+- Migração completa dos Formulários nº 03 a nº 07.
+
+## 9. Classificação dos requisitos
 
 | Classificação | Significado |
 |---|---|
 | Confirmado em documento | Informação identificada diretamente nos formulários analisados. |
-| Confirmado em reunião | Informação validada verbalmente por um responsável pelo processo. |
-| Preliminar | Necessidade identificada, mas ainda sujeita a confirmação. |
-| Pendente | Informação que precisa ser esclarecida antes da implementação. |
-| Futuro | Possível evolução que não faz parte da primeira versão. |
-| Fora do escopo | Item que não pertence ao foco principal do projeto. |
+| Confirmado em reunião | Informação validada verbalmente por responsável pelo processo. |
+| Informado | Informação relatada por participante, ainda sujeita a confirmação. |
+| Preliminar | Necessidade ou decisão inicial utilizada para orientar o projeto. |
+| Proposta | Solução sugerida, ainda não pertencente ao processo atual. |
+| Pendente | Informação que precisa ser esclarecida antes da implementação definitiva. |
+| Futuro | Possível evolução posterior. |
+| Fora do escopo | Item que não pertence ao primeiro incremento. |
 
-## 5. Prioridades
+## 10. Prioridades
 
 | Prioridade | Significado |
 |---|---|
-| Alta | Necessário para resolver o problema principal ou viabilizar o primeiro incremento. |
-| Média | Importante, mas pode ser implementado depois do fluxo principal. |
+| Alta | Necessário para o fluxo principal do MVP. |
+| Média | Importante, mas pode ser implementado após o fluxo principal. |
 | Baixa | Útil, mas não essencial para a primeira versão. |
-| Futuro | Evolução posterior ou dependente de infraestrutura e validações adicionais. |
+| Futuro | Evolução posterior ou dependente de infraestrutura e validações. |
 
-## 6. Requisitos funcionais preliminares
+## 11. Requisitos funcionais do MVP
 
-### RF-01 — Registrar data da operação
-
-**Prioridade:** Alta.
-
-**Origem:** Formulários nº 01 a nº 07.
-
-O sistema deve registrar a data da operação ou do formulário correspondente.
-
-### RF-02 — Registrar o usuário responsável pela operação
-
-**Prioridade:** Alta.
-
-**Origem:** Formulários nº 01 a nº 07.
-
-O sistema deve registrar o usuário responsável pelo lançamento ou preenchimento das informações.
-
-Esse registro deverá substituir ou digitalizar a identificação do porteiro presente nos formulários físicos.
-
-### RF-03 — Registrar entrada de veículo
-
-**Prioridade:** Alta.
-
-**Origem:** Formulário nº 02 e processo atual da portaria.
-
-O sistema deve permitir registrar a entrada de um veículo, associando, quando aplicável:
-
-- Condutor.
-- Responsável.
-- Veículo.
-- Placa.
-- Tipo ou classificação do veículo.
-- Data.
-- Horário de entrada.
-- Objetivo do acesso.
-- Categoria ou situação do acesso.
-- Observações.
-
-### RF-04 — Registrar saída de veículo
+### RF-MVP-01 — Cadastrar veículo
 
 **Prioridade:** Alta.
 
 **Origem:** Formulários nº 01 e nº 02.
 
-O sistema deve permitir registrar a saída de um veículo previamente registrado ou localizar o acesso correspondente para encerrá-lo.
+O sistema deve permitir cadastrar um veículo ou localizar um veículo já existente.
 
-### RF-05 — Cadastrar veículo
-
-**Prioridade:** Alta.
-
-**Origem:** Formulários nº 01 e nº 02.
-
-O sistema deve permitir cadastrar veículos utilizados para acessar o campus.
-
-Os dados preliminares são:
+Dados preliminares:
 
 - Placa.
 - Tipo ou classificação.
 - Identificação do veículo.
-- Responsável.
+- Indicação de veículo institucional.
 - Situação do cadastro.
 
-O significado exato do campo “veículo” ainda deve ser confirmado, pois ele pode representar tipo, modelo, identificação patrimonial ou outro identificador.
+O significado exato do campo “veículo” ainda precisa ser confirmado.
 
-### RF-06 — Cadastrar pessoa relacionada ao veículo
+### RF-MVP-02 — Cadastrar pessoa relacionada
 
 **Prioridade:** Alta.
 
-**Origem:** Formulário nº 02 e Formulário nº 01.
+**Origem:** Formulários nº 01 e nº 02.
 
-O sistema deve permitir cadastrar uma pessoa quando ela estiver relacionada a um veículo, como:
+O sistema deve permitir cadastrar uma pessoa quando ela estiver relacionada a um veículo.
+
+Possíveis relações:
 
 - Condutor.
 - Motorista institucional.
@@ -158,103 +285,87 @@ O sistema deve permitir cadastrar uma pessoa quando ela estiver relacionada a um
 
 O sistema não deverá exigir o cadastro geral de todas as pessoas que entram a pé no campus.
 
-### RF-07 — Associar pessoa e veículo
+### RF-MVP-03 — Associar pessoa e veículo
 
 **Prioridade:** Alta.
 
-**Origem:** Processo atual e Formulários nº 01 e nº 02.
+O sistema deve permitir associar uma pessoa a um veículo, indicando o tipo de relação.
 
-O sistema deve permitir associar uma pessoa a um veículo, indicando o tipo de relação existente.
-
-Exemplos:
-
-- Responsável.
-- Condutor autorizado.
-- Motorista institucional.
-- Passageiro.
-- Responsável por autorização.
-
-### RF-08 — Registrar nome do condutor
+### RF-MVP-04 — Registrar entrada de veículo
 
 **Prioridade:** Alta.
 
-**Origem:** Formulário nº 02.
+O sistema deve permitir registrar a entrada de um veículo.
 
-O sistema deve permitir registrar o nome completo do condutor do veículo.
-
-### RF-09 — Registrar documento do condutor
-
-**Prioridade:** Pendente.
-
-**Origem:** Formulário nº 02.
-
-O sistema poderá registrar RG ou CPF do condutor, caso a necessidade, a finalidade e a forma de tratamento sejam confirmadas pelo cliente e pelo setor responsável.
-
-Esse campo não deve ser implementado como obrigatório antes da validação.
-
-### RF-10 — Registrar veículo e placa
-
-**Prioridade:** Alta.
-
-**Origem:** Formulários nº 01 e nº 02.
-
-O sistema deve permitir registrar:
+Dados preliminares:
 
 - Veículo.
 - Placa.
+- Condutor.
+- Data.
+- Horário de entrada.
+- Objetivo.
+- Categoria do acesso.
+- Usuário responsável.
 
-O formato e a validação da placa deverão ser definidos conforme as regras do campus.
-
-### RF-11 — Consultar registros
+### RF-MVP-05 — Registrar saída de veículo
 
 **Prioridade:** Alta.
 
-**Origem:** Setor de Transporte e problema da multa.
+O sistema deve permitir registrar a saída de um veículo com entrada aberta.
 
-O sistema deve permitir consultar registros de acesso por critérios como:
+O sistema deverá localizar o acesso por critérios como:
 
-- Pessoa relacionada.
+- Placa.
+- Veículo.
+- Condutor.
+- Registro aberto.
+
+### RF-MVP-06 — Consultar registros
+
+**Prioridade:** Alta.
+
+O sistema deve permitir consultar registros por:
+
+- Placa.
+- Veículo.
+- Condutor.
 - Motorista.
-- Veículo.
-- Placa.
 - Data.
 - Período.
-- Itinerário.
+- Objetivo.
 - Categoria.
-- Situação.
-- Entrada ou saída.
+- Status.
+- Itinerário.
 
-### RF-12 — Consultar veículos sem saída ou retorno registrado
-
-**Prioridade:** Alta.
-
-**Origem:** Processo atual da portaria.
-
-O sistema deve permitir visualizar veículos que possuem entrada registrada, mas ainda não possuem saída, ou veículos institucionais que saíram e ainda não registraram retorno.
-
-### RF-13 — Registrar objetivo do acesso
+### RF-MVP-07 — Consultar veículos sem saída
 
 **Prioridade:** Alta.
 
-**Origem:** Formulário nº 02.
+O sistema deve permitir visualizar veículos que possuem entrada registrada, mas ainda não possuem saída.
 
-O sistema deve permitir registrar a finalidade do acesso do veículo.
-
-O formato do campo, texto livre ou opções predefinidas, deverá ser definido após validação com o Setor de Transporte.
-
-### RF-14 — Classificar o tipo de acesso
+### RF-MVP-08 — Registrar objetivo
 
 **Prioridade:** Alta.
 
-**Origem:** Processo atual e Formulários nº 01 e nº 02.
+O sistema deve permitir registrar a finalidade do acesso.
 
-O sistema deve permitir classificar o acesso veicular conforme a situação correspondente.
+O formato do campo ainda deverá ser definido:
+
+- Texto livre.
+- Opções predefinidas.
+- Combinação entre categoria e observação.
+
+### RF-MVP-09 — Classificar acesso
+
+**Prioridade:** Alta.
+
+O sistema deverá permitir classificar a situação do acesso.
 
 Categorias preliminares:
 
 - Visitante com veículo.
 - Terceirizado com veículo.
-- Terceirizado federal com veículo.
 - Veículo institucional.
 - Discente residente.
 - Evento.
@@ -264,577 +375,429 @@ Categorias preliminares:
 - Permanência excepcional.
 - Outro acesso autorizado.
 
-### RF-15 — Registrar veículo institucional
+A lista final precisa ser validada.
+
+### RF-MVP-10 — Registrar veículo institucional
 
 **Prioridade:** Alta.
 
-**Origem:** Formulário nº 01.
+O sistema deve permitir registrar a utilização de um veículo institucional.
 
-O sistema deve permitir registrar a utilização de veículos institucionais.
-
-Os dados identificados no formulário são:
+Dados:
 
 - Veículo.
-- Placa.
+- Placa, se aplicável.
 - Motorista.
-- Quilometragem de saída.
+- Data de saída.
 - Horário de saída.
-- Quilometragem de entrada.
-- Horário de entrada.
+- Quilometragem de saída.
 - Itinerário.
+- Data de retorno, se aplicável.
+- Horário de entrada.
+- Quilometragem de entrada.
+- Status da viagem.
 
-O campo “responsável” poderá ser utilizado caso seja diferente do motorista e sua necessidade seja confirmada.
-
-### RF-16 — Registrar quilometragem
+### RF-MVP-11 — Registrar quilometragem
 
 **Prioridade:** Alta.
-
-**Origem:** Formulário nº 01.
 
 O sistema deve permitir registrar:
 
 - Quilometragem de saída.
 - Quilometragem de entrada.
 
-O sistema deverá verificar, quando aplicável, se a quilometragem de entrada é compatível com a quilometragem de saída.
+O sistema deverá alertar quando a quilometragem de entrada for inferior à quilometragem de saída, salvo correção autorizada.
 
-### RF-17 — Registrar motorista institucional
-
-**Prioridade:** Alta.
-
-**Origem:** Formulário nº 01.
-
-O sistema deve permitir registrar o motorista responsável pela saída e utilização do veículo institucional.
-
-### RF-18 — Registrar itinerário
+### RF-MVP-12 — Registrar itinerário
 
 **Prioridade:** Alta.
 
-**Origem:** Formulário nº 01.
+O sistema deve permitir registrar o itinerário do veículo institucional.
 
-O sistema deve permitir registrar o itinerário relacionado à saída e ao retorno de um veículo institucional.
-
-Ainda precisa ser confirmado se “itinerário” representa:
+Ainda precisa ser definido se o itinerário representa:
 
 - Destino.
 - Trajeto.
-- Lista de locais visitados.
-- Motivo ou finalidade da viagem.
+- Lista de locais.
+- Outra informação administrativa.
 
-### RF-19 — Consultar motorista relacionado a uma viagem
-
-**Prioridade:** Alta.
-
-**Origem:** Setor de Transporte e caso da multa.
-
-O sistema deve permitir localizar o motorista relacionado a um veículo ou viagem em determinado período.
-
-Esse requisito foi motivado pela dificuldade relatada para localizar o responsável por uma multa do ano anterior.
-
-### RF-20 — Registrar veículo que permanece no campus
-
-**Prioridade:** Média.
-
-**Origem:** Processo atual da portaria.
-
-O sistema deve permitir registrar a permanência excepcional de um veículo no campus.
-
-O registro poderá conter:
-
-- Pessoa responsável.
-- Veículo.
-- Placa.
-- Motivo.
-- Data de entrada.
-- Data prevista de saída.
-- Data efetiva de saída.
-- Observações.
-
-### RF-21 — Registrar acesso de evento
-
-**Prioridade:** Média.
-
-**Origem:** Reunião com o Setor de Transporte.
-
-O sistema deve permitir registrar veículos relacionados a eventos previamente comunicados.
-
-Informações preliminares:
-
-- Evento.
-- Responsável.
-- Data.
-- Horário.
-- Veículos autorizados.
-- Limite de veículos.
-- Área autorizada.
-- Observações.
-
-### RF-22 — Registrar acesso de mototáxi
-
-**Prioridade:** Média.
-
-**Origem:** Reunião com o Setor de Transporte.
-
-O sistema deve permitir registrar o acesso de mototáxi durante a semana, quando autorizado pelo porteiro.
-
-O registro poderá conter:
-
-- Condutor.
-- Passageiro.
-- Veículo.
-- Placa.
-- Objetivo.
-- Local de destino.
-- Horário de entrada.
-- Horário de saída ou encerramento.
-
-### RF-23 — Registrar recusa de acesso
-
-**Prioridade:** Média.
-
-**Origem:** Informação da portaria.
-
-O sistema deve permitir registrar uma tentativa de acesso veicular recusada.
-
-O registro deverá conter, quando aplicável:
-
-- Veículo.
-- Condutor.
-- Data e horário.
-- Motivo da recusa.
-- Usuário responsável pela decisão.
-- Observações.
-
-### RF-24 — Registrar correção
+### RF-MVP-13 — Consultar motorista relacionado a viagem
 
 **Prioridade:** Alta.
 
-**Origem:** Dificuldade de corrigir formulários sem rasura.
+O sistema deve permitir localizar o motorista relacionado a um veículo em determinada data ou período.
 
-O sistema deve permitir corrigir um registro conforme as permissões do usuário.
+Esse requisito responde à dificuldade relatada na localização do motorista relacionado a uma multa antiga.
 
-A correção deverá preservar:
-
-- Usuário responsável.
-- Data e horário.
-- Campo alterado.
-- Valor anterior.
-- Novo valor.
-- Motivo da correção.
-
-### RF-25 — Controlar situação de pessoas e veículos relacionados
-
-**Prioridade:** Média.
-
-**Origem:** Dificuldade com listas desatualizadas.
-
-O sistema deve permitir indicar se uma pessoa ou veículo relacionado ao processo está:
-
-- Ativo.
-- Inativo.
-- Bloqueado.
-- Pendente.
-- Encerrado.
-
-Esse requisito não representa um cadastro geral de todos os funcionários ou visitantes. Ele se aplica às pessoas e aos veículos relacionados ao controle veicular.
-
-### RF-26 — Conferir registros
+### RF-MVP-14 — Conferir registros
 
 **Prioridade:** Alta.
 
-**Origem:** Setor de Transporte.
+O Setor de Transporte deve conseguir consultar e conferir registros realizados pela portaria.
 
-O sistema deve permitir ao Setor de Transporte consultar e conferir os registros realizados na portaria.
-
-### RF-27 — Controlar permissões
+### RF-MVP-15 — Controlar permissões
 
 **Prioridade:** Alta.
 
-**Origem:** Processo atual e necessidade de segurança.
-
-O sistema deve permitir diferenciar as permissões dos usuários.
+O sistema deve diferenciar as permissões dos usuários.
 
 Perfis preliminares:
 
 - Porteiro.
 - Vigilante.
 - Setor de Transporte.
-- Setor de Segurança.
-- SEGAI.
 - Administrador.
 
-### RF-28 — Registrar usuário responsável pela operação
+Os perfis do Setor de Segurança e do SEGAI poderão ser incluídos após definição das necessidades.
+
+### RF-MVP-16 — Registrar usuário responsável
 
 **Prioridade:** Alta.
 
-**Origem:** Formulários nº 01 a nº 07.
+O sistema deve registrar o usuário responsável por:
 
-O sistema deve registrar qual usuário realizou:
+- Criar um registro.
+- Alterar um registro.
+- Registrar uma entrada.
+- Registrar uma saída.
+- Conferir um registro.
+- Corrigir uma informação.
+- Registrar uma recusa, caso essa função esteja no MVP.
 
-- Criação do registro.
-- Alteração.
-- Correção.
-- Autorização.
-- Recusa.
-- Encerramento do acesso.
-- Conferência, quando aplicável.
-
-### RF-29 — Validar campos antes do registro
+### RF-MVP-17 — Corrigir registro
 
 **Prioridade:** Alta.
 
-**Origem:** Erros nos formulários físicos.
+O sistema deve permitir corrigir registros conforme as permissões do usuário.
 
-O sistema deve validar os campos obrigatórios e informar inconsistências antes da confirmação do registro.
+A correção deve preservar:
 
-### RF-30 — Padronizar tipos de veículos
+- Usuário.
+- Data.
+- Horário.
+- Campo alterado.
+- Valor anterior.
+- Novo valor.
+- Motivo.
 
-**Prioridade:** Média.
+### RF-MVP-18 — Validar campos
 
-**Origem:** Dificuldade relatada pela porteira e campo livre do Formulário nº 02.
+**Prioridade:** Alta.
 
-O sistema deverá permitir classificar o tipo de veículo utilizando opções padronizadas, após a definição dos tipos oficiais pelo cliente.
+O sistema deve validar os campos necessários antes de confirmar uma operação.
 
-## 7. Requisitos não funcionais preliminares
+## 12. Requisitos funcionais posteriores
+
+### RF-FUT-01 — Registrar permanência excepcional
+
+**Prioridade:** Média ou futuro.
+
+Permitir registrar veículos que permanecem no campus por motivo excepcional.
+
+### RF-FUT-02 — Registrar evento com veículos
+
+**Prioridade:** Média ou futuro.
+
+Permitir registrar veículos relacionados a eventos.
+
+### RF-FUT-03 — Registrar mototáxi
+
+**Prioridade:** Média ou futuro.
+
+Permitir registrar acessos temporários de mototáxi.
+
+### RF-FUT-04 — Registrar recusa
+
+**Prioridade:** Média ou futuro.
+
+Permitir registrar tentativas de acesso recusadas.
+
+### RF-FUT-05 — Registrar ocorrência
+
+**Prioridade:** Futuro.
+
+Permitir registrar ocorrências associadas a veículos, condutores ou acessos.
+
+## 13. Requisitos não funcionais
 
 ### RNF-01 — Usabilidade
 
-A interface deve ser simples o suficiente para ser utilizada por porteiros e vigilantes com diferentes níveis de familiaridade com sistemas digitais.
+A interface deve ser simples para porteiros e vigilantes com diferentes níveis de familiaridade com sistemas digitais.
 
 ### RNF-02 — Validação
 
-O sistema deve validar os campos antes de confirmar um registro, reduzindo erros de preenchimento.
+O sistema deve validar os campos antes de confirmar o registro.
 
 ### RNF-03 — Padronização
 
-O sistema deve utilizar opções padronizadas para informações recorrentes, como tipos de veículo e categorias de acesso.
+O sistema deverá utilizar opções padronizadas para tipos de veículos e categorias, depois que forem definidas.
 
 ### RNF-04 — Rastreabilidade
 
-O sistema deve manter histórico das operações importantes e das correções realizadas.
+O sistema deve manter histórico das operações importantes e correções.
 
 ### RNF-05 — Controle de acesso
 
-O sistema deve limitar as operações conforme o perfil do usuário.
+O sistema deve limitar operações conforme o perfil do usuário.
 
 ### RNF-06 — Segurança
 
-O sistema deve proteger as credenciais e os dados contra acesso não autorizado.
+O sistema deve proteger credenciais e dados contra acesso não autorizado.
 
 ### RNF-07 — Disponibilidade operacional
 
-O projeto deverá considerar procedimentos de contingência para indisponibilidade da rede, do sistema ou da catraca.
+O projeto deverá considerar contingência para indisponibilidade da rede ou sistema.
 
 ### RNF-08 — Desempenho
 
-O sistema deverá responder em tempo adequado durante os horários de pico, conforme o volume de acessos levantado.
+O sistema deve responder em tempo adequado nos horários de pico.
 
 ### RNF-09 — Manutenibilidade
 
-O sistema deverá ser desenvolvido com organização, testes, documentação e separação adequada de responsabilidades.
+O sistema deve ser desenvolvido com organização, testes, documentação e separação de responsabilidades.
 
 ### RNF-10 — Privacidade
 
-O sistema deverá coletar e armazenar somente os dados necessários para o controle de veículos e suas finalidades autorizadas.
+O sistema deverá coletar e armazenar apenas os dados necessários para o controle veicular.
 
 ### RNF-11 — Integridade
 
-O sistema deve preservar a integridade dos registros, impedindo alterações não autorizadas ou exclusões indevidas.
+O sistema deve impedir alterações não autorizadas e exclusões indevidas.
 
 ### RNF-12 — Auditoria
 
-O sistema deve registrar operações relevantes para permitir a identificação de quem criou, alterou, corrigiu, autorizou ou encerrou um registro.
+O sistema deve registrar ações relevantes de criação, alteração, correção, conferência e encerramento.
 
-## 8. Regras de negócio preliminares
+## 14. Regras de negócio relacionadas
 
-### RN-01 — Preenchimento
+### RN-01 — Registro inicial
 
-O porteiro realiza o preenchimento inicial dos registros na portaria.
+O porteiro realiza o registro inicial na portaria.
 
 ### RN-02 — Troca de turno
 
-Durante a troca de turno, o vigilante assume a continuidade do processo.
+O vigilante assume a continuidade do processo durante a troca de turno.
 
 ### RN-03 — Conferência
 
-O Setor de Transporte recebe e confere os registros realizados na portaria.
+O Setor de Transporte recebe e confere os registros.
 
-### RN-04 — Arquivamento
+### RN-04 — Veículos institucionais
 
-Atualmente, os formulários são arquivados pelo Setor de Transporte.
+A utilização de veículo institucional deve estar relacionada a um motorista.
 
-### RN-05 — Identificação do responsável pela operação
+### RN-05 — Quilometragem
 
-Os formulários físicos possuem identificação do porteiro e assinatura. No sistema, o usuário responsável pelo lançamento deverá ser registrado.
+Veículos institucionais devem possuir registro de quilometragem de saída e entrada, conforme o Formulário nº 01.
 
-### RN-06 — Formulários veiculares
+### RN-06 — Itinerário
 
-Os Formulários nº 01 e nº 02 são os documentos principais relacionados ao controle de veículos.
+Veículos institucionais devem possuir itinerário registrado, conforme o Formulário nº 01.
 
-### RN-07 — Formulários não veiculares
+### RN-07 — Correção
 
-Os Formulários nº 03 a nº 07 estão relacionados a pedestres, visitantes, servidores e terceirizados sem campos específicos de veículos.
+Correções devem preservar histórico.
 
-### RN-08 — Mototáxi durante a semana
+### RN-08 — Dados não confirmados
 
-O mototáxi pode acessar o campus durante a semana mediante autorização do porteiro.
+RG ou CPF, tipos de veículos, assinatura digital, regras de recusa e permissões definitivas não devem ser tratados como decisões finais antes da validação.
 
-### RN-09 — Mototáxi nos finais de semana
+### RN-09 — Evolução
 
-O acesso de mototáxis aos finais de semana é proibido, conforme a orientação informada.
+As outras planilhas poderão ser incorporadas futuramente após avaliação e priorização.
 
-### RN-10 — Objetivo do mototáxi
+## 15. User stories do MVP
 
-O mototáxi deve possuir um objetivo específico, como levar ou buscar uma pessoa em local autorizado.
+### US-MVP-01 — Cadastrar veículo
 
-### RN-11 — Permanência do mototáxi
+```text
+Como usuário autorizado,
+quero cadastrar um veículo,
+para utilizá-lo em registros de acesso posteriores.
+```
 
-O mototáxi deve permanecer no campus somente durante o tempo necessário para cumprir o objetivo autorizado.
+### US-MVP-02 — Cadastrar pessoa relacionada
 
-### RN-12 — Veículos que permanecem
+```text
+Como usuário autorizado,
+quero cadastrar uma pessoa relacionada a um veículo,
+para identificar condutores e responsáveis.
+```
 
-Veículos que permanecem no campus por motivo excepcional devem ser registrados com justificativa.
-
-### RN-13 — Veículos institucionais
-
-A utilização de veículos institucionais deve estar relacionada a um motorista.
-
-### RN-14 — Quilometragem
-
-Para veículos institucionais, devem ser registradas as quilometragens de saída e entrada, conforme o Formulário nº 01.
-
-### RN-15 — Itinerário
-
-Para veículos institucionais, deve ser registrado o itinerário informado no Formulário nº 01.
-
-### RN-16 — Eventos
-
-Eventos devem comunicar previamente as pessoas e os veículos necessários.
-
-### RN-17 — Áreas autorizadas
-
-Os veículos devem respeitar as áreas definidas para cada evento ou atividade.
-
-### RN-18 — Recusa preliminar
-
-Foi informado que veículos sem placa não podem entrar.
-
-### RN-19 — Capacete
-
-Foi informado que motociclistas sem capacete não podem entrar.
-
-### RN-20 — Correção
-
-Registros incorretos devem poder ser corrigidos de forma controlada, sem apagar o histórico.
-
-### RN-21 — Pessoas ou veículos inativos
-
-Pessoas ou veículos que não estejam mais autorizados não devem permanecer com situação ativa sem validação atualizada.
-
-### RN-22 — Data e responsável
-
-Cada registro deve estar associado à data da operação e ao usuário responsável pelo lançamento.
-
-As regras RN-08 a RN-22 ainda deverão ser formalmente confirmadas, salvo as informações diretamente identificadas nos formulários.
-
-## 9. User stories prioritárias
-
-### US-01 — Registrar entrada
+### US-MVP-03 — Registrar entrada
 
 ```text
 Como porteiro,
 quero registrar a entrada de um veículo,
-para substituir o preenchimento manual e manter o acesso documentado.
+para manter o acesso documentado digitalmente.
 ```
 
-### US-02 — Registrar saída
+### US-MVP-04 — Registrar saída
 
 ```text
-Como porteiro,
+Como porteiro ou vigilante,
 quero registrar a saída de um veículo,
-para encerrar corretamente o acesso e saber quais veículos permanecem no campus.
+para encerrar o acesso e saber quais veículos permanecem no campus.
 ```
 
-### US-03 — Consultar veículo
+### US-MVP-05 — Consultar veículo
 
 ```text
-Como porteiro,
-quero pesquisar um veículo pela placa ou por dados relacionados,
-para localizar rapidamente suas informações durante o atendimento.
+Como usuário autorizado,
+quero pesquisar por placa ou veículo,
+para localizar rapidamente os registros necessários.
 ```
 
-### US-04 — Conferir registros
-
-```text
-Como usuário do Setor de Transporte,
-quero consultar e conferir os registros,
-para organizar as informações e localizar dados históricos.
-```
-
-### US-05 — Identificar motorista
+### US-MVP-06 — Identificar motorista
 
 ```text
 Como usuário do Setor de Transporte,
-quero localizar o motorista associado a um veículo em determinada data,
+quero localizar o motorista associado a uma viagem,
 para responder a solicitações relacionadas a multas ou ocorrências.
 ```
 
-### US-06 — Corrigir registro
+### US-MVP-07 — Registrar veículo institucional
+
+```text
+Como usuário autorizado,
+quero registrar a utilização de um veículo institucional,
+para controlar motorista, quilometragem, horários e itinerário.
+```
+
+### US-MVP-08 — Corrigir registro
 
 ```text
 Como usuário autorizado,
 quero corrigir um registro com justificativa,
-para corrigir erros sem perder o histórico da alteração.
+para corrigir erros sem perder o histórico.
 ```
 
-### US-07 — Registrar veículo institucional
-
-```text
-Como responsável pelo registro,
-quero registrar a utilização de um veículo institucional,
-para relacionar o veículo ao motorista, à viagem, à quilometragem e ao itinerário.
-```
-
-### US-08 — Registrar acesso especial
-
-```text
-Como porteiro,
-quero registrar um acesso especial de veículo,
-para controlar situações como eventos, mototáxis e permanência excepcional.
-```
-
-### US-09 — Conferir quilometragem
+### US-MVP-09 — Conferir registros
 
 ```text
 Como usuário do Setor de Transporte,
-quero consultar as quilometragens de saída e entrada,
-para acompanhar a utilização dos veículos institucionais.
+quero conferir os registros realizados,
+para validar e consultar as informações do processo.
 ```
 
-### US-10 — Consultar itinerário
+## 16. Critérios de aceite
 
-```text
-Como usuário do Setor de Transporte,
-quero consultar o itinerário associado a uma viagem,
-para obter informações sobre a utilização do veículo institucional.
-```
+### Cadastro de veículo
 
-## 10. Critérios de aceite iniciais
+- O usuário autorizado consegue iniciar o cadastro.
+- O sistema solicita os campos obrigatórios definidos.
+- O sistema identifica duplicidade quando aplicável.
+- O veículo pode ser consultado após o cadastro.
+- O cadastro registra usuário e data da operação.
+
+### Cadastro de pessoa relacionada
+
+- O usuário autorizado consegue cadastrar uma pessoa relacionada a veículo.
+- O sistema permite indicar o tipo de relação.
+- O sistema não exige cadastro geral de pessoas sem relação veicular.
+- O cadastro pode ser consultado por usuário autorizado.
 
 ### Registro de entrada
 
-- O usuário autorizado consegue iniciar um registro.
-- O sistema identifica o tipo de acesso.
-- Os campos obrigatórios são informados.
-- O sistema rejeita dados inválidos.
-- A data e o horário são registrados.
-- O usuário responsável fica registrado.
+- O usuário autorizado consegue iniciar o registro.
+- O sistema permite localizar ou cadastrar veículo.
+- O sistema permite localizar ou cadastrar condutor.
+- O sistema registra data e horário.
+- O sistema registra o usuário responsável.
+- O sistema valida os campos obrigatórios.
 - O registro pode ser consultado posteriormente.
 
 ### Registro de saída
 
-- O usuário consegue localizar um acesso aberto.
-- O sistema registra data e horário de saída.
+- O usuário autorizado consegue localizar um registro aberto.
+- O sistema registra o horário de saída.
 - O sistema impede ou sinaliza encerramento duplicado.
-- O registro passa a indicar que o acesso foi encerrado.
+- O status do registro é atualizado.
 - O usuário responsável pela saída fica registrado.
 
 ### Veículo institucional
 
 - O usuário consegue informar o veículo.
-- O usuário consegue informar a placa.
 - O usuário consegue informar o motorista.
-- O usuário consegue informar a quilometragem de saída.
-- O usuário consegue informar o horário de saída.
-- O usuário consegue informar a quilometragem de entrada.
-- O usuário consegue informar o horário de entrada.
-- O usuário consegue informar o itinerário.
+- O usuário consegue registrar quilometragem de saída.
+- O usuário consegue registrar horário de saída.
+- O usuário consegue registrar itinerário.
+- O usuário consegue registrar quilometragem de entrada.
+- O usuário consegue registrar horário de entrada.
+- O sistema alerta sobre quilometragem inconsistente.
 - O registro pode ser consultado posteriormente.
 
 ### Consulta
 
 - O usuário autorizado consegue pesquisar por placa.
-- O usuário autorizado consegue pesquisar por motorista.
 - O usuário autorizado consegue pesquisar por veículo.
+- O usuário autorizado consegue pesquisar por motorista.
 - O usuário autorizado consegue pesquisar por período.
-- O sistema exibe os registros conforme o perfil.
-- O sistema não expõe dados para usuários sem permissão.
+- O sistema exibe apenas dados permitidos ao perfil.
+- O sistema permite visualizar veículos sem saída ou retorno.
 
 ### Correção
 
 - Apenas usuários autorizados conseguem corrigir.
 - O motivo da correção é obrigatório.
-- O histórico registra valor anterior e novo valor.
-- A data, o horário e o usuário são armazenados.
+- O valor anterior é preservado.
+- O novo valor é armazenado.
+- A data, o horário e o usuário são registrados.
+- A correção pode ser consultada na auditoria.
 
-### Recusa
+## 17. Backlog atualizado
 
-- O usuário consegue registrar uma tentativa recusada.
-- O motivo da recusa é informado.
-- O veículo e o condutor são registrados quando possível.
-- A decisão fica associada ao usuário responsável.
+### 17.1. Prioridade alta — Consolidação
 
-### Quilometragem
+- Registrar o feedback da apresentação.
+- Criar e revisar o documento MVP e Fluxo Digital.
+- Confirmar o MVP com o cliente.
+- Definir os campos mantidos.
+- Definir os campos que não serão utilizados.
+- Confirmar os campos obrigatórios.
+- Atualizar a Visão do Projeto.
+- Atualizar Requisitos e Backlog.
+- Atualizar Regras de Negócio.
+- Revisar Modelo de Dados.
+- Definir perfis e permissões preliminares.
+- Definir critérios de aceite definitivos.
 
-- O sistema permite registrar quilometragem de saída.
-- O sistema permite registrar quilometragem de entrada.
-- O sistema sinaliza, quando aplicável, uma quilometragem de entrada inferior à de saída.
-- O registro fica associado ao veículo e ao motorista.
-
-### Itinerário
-
-- O sistema permite registrar o itinerário.
-- O itinerário fica associado ao veículo institucional.
-- O itinerário fica associado ao motorista e à viagem.
-- O itinerário pode ser consultado por usuário autorizado.
-
-## 11. Backlog preliminar
-
-### Prioridade alta — Levantamento e definição
-
-- Atualizar os requisitos após a análise dos sete formulários.
-- Definir o escopo inicial com o cliente.
-- Definir os perfis de usuário.
-- Definir o fluxo de entrada.
-- Definir o fluxo de saída.
-- Definir os campos obrigatórios do Formulário nº 01.
-- Definir os campos obrigatórios do Formulário nº 02.
-- Definir o significado do campo “veículo”.
-- Confirmar a necessidade do RG ou CPF no fluxo veicular.
-- Definir a arquitetura preliminar.
-- Definir o modelo conceitual de dados.
-- Definir a estratégia de segurança.
-- Definir a estratégia de testes.
-
-### Prioridade alta — Primeiro incremento
+### 17.2. Prioridade alta — Primeiro incremento
 
 - Cadastrar veículos.
-- Cadastrar pessoas relacionadas a veículos.
+- Cadastrar pessoas relacionadas.
 - Associar pessoas e veículos.
 - Registrar entrada.
 - Registrar saída.
-- Registrar motorista.
+- Registrar placa.
+- Registrar condutor.
+- Registrar motorista institucional.
+- Registrar objetivo.
 - Registrar quilometragem de saída e entrada.
 - Registrar itinerário.
 - Consultar registros.
+- Consultar por placa.
+- Consultar por motorista.
+- Consultar por período.
 - Consultar veículos sem saída ou retorno.
-- Conferir registros pelo Setor de Transporte.
-- Registrar correções e histórico.
+- Conferir registros.
 - Controlar permissões.
+- Registrar correções.
+- Registrar auditoria.
 
-### Prioridade média
+### 17.3. Prioridade média
 
 - Registrar veículos que permanecem no campus.
-- Registrar acessos de eventos.
-- Registrar acessos de mototáxis.
+- Registrar eventos com veículos.
+- Registrar mototáxis.
 - Registrar recusas.
-- Gerar relatórios.
-- Atualizar situação de pessoas e veículos autorizados.
-- Criar alertas de permanência.
-- Registrar ocorrências relacionadas a veículos.
-- Criar filtros avançados de consulta.
+- Registrar ocorrências.
+- Gerar relatórios simples.
+- Atualizar situação de pessoas e veículos.
+- Criar filtros avançados.
+- Criar exportação autorizada.
 
-### Prioridade futura
+### 17.4. Prioridade futura
 
 - Reconhecimento automático de placas.
 - Integração com câmeras.
@@ -846,86 +809,71 @@ para obter informações sobre a utilização do veículo institucional.
 - Integração com outros sistemas institucionais.
 - Expansão para os Formulários nº 03 a nº 07.
 
-## 12. Itens fora do escopo inicial
+## 18. Questões pendentes
 
-- Controle geral de pessoas que entram a pé.
-- Cadastro geral de visitantes sem veículo.
-- Controle geral de participantes de caminhadas sem veículo.
-- Gestão de crachás.
-- Reconhecimento facial.
-- Vigilância completa do campus.
-- Definição jurídica de responsabilidade sobre veículos.
-- Automação obrigatória da catraca.
-- Reconhecimento automático de placas na primeira versão.
-- Implementação dos Formulários nº 03 a nº 07 na primeira versão.
-- Controle geral de servidores sem relação com veículos.
-- Controle geral de terceirizados sem relação com veículos.
-
-## 13. Questões pendentes
-
-### Formulários e campos
+### Campos
 
 - O campo “veículo” representa tipo, modelo, identificação patrimonial ou outra informação?
-- Quais campos são obrigatórios no Formulário nº 01?
-- Quais campos são obrigatórios no Formulário nº 02?
-- O objetivo deve ser texto livre ou opções predefinidas?
+- RG ou CPF será obrigatório?
+- Qual documento será aceito?
+- A placa será obrigatória em todas as categorias?
+- Quais tipos oficiais de veículo serão utilizados?
+- O objetivo será texto livre ou lista?
 - O itinerário representa destino, trajeto ou ambos?
-- RG ou CPF é realmente necessário no registro de veículos?
-- Quais documentos devem ser aceitos?
+- A assinatura manual será substituída pelo usuário autenticado?
+- Identificação patrimonial será necessária?
+- Número de frota será necessário?
 
-### Regras e permissões
+### Regras
 
 - Quem pode criar autorizações?
 - Quem pode aprovar autorizações?
 - Quem pode corrigir registros?
 - O vigilante terá as mesmas permissões do porteiro?
-- Quem atualiza as pessoas e os veículos autorizados?
-- Como pessoas desligadas são desativadas?
 - Quais são os motivos oficiais de recusa?
 - Como será tratado um veículo sem placa?
 - Como será tratado um motociclista sem capacete?
+- Como serão tratados veículos de discentes residentes?
+- Quais são as regras oficiais para mototáxis?
 
 ### Operação
 
-- Como funciona o controle de veículos de discentes residentes?
-- Qual é a finalidade exata da quilometragem?
-- Quais relatórios o Setor de Transporte precisa?
+- Como funciona o registro quando a entrada não é localizada?
+- Como será tratado um veículo que permanece no campus?
 - Haverá mais de uma portaria?
 - Qual é o volume de acessos nos horários de pico?
-- A instituição possui computador, tablet ou rede disponíveis na portaria?
-- Como funcionará o sistema em caso de falha de rede?
-- A catraca será reparada ou substituída?
+- A portaria terá computador ou tablet?
+- Existe rede disponível?
+- Como funcionará o sistema sem rede?
+- Será necessário manter formulários físicos como contingência?
 
 ### Retenção e evolução
 
 - Qual é o prazo oficial de retenção digital?
 - O prazo atual de cinco anos é obrigatório?
-- O sistema substituirá totalmente os formulários físicos?
 - Será necessária impressão de relatórios?
-- Existem câmeras adequadas para uma futura integração?
-- O objetivo inclui controle de estacionamento?
-- Os Formulários nº 03 a nº 07 serão integrados futuramente?
+- As outras planilhas serão incorporadas em qual fase?
+- A catraca será reparada ou substituída?
+- Existem câmeras adequadas para futura integração?
 
-## 14. Rastreabilidade preliminar
+## 19. Rastreabilidade
 
 | Origem | Requisitos relacionados |
 |---|---|
-| Formulário nº 01 | RF-01, RF-02, RF-05, RF-07, RF-15, RF-16, RF-17, RF-18, RF-28 |
-| Formulário nº 02 | RF-01, RF-03, RF-04, RF-05, RF-08, RF-09, RF-10, RF-13, RF-14 |
-| Formulários nº 03 a nº 07 | Contexto, limite de escopo e possível expansão futura |
-| Setor de Transporte | RF-11, RF-19, RF-26, RF-27, RF-28 |
-| Troca de turno | RF-01, RF-02, RF-12, RNF-07 |
-| Caso da multa | RF-11, RF-17, RF-18, RF-28 |
-| Eventos | RF-21, RF-23 |
-| Mototáxis | RF-22, RN-08, RN-09, RN-10, RN-11 |
-| Veículos permanentes | RF-20, US-08 |
-| Porteira em início de atividade | RF-05, RF-25, RF-29, RF-30, RNF-01, RNF-02, RNF-03 |
-| Catraca quebrada | RNF-07 e escopo de contingência |
-| Formulários analisados | RF-01, RF-02, RF-15, RF-16, RF-17, RF-18, RF-28 |
+| Feedback do cliente | PR-01 a PR-06, RF-MVP-01 a RF-MVP-18 |
+| Formulário nº 01 | RF-MVP-01, RF-MVP-03, RF-MVP-07, RF-MVP-10, RF-MVP-11, RF-MVP-12, RF-MVP-13 |
+| Formulário nº 02 | RF-MVP-01, RF-MVP-02, RF-MVP-04, RF-MVP-05, RF-MVP-06, RF-MVP-08, RF-MVP-09 |
+| Formulários nº 03 a nº 07 | Escopo futuro e fora do MVP |
+| Setor de Transporte | RF-MVP-06, RF-MVP-13, RF-MVP-14, RF-MVP-15, RF-MVP-17 |
+| Troca de turno | RF-MVP-05, RF-MVP-07, RNF-07 |
+| Caso da multa | RF-MVP-06, RF-MVP-13 |
+| Erros nos formulários | RF-MVP-17, RF-MVP-18, RNF-04, RNF-12 |
+| Veículos institucionais | RF-MVP-10, RF-MVP-11, RF-MVP-12 |
+| Regras de negócio | RF-MVP-04 a RF-MVP-18 |
 
-## 15. Definition of Ready
+## 20. Definition of Ready
 
-Uma tarefa ou requisito poderá entrar em uma sprint quando possuir:
+Uma tarefa poderá entrar em uma sprint quando possuir:
 
 - Descrição clara.
 - Objetivo compreensível.
@@ -935,10 +883,12 @@ Uma tarefa ou requisito poderá entrar em uma sprint quando possuir:
 - Responsável.
 - Dependências conhecidas.
 - Escopo definido.
-- Dúvidas importantes registradas.
+- Dúvidas registradas.
 - Forma de validação definida.
+- Campos necessários identificados.
+- Impacto no modelo de dados conhecido.
 
-## 16. Definition of Done
+## 21. Definition of Done
 
 Uma tarefa será considerada concluída quando:
 
@@ -952,27 +902,42 @@ Uma tarefa será considerada concluída quando:
 - O resultado puder ser apresentado na review ou weekly.
 - Os critérios de aceite tiverem sido atendidos.
 - As pendências conhecidas estiverem registradas.
+- O resultado não contradizer os documentos do projeto.
 
-## 17. Status do documento
+## 22. Status do documento
 
-**Status:** Requisitos preliminares atualizados após análise dos sete formulários.
+**Documento:** Requisitos e Backlog.
 
-**Versão:** 0.2.
+**Versão:** 0.3.
+
+**Status:** Requisitos preliminares atualizados após feedback positivo da apresentação.
 
 **Formulários analisados:** 7 de 7.
 
 **Foco inicial:** Formulários nº 01 e nº 02.
 
-**Validação pelo cliente:** Pendente.
+**MVP:** Definido preliminarmente; validação detalhada pendente.
 
-**Definição final do MVP:** Pendente.
+**Feedback do cliente:** Favorável à continuidade e à digitalização com melhoria do processo atual.
 
-Este documento será atualizado após:
+**Validação formal dos requisitos:** Pendente.
 
+**Arquitetura:** Ainda pendente.
+
+**Implementação:** Ainda não iniciada.
+
+Este documento deverá ser atualizado após:
+
+- Confirmação do MVP.
 - Validação com o Setor de Transporte.
 - Validação com a portaria.
-- Definição do MVP.
-- Priorização das user stories.
-- Confirmação dos campos obrigatórios.
-- Escolha da arquitetura e da stack tecnológica.
+- Definição dos campos obrigatórios.
+- Revisão do Modelo de Dados.
+- Definição da arquitetura.
+- Escolha da stack.
 - Criação dos critérios de aceite definitivos.
+
+**Responsáveis pela documentação:**
+
+- José Ernandes Gonçalves Costa.
+- Raíssa Beatriz Marinho dos Santos.
