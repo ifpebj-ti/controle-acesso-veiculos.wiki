@@ -46,6 +46,7 @@ Esta wiki centraliza toda a documentação do projeto integrador: visão, requis
 - [Arquitetura de Software](Arquitetura-de-Software)
 - [Modelo de Dados](Modelo-de-Dados)
 - [Decisão de Stack Tecnológica](Decisão-de-Stack-Tecnológica)
+- [Matriz de Ferramentas Técnicas](Matriz-de-Ferramentas-Técnicas)
 
 ### Segurança
 
