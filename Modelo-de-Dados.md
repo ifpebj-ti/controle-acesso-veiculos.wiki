@@ -4,91 +4,131 @@
 **Projeto:** Controle de Acesso de Veículos  
 **Disciplina:** Projeto Integrador — Práticas Reais de Software e Segurança  
 **Equipe:** José Ernandes Gonçalves Costa; Raíssa Beatriz Marinho dos Santos  
-**Versão do documento:** 0.2  
-**Status:** Preliminar — Revisão técnica pendente de validação  
+**Versão do documento:** 0.3  
+**Status:** Preliminar — revisão técnica pendente de validação  
 **Data de referência:** Agosto de 2026  
 
 ---
 
 ## 1. Objetivo
 
-Este documento define a modelagem de dados inicial do sistema de Controle de Acesso de Veículos do IFPE Campus Belo Jardim.
+Este documento define a modelagem de dados preliminar do sistema de Controle de Acesso de Veículos do IFPE Campus Belo Jardim.
 
-A modelagem considera:
+A modelagem foi revisada após:
 
-- O foco inicial no controle de veículos, especialmente os Formulários nº 01 e nº 02.
-- Os requisitos preliminares já levantados.
-- As regras de negócio documentadas na Wiki.
-- A necessidade de rastreabilidade, auditoria e integridade dos registros.
-- A proteção de dados pessoais, incluindo nome e eventual RG ou CPF.
-- A separação entre dados confirmados, preliminares, propostos e pendentes.
+- Análise dos sete formulários.
+- Criação das Regras de Negócio.
+- Criação dos Requisitos e Backlog.
+- Criação do documento MVP e Fluxo Digital.
+- Feedback positivo recebido na apresentação do projeto.
+- Orientação do cliente para digitalizar e melhorar o processo atual sem copiar automaticamente todas as planilhas.
+
+O modelo considera apenas os dados necessários ao fluxo inicial do MVP.
+
+A existência de um campo no formulário físico não significa que ele será automaticamente mantido no sistema. Cada campo deverá ser validado conforme sua finalidade, necessidade operacional, proteção de dados e utilidade para consultas futuras.
 
 Este modelo servirá como base para:
 
-- Implementação futura do banco de dados.
 - Definição da arquitetura.
+- Implementação futura do banco de dados.
 - Criação de validações.
-- Implementação de controles de acesso.
-- Definição de testes.
+- Controle de acesso.
+- Auditoria.
+- Estratégia de testes.
 
-Este documento não representa o modelo físico definitivo nem autoriza a implementação automática de todos os campos apresentados.
+Este documento não representa o banco de dados implementado nem o modelo físico definitivo.
 
 ## 2. Escopo da modelagem
 
-### 2.1. Incluído no escopo inicial
+### 2.1. Incluído no MVP
 
-- Veículos institucionais e externos.
-- Placas.
-- Condutores e motoristas.
+- Veículos.
+- Pessoas relacionadas a veículos.
 - Relações entre pessoas e veículos.
+- Categorias de acesso.
 - Registros de entrada e saída.
+- Condutores.
+- Motoristas institucionais.
+- Objetivos de acesso.
 - Quilometragem de veículos institucionais.
 - Itinerário de veículos institucionais.
-- Objetivo do acesso.
-- Categorias de acesso.
-- Usuários do sistema.
-- Perfis e permissões.
-- Histórico de alterações.
+- Usuários.
+- Perfis.
+- Auditoria.
+- Histórico de correções.
 
-### 2.2. Contexto ou expansão futura
+### 2.2. Possível inclusão posterior
 
-- Eventos e atividades especiais.
+- Registro de recusa.
+- Permanência excepcional.
 - Mototáxis.
-- Veículos que permanecem no campus.
-- Ocorrências e recusas.
+- Eventos com veículos.
+- Ocorrências simples.
 - Veículos de discentes residentes.
-- Integração com os Formulários nº 03 a nº 07.
+
+Esses fluxos somente deverão ser adicionados ao modelo principal depois de validados e priorizados.
 
 ### 2.3. Fora do escopo inicial
 
 - Controle geral de pedestres sem veículo.
+- Controle geral de visitantes sem veículo.
+- Controle geral de servidores sem veículo.
+- Controle geral de terceirizados sem veículo.
+- Caminhadas sem veículo.
+- Gestão de crachás.
 - Reconhecimento facial.
-- Automação da catraca ou cancela.
 - Reconhecimento automático de placas.
+- Integração com câmeras.
+- Integração com sensores.
+- Automação de catraca ou cancela.
 - Controle de vagas.
-- Integração com câmeras ou sensores.
-- Controle geral de visitantes, servidores e terceirizados sem relação com veículos.
 
 ## 3. Classificação das informações
 
 | Classificação | Significado |
 |---|---|
-| Confirmado em documento | Campo ou informação identificado diretamente nos formulários analisados. |
+| Confirmado em documento | Campo identificado diretamente nos formulários analisados. |
 | Confirmado em reunião | Informação validada verbalmente por responsável pelo processo. |
 | Informado | Relato de participante ainda sujeito a confirmação. |
-| Preliminar | Decisão de modelagem utilizada para orientar o projeto. |
+| Preliminar | Decisão inicial utilizada para orientar a modelagem. |
 | Proposta | Solução sugerida, ainda não pertencente ao processo atual. |
 | Futuro | Item previsto para evolução posterior. |
 | Pendente | Informação que precisa ser confirmada antes da implementação definitiva. |
-| Fora do escopo | Item não incluído no núcleo inicial. |
+| Fora do escopo | Item não incluído no MVP. |
 
-## 4. Entidades principais
+## 4. Princípios da modelagem
 
-As entidades preliminares são:
+### MD-01 — Modelar somente o necessário
+
+O modelo deve conter apenas as entidades e os campos necessários para o fluxo aprovado do MVP.
+
+### MD-02 — Não copiar planilhas automaticamente
+
+Os campos dos formulários devem ser avaliados antes de serem transformados em atributos obrigatórios.
+
+### MD-03 — Preservar rastreabilidade
+
+O modelo deve permitir identificar quem criou, alterou, corrigiu ou conferiu um registro.
+
+### MD-04 — Separar fluxos diferentes
+
+O registro geral de acesso e o uso de veículo institucional possuem necessidades diferentes e podem ser representados por entidades relacionadas, mas não necessariamente iguais.
+
+### MD-05 — Proteger dados pessoais
+
+Dados como RG ou CPF somente devem ser armazenados se sua necessidade for confirmada.
+
+### MD-06 — Permitir evolução
+
+Eventos, mototáxis, permanências e ocorrências poderão ser adicionados futuramente sem obrigar sua implementação no MVP.
+
+## 5. Entidades principais
+
+As entidades preliminares do MVP são:
 
 1. Pessoa.
 2. Veículo.
-3. PessoaVeículo.
+3. PessoaVeiculo.
 4. CategoriaAcesso.
 5. RegistroAcesso.
 6. UsoVeiculoInstitucional.
@@ -96,109 +136,135 @@ As entidades preliminares são:
 8. Perfil.
 9. Auditoria.
 
-As entidades Evento, Mototáxi, PermanênciaVeículo e Ocorrência ficam documentadas como futuras ou dependentes da validação do MVP.
+## 6. Entidades e atributos
 
-## 5. Entidades e atributos
+### 6.1. Pessoa
 
-### 5.1. Pessoa
+Representa uma pessoa relacionada a um veículo ou a uma operação veicular.
 
-| Atributo | Tipo | Obrigatório | Classificação | Descrição |
+Exemplos:
+
+- Condutor.
+- Motorista institucional.
+- Responsável pelo veículo.
+- Passageiro, se necessário.
+- Usuário do sistema.
+
+| Atributo | Tipo | Obrigatório no MVP | Classificação | Descrição |
 |---|---|---:|---|---|
 | id | UUID | Sim | Preliminar | Identificador único |
 | nome | VARCHAR(200) | Sim | Confirmado em documento | Nome completo |
 | documento_tipo | VARCHAR(10) | Não | Pendente | RG ou CPF, se necessário |
 | documento_numero | VARCHAR(20) | Não | Pendente | Número do documento |
-| documento_orgao | VARCHAR(20) | Não | Pendente | Órgão emissor, se aplicável |
-| documento_uf | CHAR(2) | Não | Pendente | UF do documento |
 | tipo_vinculo | VARCHAR(50) | Não | Pendente | Servidor, aluno, terceirizado ou visitante |
 | ativo | BOOLEAN | Sim | Preliminar | Indica se o cadastro está ativo |
 | criado_em | TIMESTAMP | Sim | Preliminar | Data de criação |
 | atualizado_em | TIMESTAMP | Sim | Preliminar | Data de atualização |
 
-Telefone e e-mail não fazem parte do núcleo confirmado e somente deverão ser adicionados se houver finalidade validada.
+Os campos de telefone, e-mail, órgão emissor e UF não fazem parte do núcleo do MVP, salvo necessidade validada.
 
-### 5.2. Veículo
+### 6.2. Veículo
 
-| Atributo | Tipo | Obrigatório | Classificação | Descrição |
+Representa um veículo que entra, sai ou é utilizado pelo campus.
+
+| Atributo | Tipo | Obrigatório no MVP | Classificação | Descrição |
 |---|---|---:|---|---|
 | id | UUID | Sim | Preliminar | Identificador único |
 | placa | VARCHAR(10) | Pendente | Confirmado em documento | Placa do veículo |
-| tipo | VARCHAR(50) | Pendente | Preliminar | Tipo padronizado do veículo |
+| tipo | VARCHAR(50) | Pendente | Preliminar | Tipo padronizado |
 | identificacao_veiculo | VARCHAR(100) | Pendente | Pendente | Campo “veículo” dos formulários |
-| marca | VARCHAR(100) | Não | Futuro | Marca, se necessária |
-| modelo | VARCHAR(100) | Não | Futuro | Modelo, se necessário |
-| cor | VARCHAR(50) | Não | Futuro | Cor, se necessária |
-| identificacao_patrimonial | VARCHAR(50) | Não | Pendente | Identificação patrimonial institucional |
-| numero_frota | VARCHAR(50) | Não | Pendente | Número de frota institucional |
-| eh_institucional | BOOLEAN | Sim | Preliminar | Indica se pertence ao campus |
+| eh_institucional | BOOLEAN | Sim | Preliminar | Indica se é veículo institucional |
 | ativo | BOOLEAN | Sim | Preliminar | Indica se está ativo |
 | criado_em | TIMESTAMP | Sim | Preliminar | Data de criação |
 | atualizado_em | TIMESTAMP | Sim | Preliminar | Data de atualização |
 
-A obrigatoriedade e o significado de `placa`, `tipo` e `identificacao_veiculo` precisam ser validados.
+Os campos marca, modelo, cor, identificação patrimonial e número de frota ficam fora do núcleo obrigatório até que sua necessidade seja confirmada.
 
-### 5.3. PessoaVeiculo
+### 6.3. PessoaVeiculo
 
-| Atributo | Tipo | Obrigatório | Classificação | Descrição |
+Representa a relação entre uma pessoa e um veículo.
+
+Essa entidade é necessária porque:
+
+- Uma pessoa pode estar relacionada a vários veículos.
+- Um veículo pode possuir mais de uma pessoa relacionada.
+- A relação pode indicar responsabilidades diferentes.
+- A relação pode ser temporária.
+
+| Atributo | Tipo | Obrigatório no MVP | Classificação | Descrição |
 |---|---|---:|---|---|
 | id | UUID | Sim | Preliminar | Identificador único |
 | pessoa_id | UUID | Sim | Preliminar | Pessoa relacionada |
 | veiculo_id | UUID | Sim | Preliminar | Veículo relacionado |
-| tipo_relacao | VARCHAR(50) | Sim | Preliminar | Responsável, condutor autorizado ou motorista institucional |
+| tipo_relacao | VARCHAR(50) | Sim | Preliminar | Responsável, condutor ou motorista |
 | ativo | BOOLEAN | Sim | Preliminar | Indica se a relação está ativa |
 | data_inicio | DATE | Não | Pendente | Início da relação |
 | data_fim | DATE | Não | Pendente | Fim da relação |
 | criado_em | TIMESTAMP | Sim | Preliminar | Data de criação |
 | atualizado_em | TIMESTAMP | Sim | Preliminar | Data de atualização |
 
-Essa entidade evita uma relação rígida de Pessoa para Veículo. Uma pessoa pode estar relacionada a vários veículos e um veículo pode estar relacionado a várias pessoas.
+### 6.4. CategoriaAcesso
 
-### 5.4. CategoriaAcesso
+Representa a situação ou finalidade geral do acesso veicular.
 
-| Atributo | Tipo | Obrigatório | Classificação | Descrição |
+| Atributo | Tipo | Obrigatório no MVP | Classificação | Descrição |
 |---|---|---:|---|---|
 | id | UUID | Sim | Preliminar | Identificador único |
 | nome | VARCHAR(100) | Sim | Preliminar | Nome da categoria |
-| descricao | VARCHAR(500) | Não | Preliminar | Descrição da categoria |
-| requer_veiculo | BOOLEAN | Sim | Preliminar | Indica se exige veículo |
-| requer_documento | BOOLEAN | Não | Pendente | Indica se exige RG ou CPF |
-| ativo | BOOLEAN | Sim | Preliminar | Indica se a categoria está ativa |
+| descricao | VARCHAR(500) | Não | Preliminar | Descrição |
+| ativo | BOOLEAN | Sim | Preliminar | Indica se está disponível |
 | criado_em | TIMESTAMP | Sim | Preliminar | Data de criação |
 
-Categorias preliminares: visitante com veículo, terceirizado com veículo, veículo institucional, discente residente, evento, treino ou jogo, caminhada com veículo, mototáxi, permanência excepcional e outro acesso autorizado.
+Categorias preliminares:
 
-### 5.5. RegistroAcesso
+- Visitante com veículo.
+- Terceirizado com veículo.
+- Veículo institucional.
+- Discente residente.
+- Evento.
+- Treino ou jogo.
+- Caminhada com veículo relacionado.
+- Mototáxi.
+- Outro acesso autorizado.
 
-| Atributo | Tipo | Obrigatório | Classificação | Descrição |
+A lista definitiva deverá ser validada.
+
+O campo `requer_documento` não será tratado como obrigatório no MVP até que RG ou CPF seja confirmado.
+
+### 6.5. RegistroAcesso
+
+Representa o registro geral de entrada e saída de veículos, principalmente relacionado ao Formulário nº 02.
+
+| Atributo | Tipo | Obrigatório no MVP | Classificação | Descrição |
 |---|---|---:|---|---|
 | id | UUID | Sim | Preliminar | Identificador único |
 | veiculo_id | UUID | Sim | Confirmado em documento | Veículo relacionado |
 | pessoa_id | UUID | Sim | Confirmado em documento | Condutor relacionado |
 | categoria_id | UUID | Sim | Preliminar | Categoria do acesso |
-| data | DATE | Sim | Confirmado em documento | Data do registro |
+| data | DATE | Sim | Confirmado em documento | Data do acesso |
 | horario_entrada | TIME | Sim | Confirmado em documento | Horário de entrada |
 | horario_saida | TIME | Não | Confirmado em documento | Horário de saída |
-| objetivo | VARCHAR(500) | Pendente | Confirmado em documento | Objetivo do acesso |
-| itinerario | VARCHAR(500) | Não | Confirmado em documento | Itinerário, quando aplicável |
-| quilometragem_saida | INTEGER | Não | Confirmado em documento | Quilometragem institucional |
-| quilometragem_entrada | INTEGER | Não | Confirmado em documento | Quilometragem institucional |
-| status | VARCHAR(50) | Sim | Preliminar | Entrada, saída, permanência ou recusa |
-| observacoes | VARCHAR(1000) | Não | Proposta | Observações adicionais |
-| criado_por_id | UUID | Sim | Preliminar | Usuário que criou o registro |
-| atualizado_por_id | UUID | Não | Preliminar | Usuário da última atualização |
+| objetivo | VARCHAR(500) | Sim | Confirmado em documento | Objetivo do acesso |
+| status | VARCHAR(50) | Sim | Preliminar | Aberto, encerrado ou pendente |
+| criado_por_id | UUID | Sim | Preliminar | Usuário que criou |
+| atualizado_por_id | UUID | Não | Preliminar | Usuário da última alteração |
 | criado_em | TIMESTAMP | Sim | Preliminar | Data de criação |
 | atualizado_em | TIMESTAMP | Sim | Preliminar | Data de atualização |
 
-O nome e a assinatura do porteiro são representados, no modelo digital, pelo usuário autenticado e pelo histórico da operação. A necessidade de armazenar uma assinatura digital específica ainda é pendente.
+Os campos de itinerário e quilometragem não fazem parte obrigatoriamente de todo `RegistroAcesso`. Eles pertencem principalmente ao fluxo de veículo institucional.
 
-### 5.6. UsoVeiculoInstitucional
+O campo `observacoes` poderá ser adicionado se houver necessidade validada.
 
-| Atributo | Tipo | Obrigatório | Classificação | Descrição |
+### 6.6. UsoVeiculoInstitucional
+
+Representa a saída e o retorno de veículos institucionais, principalmente relacionado ao Formulário nº 01.
+
+| Atributo | Tipo | Obrigatório no MVP | Classificação | Descrição |
 |---|---|---:|---|---|
 | id | UUID | Sim | Preliminar | Identificador único |
 | veiculo_id | UUID | Sim | Confirmado em documento | Veículo utilizado |
 | motorista_id | UUID | Sim | Confirmado em documento | Motorista responsável |
-| registro_acesso_id | UUID | Não | Preliminar | Registro geral associado, quando existir |
+| registro_acesso_id | UUID | Não | Preliminar | Registro geral associado, se existir |
 | data_saida | DATE | Sim | Confirmado em documento | Data de saída |
 | horario_saida | TIME | Sim | Confirmado em documento | Horário de saída |
 | quilometragem_saida | INTEGER | Sim | Confirmado em documento | Quilometragem de saída |
@@ -206,31 +272,34 @@ O nome e a assinatura do porteiro são representados, no modelo digital, pelo us
 | data_entrada | DATE | Não | Confirmado em documento | Data de retorno |
 | horario_entrada | TIME | Não | Confirmado em documento | Horário de retorno |
 | quilometragem_entrada | INTEGER | Não | Confirmado em documento | Quilometragem de entrada |
-| status | VARCHAR(50) | Sim | Preliminar | Em uso, concluído ou pendente de retorno |
+| status | VARCHAR(50) | Sim | Preliminar | Em uso, concluído ou pendente |
 | criado_em | TIMESTAMP | Sim | Preliminar | Data de criação |
 | atualizado_em | TIMESTAMP | Sim | Preliminar | Data de atualização |
 
-O vínculo com `RegistroAcesso` é opcional porque o Formulário nº 01 possui fluxo próprio de saída e retorno de veículo institucional.
+O vínculo com `RegistroAcesso` é opcional porque o Formulário nº 01 possui fluxo próprio de saída e retorno.
 
-### 5.7. Usuário
+### 6.7. Usuário
 
-| Atributo | Tipo | Obrigatório | Classificação | Descrição |
+Representa uma pessoa autorizada a acessar o sistema.
+
+| Atributo | Tipo | Obrigatório no MVP | Classificação | Descrição |
 |---|---|---:|---|---|
 | id | UUID | Sim | Preliminar | Identificador único |
-| pessoa_id | UUID | Sim | Preliminar | Pessoa vinculada ao usuário |
+| pessoa_id | UUID | Sim | Preliminar | Pessoa vinculada |
 | perfil_id | UUID | Sim | Preliminar | Perfil de acesso |
 | username | VARCHAR(50) | Sim | Preliminar | Nome de usuário |
 | senha_hash | VARCHAR(255) | Sim | Proposta de segurança | Hash da senha |
 | ativo | BOOLEAN | Sim | Preliminar | Indica se pode acessar |
 | criado_em | TIMESTAMP | Sim | Preliminar | Data de criação |
 | atualizado_em | TIMESTAMP | Sim | Preliminar | Data de atualização |
-| ultimo_acesso | TIMESTAMP | Não | Futuro | Último acesso |
 
-A senha nunca deve ser armazenada em texto puro. O campo deve conter somente um hash produzido por algoritmo adequado de derivação de senha. A tecnologia específica será definida na arquitetura.
+A senha nunca deve ser armazenada em texto puro.
 
-### 5.8. Perfil
+### 6.8. Perfil
 
-| Atributo | Tipo | Obrigatório | Classificação | Descrição |
+Representa o conjunto de permissões de um usuário.
+
+| Atributo | Tipo | Obrigatório no MVP | Classificação | Descrição |
 |---|---|---:|---|---|
 | id | UUID | Sim | Preliminar | Identificador único |
 | nome | VARCHAR(100) | Sim | Preliminar | Nome do perfil |
@@ -238,52 +307,62 @@ A senha nunca deve ser armazenada em texto puro. O campo deve conter somente um 
 | ativo | BOOLEAN | Sim | Preliminar | Indica se está ativo |
 | criado_em | TIMESTAMP | Sim | Preliminar | Data de criação |
 
-Perfis preliminares: porteiro, vigilante, Setor de Transporte, Setor de Segurança, SEGAI e administrador.
+Perfis preliminares do MVP:
 
-A estrutura definitiva de permissões ainda será definida. Uma entidade `Permissao` e uma tabela associativa `PerfilPermissao` poderão ser criadas futuramente.
+- Porteiro.
+- Vigilante.
+- Setor de Transporte.
+- Administrador.
 
-### 5.9. Auditoria
+Setor de Segurança e SEGAI poderão ser incluídos posteriormente, caso suas necessidades sejam definidas.
 
-| Atributo | Tipo | Obrigatório | Classificação | Descrição |
+### 6.9. Auditoria
+
+Representa o histórico de operações importantes.
+
+| Atributo | Tipo | Obrigatório no MVP | Classificação | Descrição |
 |---|---|---:|---|---|
 | id | UUID | Sim | Preliminar | Identificador único |
 | entidade | VARCHAR(100) | Sim | Preliminar | Entidade alterada |
-| registro_id | UUID | Sim | Preliminar | Identificador do registro alterado |
-| acao | VARCHAR(50) | Sim | Preliminar | Criação, alteração, correção, recusa ou consulta autorizada |
+| registro_id | UUID | Sim | Preliminar | Registro afetado |
+| acao | VARCHAR(50) | Sim | Preliminar | Criação, alteração, correção ou encerramento |
 | usuario_id | UUID | Sim | Preliminar | Usuário responsável |
 | dados_anteriores | JSON | Não | Preliminar | Estado anterior |
 | dados_novos | JSON | Não | Preliminar | Estado posterior |
-| data_hora | TIMESTAMP | Sim | Preliminar | Data e hora da ação |
-| ip_origem | VARCHAR(50) | Não | Futuro | Origem técnica da operação |
+| data_hora | TIMESTAMP | Sim | Preliminar | Data e hora da operação |
 
-## 6. Entidades futuras
+O campo `ip_origem` fica como evolução futura.
 
-As entidades abaixo não fazem parte obrigatoriamente do primeiro incremento:
+## 7. Entidades futuras
+
+As seguintes entidades não fazem parte obrigatoriamente do MVP:
 
 - Evento.
 - Mototáxi.
 - PermanenciaVeiculo.
 - Ocorrencia.
+- Permissao.
+- PerfilPermissao.
 
-Elas poderão ser adicionadas após a validação do MVP e das regras correspondentes.
+Elas poderão ser adicionadas quando os respectivos fluxos forem validados e priorizados.
 
-## 7. Relacionamentos
+## 8. Relacionamentos
 
 | Origem | Destino | Cardinalidade | Descrição |
 |---|---|---|---|
-| Pessoa | PessoaVeiculo | 1:N | Uma pessoa pode ter várias relações com veículos |
+| Pessoa | PessoaVeiculo | 1:N | Uma pessoa pode ter relações com vários veículos |
 | Veículo | PessoaVeiculo | 1:N | Um veículo pode ter várias pessoas relacionadas |
-| Pessoa | RegistroAcesso | 1:N | Uma pessoa pode aparecer como condutor em vários registros |
-| Veículo | RegistroAcesso | 1:N | Um veículo pode possuir vários registros |
-| CategoriaAcesso | RegistroAcesso | 1:N | Uma categoria classifica vários registros |
-| Veículo | UsoVeiculoInstitucional | 1:N | Um veículo pode possuir várias viagens institucionais |
+| Pessoa | RegistroAcesso | 1:N | Uma pessoa pode aparecer em vários acessos |
+| Veículo | RegistroAcesso | 1:N | Um veículo pode possuir vários acessos |
+| CategoriaAcesso | RegistroAcesso | 1:N | Uma categoria classifica vários acessos |
+| Veículo | UsoVeiculoInstitucional | 1:N | Um veículo pode ter várias viagens |
 | Pessoa | UsoVeiculoInstitucional | 1:N | Uma pessoa pode conduzir várias viagens |
-| RegistroAcesso | UsoVeiculoInstitucional | 0..1:0..1 | Associação opcional entre os fluxos |
-| Pessoa | Usuário | 1:0..1 | Uma pessoa pode possuir uma conta de usuário |
+| RegistroAcesso | UsoVeiculoInstitucional | 0..1:0..1 | Associação opcional |
+| Pessoa | Usuário | 1:0..1 | Uma pessoa pode ter uma conta |
 | Perfil | Usuário | 1:N | Um perfil pode possuir vários usuários |
 | Usuário | Auditoria | 1:N | Um usuário pode gerar vários registros de auditoria |
 
-## 8. Modelo conceitual
+## 9. Modelo conceitual
 
 ```mermaid
 erDiagram
@@ -294,7 +373,7 @@ erDiagram
     CATEGORIA_ACESSO ||--o{ REGISTRO_ACESSO : "classifica"
     VEICULO ||--o{ USO_VEICULO_INSTITUCIONAL : "é utilizado em"
     PESSOA ||--o{ USO_VEICULO_INSTITUCIONAL : "conduz"
-    REGISTRO_ACESSO ||--o| USO_VEICULO_INSTITUCIONAL : "pode originar"
+    REGISTRO_ACESSO ||--o| USO_VEICULO_INSTITUCIONAL : "pode relacionar"
     PESSOA ||--o| USUARIO : "possui"
     PERFIL ||--o{ USUARIO : "define"
     USUARIO ||--o{ AUDITORIA : "realiza"
@@ -304,17 +383,14 @@ erDiagram
         string nome
         string documento_tipo
         string documento_numero
-        string tipo_vinculo
         boolean ativo
     }
 
     VEICULO {
         uuid id PK
-        string placa UK
+        string placa
         string tipo
         string identificacao_veiculo
-        string identificacao_patrimonial
-        string numero_frota
         boolean eh_institucional
         boolean ativo
     }
@@ -325,15 +401,11 @@ erDiagram
         uuid veiculo_id FK
         string tipo_relacao
         boolean ativo
-        date data_inicio
-        date data_fim
     }
 
     CATEGORIA_ACESSO {
         uuid id PK
         string nome
-        boolean requer_veiculo
-        boolean requer_documento
         boolean ativo
     }
 
@@ -366,7 +438,7 @@ erDiagram
         uuid id PK
         uuid pessoa_id FK
         uuid perfil_id FK
-        string username UK
+        string username
         string senha_hash
         boolean ativo
     }
@@ -374,7 +446,6 @@ erDiagram
     PERFIL {
         uuid id PK
         string nome
-        string descricao
         boolean ativo
     }
 
@@ -388,76 +459,77 @@ erDiagram
     }
 ```
 
-## 9. Regras de integridade
+## 10. Regras de integridade
 
-### 9.1. Identificadores
+### 10.1. Identificadores
 
 - Todas as entidades devem possuir identificador único.
 - O identificador deverá ser gerado automaticamente.
-- UUID é uma decisão preliminar de modelagem e poderá ser revisada na arquitetura.
+- UUID é uma decisão preliminar e poderá ser revisada na arquitetura.
 
-### 9.2. Chaves estrangeiras
+### 10.2. Chaves estrangeiras
 
-- `registro_acesso.veiculo_id` deve referenciar veículo existente.
-- `registro_acesso.pessoa_id` deve referenciar pessoa existente.
-- `registro_acesso.categoria_id` deve referenciar categoria existente.
-- `pessoa_veiculo.pessoa_id` deve referenciar pessoa existente.
-- `pessoa_veiculo.veiculo_id` deve referenciar veículo existente.
-- `uso_veiculo_institucional.veiculo_id` deve referenciar veículo existente.
-- `uso_veiculo_institucional.motorista_id` deve referenciar pessoa existente.
-- `usuario.pessoa_id` deve referenciar pessoa existente.
-- `usuario.perfil_id` deve referenciar perfil existente.
-- `auditoria.usuario_id` deve referenciar usuário existente.
+- `registro_acesso.veiculo_id` deve referenciar um veículo existente.
+- `registro_acesso.pessoa_id` deve referenciar uma pessoa existente.
+- `registro_acesso.categoria_id` deve referenciar uma categoria existente.
+- `pessoa_veiculo.pessoa_id` deve referenciar uma pessoa existente.
+- `pessoa_veiculo.veiculo_id` deve referenciar um veículo existente.
+- `uso_veiculo_institucional.veiculo_id` deve referenciar um veículo existente.
+- `uso_veiculo_institucional.motorista_id` deve referenciar uma pessoa existente.
+- `usuario.pessoa_id` deve referenciar uma pessoa existente.
+- `usuario.perfil_id` deve referenciar um perfil existente.
+- `auditoria.usuario_id` deve referenciar um usuário existente.
 
-### 9.3. Domínio
+### 10.3. Domínio
 
-- A placa deve possuir formato válido quando a validação for definida.
-- A placa não deve possuir duplicidade entre veículos ativos.
+- A placa deverá possuir formato válido quando a regra for definida.
+- A duplicidade de placa deverá ser tratada conforme a política de cadastro definida.
 - O username deve ser único.
-- A data de saída não pode ser anterior à data de entrada no mesmo fluxo.
-- O horário de saída não pode ser anterior ao horário de entrada quando ocorrer no mesmo dia.
-- A quilometragem de entrada não deve ser inferior à quilometragem de saída, salvo correção autorizada.
-- A data de fim da relação PessoaVeiculo não deve ser anterior à data de início.
+- A quilometragem de entrada não deve ser inferior à de saída, salvo correção autorizada.
+- A data de fim de uma relação não deve ser anterior à data de início.
+- Um registro encerrado não deve ser encerrado novamente.
+- Uma viagem concluída não deve ser encerrada novamente.
+- Um usuário inativo não deve iniciar novas operações.
 
-### 9.4. Exclusão
+### 10.4. Exclusão
 
 - Registros históricos não devem ser excluídos fisicamente.
-- Veículos com registros associados devem ser inativados, não apagados.
-- Pessoas com registros associados devem ser inativadas, não apagadas.
-- Usuários com auditoria associada devem ser inativados, não apagados.
-- Perfis vinculados a usuários não devem ser apagados fisicamente.
+- Veículos com registros associados devem ser inativados.
+- Pessoas com registros associados devem ser inativadas.
+- Usuários com auditoria associada devem ser inativados.
+- Perfis vinculados a usuários não devem ser excluídos fisicamente.
 
-## 10. Estados dos registros
+## 11. Estados dos registros
 
-### 10.1. RegistroAcesso
+### 11.1. RegistroAcesso
 
 | Estado | Descrição |
 |---|---|
-| entrada | Veículo entrou e o acesso está aberto |
-| saida | Veículo saiu e o acesso foi encerrado |
-| permanencia | Veículo permanece no campus |
-| recusa | A tentativa de acesso foi recusada |
-| pendente | Registro necessita de conferência ou encerramento |
+| aberto | Entrada registrada e saída ainda não registrada |
+| encerrado | Saída registrada |
+| pendente | Necessita de conferência ou correção |
+| permanencia | Veículo permanece no campus, se o fluxo for incluído |
+| recusado | Acesso recusado, se o fluxo for incluído |
 
-### 10.2. UsoVeiculoInstitucional
+### 11.2. UsoVeiculoInstitucional
 
 | Estado | Descrição |
 |---|---|
 | em_uso | Veículo saiu e ainda não retornou |
-| concluido | Veículo retornou e o registro foi encerrado |
+| concluido | Veículo retornou |
 | pendente_retorno | Saída registrada sem retorno localizado |
 | corrigido | Registro sofreu correção autorizada |
 
-### 10.3. Veículo e Pessoa
+### 11.3. Cadastros
 
 | Estado | Descrição |
 |---|---|
-| ativo | Cadastro ou relação em uso |
-| inativo | Cadastro ou relação não utilizado atualmente |
-| bloqueado | Acesso ou utilização impedida, se essa regra for aprovada |
-| pendente | Necessita de validação |
+| ativo | Cadastro disponível |
+| inativo | Cadastro não utilizado atualmente |
+| pendente | Cadastro necessita de validação |
+| bloqueado | Cadastro impedido, se essa regra for aprovada |
 
-## 11. Modelo lógico preliminar
+## 12. Modelo lógico preliminar
 
 A ordem abaixo respeita as dependências entre tabelas.
 
@@ -467,8 +539,6 @@ CREATE TABLE pessoa (
     nome VARCHAR(200) NOT NULL,
     documento_tipo VARCHAR(10),
     documento_numero VARCHAR(20),
-    documento_orgao VARCHAR(20),
-    documento_uf CHAR(2),
     tipo_vinculo VARCHAR(50),
     ativo BOOLEAN NOT NULL DEFAULT TRUE,
     criado_em TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP,
@@ -480,8 +550,6 @@ CREATE TABLE veiculo (
     placa VARCHAR(10),
     tipo VARCHAR(50),
     identificacao_veiculo VARCHAR(100),
-    identificacao_patrimonial VARCHAR(50),
-    numero_frota VARCHAR(50),
     eh_institucional BOOLEAN NOT NULL DEFAULT FALSE,
     ativo BOOLEAN NOT NULL DEFAULT TRUE,
     criado_em TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP,
@@ -504,8 +572,6 @@ CREATE TABLE categoria_acesso (
     id UUID PRIMARY KEY,
     nome VARCHAR(100) NOT NULL,
     descricao VARCHAR(500),
-    requer_veiculo BOOLEAN NOT NULL DEFAULT TRUE,
-    requer_documento BOOLEAN,
     ativo BOOLEAN NOT NULL DEFAULT TRUE,
     criado_em TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP
 );
@@ -526,8 +592,7 @@ CREATE TABLE usuario (
     senha_hash VARCHAR(255) NOT NULL,
     ativo BOOLEAN NOT NULL DEFAULT TRUE,
     criado_em TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP,
-    atualizado_em TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP,
-    ultimo_acesso TIMESTAMP
+    atualizado_em TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP
 );
 
 CREATE TABLE registro_acesso (
@@ -536,14 +601,10 @@ CREATE TABLE registro_acesso (
     pessoa_id UUID NOT NULL REFERENCES pessoa(id),
     categoria_id UUID NOT NULL REFERENCES categoria_acesso(id),
     data DATE NOT NULL,
-    horario_entrada TIME,
+    horario_entrada TIME NOT NULL,
     horario_saida TIME,
-    objetivo VARCHAR(500),
-    itinerario VARCHAR(500),
-    quilometragem_saida INTEGER,
-    quilometragem_entrada INTEGER,
+    objetivo VARCHAR(500) NOT NULL,
     status VARCHAR(50) NOT NULL,
-    observacoes VARCHAR(1000),
     criado_por_id UUID NOT NULL REFERENCES usuario(id),
     atualizado_por_id UUID REFERENCES usuario(id),
     criado_em TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP,
@@ -575,19 +636,21 @@ CREATE TABLE auditoria (
     usuario_id UUID NOT NULL REFERENCES usuario(id),
     dados_anteriores JSON,
     dados_novos JSON,
-    data_hora TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP,
-    ip_origem VARCHAR(50)
+    data_hora TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP
 );
 ```
 
 Observações:
 
-- O SQL é lógico e preliminar; não representa ainda uma migração pronta para produção.
-- A nulabilidade de placa, objetivo e horário deverá ser ajustada após validação dos fluxos.
-- A implementação deve definir o banco de dados e o tipo JSON compatível.
-- Restrições específicas de formato e unicidade deverão ser definidas na arquitetura.
+- O SQL é lógico e preliminar.
+- Não representa uma migração pronta para produção.
+- A obrigatoriedade da placa ainda depende de validação.
+- A tecnologia do banco ainda não foi definida.
+- O tipo `JSON` deverá ser adaptado ao banco escolhido.
+- Os domínios deverão ser implementados com validações adequadas.
+- O modelo deverá ser revisado antes da criação das tabelas definitivas.
 
-## 12. Dicionário de dados
+## 13. Dicionário de dados
 
 | Tipo | Descrição |
 |---|---|
@@ -604,174 +667,173 @@ Observações:
 
 | Domínio | Valores preliminares |
 |---|---|
-| tipo_relacao | responsável, condutor_autorizado, motorista_institucional, passageiro |
+| tipo_relacao | responsável, condutor, motorista_institucional, passageiro |
 | tipo_vinculo | servidor, aluno, terceirizado, visitante, prestador, outro |
-| status_registro | entrada, saida, permanencia, recusa, pendente |
+| status_registro | aberto, encerrado, pendente |
 | status_uso | em_uso, concluido, pendente_retorno, corrigido |
-| perfil | porteiro, vigilante, setor_transporte, setor_seguranca, segai, administrador |
+| perfil | porteiro, vigilante, setor_transporte, administrador |
 
-Os domínios ainda precisam ser validados com o cliente.
+Os valores ainda precisam ser validados.
 
-## 13. Campos obrigatórios e opcionais
+## 14. Campos por fluxo
 
-### 13.1. Formulário nº 01
+### 14.1. Fluxo geral de veículos
 
-| Campo do formulário | Modelo preliminar | Obrigatoriedade atual |
+| Campo | Entidade | Situação |
 |---|---|---|
-| data | RegistroAcesso ou UsoVeiculoInstitucional | Confirmada no documento |
-| porteiro | Usuario e auditoria | Confirmada no documento |
-| assinatura do porteiro | Auditoria ou campo específico | Pendente |
-| veículo | Veiculo.identificacao_veiculo | Confirmado, significado pendente |
-| placa | Veiculo.placa | Confirmado, obrigatoriedade pendente |
-| quilometragem de saída | UsoVeiculoInstitucional.quilometragem_saida | Confirmada no documento |
-| horário de saída | UsoVeiculoInstitucional.horario_saida | Confirmada no documento |
-| quilometragem de entrada | UsoVeiculoInstitucional.quilometragem_entrada | Confirmada no documento, preenchimento no retorno |
-| horário de entrada | UsoVeiculoInstitucional.horario_entrada | Confirmada no documento, preenchimento no retorno |
-| motorista | UsoVeiculoInstitucional.motorista_id | Confirmada no documento |
-| itinerário | UsoVeiculoInstitucional.itinerario | Confirmado, significado pendente |
+| data | RegistroAcesso | Manter |
+| veículo | Veículo | Manter, significado pendente |
+| placa | Veículo | Manter, obrigatoriedade pendente |
+| condutor | Pessoa | Manter |
+| horário de entrada | RegistroAcesso | Manter |
+| horário de saída | RegistroAcesso | Manter |
+| objetivo | RegistroAcesso | Manter, formato pendente |
+| categoria | CategoriaAcesso | Manter |
+| usuário responsável | Usuário | Manter |
+| assinatura manual | Auditoria ou autenticação | Avaliar substituição |
 
-### 13.2. Formulário nº 02
+### 14.2. Fluxo institucional
 
-| Campo do formulário | Modelo preliminar | Obrigatoriedade atual |
+| Campo | Entidade | Situação |
 |---|---|---|
-| data | RegistroAcesso.data | Confirmada no documento |
-| porteiro | RegistroAcesso.criado_por_id | Confirmada no documento |
-| assinatura do porteiro | Auditoria ou campo específico | Pendente |
-| nome completo do condutor | RegistroAcesso.pessoa_id | Confirmada no documento |
-| RG ou CPF | Pessoa.documento_tipo e documento_numero | Pendente |
-| veículo | Veiculo.identificacao_veiculo | Confirmado, significado pendente |
-| placa | Veiculo.placa | Confirmado, obrigatoriedade pendente |
-| horário de entrada | RegistroAcesso.horario_entrada | Confirmada no documento |
-| horário de saída | RegistroAcesso.horario_saida | Confirmada no documento, preenchimento na saída |
-| objetivo | RegistroAcesso.objetivo | Confirmado, formato pendente |
+| veículo | Veículo | Manter |
+| placa | Veículo | Manter, obrigatoriedade pendente |
+| motorista | UsoVeiculoInstitucional | Manter |
+| data de saída | UsoVeiculoInstitucional | Manter |
+| horário de saída | UsoVeiculoInstitucional | Manter |
+| quilometragem de saída | UsoVeiculoInstitucional | Manter |
+| itinerário | UsoVeiculoInstitucional | Manter |
+| horário de entrada | UsoVeiculoInstitucional | Manter no retorno |
+| quilometragem de entrada | UsoVeiculoInstitucional | Manter no retorno |
+| assinatura manual | Auditoria ou autenticação | Avaliar substituição |
 
-## 14. Dados pendentes de confirmação
+### 14.3. Dados pendentes
 
-| Dado ou decisão | Questão | Prioridade |
+| Campo ou decisão | Questão | Prioridade |
 |---|---|---:|
-| documento_tipo e documento_numero | RG ou CPF é obrigatório no acesso veicular? | Alta |
-| identificacao_veiculo | O campo “veículo” significa tipo, modelo, frota ou patrimônio? | Alta |
-| placa | A placa é obrigatória em todas as categorias? | Alta |
-| tipo | Quais são os tipos oficiais de veículos? | Alta |
-| objetivo | Será texto livre, lista ou combinação? | Alta |
-| itinerario | Representa destino, trajeto ou ambos? | Alta |
-| identificacao_patrimonial | Veículos institucionais possuem identificação patrimonial? | Média |
-| numero_frota | Existe número de frota? | Média |
-| assinatura | Será necessário armazenar assinatura digital? | Média |
-| tipo_vinculo | Quais vínculos serão necessários no MVP? | Média |
-| retenção | Qual será o prazo de retenção digital? | Alta |
-| permissões | Quais perfis poderão consultar, corrigir e exportar? | Alta |
+| RG ou CPF | Será obrigatório? | Alta |
+| Tipo de documento | Qual documento será aceito? | Alta |
+| Campo “veículo” | Representa tipo, modelo, patrimônio ou frota? | Alta |
+| Placa | Será obrigatória em todos os acessos? | Alta |
+| Tipo de veículo | Quais opções oficiais serão utilizadas? | Alta |
+| Objetivo | Texto, lista ou combinação? | Alta |
+| Itinerário | Destino, trajeto ou ambos? | Alta |
+| Assinatura | Será substituída por autenticação e auditoria? | Média |
+| Patrimônio | Será necessário? | Média |
+| Número de frota | Será necessário? | Média |
+| Retenção | Qual será o prazo digital? | Alta |
 
 ## 15. Dados pessoais e controles de acesso
 
-### 15.1. Dados pessoais identificados
+### 15.1. Dados pessoais
 
 | Dado | Entidade | Classificação | Justificativa |
 |---|---|---|---|
 | nome | Pessoa | Dado pessoal | Identificação básica |
-| RG ou CPF | Pessoa | Dado pessoal de identificação | Identificação do condutor, se necessário |
-| tipo de vínculo | Pessoa | Dado pessoal institucional | Classificação relacionada ao acesso |
+| RG ou CPF | Pessoa | Dado pessoal de identificação | Somente se necessário |
+| tipo de vínculo | Pessoa | Dado pessoal institucional | Classificação do acesso |
 | username | Usuário | Dado de autenticação | Acesso ao sistema |
-| senha_hash | Usuário | Credencial protegida | Autenticação, sem senha em texto puro |
+| senha_hash | Usuário | Credencial protegida | Autenticação |
 
-Telefone e e-mail não fazem parte do núcleo confirmado e não devem ser coletados sem finalidade validada.
+### 15.2. Perfis preliminares
 
-### 15.2. Controles preliminares
-
-| Perfil | Nome | RG/CPF | Editar registros | Exportar |
+| Perfil | Consultar registros | Registrar entrada/saída | Corrigir | Gerenciar usuários |
 |---|---:|---:|---:|---:|
-| Porteiro | Sim | Conforme necessidade validada | Registro operacional | Não definido |
-| Vigilante | Sim | Conforme necessidade validada | Registro operacional | Não definido |
-| Setor de Transporte | Sim | Conforme autorização | Conferência e correção | Conforme autorização |
-| Setor de Segurança | Conforme necessidade | Não definido | Não definido | Não definido |
-| SEGAI | Conforme necessidade | Conforme autorização | Dados de residentes, se aprovado | Não definido |
-| Administrador | Sim | Conforme política | Administração técnica | Conforme autorização |
+| Porteiro | Sim, dados operacionais | Sim | Não definido | Não |
+| Vigilante | Sim, dados operacionais | Sim, conforme validação | Não definido | Não |
+| Setor de Transporte | Sim | Conforme validação | Sim, conforme autorização | Não definido |
+| Administrador | Conforme política | Conforme política | Conforme política | Sim |
 
-Essa matriz é preliminar. O acesso deve observar o princípio do menor privilégio.
+Essa matriz é preliminar e deverá ser validada.
 
-### 15.3. Medidas de proteção
+### 15.3. Proteção
 
-- Senhas nunca devem ser armazenadas em texto puro.
-- O campo de documento deve ter acesso restrito.
+- Senhas devem ser armazenadas somente como hash.
 - RG ou CPF não deve aparecer em consultas gerais sem necessidade.
-- Operações de consulta, alteração e exportação devem ser auditáveis.
-- A exportação deve ser restrita a perfis autorizados.
-- A política definitiva de criptografia será definida na arquitetura e segurança.
+- Consultas, correções e exportações devem ser auditáveis.
+- Dados pessoais devem ser coletados somente com finalidade definida.
+- Usuários devem possuir apenas as permissões necessárias.
+- A política de criptografia será definida na arquitetura e no documento de segurança.
 
 ## 16. Rastreabilidade
 
-### 16.1. Requisitos
-
-| Requisito | Entidade(s) | Status |
+| Requisito ou decisão | Entidade(s) | Status |
 |---|---|---|
-| Cadastrar veículo | Veiculo | Modelado preliminarmente |
+| Cadastrar veículo | Veículo | Modelado preliminarmente |
 | Cadastrar pessoa | Pessoa | Modelado preliminarmente |
 | Associar pessoa e veículo | PessoaVeiculo | Modelado preliminarmente |
 | Registrar entrada | RegistroAcesso | Modelado preliminarmente |
 | Registrar saída | RegistroAcesso | Modelado preliminarmente |
+| Registrar objetivo | RegistroAcesso | Modelado preliminarmente |
+| Registrar placa | Veículo | Modelado preliminarmente |
 | Registrar motorista | UsoVeiculoInstitucional | Modelado preliminarmente |
 | Registrar quilometragem | UsoVeiculoInstitucional | Modelado preliminarmente |
 | Registrar itinerário | UsoVeiculoInstitucional | Modelado preliminarmente |
-| Registrar objetivo | RegistroAcesso | Modelado preliminarmente |
-| Registrar placa | Veiculo | Modelado preliminarmente |
 | Consultar registros | RegistroAcesso | Modelado preliminarmente |
-| Consultar por placa | Veiculo e RegistroAcesso | Modelado preliminarmente |
+| Consultar por placa | Veículo e RegistroAcesso | Modelado preliminarmente |
 | Consultar por motorista | Pessoa e UsoVeiculoInstitucional | Modelado preliminarmente |
-| Consultar por período | RegistroAcesso | Modelado preliminarmente |
 | Consultar veículos sem saída | RegistroAcesso | Modelado preliminarmente |
 | Conferir registros | RegistroAcesso e Auditoria | Modelado preliminarmente |
-| Controlar permissões | Usuário e Perfil | Modelado preliminarmente |
+| Controlar perfis | Usuário e Perfil | Modelado preliminarmente |
 | Registrar correções | Auditoria | Modelado preliminarmente |
 
-### 16.2. Regras de negócio
+## 17. Impactos do feedback do cliente
 
-| Regra | Entidade(s) | Status |
-|---|---|---|
-| Porteiro realiza preenchimento inicial | Usuário e RegistroAcesso | Modelado preliminarmente |
-| Vigilante assume continuidade | Usuário e RegistroAcesso | Modelado preliminarmente |
-| Setor de Transporte confere registros | RegistroAcesso e Auditoria | Modelado preliminarmente |
-| Veículo institucional possui motorista | UsoVeiculoInstitucional | Modelado preliminarmente |
-| Veículo institucional possui quilometragem | UsoVeiculoInstitucional | Modelado preliminarmente |
-| Veículo institucional possui itinerário | UsoVeiculoInstitucional | Modelado preliminarmente |
-| Correções preservam histórico | Auditoria | Modelado preliminarmente |
-| Controle por perfil | Usuário e Perfil | Modelado preliminarmente |
+O feedback recebido provocou as seguintes decisões de modelagem:
 
-## 17. Limitações do modelo
+- O modelo deve priorizar o MVP.
+- Os campos dos formulários não serão automaticamente obrigatórios.
+- As entidades futuras não devem ser implementadas antecipadamente.
+- O modelo deve permitir simplificação do processo.
+- Dados sem finalidade confirmada devem permanecer pendentes.
+- Os Formulários nº 03 a nº 07 não serão modelados integralmente neste momento.
+- Eventos, mototáxis, permanências e ocorrências podem ficar para versões posteriores.
+- O modelo deve apoiar melhorias, não apenas reproduzir o papel.
 
-- O modelo ainda não foi validado formalmente pelo Setor de Transporte.
-- As regras de documentos pessoais ainda estão pendentes.
-- A obrigatoriedade da placa ainda precisa ser confirmada por categoria.
-- O significado do campo “veículo” ainda precisa ser definido.
-- O tratamento de eventos, mototáxis, permanências e ocorrências ainda é preliminar ou futuro.
-- A relação com veículos de discentes residentes ainda não está detalhada.
-- O modelo físico dependerá da arquitetura e da tecnologia escolhida.
+## 18. Limitações
+
+- O modelo ainda não foi validado formalmente.
+- A obrigatoriedade da placa não foi confirmada por categoria.
+- O significado do campo “veículo” ainda está pendente.
+- RG ou CPF ainda não foi aprovado como dado obrigatório.
 - As permissões definitivas ainda não foram aprovadas.
-- O SQL apresentado é lógico e preliminar, não uma migração de produção.
+- O fluxo de veículos de discentes residentes ainda não está detalhado.
+- Eventos, mototáxis, permanências e ocorrências ainda não estão consolidados.
+- O banco específico ainda não foi escolhido.
+- O SQL ainda não é uma migração de produção.
+- A arquitetura ainda não foi definida.
+- A política de retenção ainda não foi definida.
 
-## 18. Próximas etapas
+## 19. Próximas etapas
 
-1. Revisar o modelo com a equipe.
-2. Validar entidades e atributos com o Setor de Transporte.
-3. Confirmar os campos obrigatórios dos Formulários nº 01 e nº 02.
-4. Confirmar as regras de RG, CPF, placa, veículo e itinerário.
-5. Validar perfis e permissões.
-6. Atualizar a Issue #10.
-7. Definir a arquitetura inicial.
-8. Ajustar o modelo conforme a tecnologia escolhida.
-9. Criar migrações somente após a aprovação do modelo lógico.
-10. Criar testes de integridade e validação.
+1. Validar o MVP com a equipe e o cliente.
+2. Confirmar os campos mantidos e eliminados.
+3. Confirmar a obrigatoriedade de RG ou CPF.
+4. Confirmar o significado do campo “veículo”.
+5. Confirmar os tipos oficiais de veículos.
+6. Confirmar o formato do objetivo.
+7. Confirmar o significado do itinerário.
+8. Validar perfis e permissões.
+9. Criar a Arquitetura Inicial.
+10. Consolidar Segurança e Privacidade.
+11. Ajustar o modelo conforme a arquitetura.
+12. Criar migrações somente após aprovação.
+13. Criar testes de integridade.
+14. Atualizar a Issue #10.
 
-## 19. Status final
+## 20. Status final
 
 **Documento:** Modelo de Dados — Controle de Acesso de Veículos.
 
-**Versão:** 0.2.
+**Versão:** 0.3.
 
-**Status:** Preliminar — Revisão técnica pendente de validação.
+**Status:** Preliminar — revisão técnica pendente de validação.
 
 **Formulários considerados:** 7 de 7.
 
-**Núcleo inicial:** Formulários nº 01 e nº 02.
+**Núcleo do MVP:** Formulários nº 01 e nº 02.
+
+**Feedback do cliente:** Favorável à digitalização e à melhoria do processo atual.
 
 **Validação pelo Setor de Transporte:** Pendente.
 
@@ -781,14 +843,48 @@ Essa matriz é preliminar. O acesso deve observar o princípio do menor privilé
 
 **Aprovação do modelo lógico:** Pendente.
 
+**Arquitetura:** Pendente.
+
+**Implementação:** Ainda não iniciada.
+
 **Responsáveis pela documentação:**
 
 - José Ernandes Gonçalves Costa.
 - Raíssa Beatriz Marinho dos Santos.
 
-**Versão:** 0.2.
+A implementação do banco de dados e das migrações deverá aguardar a validação do MVP, do modelo e da arquitetura.
+
+## 21. Mensagem de commit sugerida
+
+```text
+docs: align data model with preliminary mvp
+```
+
+## 22. Comentário sugerido para a Issue #10
+
+```markdown
+## Atualização
+
+O Modelo de Dados foi revisado para refletir o MVP e o feedback recebido na apresentação.
+
+Principais ajustes:
+
+- Priorização dos Formulários nº 01 e nº 02.
+- Separação entre entidades do MVP e entidades futuras.
+- Revisão dos campos obrigatórios.
+- Manutenção de RG ou CPF como pendência.
+- Manutenção do significado do campo “veículo” como pendência.
+- Inclusão da relação PessoaVeiculo.
+- Separação entre RegistroAcesso e UsoVeiculoInstitucional.
+- Inclusão de auditoria e histórico de correções.
+- Redução de campos não confirmados.
+- Inclusão dos impactos do feedback do cliente.
+- Atualização da rastreabilidade.
+- Atualização do status para modelagem preliminar.
+
+**Versão:** 0.3.
 
 **Status:** Preliminar — revisão técnica pendente de validação.
 
-A implementação do banco de dados e das migrações deve aguardar a validação do modelo com o Setor de Transporte e a definição da arquitetura.
+A implementação do banco de dados deverá aguardar a validação do MVP, dos campos e da arquitetura.
 ```
