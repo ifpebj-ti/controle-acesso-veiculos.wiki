@@ -1344,20 +1344,3 @@ O MVP não deve depender da catraca para operar o controle de veículos.
 **Backup:** Não configurado  
 **Deploy:** Não realizado  
 **Implementação:** Não iniciada  
-
-### Principais definições documentadas
-
-- Estrutura preliminar de monorepo.
-- Organização prevista de pastas.
-- Convenções de branches e commits.
-- Fluxo de Pull Request e revisão de código.
-- Uso de variáveis de ambiente e proteção de segredos.
-- Execução local planejada com placeholders.
-- Planejamento de lint, build e testes locais.
-- Planejamento de containerização.
-- Planejamento de pipeline.
-- Ambientes futuros de desenvolvimento, homologação e produção.
-- Estratégia preliminar de deploy.
-- Diretrizes de logs, monitoramento, backup e recuperação.
-- Procedimentos preliminares de contingência.
-- Checklists de funcionalidade, merge, deploy e demonstração.
