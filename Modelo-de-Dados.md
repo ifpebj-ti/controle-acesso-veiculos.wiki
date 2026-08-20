@@ -4,9 +4,12 @@
 **Projeto:** Controle de Acesso de Veículos  
 **Disciplina:** Projeto Integrador — Práticas Reais de Software e Segurança  
 **Equipe:** José Ernandes Gonçalves Costa; Raíssa Beatriz Marinho dos Santos  
-**Versão do documento:** 0.3  
-**Status:** Preliminar — revisão técnica pendente de validação  
+**Cliente inicial:** Eurico Lopes — Setor de Transporte  
+**Versão do documento:** 0.4  
+**Status:** Preliminar — decisões de persistência confirmadas pela equipe, revisão técnica pendente de validação pelos professores e pelos responsáveis pelo processo  
 **Data de referência:** Agosto de 2026  
+**Issue relacionada:** #10 — Modelar entidades de dados  
+**Documentos relacionados:** MVP e Fluxo Digital v0.1; Requisitos e Backlog v0.3; Regras de Negócio v0.1; Arquitetura de Software — arc42 v0.2; Segurança e Privacidade v0.1; Estratégia de Testes v0.3; Guia de Execução, Configuração, Deploy e Operação v0.2; Decisão de Stack Tecnológica v0.2  
 
 ---
 
@@ -22,6 +25,10 @@ A modelagem foi revisada após:
 - Criação do documento MVP e Fluxo Digital.
 - Feedback positivo recebido na apresentação do projeto.
 - Orientação do cliente para digitalizar e melhorar o processo atual sem copiar automaticamente todas as planilhas.
+- Definição preliminar da stack tecnológica.
+- Definição de PostgreSQL como banco de dados relacional.
+- Definição de Entity Framework Core como ORM e ferramenta de migrations.
+- Definição de ASP.NET Core Web API e Clean Architecture adaptada ao MVP.
 
 O modelo considera apenas os dados necessários ao fluxo inicial do MVP.
 
@@ -29,14 +36,18 @@ A existência de um campo no formulário físico não significa que ele será au
 
 Este modelo servirá como base para:
 
-- Definição da arquitetura.
-- Implementação futura do banco de dados.
+- Implementação futura do banco PostgreSQL.
+- Criação futura de migrations com Entity Framework Core.
 - Criação de validações.
 - Controle de acesso.
 - Auditoria.
 - Estratégia de testes.
+- Casos de uso da camada de aplicação.
+- Configurações da camada de infraestrutura.
 
-Este documento não representa o banco de dados implementado nem o modelo físico definitivo.
+Este documento não representa o banco de dados implementado, as migrations implementadas ou o modelo físico definitivo.
+
+---
 
 ## 2. Escopo da modelagem
 
@@ -65,6 +76,10 @@ Este documento não representa o banco de dados implementado nem o modelo físic
 - Eventos com veículos.
 - Ocorrências simples.
 - Veículos de discentes residentes.
+- Permissão detalhada.
+- PerfilPermissao.
+- Exportação autorizada.
+- Relatórios básicos.
 
 Esses fluxos somente deverão ser adicionados ao modelo principal depois de validados e priorizados.
 
@@ -83,20 +98,55 @@ Esses fluxos somente deverão ser adicionados ao modelo principal depois de vali
 - Automação de catraca ou cancela.
 - Controle de vagas.
 
-## 3. Classificação das informações
+---
+
+## 3. Tecnologias e direcionamentos de persistência
+
+### 3.1. Decisões confirmadas pela equipe
+
+| Categoria | Item | Decisão | Situação |
+|---|---|---|---|
+| Stack — Dados | Banco de dados | PostgreSQL | Confirmada pela equipe |
+| Stack — Dados | ORM | Entity Framework Core | Confirmada como direcionamento técnico |
+| Stack — Dados | Migrations | Entity Framework Core Migrations | Confirmada como direcionamento técnico |
+| Stack — Backend | Framework | ASP.NET Core Web API | Confirmada pela equipe |
+| Stack — Backend | Linguagem | C# | Confirmada pela equipe |
+| Stack — Backend | Versão | .NET 8 LTS com target `net8.0` | Proposta, pendente de validação pelos professores |
+| Arquitetura | Persistência | Camada Infrastructure implementará EF Core e PostgreSQL | Confirmada como direcionamento arquitetural |
+| Infraestrutura | Banco local e integração | PostgreSQL local ou containerizado | Proposta |
+| Infraestrutura | Banco em produção | PostgreSQL conforme estratégia futura na OCI | Pendente |
+
+### 3.2. Consequências para o modelo
+
+A decisão de usar PostgreSQL e Entity Framework Core implica que:
+
+- As entidades serão mapeadas para tabelas relacionais.
+- Relações serão implementadas por chaves estrangeiras.
+- Restrições de integridade deverão ser aplicadas no banco e na camada de aplicação.
+- Alterações no esquema deverão ser versionadas por migrations.
+- As migrations deverão ser revisadas antes de aplicação em cada ambiente.
+- Consultas deverão considerar índices futuros para placa, períodos, motorista, veículo e registros em aberto.
+- O uso de ORM não elimina a necessidade de entender SQL, transações, índices e integridade referencial.
+- Este documento continua lógico e preliminar; não representa migrations prontas para execução.
+
+---
+
+## 4. Classificação das informações
 
 | Classificação | Significado |
 |---|---|
-| Confirmado em documento | Campo identificado diretamente nos formulários analisados. |
-| Confirmado em reunião | Informação validada verbalmente por responsável pelo processo. |
-| Informado | Relato de participante ainda sujeito a confirmação. |
-| Preliminar | Decisão inicial utilizada para orientar a modelagem. |
-| Proposta | Solução sugerida, ainda não pertencente ao processo atual. |
-| Futuro | Item previsto para evolução posterior. |
-| Pendente | Informação que precisa ser confirmada antes da implementação definitiva. |
-| Fora do escopo | Item não incluído no MVP. |
+| Confirmado em documento | Campo identificado diretamente nos formulários analisados |
+| Confirmado em reunião | Informação validada verbalmente por responsável pelo processo |
+| Informado | Relato de participante ainda sujeito a confirmação |
+| Preliminar | Decisão inicial utilizada para orientar a modelagem |
+| Proposta | Solução sugerida, ainda não pertencente ao processo atual |
+| Futuro | Item previsto para evolução posterior |
+| Pendente | Informação que precisa ser confirmada antes da implementação definitiva |
+| Fora do escopo | Item não incluído no MVP |
 
-## 4. Princípios da modelagem
+---
+
+## 5. Princípios da modelagem
 
 ### MD-01 — Modelar somente o necessário
 
@@ -122,7 +172,29 @@ Dados como RG ou CPF somente devem ser armazenados se sua necessidade for confir
 
 Eventos, mototáxis, permanências e ocorrências poderão ser adicionados futuramente sem obrigar sua implementação no MVP.
 
-## 5. Entidades principais
+### MD-07 — Utilizar integridade relacional
+
+O PostgreSQL deverá preservar relações entre entidades por meio de chaves primárias, chaves estrangeiras, restrições e transações.
+
+**Classificação:** Proposta técnica.
+
+### MD-08 — Versionar alterações do esquema
+
+Alterações futuras no banco deverão ser registradas por migrations do Entity Framework Core e revisadas antes de aplicação em ambientes compartilhados.
+
+**Classificação:** Proposta técnica.
+
+### MD-09 — Manter domínio independente da persistência
+
+As regras centrais de domínio não devem depender diretamente de Entity Framework Core, PostgreSQL, SQL ou detalhes de infraestrutura.
+
+As configurações de persistência deverão ser concentradas na camada Infrastructure, de acordo com a Clean Architecture adaptada.
+
+**Classificação:** Proposta arquitetural.
+
+---
+
+## 6. Entidades principais
 
 As entidades preliminares do MVP são:
 
@@ -136,9 +208,11 @@ As entidades preliminares do MVP são:
 8. Perfil.
 9. Auditoria.
 
-## 6. Entidades e atributos
+---
 
-### 6.1. Pessoa
+## 7. Entidades e atributos
+
+### 7.1. Pessoa
 
 Representa uma pessoa relacionada a um veículo ou a uma operação veicular.
 
@@ -150,37 +224,37 @@ Exemplos:
 - Passageiro, se necessário.
 - Usuário do sistema.
 
-| Atributo | Tipo | Obrigatório no MVP | Classificação | Descrição |
-|---|---|---:|---|---|
-| id | UUID | Sim | Preliminar | Identificador único |
-| nome | VARCHAR(200) | Sim | Confirmado em documento | Nome completo |
-| documento_tipo | VARCHAR(10) | Não | Pendente | RG ou CPF, se necessário |
-| documento_numero | VARCHAR(20) | Não | Pendente | Número do documento |
-| tipo_vinculo | VARCHAR(50) | Não | Pendente | Servidor, aluno, terceirizado ou visitante |
-| ativo | BOOLEAN | Sim | Preliminar | Indica se o cadastro está ativo |
-| criado_em | TIMESTAMP | Sim | Preliminar | Data de criação |
-| atualizado_em | TIMESTAMP | Sim | Preliminar | Data de atualização |
+| Atributo | Tipo lógico | Tipo PostgreSQL preliminar | Obrigatório no MVP | Classificação | Descrição |
+|---|---|---|---:|---|---|
+| id | UUID | `uuid` | Sim | Preliminar | Identificador único |
+| nome | VARCHAR(200) | `varchar(200)` | Sim | Confirmado em documento | Nome completo |
+| documento_tipo | VARCHAR(10) | `varchar(10)` | Não | Pendente | RG ou CPF, se necessário |
+| documento_numero | VARCHAR(20) | `varchar(20)` | Não | Pendente | Número do documento |
+| tipo_vinculo | VARCHAR(50) | `varchar(50)` | Não | Pendente | Servidor, aluno, terceirizado ou visitante |
+| ativo | BOOLEAN | `boolean` | Sim | Preliminar | Indica se o cadastro está ativo |
+| criado_em | TIMESTAMP | `timestamp with time zone` ou padrão definido pela equipe | Sim | Preliminar | Data de criação |
+| atualizado_em | TIMESTAMP | `timestamp with time zone` ou padrão definido pela equipe | Sim | Preliminar | Data de atualização |
 
 Os campos de telefone, e-mail, órgão emissor e UF não fazem parte do núcleo do MVP, salvo necessidade validada.
 
-### 6.2. Veículo
+### 7.2. Veículo
 
 Representa um veículo que entra, sai ou é utilizado pelo campus.
 
-| Atributo | Tipo | Obrigatório no MVP | Classificação | Descrição |
-|---|---|---:|---|---|
-| id | UUID | Sim | Preliminar | Identificador único |
-| placa | VARCHAR(10) | Pendente | Confirmado em documento | Placa do veículo |
-| tipo | VARCHAR(50) | Pendente | Preliminar | Tipo padronizado |
-| identificacao_veiculo | VARCHAR(100) | Pendente | Pendente | Campo “veículo” dos formulários |
-| eh_institucional | BOOLEAN | Sim | Preliminar | Indica se é veículo institucional |
-| ativo | BOOLEAN | Sim | Preliminar | Indica se está ativo |
-| criado_em | TIMESTAMP | Sim | Preliminar | Data de criação |
-| atualizado_em | TIMESTAMP | Sim | Preliminar | Data de atualização |
+| Atributo | Tipo lógico | Tipo PostgreSQL preliminar | Obrigatório no MVP | Classificação | Descrição |
+|---|---|---|---:|---|---|
+| id | UUID | `uuid` | Sim | Preliminar | Identificador único |
+| placa | VARCHAR(10) | `varchar(10)` | Pendente | Confirmado em documento | Placa do veículo |
+| tipo | VARCHAR(50) | `varchar(50)` | Pendente | Preliminar | Tipo padronizado |
+| identificacao_veiculo | VARCHAR(100) | `varchar(100)` | Pendente | Pendente | Campo “veículo” dos formulários |
+| eh_institucional | BOOLEAN | `boolean` | Sim | Preliminar | Indica se é veículo institucional |
+| ativo | BOOLEAN | `boolean` | Sim | Preliminar | Indica se está ativo |
+| criado_em | TIMESTAMP | `timestamp with time zone` ou padrão definido pela equipe | Sim | Preliminar | Data de criação |
+| atualizado_em | TIMESTAMP | `timestamp with time zone` ou padrão definido pela equipe | Sim | Preliminar | Data de atualização |
 
 Os campos marca, modelo, cor, identificação patrimonial e número de frota ficam fora do núcleo obrigatório até que sua necessidade seja confirmada.
 
-### 6.3. PessoaVeiculo
+### 7.3. PessoaVeiculo
 
 Representa a relação entre uma pessoa e um veículo.
 
@@ -191,29 +265,29 @@ Essa entidade é necessária porque:
 - A relação pode indicar responsabilidades diferentes.
 - A relação pode ser temporária.
 
-| Atributo | Tipo | Obrigatório no MVP | Classificação | Descrição |
-|---|---|---:|---|---|
-| id | UUID | Sim | Preliminar | Identificador único |
-| pessoa_id | UUID | Sim | Preliminar | Pessoa relacionada |
-| veiculo_id | UUID | Sim | Preliminar | Veículo relacionado |
-| tipo_relacao | VARCHAR(50) | Sim | Preliminar | Responsável, condutor ou motorista |
-| ativo | BOOLEAN | Sim | Preliminar | Indica se a relação está ativa |
-| data_inicio | DATE | Não | Pendente | Início da relação |
-| data_fim | DATE | Não | Pendente | Fim da relação |
-| criado_em | TIMESTAMP | Sim | Preliminar | Data de criação |
-| atualizado_em | TIMESTAMP | Sim | Preliminar | Data de atualização |
+| Atributo | Tipo lógico | Tipo PostgreSQL preliminar | Obrigatório no MVP | Classificação | Descrição |
+|---|---|---|---:|---|---|
+| id | UUID | `uuid` | Sim | Preliminar | Identificador único |
+| pessoa_id | UUID | `uuid` | Sim | Preliminar | Pessoa relacionada |
+| veiculo_id | UUID | `uuid` | Sim | Preliminar | Veículo relacionado |
+| tipo_relacao | VARCHAR(50) | `varchar(50)` | Sim | Preliminar | Responsável, condutor ou motorista |
+| ativo | BOOLEAN | `boolean` | Sim | Preliminar | Indica se a relação está ativa |
+| data_inicio | DATE | `date` | Não | Pendente | Início da relação |
+| data_fim | DATE | `date` | Não | Pendente | Fim da relação |
+| criado_em | TIMESTAMP | `timestamp with time zone` ou padrão definido pela equipe | Sim | Preliminar | Data de criação |
+| atualizado_em | TIMESTAMP | `timestamp with time zone` ou padrão definido pela equipe | Sim | Preliminar | Data de atualização |
 
-### 6.4. CategoriaAcesso
+### 7.4. CategoriaAcesso
 
 Representa a situação ou finalidade geral do acesso veicular.
 
-| Atributo | Tipo | Obrigatório no MVP | Classificação | Descrição |
-|---|---|---:|---|---|
-| id | UUID | Sim | Preliminar | Identificador único |
-| nome | VARCHAR(100) | Sim | Preliminar | Nome da categoria |
-| descricao | VARCHAR(500) | Não | Preliminar | Descrição |
-| ativo | BOOLEAN | Sim | Preliminar | Indica se está disponível |
-| criado_em | TIMESTAMP | Sim | Preliminar | Data de criação |
+| Atributo | Tipo lógico | Tipo PostgreSQL preliminar | Obrigatório no MVP | Classificação | Descrição |
+|---|---|---|---:|---|---|
+| id | UUID | `uuid` | Sim | Preliminar | Identificador único |
+| nome | VARCHAR(100) | `varchar(100)` | Sim | Preliminar | Nome da categoria |
+| descricao | VARCHAR(500) | `varchar(500)` | Não | Preliminar | Descrição |
+| ativo | BOOLEAN | `boolean` | Sim | Preliminar | Indica se está disponível |
+| criado_em | TIMESTAMP | `timestamp with time zone` ou padrão definido pela equipe | Sim | Preliminar | Data de criação |
 
 Categorias preliminares:
 
@@ -231,81 +305,81 @@ A lista definitiva deverá ser validada.
 
 O campo `requer_documento` não será tratado como obrigatório no MVP até que RG ou CPF seja confirmado.
 
-### 6.5. RegistroAcesso
+### 7.5. RegistroAcesso
 
 Representa o registro geral de entrada e saída de veículos, principalmente relacionado ao Formulário nº 02.
 
-| Atributo | Tipo | Obrigatório no MVP | Classificação | Descrição |
-|---|---|---:|---|---|
-| id | UUID | Sim | Preliminar | Identificador único |
-| veiculo_id | UUID | Sim | Confirmado em documento | Veículo relacionado |
-| pessoa_id | UUID | Sim | Confirmado em documento | Condutor relacionado |
-| categoria_id | UUID | Sim | Preliminar | Categoria do acesso |
-| data | DATE | Sim | Confirmado em documento | Data do acesso |
-| horario_entrada | TIME | Sim | Confirmado em documento | Horário de entrada |
-| horario_saida | TIME | Não | Confirmado em documento | Horário de saída |
-| objetivo | VARCHAR(500) | Sim | Confirmado em documento | Objetivo do acesso |
-| status | VARCHAR(50) | Sim | Preliminar | Aberto, encerrado ou pendente |
-| criado_por_id | UUID | Sim | Preliminar | Usuário que criou |
-| atualizado_por_id | UUID | Não | Preliminar | Usuário da última alteração |
-| criado_em | TIMESTAMP | Sim | Preliminar | Data de criação |
-| atualizado_em | TIMESTAMP | Sim | Preliminar | Data de atualização |
+| Atributo | Tipo lógico | Tipo PostgreSQL preliminar | Obrigatório no MVP | Classificação | Descrição |
+|---|---|---|---:|---|---|
+| id | UUID | `uuid` | Sim | Preliminar | Identificador único |
+| veiculo_id | UUID | `uuid` | Sim | Confirmado em documento | Veículo relacionado |
+| pessoa_id | UUID | `uuid` | Sim | Confirmado em documento | Condutor relacionado |
+| categoria_id | UUID | `uuid` | Sim | Preliminar | Categoria do acesso |
+| data | DATE | `date` | Sim | Confirmado em documento | Data do acesso |
+| horario_entrada | TIME | `time` | Sim | Confirmado em documento | Horário de entrada |
+| horario_saida | TIME | `time` | Não | Confirmado em documento | Horário de saída |
+| objetivo | VARCHAR(500) | `varchar(500)` | Sim | Confirmado em documento | Objetivo do acesso |
+| status | VARCHAR(50) | `varchar(50)` | Sim | Preliminar | Aberto, encerrado ou pendente |
+| criado_por_id | UUID | `uuid` | Sim | Preliminar | Usuário que criou |
+| atualizado_por_id | UUID | `uuid` | Não | Preliminar | Usuário da última alteração |
+| criado_em | TIMESTAMP | `timestamp with time zone` ou padrão definido pela equipe | Sim | Preliminar | Data de criação |
+| atualizado_em | TIMESTAMP | `timestamp with time zone` ou padrão definido pela equipe | Sim | Preliminar | Data de atualização |
 
 Os campos de itinerário e quilometragem não fazem parte obrigatoriamente de todo `RegistroAcesso`. Eles pertencem principalmente ao fluxo de veículo institucional.
 
 O campo `observacoes` poderá ser adicionado se houver necessidade validada.
 
-### 6.6. UsoVeiculoInstitucional
+### 7.6. UsoVeiculoInstitucional
 
 Representa a saída e o retorno de veículos institucionais, principalmente relacionado ao Formulário nº 01.
 
-| Atributo | Tipo | Obrigatório no MVP | Classificação | Descrição |
-|---|---|---:|---|---|
-| id | UUID | Sim | Preliminar | Identificador único |
-| veiculo_id | UUID | Sim | Confirmado em documento | Veículo utilizado |
-| motorista_id | UUID | Sim | Confirmado em documento | Motorista responsável |
-| registro_acesso_id | UUID | Não | Preliminar | Registro geral associado, se existir |
-| data_saida | DATE | Sim | Confirmado em documento | Data de saída |
-| horario_saida | TIME | Sim | Confirmado em documento | Horário de saída |
-| quilometragem_saida | INTEGER | Sim | Confirmado em documento | Quilometragem de saída |
-| itinerario | VARCHAR(500) | Sim | Confirmado em documento | Itinerário |
-| data_entrada | DATE | Não | Confirmado em documento | Data de retorno |
-| horario_entrada | TIME | Não | Confirmado em documento | Horário de retorno |
-| quilometragem_entrada | INTEGER | Não | Confirmado em documento | Quilometragem de entrada |
-| status | VARCHAR(50) | Sim | Preliminar | Em uso, concluído ou pendente |
-| criado_em | TIMESTAMP | Sim | Preliminar | Data de criação |
-| atualizado_em | TIMESTAMP | Sim | Preliminar | Data de atualização |
+| Atributo | Tipo lógico | Tipo PostgreSQL preliminar | Obrigatório no MVP | Classificação | Descrição |
+|---|---|---|---:|---|---|
+| id | UUID | `uuid` | Sim | Preliminar | Identificador único |
+| veiculo_id | UUID | `uuid` | Sim | Confirmado em documento | Veículo utilizado |
+| motorista_id | UUID | `uuid` | Sim | Confirmado em documento | Motorista responsável |
+| registro_acesso_id | UUID | `uuid` | Não | Preliminar | Registro geral associado, se existir |
+| data_saida | DATE | `date` | Sim | Confirmado em documento | Data de saída |
+| horario_saida | TIME | `time` | Sim | Confirmado em documento | Horário de saída |
+| quilometragem_saida | INTEGER | `integer` | Sim | Confirmado em documento | Quilometragem de saída |
+| itinerario | VARCHAR(500) | `varchar(500)` | Sim | Confirmado em documento | Itinerário |
+| data_entrada | DATE | `date` | Não | Confirmado em documento | Data de retorno |
+| horario_entrada | TIME | `time` | Não | Confirmado em documento | Horário de retorno |
+| quilometragem_entrada | INTEGER | `integer` | Não | Confirmado em documento | Quilometragem de entrada |
+| status | VARCHAR(50) | `varchar(50)` | Sim | Preliminar | Em uso, concluído ou pendente |
+| criado_em | TIMESTAMP | `timestamp with time zone` ou padrão definido pela equipe | Sim | Preliminar | Data de criação |
+| atualizado_em | TIMESTAMP | `timestamp with time zone` ou padrão definido pela equipe | Sim | Preliminar | Data de atualização |
 
 O vínculo com `RegistroAcesso` é opcional porque o Formulário nº 01 possui fluxo próprio de saída e retorno.
 
-### 6.7. Usuário
+### 7.7. Usuário
 
 Representa uma pessoa autorizada a acessar o sistema.
 
-| Atributo | Tipo | Obrigatório no MVP | Classificação | Descrição |
-|---|---|---:|---|---|
-| id | UUID | Sim | Preliminar | Identificador único |
-| pessoa_id | UUID | Sim | Preliminar | Pessoa vinculada |
-| perfil_id | UUID | Sim | Preliminar | Perfil de acesso |
-| username | VARCHAR(50) | Sim | Preliminar | Nome de usuário |
-| senha_hash | VARCHAR(255) | Sim | Proposta de segurança | Hash da senha |
-| ativo | BOOLEAN | Sim | Preliminar | Indica se pode acessar |
-| criado_em | TIMESTAMP | Sim | Preliminar | Data de criação |
-| atualizado_em | TIMESTAMP | Sim | Preliminar | Data de atualização |
+| Atributo | Tipo lógico | Tipo PostgreSQL preliminar | Obrigatório no MVP | Classificação | Descrição |
+|---|---|---|---:|---|---|
+| id | UUID | `uuid` | Sim | Preliminar | Identificador único |
+| pessoa_id | UUID | `uuid` | Sim | Preliminar | Pessoa vinculada |
+| perfil_id | UUID | `uuid` | Sim | Preliminar | Perfil de acesso |
+| username | VARCHAR(50) | `varchar(50)` | Sim | Preliminar | Nome de usuário |
+| senha_hash | VARCHAR(255) | `varchar(255)` | Sim | Proposta de segurança | Hash da senha |
+| ativo | BOOLEAN | `boolean` | Sim | Preliminar | Indica se pode acessar |
+| criado_em | TIMESTAMP | `timestamp with time zone` ou padrão definido pela equipe | Sim | Preliminar | Data de criação |
+| atualizado_em | TIMESTAMP | `timestamp with time zone` ou padrão definido pela equipe | Sim | Preliminar | Data de atualização |
 
 A senha nunca deve ser armazenada em texto puro.
 
-### 6.8. Perfil
+### 7.8. Perfil
 
 Representa o conjunto de permissões de um usuário.
 
-| Atributo | Tipo | Obrigatório no MVP | Classificação | Descrição |
-|---|---|---:|---|---|
-| id | UUID | Sim | Preliminar | Identificador único |
-| nome | VARCHAR(100) | Sim | Preliminar | Nome do perfil |
-| descricao | VARCHAR(500) | Não | Preliminar | Descrição |
-| ativo | BOOLEAN | Sim | Preliminar | Indica se está ativo |
-| criado_em | TIMESTAMP | Sim | Preliminar | Data de criação |
+| Atributo | Tipo lógico | Tipo PostgreSQL preliminar | Obrigatório no MVP | Classificação | Descrição |
+|---|---|---|---:|---|---|
+| id | UUID | `uuid` | Sim | Preliminar | Identificador único |
+| nome | VARCHAR(100) | `varchar(100)` | Sim | Preliminar | Nome do perfil |
+| descricao | VARCHAR(500) | `varchar(500)` | Não | Preliminar | Descrição |
+| ativo | BOOLEAN | `boolean` | Sim | Preliminar | Indica se está ativo |
+| criado_em | TIMESTAMP | `timestamp with time zone` ou padrão definido pela equipe | Sim | Preliminar | Data de criação |
 
 Perfis preliminares do MVP:
 
@@ -316,24 +390,26 @@ Perfis preliminares do MVP:
 
 Setor de Segurança e SEGAI poderão ser incluídos posteriormente, caso suas necessidades sejam definidas.
 
-### 6.9. Auditoria
+### 7.9. Auditoria
 
 Representa o histórico de operações importantes.
 
-| Atributo | Tipo | Obrigatório no MVP | Classificação | Descrição |
-|---|---|---:|---|---|
-| id | UUID | Sim | Preliminar | Identificador único |
-| entidade | VARCHAR(100) | Sim | Preliminar | Entidade alterada |
-| registro_id | UUID | Sim | Preliminar | Registro afetado |
-| acao | VARCHAR(50) | Sim | Preliminar | Criação, alteração, correção ou encerramento |
-| usuario_id | UUID | Sim | Preliminar | Usuário responsável |
-| dados_anteriores | JSON | Não | Preliminar | Estado anterior |
-| dados_novos | JSON | Não | Preliminar | Estado posterior |
-| data_hora | TIMESTAMP | Sim | Preliminar | Data e hora da operação |
+| Atributo | Tipo lógico | Tipo PostgreSQL preliminar | Obrigatório no MVP | Classificação | Descrição |
+|---|---|---|---:|---|---|
+| id | UUID | `uuid` | Sim | Preliminar | Identificador único |
+| entidade | VARCHAR(100) | `varchar(100)` | Sim | Preliminar | Entidade alterada |
+| registro_id | UUID | `uuid` | Sim | Preliminar | Registro afetado |
+| acao | VARCHAR(50) | `varchar(50)` | Sim | Preliminar | Criação, alteração, correção ou encerramento |
+| usuario_id | UUID | `uuid` | Sim | Preliminar | Usuário responsável |
+| dados_anteriores | JSON | `jsonb` | Não | Preliminar | Estado anterior |
+| dados_novos | JSON | `jsonb` | Não | Preliminar | Estado posterior |
+| data_hora | TIMESTAMP | `timestamp with time zone` ou padrão definido pela equipe | Sim | Preliminar | Data e hora da operação |
 
 O campo `ip_origem` fica como evolução futura.
 
-## 7. Entidades futuras
+---
+
+## 8. Entidades futuras
 
 As seguintes entidades não fazem parte obrigatoriamente do MVP:
 
@@ -346,13 +422,15 @@ As seguintes entidades não fazem parte obrigatoriamente do MVP:
 
 Elas poderão ser adicionadas quando os respectivos fluxos forem validados e priorizados.
 
-## 8. Relacionamentos
+---
+
+## 9. Relacionamentos
 
 | Origem | Destino | Cardinalidade | Descrição |
 |---|---|---|---|
 | Pessoa | PessoaVeiculo | 1:N | Uma pessoa pode ter relações com vários veículos |
 | Veículo | PessoaVeiculo | 1:N | Um veículo pode ter várias pessoas relacionadas |
-| Pessoa | RegistroAcesso | 1:N | Uma pessoa pode aparecer em vários acessos |
+| Pessoa | RegistroAcesso | 1:N | Uma pessoa pode aparecer em vários acessos como condutor |
 | Veículo | RegistroAcesso | 1:N | Um veículo pode possuir vários acessos |
 | CategoriaAcesso | RegistroAcesso | 1:N | Uma categoria classifica vários acessos |
 | Veículo | UsoVeiculoInstitucional | 1:N | Um veículo pode ter várias viagens |
@@ -362,7 +440,9 @@ Elas poderão ser adicionadas quando os respectivos fluxos forem validados e pri
 | Perfil | Usuário | 1:N | Um perfil pode possuir vários usuários |
 | Usuário | Auditoria | 1:N | Um usuário pode gerar vários registros de auditoria |
 
-## 9. Modelo conceitual
+---
+
+## 10. Modelo conceitual
 
 ```mermaid
 erDiagram
@@ -459,15 +539,18 @@ erDiagram
     }
 ```
 
-## 10. Regras de integridade
+---
 
-### 10.1. Identificadores
+## 11. Regras de integridade
+
+### 11.1. Identificadores
 
 - Todas as entidades devem possuir identificador único.
 - O identificador deverá ser gerado automaticamente.
-- UUID é uma decisão preliminar e poderá ser revisada na arquitetura.
+- UUID é uma decisão preliminar e poderá ser revisada antes da implementação.
+- O tipo `uuid` é suportado pelo PostgreSQL e é compatível com o modelo proposto.
 
-### 10.2. Chaves estrangeiras
+### 11.2. Chaves estrangeiras
 
 - `registro_acesso.veiculo_id` deve referenciar um veículo existente.
 - `registro_acesso.pessoa_id` deve referenciar uma pessoa existente.
@@ -480,7 +563,7 @@ erDiagram
 - `usuario.perfil_id` deve referenciar um perfil existente.
 - `auditoria.usuario_id` deve referenciar um usuário existente.
 
-### 10.3. Domínio
+### 11.3. Domínio
 
 - A placa deverá possuir formato válido quando a regra for definida.
 - A duplicidade de placa deverá ser tratada conforme a política de cadastro definida.
@@ -490,18 +573,23 @@ erDiagram
 - Um registro encerrado não deve ser encerrado novamente.
 - Uma viagem concluída não deve ser encerrada novamente.
 - Um usuário inativo não deve iniciar novas operações.
+- Campos de status deverão aceitar somente valores previstos no domínio validado.
+- Campos pendentes não devem se tornar obrigatórios sem validação institucional.
 
-### 10.4. Exclusão
+### 11.4. Exclusão
 
 - Registros históricos não devem ser excluídos fisicamente.
 - Veículos com registros associados devem ser inativados.
 - Pessoas com registros associados devem ser inativadas.
 - Usuários com auditoria associada devem ser inativados.
 - Perfis vinculados a usuários não devem ser excluídos fisicamente.
+- A estratégia de exclusão lógica deverá ser implementada de forma coerente entre domínio, aplicação e infraestrutura.
 
-## 11. Estados dos registros
+---
 
-### 11.1. RegistroAcesso
+## 12. Estados dos registros
+
+### 12.1. RegistroAcesso
 
 | Estado | Descrição |
 |---|---|
@@ -511,7 +599,7 @@ erDiagram
 | permanencia | Veículo permanece no campus, se o fluxo for incluído |
 | recusado | Acesso recusado, se o fluxo for incluído |
 
-### 11.2. UsoVeiculoInstitucional
+### 12.2. UsoVeiculoInstitucional
 
 | Estado | Descrição |
 |---|---|
@@ -520,7 +608,7 @@ erDiagram
 | pendente_retorno | Saída registrada sem retorno localizado |
 | corrigido | Registro sofreu correção autorizada |
 
-### 11.3. Cadastros
+### 12.3. Cadastros
 
 | Estado | Descrição |
 |---|---|
@@ -529,9 +617,13 @@ erDiagram
 | pendente | Cadastro necessita de validação |
 | bloqueado | Cadastro impedido, se essa regra for aprovada |
 
-## 12. Modelo lógico preliminar
+---
+
+## 13. Modelo lógico preliminar para PostgreSQL
 
 A ordem abaixo respeita as dependências entre tabelas.
+
+O SQL é lógico e preliminar. Ele não representa migration pronta para produção e não deve ser executado antes da criação do projeto, configuração do Entity Framework Core, validação das entidades e revisão da equipe.
 
 ```sql
 CREATE TABLE pessoa (
@@ -541,8 +633,8 @@ CREATE TABLE pessoa (
     documento_numero VARCHAR(20),
     tipo_vinculo VARCHAR(50),
     ativo BOOLEAN NOT NULL DEFAULT TRUE,
-    criado_em TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP,
-    atualizado_em TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP
+    criado_em TIMESTAMPTZ NOT NULL DEFAULT CURRENT_TIMESTAMP,
+    atualizado_em TIMESTAMPTZ NOT NULL DEFAULT CURRENT_TIMESTAMP
 );
 
 CREATE TABLE veiculo (
@@ -552,8 +644,8 @@ CREATE TABLE veiculo (
     identificacao_veiculo VARCHAR(100),
     eh_institucional BOOLEAN NOT NULL DEFAULT FALSE,
     ativo BOOLEAN NOT NULL DEFAULT TRUE,
-    criado_em TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP,
-    atualizado_em TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP
+    criado_em TIMESTAMPTZ NOT NULL DEFAULT CURRENT_TIMESTAMP,
+    atualizado_em TIMESTAMPTZ NOT NULL DEFAULT CURRENT_TIMESTAMP
 );
 
 CREATE TABLE pessoa_veiculo (
@@ -564,8 +656,8 @@ CREATE TABLE pessoa_veiculo (
     ativo BOOLEAN NOT NULL DEFAULT TRUE,
     data_inicio DATE,
     data_fim DATE,
-    criado_em TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP,
-    atualizado_em TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP
+    criado_em TIMESTAMPTZ NOT NULL DEFAULT CURRENT_TIMESTAMP,
+    atualizado_em TIMESTAMPTZ NOT NULL DEFAULT CURRENT_TIMESTAMP
 );
 
 CREATE TABLE categoria_acesso (
@@ -573,7 +665,7 @@ CREATE TABLE categoria_acesso (
     nome VARCHAR(100) NOT NULL,
     descricao VARCHAR(500),
     ativo BOOLEAN NOT NULL DEFAULT TRUE,
-    criado_em TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP
+    criado_em TIMESTAMPTZ NOT NULL DEFAULT CURRENT_TIMESTAMP
 );
 
 CREATE TABLE perfil (
@@ -581,7 +673,7 @@ CREATE TABLE perfil (
     nome VARCHAR(100) NOT NULL UNIQUE,
     descricao VARCHAR(500),
     ativo BOOLEAN NOT NULL DEFAULT TRUE,
-    criado_em TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP
+    criado_em TIMESTAMPTZ NOT NULL DEFAULT CURRENT_TIMESTAMP
 );
 
 CREATE TABLE usuario (
@@ -591,8 +683,8 @@ CREATE TABLE usuario (
     username VARCHAR(50) NOT NULL UNIQUE,
     senha_hash VARCHAR(255) NOT NULL,
     ativo BOOLEAN NOT NULL DEFAULT TRUE,
-    criado_em TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP,
-    atualizado_em TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP
+    criado_em TIMESTAMPTZ NOT NULL DEFAULT CURRENT_TIMESTAMP,
+    atualizado_em TIMESTAMPTZ NOT NULL DEFAULT CURRENT_TIMESTAMP
 );
 
 CREATE TABLE registro_acesso (
@@ -607,8 +699,8 @@ CREATE TABLE registro_acesso (
     status VARCHAR(50) NOT NULL,
     criado_por_id UUID NOT NULL REFERENCES usuario(id),
     atualizado_por_id UUID REFERENCES usuario(id),
-    criado_em TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP,
-    atualizado_em TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP
+    criado_em TIMESTAMPTZ NOT NULL DEFAULT CURRENT_TIMESTAMP,
+    atualizado_em TIMESTAMPTZ NOT NULL DEFAULT CURRENT_TIMESTAMP
 );
 
 CREATE TABLE uso_veiculo_institucional (
@@ -624,8 +716,8 @@ CREATE TABLE uso_veiculo_institucional (
     horario_entrada TIME,
     quilometragem_entrada INTEGER,
     status VARCHAR(50) NOT NULL,
-    criado_em TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP,
-    atualizado_em TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP
+    criado_em TIMESTAMPTZ NOT NULL DEFAULT CURRENT_TIMESTAMP,
+    atualizado_em TIMESTAMPTZ NOT NULL DEFAULT CURRENT_TIMESTAMP
 );
 
 CREATE TABLE auditoria (
@@ -634,36 +726,39 @@ CREATE TABLE auditoria (
     registro_id UUID NOT NULL,
     acao VARCHAR(50) NOT NULL,
     usuario_id UUID NOT NULL REFERENCES usuario(id),
-    dados_anteriores JSON,
-    dados_novos JSON,
-    data_hora TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP
+    dados_anteriores JSONB,
+    dados_novos JSONB,
+    data_hora TIMESTAMPTZ NOT NULL DEFAULT CURRENT_TIMESTAMP
 );
 ```
 
-Observações:
+### 13.1. Observações sobre o modelo lógico
 
-- O SQL é lógico e preliminar.
-- Não representa uma migração pronta para produção.
-- A obrigatoriedade da placa ainda depende de validação.
-- A tecnologia do banco ainda não foi definida.
-- O tipo `JSON` deverá ser adaptado ao banco escolhido.
-- Os domínios deverão ser implementados com validações adequadas.
-- O modelo deverá ser revisado antes da criação das tabelas definitivas.
+- O tipo `uuid` é recomendado para identificadores, mas sua geração será definida na implementação.
+- O tipo `jsonb` é recomendado para os dados de auditoria no PostgreSQL por permitir armazenamento estruturado e consultas futuras.
+- `TIMESTAMPTZ` é uma proposta para registros de criação, alteração e auditoria; a equipe deverá padronizar estratégia de fuso horário.
+- Campos de placa, documento, tipo de veículo, objetivo e itinerário ainda possuem pendências de negócio.
+- Índices deverão ser definidos depois de validar os padrões de consulta e o volume de acessos.
+- Restrições como `CHECK`, `UNIQUE` condicional e índices parciais poderão ser adicionadas após validação das regras.
+- O mapeamento final será implementado por configurações do Entity Framework Core na camada Infrastructure.
+- Migrations serão criadas somente após aprovação do modelo e criação da solução backend.
 
-## 13. Dicionário de dados
+---
 
-| Tipo | Descrição |
-|---|---|
-| UUID | Identificador único universal |
-| VARCHAR(n) | Texto variável com limite de tamanho |
-| INTEGER | Número inteiro |
-| BOOLEAN | Verdadeiro ou falso |
-| DATE | Data |
-| TIME | Horário |
-| TIMESTAMP | Data e horário |
-| JSON | Estrutura de dados em formato JSON |
+## 14. Dicionário de dados
 
-### Domínios preliminares
+| Tipo lógico | Tipo PostgreSQL sugerido | Descrição |
+|---|---|---|
+| UUID | `uuid` | Identificador único universal |
+| VARCHAR(n) | `varchar(n)` | Texto variável com limite de tamanho |
+| INTEGER | `integer` | Número inteiro |
+| BOOLEAN | `boolean` | Verdadeiro ou falso |
+| DATE | `date` | Data |
+| TIME | `time` | Horário |
+| TIMESTAMP | `timestamptz` ou padrão definido pela equipe | Data e horário |
+| JSON | `jsonb` | Estrutura de dados em formato JSON otimizada para PostgreSQL |
+
+### 14.1. Domínios preliminares
 
 | Domínio | Valores preliminares |
 |---|---|
@@ -675,9 +770,11 @@ Observações:
 
 Os valores ainda precisam ser validados.
 
-## 14. Campos por fluxo
+---
 
-### 14.1. Fluxo geral de veículos
+## 15. Campos por fluxo
+
+### 15.1. Fluxo geral de veículos
 
 | Campo | Entidade | Situação |
 |---|---|---|
@@ -692,7 +789,7 @@ Os valores ainda precisam ser validados.
 | usuário responsável | Usuário | Manter |
 | assinatura manual | Auditoria ou autenticação | Avaliar substituição |
 
-### 14.2. Fluxo institucional
+### 15.2. Fluxo institucional
 
 | Campo | Entidade | Situação |
 |---|---|---|
@@ -707,7 +804,7 @@ Os valores ainda precisam ser validados.
 | quilometragem de entrada | UsoVeiculoInstitucional | Manter no retorno |
 | assinatura manual | Auditoria ou autenticação | Avaliar substituição |
 
-### 14.3. Dados pendentes
+### 15.3. Dados pendentes
 
 | Campo ou decisão | Questão | Prioridade |
 |---|---|---:|
@@ -722,10 +819,14 @@ Os valores ainda precisam ser validados.
 | Patrimônio | Será necessário? | Média |
 | Número de frota | Será necessário? | Média |
 | Retenção | Qual será o prazo digital? | Alta |
+| Índices | Quais consultas precisarão de otimização? | Média |
+| Fuso horário | Qual padrão será adotado nos registros de data e hora? | Média |
 
-## 15. Dados pessoais e controles de acesso
+---
 
-### 15.1. Dados pessoais
+## 16. Dados pessoais e controles de acesso
+
+### 16.1. Dados pessoais
 
 | Dado | Entidade | Classificação | Justificativa |
 |---|---|---|---|
@@ -735,7 +836,7 @@ Os valores ainda precisam ser validados.
 | username | Usuário | Dado de autenticação | Acesso ao sistema |
 | senha_hash | Usuário | Credencial protegida | Autenticação |
 
-### 15.2. Perfis preliminares
+### 16.2. Perfis preliminares
 
 | Perfil | Consultar registros | Registrar entrada/saída | Corrigir | Gerenciar usuários |
 |---|---:|---:|---:|---:|
@@ -746,16 +847,20 @@ Os valores ainda precisam ser validados.
 
 Essa matriz é preliminar e deverá ser validada.
 
-### 15.3. Proteção
+### 16.3. Proteção
 
 - Senhas devem ser armazenadas somente como hash.
 - RG ou CPF não deve aparecer em consultas gerais sem necessidade.
 - Consultas, correções e exportações devem ser auditáveis.
 - Dados pessoais devem ser coletados somente com finalidade definida.
 - Usuários devem possuir apenas as permissões necessárias.
+- Strings de conexão e segredos não devem ser armazenados no código ou nas migrations.
+- Configurações sensíveis deverão utilizar variáveis de ambiente ou mecanismo seguro equivalente.
 - A política de criptografia será definida na arquitetura e no documento de segurança.
 
-## 16. Rastreabilidade
+---
+
+## 17. Rastreabilidade
 
 | Requisito ou decisão | Entidade(s) | Status |
 |---|---|---|
@@ -776,8 +881,13 @@ Essa matriz é preliminar e deverá ser validada.
 | Conferir registros | RegistroAcesso e Auditoria | Modelado preliminarmente |
 | Controlar perfis | Usuário e Perfil | Modelado preliminarmente |
 | Registrar correções | Auditoria | Modelado preliminarmente |
+| Persistência relacional | Todas as entidades principais | Modelado preliminarmente |
+| Migrations versionadas | Infrastructure e banco PostgreSQL | Planejado |
+| Integridade referencial | Chaves estrangeiras | Modelado preliminarmente |
 
-## 17. Impactos do feedback do cliente
+---
+
+## 18. Impactos do feedback do cliente
 
 O feedback recebido provocou as seguintes decisões de modelagem:
 
@@ -789,8 +899,12 @@ O feedback recebido provocou as seguintes decisões de modelagem:
 - Os Formulários nº 03 a nº 07 não serão modelados integralmente neste momento.
 - Eventos, mototáxis, permanências e ocorrências podem ficar para versões posteriores.
 - O modelo deve apoiar melhorias, não apenas reproduzir o papel.
+- A estrutura deve permitir implementação futura em PostgreSQL com Entity Framework Core sem antecipar migrations não aprovadas.
+- As regras de domínio devem permanecer separadas dos detalhes de persistência.
 
-## 18. Limitações
+---
+
+## 19. Limitações
 
 - O modelo ainda não foi validado formalmente.
 - A obrigatoriedade da placa não foi confirmada por categoria.
@@ -799,12 +913,16 @@ O feedback recebido provocou as seguintes decisões de modelagem:
 - As permissões definitivas ainda não foram aprovadas.
 - O fluxo de veículos de discentes residentes ainda não está detalhado.
 - Eventos, mototáxis, permanências e ocorrências ainda não estão consolidados.
-- O banco específico ainda não foi escolhido.
-- O SQL ainda não é uma migração de produção.
-- A arquitetura ainda não foi definida.
+- A versão do .NET 8 ainda depende de validação pelos professores.
+- O SQL ainda não é uma migration de produção.
+- As configurações de Entity Framework Core ainda não foram implementadas.
+- A estratégia de índices ainda não foi definida.
 - A política de retenção ainda não foi definida.
+- A infraestrutura do PostgreSQL na OCI ainda não foi definida.
 
-## 19. Próximas etapas
+---
+
+## 20. Próximas etapas
 
 1. Validar o MVP com a equipe e o cliente.
 2. Confirmar os campos mantidos e eliminados.
@@ -814,77 +932,75 @@ O feedback recebido provocou as seguintes decisões de modelagem:
 6. Confirmar o formato do objetivo.
 7. Confirmar o significado do itinerário.
 8. Validar perfis e permissões.
-9. Criar a Arquitetura Inicial.
-10. Consolidar Segurança e Privacidade.
-11. Ajustar o modelo conforme a arquitetura.
-12. Criar migrações somente após aprovação.
-13. Criar testes de integridade.
-14. Atualizar a Issue #10.
+9. Validar formalmente o uso de .NET 8 LTS.
+10. Organizar o monorepo.
+11. Criar a solução backend.
+12. Configurar Entity Framework Core.
+13. Configurar PostgreSQL local ou containerizado.
+14. Criar configurações de entidades na camada Infrastructure.
+15. Criar migrations somente após aprovação do modelo.
+16. Criar testes de integridade e integração.
+17. Atualizar a Issue #10.
 
-## 20. Status final
+---
 
-**Documento:** Modelo de Dados — Controle de Acesso de Veículos.
+## 21. Status, validação e próximas etapas
 
-**Versão:** 0.3.
-
-**Status:** Preliminar — revisão técnica pendente de validação.
-
-**Formulários considerados:** 7 de 7.
-
-**Núcleo do MVP:** Formulários nº 01 e nº 02.
-
-**Feedback do cliente:** Favorável à digitalização e à melhoria do processo atual.
-
-**Validação pelo Setor de Transporte:** Pendente.
-
-**Validação pela portaria:** Pendente.
-
-**Validação dos perfis:** Pendente.
-
-**Aprovação do modelo lógico:** Pendente.
-
-**Arquitetura:** Pendente.
-
-**Implementação:** Ainda não iniciada.
-
+**Documento:** Modelo de Dados — Controle de Acesso de Veículos  
+**Versão:** 0.4  
+**Status:** Preliminar — decisões de persistência confirmadas pela equipe, revisão técnica pendente de validação pelos professores e pelos responsáveis pelo processo  
+**Formulários considerados:** 7 de 7  
+**Núcleo do MVP:** Formulários nº 01 e nº 02  
+**Feedback do cliente:** Favorável à digitalização e à melhoria do processo atual  
+**Banco de dados:** PostgreSQL confirmado pela equipe  
+**ORM:** Entity Framework Core confirmado como direcionamento técnico  
+**Migrations:** Entity Framework Core Migrations confirmado como direcionamento técnico  
+**Backend:** ASP.NET Core Web API com C#  
+**Versão do .NET:** .NET 8 LTS proposta, pendente de validação pelos professores  
+**Arquitetura:** Clean Architecture adaptada ao MVP e monólito modular  
+**Validação pelo Setor de Transporte:** Pendente  
+**Validação pela portaria:** Pendente  
+**Validação dos perfis:** Pendente  
+**Aprovação do modelo lógico:** Pendente  
+**Implementação do banco:** Ainda não iniciada  
+**Migrations:** Ainda não implementadas  
 **Responsáveis pela documentação:**
 
 - José Ernandes Gonçalves Costa.
 - Raíssa Beatriz Marinho dos Santos.
 
-A implementação do banco de dados e das migrações deverá aguardar a validação do MVP, do modelo e da arquitetura.
+### Principais alterações da versão 0.4
 
-## 21. Mensagem de commit sugerida
+- Atualizada a versão do documento de 0.3 para 0.4.
+- Incluída a decisão de PostgreSQL como banco relacional.
+- Incluída a decisão de Entity Framework Core como ORM.
+- Incluída a decisão de Entity Framework Core Migrations para versionamento do esquema.
+- Registrada a integração esperada com ASP.NET Core Web API, C# e Clean Architecture.
+- Adicionados tipos PostgreSQL preliminares aos atributos.
+- Atualizado o modelo lógico para utilizar `uuid`, `timestamptz` e `jsonb`.
+- Atualizada a seção de persistência para separar modelo lógico de migrations reais.
+- Adicionados princípios de integridade relacional, migrations versionadas e independência do domínio.
+- Adicionadas pendências sobre índices, fuso horário, estratégia de migrations e infraestrutura PostgreSQL.
+- Mantido que o banco, as migrations, o Entity Framework Core e o código ainda não foram implementados.
+- Mantidas como pendentes as regras institucionais, RG/CPF, placa, campo “veículo”, itinerário, perfis e retenção.
+
+### Próxima etapa recomendada
+
+Após revisar este documento, a próxima atividade documental recomendada é atualizar:
 
 ```text
-docs: align data model with preliminary mvp
+Status do Projeto
 ```
 
-## 22. Comentário sugerido para a Issue #10
+O documento de Status deverá registrar:
 
-```markdown
-## Atualização
-
-O Modelo de Dados foi revisado para refletir o MVP e o feedback recebido na apresentação.
-
-Principais ajustes:
-
-- Priorização dos Formulários nº 01 e nº 02.
-- Separação entre entidades do MVP e entidades futuras.
-- Revisão dos campos obrigatórios.
-- Manutenção de RG ou CPF como pendência.
-- Manutenção do significado do campo “veículo” como pendência.
-- Inclusão da relação PessoaVeiculo.
-- Separação entre RegistroAcesso e UsoVeiculoInstitucional.
-- Inclusão de auditoria e histórico de correções.
-- Redução de campos não confirmados.
-- Inclusão dos impactos do feedback do cliente.
-- Atualização da rastreabilidade.
-- Atualização do status para modelagem preliminar.
-
-**Versão:** 0.3.
-
-**Status:** Preliminar — revisão técnica pendente de validação.
-
-A implementação do banco de dados deverá aguardar a validação do MVP, dos campos e da arquitetura.
-```
+- MVP definido preliminarmente.
+- Arquitetura arc42 criada e atualizada.
+- Segurança e Privacidade criada.
+- Estratégia de Testes criada e atualizada.
+- Guia de Execução, Configuração, Deploy e Operação criado e atualizado.
+- Stack tecnológica documentada.
+- PostgreSQL e Entity Framework Core definidos como direcionamento técnico.
+- .NET 8 LTS proposto, pendente de validação pelos professores.
+- Implementação ainda não iniciada.
+- Próxima fase: validação final das decisões, organização do monorepo e preparação do ambiente local.
