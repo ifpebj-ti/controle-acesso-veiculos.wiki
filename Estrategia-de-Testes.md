@@ -1,4 +1,3 @@
-```markdown
 # Estratégia de Testes
 
 **Projeto:** Controle de Acesso de Veículos  
@@ -1118,3 +1117,57 @@ As evidências esperadas durante a implementação incluem:
 12. Criar a pipeline inicial.
 13. Criar as primeiras issues técnicas.
 14. Iniciar a implementação do primeiro incremento.
+
+### Mensagem de commit sugerida
+
+```text
+docs: atualizar estratégia de testes v0.3
+```
+
+### Comentário sugerido para a Issue #12
+
+```markdown
+## Atualização
+
+Foi revisado o documento **Estratégia de Testes — versão 0.3**.
+
+A atualização incorporou a decisão técnica preliminar da equipe:
+
+- React + TypeScript no frontend.
+- ASP.NET Core Web API com C# no backend.
+- .NET 8 LTS como versão proposta, pendente de validação pelos professores.
+- PostgreSQL como banco de dados.
+- Entity Framework Core e Migrations para persistência.
+- Clean Architecture adaptada e monólito modular como direcionamentos arquiteturais.
+- Docker, Docker Compose, GitHub Actions e OCI como direcionamentos de infraestrutura.
+
+Também foram atualizados:
+
+- Níveis de teste.
+- Testes unitários com xUnit como direcionamento preliminar.
+- Testes de integração com Entity Framework Core e PostgreSQL.
+- Testes de segurança relacionados a variáveis de ambiente, `appsettings` e segredos.
+- Ambientes de teste.
+- Pipeline futura.
+- Riscos e pendências técnicas.
+
+## Situação atual
+
+A estratégia permanece preliminar.
+
+Ainda não foram definidos ou implementados:
+
+- Ferramentas completas de testes.
+- Ferramentas de lint e cobertura.
+- Código do frontend.
+- Código do backend.
+- Banco de dados.
+- Migrations.
+- Containers.
+- Pipeline.
+- Homologação.
+- Testes de carga.
+- Deploy.
+
+A próxima etapa é validar .NET 8 LTS, revisar o Modelo de Dados e organizar o monorepo antes de iniciar a implementação.
+```
