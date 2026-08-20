@@ -2,55 +2,98 @@
 
 ## 1. Identificação
 
-**Projeto:** Controle de Acesso de Veículos
-
-**Instituição:** Instituto Federal de Pernambuco — Campus Belo Jardim
-
-**Disciplina:** Projeto Integrador — Práticas Reais de Software e Segurança
-
+**Projeto:** Controle de Acesso de Veículos  
+**Instituição:** Instituto Federal de Pernambuco — Campus Belo Jardim  
+**Disciplina:** Projeto Integrador — Práticas Reais de Software e Segurança  
 **Equipe:**
 
 - José Ernandes Gonçalves Costa.
 - Raíssa Beatriz Marinho dos Santos.
 
-**Cliente inicial:** Eurico Lopes — Setor de Transporte.
+**Cliente inicial:** Eurico Lopes — Setor de Transporte  
+**Data de referência:** Agosto de 2026  
+**Versão do documento:** 0.3  
+**Status geral:** Documentação estratégica e técnica preliminar avançada; validação formal, organização do monorepo e preparação do ambiente de desenvolvimento pendentes  
 
-**Data de referência:** Agosto de 2026.
-
-**Status geral:** Levantamento e documentação preliminar concluídos em parte; validação formal e definição da arquitetura pendentes.
+---
 
 ## 2. Situação atual
 
-O projeto está na fase de consolidação do levantamento, análise documental, definição preliminar do escopo e organização da documentação técnica.
+O projeto está na fase de consolidação da documentação, validação de decisões técnicas e preparação para iniciar a implementação de forma organizada.
 
-A equipe já avançou da etapa de coleta inicial de informações para a elaboração de documentos estruturados sobre:
+A equipe avançou da etapa de levantamento e análise documental para a definição preliminar do MVP, arquitetura, segurança, testes, operação e stack tecnológica.
 
-- Processo atual.
+Já existem documentos estruturados sobre:
+
+- Processo atual da portaria.
 - Visão do projeto.
 - Requisitos e backlog.
 - Regras de negócio.
-- Modelo de dados.
+- MVP e Fluxo Digital.
+- Modelo de Dados.
+- Arquitetura de Software — arc42.
+- Segurança e Privacidade.
+- Estratégia de Testes.
+- Guia de Execução, Configuração, Deploy e Operação.
+- Decisão de Stack Tecnológica.
 - Organização da Wiki.
 - Acompanhamento das atividades no GitHub.
 
-O projeto ainda não entrou na fase de implementação do sistema. As decisões documentadas continuam preliminares até serem validadas pelo cliente e pelos setores envolvidos.
+O projeto ainda não entrou na fase de implementação do sistema.
 
-## 3. Atividades concluídas
+As decisões documentadas continuam preliminares até serem validadas pela equipe, pelos professores, pelo cliente e pelos responsáveis envolvidos no processo.
 
-### 3.1. Organização do repositório
+---
+
+## 3. Feedback do cliente
+
+A equipe apresentou a evolução do projeto e recebeu retorno positivo sobre o levantamento e a compreensão do funcionamento atual da portaria.
+
+O feedback mais relevante foi:
+
+- O levantamento da portaria foi considerado relevante.
+- Os participantes compreenderam o processo atual baseado em formulários e controles manuais.
+- A equipe foi autorizada a continuar o projeto.
+- O sistema deve começar pelo fluxo atual de veículos.
+- As outras planilhas poderão ser incorporadas futuramente.
+- Nem tudo que existe no papel precisa ser levado para o sistema.
+- Os campos devem ser avaliados antes de se transformarem em telas ou tabelas.
+- O sistema deve melhorar o fluxo atual, e não apenas reproduzir a burocracia existente.
+
+A decisão principal é:
+
+```text
+Digitalizar o que é necessário,
+simplificar o que for possível,
+preservar a rastreabilidade
+e deixar expansões para fases futuras.
+```
+
+---
+
+## 4. Atividades concluídas
+
+### 4.1. Organização do repositório
 
 - Repositório criado no GitHub.
-- Branch principal identificada.
+- Branch principal `main` identificada.
 - Branch de documentação `docs/update` identificada.
 - Proteção da branch principal configurada, conforme informado.
 - README estruturado.
 - Licença adicionada ao repositório.
-- Issues iniciais criadas.
+- Issues criadas para acompanhamento.
 - GitHub Project configurado.
 - Wiki criada.
 - Página inicial da Wiki organizada por categorias.
+- Seções de Projeto, Produto, Arquitetura, Segurança, Operação e Qualidade organizadas.
+- Página MVP e Fluxo Digital adicionada à Wiki.
+- Página Arquitetura de Software adicionada à Wiki.
+- Página Decisão de Stack Tecnológica adicionada à Wiki.
+- Página Segurança e Privacidade adicionada à Wiki.
+- Página Estratégia de Testes adicionada à Wiki.
+- Página Guia de Execução, Configuração, Deploy e Operação adicionada à Wiki.
 
-### 3.2. Levantamento do processo
+### 4.2. Levantamento do processo
 
 - Levantamento inicial realizado com porteiro.
 - Conversa realizada com porteira em início de atividade.
@@ -65,8 +108,9 @@ O projeto ainda não entrou na fase de implementação do sistema. As decisões 
 - Participação do Setor de Segurança identificada.
 - Fluxos de eventos, treinos, jogos, caminhadas e mototáxis levantados.
 - Problemas relacionados à catraca registrados.
+- Dificuldades de conferência, arquivamento, listas desatualizadas e consultas históricas registradas.
 
-### 3.3. Formulários
+### 4.3. Formulários
 
 Os sete formulários foram recebidos e analisados.
 
@@ -93,22 +137,27 @@ Os formulários foram classificados da seguinte forma:
 | Nº 06 | Controle de entrada e saída de servidores | Contexto ou expansão futura |
 | Nº 07 | Controle de entrada e saída de terceirizados | Contexto ou expansão futura |
 
-### 3.4. Documentação criada ou atualizada
+### 4.4. Documentação criada ou atualizada
 
 Foram criados ou atualizados os seguintes documentos:
 
-- Processo Atual da Portaria — versão 0.4.
-- Visão do Projeto — versão 0.2.
-- Requisitos e Backlog — versão 0.2.
-- Regras de Negócio — versão 0.1.
-- Modelo de Dados — versão 0.2.
-- Status do Projeto.
-- Ata da Reunião com o Setor de Transporte.
-- Documentos preliminares de segurança.
-- Documentos preliminares de testes.
-- Documentos operacionais existentes na Wiki.
+| Documento | Versão | Situação |
+|---|---:|---|
+| Processo Atual da Portaria | 0.4 | Levantamento preliminar complementado |
+| Visão do Projeto | 0.2 | Preliminar, com foco no controle veicular |
+| Ata da Reunião com o Setor de Transporte | Atual | Documento de apoio ao levantamento |
+| Requisitos e Backlog | 0.3 | Preliminar, atualizado após definição do MVP |
+| MVP e Fluxo Digital | 0.1 | Preliminar, publicado na Wiki |
+| Regras de Negócio | 0.1 | Preliminar, publicada na Wiki |
+| Modelo de Dados | 0.4 | Preliminar, revisado para PostgreSQL e Entity Framework Core |
+| Arquitetura de Software — arc42 | 0.2 | Preliminar, atualizada com a stack |
+| Segurança e Privacidade | 0.1 | Preliminar, publicada na Wiki |
+| Estratégia de Testes | 0.3 | Preliminar, atualizada com a stack |
+| Guia de Execução, Configuração, Deploy e Operação | 0.2 | Preliminar, atualizada com a stack |
+| Decisão de Stack Tecnológica | 0.2 | Decisão técnica confirmada pela equipe, pendente de validação pelos professores |
+| Status do Projeto | 0.3 | Atualizado continuamente |
 
-### 3.5. Regras de negócio
+### 4.5. Regras de negócio
 
 O documento de Regras de Negócio foi criado e publicado na Wiki.
 
@@ -139,7 +188,28 @@ Foram documentadas regras preliminares relacionadas a:
 
 A Issue #7 — Criar regras de negócio iniciais — foi considerada concluída após a criação do documento na Wiki.
 
-### 3.6. Modelo de dados
+### 4.6. MVP e Fluxo Digital
+
+O documento MVP e Fluxo Digital foi criado para consolidar o primeiro incremento do sistema antes da arquitetura e da implementação.
+
+Foram definidos preliminarmente:
+
+- Fluxo digital de entrada de veículo.
+- Fluxo digital de saída de veículo.
+- Fluxo de veículo institucional.
+- Fluxo de correção rastreável.
+- Campos que devem ser mantidos.
+- Campos que dependem de confirmação.
+- Campos possivelmente eliminados ou substituídos.
+- Perfis iniciais.
+- Funcionalidades incluídas no MVP.
+- Funcionalidades condicionais.
+- Funcionalidades fora do escopo inicial.
+- Impactos no Modelo de Dados.
+
+O documento reforça que o sistema não deve copiar automaticamente todas as planilhas para telas digitais.
+
+### 4.7. Modelo de dados
 
 O Modelo de Dados preliminar foi criado e revisado.
 
@@ -162,43 +232,209 @@ Também foram documentados:
 - Cardinalidades.
 - Modelo conceitual.
 - Modelo lógico preliminar.
+- Tipos PostgreSQL preliminares.
 - Regras de integridade.
 - Estados dos registros.
 - Dicionário de dados.
 - Campos pendentes.
 - Controles preliminares de acesso.
 - Rastreabilidade com requisitos e regras de negócio.
+- Diretrizes para uso de PostgreSQL.
+- Diretrizes para uso de Entity Framework Core.
+- Diretrizes para migrations futuras.
 
-O Modelo de Dados ainda não representa o banco implementado. Ele permanece pendente de validação.
+O Modelo de Dados ainda não representa o banco implementado, as migrations implementadas ou um modelo físico definitivo.
 
-## 4. Escopo atual
+### 4.8. Arquitetura de Software
 
-### 4.1. Núcleo inicial
+O documento Arquitetura de Software foi criado usando arc42 adaptado ao escopo do projeto.
+
+A arquitetura documenta:
+
+- Problema de negócio.
+- Objetivos de qualidade.
+- Restrições.
+- Contexto e escopo.
+- Estratégia de solução.
+- Visão de blocos.
+- Visão de execução.
+- Visão de implantação.
+- Conceitos transversais.
+- Decisões arquiteturais.
+- Riscos e dívida técnica.
+- Glossário.
+- Status, validação e próximas etapas.
+
+A arquitetura considera:
+
+- Aplicação web.
+- Monólito modular.
+- Clean Architecture adaptada ao MVP.
+- Frontend React com TypeScript.
+- Backend ASP.NET Core Web API com C#.
+- PostgreSQL.
+- Entity Framework Core.
+- Docker e Docker Compose.
+- GitHub Actions.
+- VM Linux na OCI como infraestrutura futura.
+
+### 4.9. Segurança e privacidade
+
+O documento Segurança e Privacidade foi criado e publicado na Wiki.
+
+Foram documentadas diretrizes preliminares relacionadas a:
+
+- Finalidade dos dados.
+- Minimização de dados.
+- Menor privilégio.
+- Autenticação.
+- Senha armazenada somente como hash.
+- Perfis e permissões.
+- Auditoria.
+- Correções controladas.
+- Integridade.
+- Proteção de RG ou CPF, caso sejam aprovados.
+- Proteção de segredos.
+- Backup e recuperação.
+- Retenção.
+- Exportação.
+- Logs e monitoramento.
+- Contingência.
+- Gestão de incidentes.
+- Desenvolvimento seguro.
+
+### 4.10. Estratégia de testes
+
+O documento Estratégia de Testes foi criado e atualizado.
+
+Foram definidos preliminarmente:
+
+- Testes unitários.
+- Testes de integração.
+- Testes de API ou camada de aplicação.
+- Testes de interface.
+- Testes de aceitação.
+- Testes exploratórios.
+- Testes de segurança.
+- Testes de privacidade.
+- Testes de autenticação e autorização.
+- Testes de auditoria.
+- Testes de contingência.
+- Testes de desempenho e carga.
+- Dados fictícios e anonimizados.
+- Critérios de entrada e saída.
+- Rastreabilidade entre requisitos e testes.
+- Integração futura com issues, Pull Requests e pipeline.
+- Meta preliminar de cobertura de 70% para componentes e fluxos críticos.
+
+A estratégia não afirma que testes, pipeline, cobertura, homologação ou carga já foram implementados.
+
+### 4.11. Guia de execução, configuração, deploy e operação
+
+O Guia de Execução, Configuração, Deploy e Operação foi criado e atualizado.
+
+O documento contempla:
+
+- Pré-requisitos.
+- Estrutura prevista do monorepo.
+- Organização de pastas.
+- Variáveis de ambiente.
+- Proteção de segredos.
+- Convenções de branch.
+- Convenções de commits.
+- Fluxo de Pull Request.
+- Revisão de código.
+- Execução local planejada.
+- Testes, lint e build planejados.
+- Containerização futura.
+- Pipeline futura.
+- Ambientes de desenvolvimento, homologação e produção.
+- Estratégia de deploy.
+- Operação inicial.
+- Logs, monitoramento, backup e recuperação.
+- Contingência.
+- Checklists de funcionalidade, merge, deploy e demonstração.
+
+### 4.12. Decisão de stack tecnológica
+
+A equipe definiu preliminarmente:
+
+```text
+Stack de aplicação
+- Frontend: React + TypeScript
+- Backend: ASP.NET Core Web API + C#
+- Banco de dados: PostgreSQL
+- ORM e migrations: Entity Framework Core
+
+Arquitetura
+- Clean Architecture adaptada ao MVP
+- Monólito modular
+
+Infraestrutura e entrega
+- Docker e Docker Compose
+- GitHub Actions
+- VM Linux na OCI
+```
+
+A versão do backend está direcionada para:
+
+```text
+.NET 8 LTS
+Target Framework: net8.0
+SDK identificado no ambiente principal: 8.0.417
+```
+
+A versão .NET 8 LTS ainda deverá ser validada pelos professores antes da criação definitiva da solução backend.
+
+---
+
+## 5. Escopo atual
+
+### 5.1. Núcleo inicial do MVP
 
 O núcleo inicial está concentrado nos Formulários nº 01 e nº 02 e deverá considerar:
 
+- Autenticação básica.
+- Perfis básicos.
 - Cadastro de veículos.
 - Cadastro de pessoas relacionadas a veículos.
 - Relação entre pessoas e veículos.
 - Registro de entrada.
 - Registro de saída.
-- Registro de placa.
+- Registro de placa, quando aplicável.
 - Registro de condutor.
 - Registro de motorista institucional.
 - Registro de objetivo.
-- Registro de quilometragem de saída e entrada.
-- Registro de itinerário.
+- Classificação do acesso.
 - Consulta por veículo.
 - Consulta por placa.
+- Consulta por condutor.
 - Consulta por motorista.
 - Consulta por período.
-- Identificação de veículos sem saída ou retorno.
+- Identificação de veículos sem saída.
+- Identificação de veículos institucionais sem retorno.
+- Registro de quilometragem de saída e entrada.
+- Registro de itinerário.
 - Conferência pelo Setor de Transporte.
 - Correções controladas.
 - Histórico de alterações.
 - Perfis e permissões.
+- Registro do usuário responsável pelas operações.
 
-### 4.2. Fora do escopo inicial
+### 5.2. Funcionalidades condicionais
+
+Os itens abaixo poderão ser avaliados após validação e priorização:
+
+- Registro de recusa de acesso.
+- Registro de permanência excepcional.
+- Registro de mototáxi.
+- Registro de evento com veículo.
+- Registro de ocorrência simples.
+- Veículos de discentes residentes.
+- Exportação autorizada.
+- Relatórios básicos.
+
+### 5.3. Fora do escopo inicial
 
 Não fazem parte do núcleo inicial:
 
@@ -212,10 +448,17 @@ Não fazem parte do núcleo inicial:
 - Reconhecimento facial.
 - Reconhecimento automático de placas.
 - Automação da catraca.
+- Integração com câmeras.
+- Integração com sensores.
 - Controle de vagas.
 - Vigilância completa do campus.
+- Liberação automática de acesso.
+- Integração com outros sistemas institucionais.
+- Relatórios gerenciais avançados.
 
-## 5. Principais problemas identificados
+---
+
+## 6. Principais problemas identificados
 
 - Dependência de formulários físicos.
 - Dificuldade para localizar documentos antigos.
@@ -235,9 +478,11 @@ Não fazem parte do núcleo inicial:
 - Catraca sem motor, empenada e quebrada.
 - Ausência de solução digital integrada.
 
-## 6. Principais descobertas
+---
 
-### 6.1. Formulário nº 01
+## 7. Principais descobertas
+
+### 7.1. Formulário nº 01
 
 O Formulário nº 01 possui campos para:
 
@@ -255,7 +500,7 @@ O Formulário nº 01 possui campos para:
 
 Esse formulário é a principal referência para o controle de veículos institucionais.
 
-### 6.2. Formulário nº 02
+### 7.2. Formulário nº 02
 
 O Formulário nº 02 possui campos para:
 
@@ -272,7 +517,7 @@ O Formulário nº 02 possui campos para:
 
 Esse formulário é a principal referência para o controle geral de entrada e saída de veículos.
 
-### 6.3. Campos pendentes
+### 7.3. Campos pendentes
 
 Ainda precisam ser confirmados:
 
@@ -288,55 +533,75 @@ Ainda precisam ser confirmados:
 - Obrigatoriedade de assinatura digital.
 - Permissões de cada perfil.
 - Prazo de retenção digital.
+- Estratégia de backup.
+- Procedimento de contingência.
+- Infraestrutura da portaria.
+- Volume de acessos em horários de pico.
 
-## 7. Status dos documentos
+---
+
+## 8. Status dos documentos
 
 | Documento | Versão | Situação |
 |---|---:|---|
-| Processo Atual da Portaria | 0.4 | Atualizado após análise dos sete formulários |
-| Visão do Projeto | 0.2 | Atualizada com foco nos veículos |
-| Requisitos e Backlog | 0.2 | Atualizado após análise dos formulários |
-| Regras de Negócio | 0.1 | Criado e publicado na Wiki |
-| Modelo de Dados | 0.2 | Criado, preliminar e pendente de validação |
-| Status do Projeto | Atual | Em atualização contínua |
-| Arquitetura inicial | Pendente | Próxima etapa |
-| Segurança e Privacidade | Preliminar | Pendente de consolidação |
-| Estratégia de Testes | Preliminar | Pendente de consolidação |
+| Processo Atual da Portaria | 0.4 | Levantamento preliminar complementado |
+| Visão do Projeto | 0.2 | Preliminar, com foco nos veículos |
+| Ata da Reunião com o Setor de Transporte | Atual | Documento de apoio ao levantamento |
+| Requisitos e Backlog | 0.3 | Preliminar, atualizado após definição do MVP |
+| MVP e Fluxo Digital | 0.1 | Preliminar, publicado na Wiki |
+| Regras de Negócio | 0.1 | Preliminar, publicada na Wiki |
+| Modelo de Dados | 0.4 | Preliminar, revisado para PostgreSQL e Entity Framework Core |
+| Arquitetura de Software — arc42 | 0.2 | Preliminar, atualizada com a stack |
+| Segurança e Privacidade | 0.1 | Preliminar, publicada na Wiki |
+| Estratégia de Testes | 0.3 | Preliminar, atualizada com a stack |
+| Guia de Execução, Configuração, Deploy e Operação | 0.2 | Preliminar, atualizado com a stack |
+| Decisão de Stack Tecnológica | 0.2 | Decisão confirmada pela equipe, pendente de validação pelos professores |
+| Status do Projeto | 0.3 | Atualizado continuamente |
 
-## 8. Issues do projeto
+---
 
-As issues iniciais do projeto incluem:
+## 9. Issues do projeto
 
-| Issue | Tema | Situação |
+O estado das issues deve ser confirmado diretamente no GitHub antes de encerrar ou alterar alguma delas.
+
+| Issue | Tema | Situação documental |
 |---:|---|---|
-| #5 | Levantar requisitos preliminares | Desenvolvida na documentação; situação no GitHub deve ser confirmada |
-| #6 | Listar perguntas em aberto para o cliente | Pendente de consolidação e validação |
-| #7 | Criar regras de negócio iniciais | Concluída após criação do documento na Wiki |
+| #7 | Criar regras de negócio iniciais | Documento criado e publicado; issue considerada concluída |
 | #8 | Estruturar a Wiki do projeto | Em andamento |
-| #9 | Definir arquitetura inicial | Próxima etapa recomendada |
-| #10 | Modelar entidades de dados | Modelo preliminar criado; validação pendente |
-| #11 | Criar documento de segurança e privacidade | Pendente de consolidação |
+| #9 | Definir arquitetura inicial | Arquitetura arc42 v0.2 criada; pendente de validação |
+| #10 | Modelar entidades de dados | Modelo de Dados v0.4 criado; pendente de validação |
+| #11 | Criar documento de segurança e privacidade | Documento v0.1 criado; pendente de validação |
+| #12 | Criar estratégia de testes | Documento v0.3 criado; pendente de validação |
+| #13 | Criar guia de execução, configuração, deploy e operação | Documento v0.2 criado; pendente de validação |
+| #14 | Documentar decisão de stack tecnológica | Documento v0.2 criado; pendente de validação pelos professores |
 
-O estado formal das issues deve ser confirmado diretamente no GitHub antes de encerrar ou alterar alguma delas.
+---
 
-## 9. Atividades em andamento
+## 10. Atividades em andamento
 
 - Validação dos documentos com a equipe.
 - Validação dos requisitos com o cliente.
 - Validação das regras de negócio.
-- Revisão do Modelo de Dados.
+- Validação do Modelo de Dados.
 - Organização dos links da Wiki.
 - Organização das issues.
-- Definição do MVP.
-- Preparação da apresentação semanal.
-- Definição da arquitetura inicial.
-- Consolidação das pendências.
-- Definição dos perfis e permissões.
-- Planejamento da segurança e privacidade.
+- Confirmação da versão .NET 8 LTS pelos professores.
+- Definição das ferramentas complementares do frontend.
+- Definição das ferramentas de testes, lint e cobertura.
+- Planejamento do monorepo.
+- Planejamento do ambiente local.
+- Planejamento de PostgreSQL local ou containerizado.
+- Planejamento de Docker Compose.
+- Planejamento de pipeline inicial.
+- Planejamento de infraestrutura futura na OCI.
+- Definição de perfis e permissões.
+- Consolidação de segurança, privacidade, backup e contingência.
 
-## 10. Pendências
+---
 
-### 10.1. Processo
+## 11. Pendências
+
+### 11.1. Processo
 
 - Confirmar o fluxo de veículos de discentes residentes.
 - Confirmar responsabilidades do SEGAI.
@@ -350,7 +615,7 @@ O estado formal das issues deve ser confirmado diretamente no GitHub antes de en
 - Confirmar procedimento para recusas.
 - Confirmar procedimento para exceções.
 
-### 10.2. Dados
+### 11.2. Dados
 
 - Confirmar obrigatoriedade de RG ou CPF.
 - Confirmar tipo de documento aceito.
@@ -362,21 +627,38 @@ O estado formal das issues deve ser confirmado diretamente no GitHub antes de en
 - Confirmar número de frota.
 - Confirmar necessidade de assinatura digital.
 - Definir campos obrigatórios por categoria.
+- Confirmar política de retenção digital.
+- Definir estratégia de índices após levantamento de consultas e volume.
 
-### 10.3. Arquitetura
+### 11.3. Backend e arquitetura
 
-- Definir arquitetura inicial.
-- Escolher banco de dados.
-- Escolher stack do backend.
-- Escolher tecnologia da interface.
-- Definir ambiente de implantação.
+- Validar formalmente .NET 8 LTS com os professores.
 - Definir autenticação.
-- Definir estratégia de auditoria.
-- Definir contingência.
-- Definir estratégia de backup.
-- Definir integração futura, se aplicável.
+- Definir autorização.
+- Definir formato de erros da API.
+- Definir documentação OpenAPI.
+- Definir logging.
+- Definir tratamento de exceções.
+- Definir padrão de DTOs.
+- Definir padrão de respostas.
+- Definir configuração final de Entity Framework Core.
+- Definir estratégia de migrations.
+- Definir estratégia de PostgreSQL na OCI.
 
-### 10.4. Segurança e privacidade
+### 11.4. Frontend
+
+- Definir runtime e versão.
+- Definir gerenciador de dependências.
+- Definir ferramenta de build.
+- Definir biblioteca de componentes.
+- Definir gerenciamento de estado.
+- Definir cliente HTTP.
+- Definir validação de formulários.
+- Definir estratégia de autenticação.
+- Definir testes de interface.
+- Definir lint e cobertura.
+
+### 11.5. Segurança e privacidade
 
 - Confirmar se RG ou CPF será armazenado.
 - Definir perfis e permissões.
@@ -386,38 +668,90 @@ O estado formal das issues deve ser confirmado diretamente no GitHub antes de en
 - Definir logs e auditoria.
 - Definir backup e recuperação.
 - Definir procedimento para incidentes.
+- Definir armazenamento seguro de segredos.
+- Definir estratégia de HTTPS e proxy reverso.
 
-### 10.5. Testes
+### 11.6. Qualidade e testes
 
-- Criar estratégia de testes.
-- Criar testes para entrada.
-- Criar testes para saída.
-- Criar testes para veículos institucionais.
-- Criar testes para quilometragem.
-- Criar testes para itinerário.
-- Criar testes de permissões.
-- Criar testes de auditoria.
-- Criar testes de validação de dados.
-- Criar testes de contingência.
+- Definir ferramentas de testes backend.
+- Definir ferramentas de testes frontend.
+- Definir ferramenta de lint.
+- Definir ferramenta de cobertura.
+- Definir testes de integração com PostgreSQL.
+- Definir pipeline.
+- Definir ambiente de homologação.
+- Definir teste de carga.
+- Definir scanner de dependências.
+- Definir scanner de imagem Docker.
+- Definir observabilidade.
 
-## 11. Próximo marco
+### 11.7. Infraestrutura e operação
 
-O próximo marco do projeto será consolidar a arquitetura inicial e validar a documentação produzida antes do início da implementação.
+- Confirmar infraestrutura disponível na portaria.
+- Confirmar computadores, tablets e rede.
+- Criar e configurar VM Linux na OCI futuramente.
+- Configurar VCN, subnets e regras de rede na OCI futuramente.
+- Definir acesso SSH.
+- Definir proxy reverso.
+- Definir domínio e HTTPS.
+- Definir monitoramento.
+- Definir backup.
+- Definir suporte técnico.
+- Definir contingência para indisponibilidade.
+
+---
+
+## 12. Próximo marco
+
+O próximo marco do projeto é concluir a validação das decisões técnicas e preparar o ambiente de desenvolvimento antes do início da implementação.
 
 A sequência recomendada é:
 
-1. Preparar e realizar a apresentação de evolução.
-2. Revisar os comentários recebidos dos professores.
-3. Confirmar o escopo do MVP.
-4. Definir a arquitetura inicial.
-5. Validar o Modelo de Dados.
-6. Consolidar Segurança e Privacidade.
-7. Atualizar o backlog.
-8. Criar critérios de aceite definitivos.
-9. Definir a stack tecnológica.
-10. Planejar o primeiro incremento de implementação.
+```text
+Validar documentos e decisões técnicas
+    ↓
+Confirmar .NET 8 LTS
+    ↓
+Definir ferramentas pendentes de frontend, testes e qualidade
+    ↓
+Atualizar documentos finais necessários
+    ↓
+Organizar monorepo
+    ↓
+Criar solução backend
+    ↓
+Criar aplicação frontend
+    ↓
+Configurar PostgreSQL local ou containerizado
+    ↓
+Configurar Docker Compose
+    ↓
+Configurar lint, build e testes
+    ↓
+Criar pipeline inicial
+    ↓
+Criar primeiras issues técnicas
+    ↓
+Iniciar implementação
+```
 
-## 12. Apresentação semanal
+Antes do desenvolvimento, a equipe deverá confirmar:
+
+- MVP.
+- Campos dos Formulários nº 01 e nº 02.
+- .NET 8 LTS.
+- Ferramentas principais do frontend.
+- Ferramentas de testes.
+- Ferramentas de lint.
+- Estrutura do monorepo.
+- Ambiente local.
+- PostgreSQL.
+- Estratégia inicial de Docker Compose.
+- Primeiras issues técnicas.
+
+---
+
+## 13. Apresentação semanal
 
 A apresentação deve demonstrar a evolução do projeto, não um sistema pronto.
 
@@ -429,10 +763,12 @@ Realizamos entrevistas e uma reunião com o Setor de Transporte.
 Recebemos e analisamos os sete formulários.
 Identificamos os problemas operacionais.
 Definimos o foco inicial nos veículos.
-Atualizamos a documentação.
-Criamos as regras de negócio.
-Criamos um modelo de dados preliminar.
-Agora precisamos validar as decisões e definir a arquitetura inicial.
+Recebemos feedback positivo sobre o levantamento.
+Criamos o MVP e Fluxo Digital.
+Criamos regras de negócio e um modelo de dados preliminar.
+Documentamos arquitetura, segurança, testes e operação.
+Definimos a stack tecnológica de forma preliminar.
+Agora precisamos validar as decisões finais, preparar o ambiente e iniciar o primeiro incremento de implementação.
 ```
 
 A equipe deve deixar claro que:
@@ -443,9 +779,13 @@ A equipe deve deixar claro que:
 - A implementação ainda não começou.
 - A validação com o cliente ainda é necessária.
 - O Modelo de Dados ainda é preliminar.
-- A arquitetura ainda será definida.
+- A versão .NET 8 LTS ainda depende de validação pelos professores.
+- A infraestrutura, pipeline, containers e deploy ainda não foram implementados.
+- A próxima fase será preparar o ambiente e iniciar o primeiro incremento após as validações necessárias.
 
-## 13. Ideias futuras
+---
+
+## 14. Ideias futuras
 
 As seguintes ideias permanecem como possibilidades futuras:
 
@@ -460,14 +800,19 @@ As seguintes ideias permanecem como possibilidades futuras:
 - Relatórios avançados.
 - Integração com sistemas institucionais.
 - Expansão para os Formulários nº 03 a nº 07.
+- Observabilidade avançada.
+- Integração com serviços institucionais de autenticação, se aprovada.
 
 Esses itens não devem ser tratados como requisitos obrigatórios do primeiro incremento.
 
-## 14. Riscos atuais
+---
+
+## 15. Riscos atuais
 
 - Regras institucionais ainda não formalizadas.
 - Campos dos formulários ainda sem obrigatoriedade definida.
 - Dependência da validação do cliente.
+- Dependência da validação dos professores para .NET 8 LTS.
 - Infraestrutura da portaria ainda não confirmada.
 - Catraca quebrada.
 - Possível indisponibilidade de rede.
@@ -476,69 +821,127 @@ Esses itens não devem ser tratados como requisitos obrigatórios do primeiro in
 - Dificuldade de migração dos documentos físicos antigos.
 - Necessidade de proteção de dados pessoais.
 - Dependência de definição dos perfis e permissões.
-- Dependência de escolha tecnológica.
+- Ferramentas complementares do frontend ainda não definidas.
+- Ferramentas de testes, lint e cobertura ainda não definidas.
+- Pipeline ainda não criada.
+- Ambiente de homologação ainda não confirmado.
+- Infraestrutura de deploy na OCI ainda não configurada.
+- Estratégia de backup e recuperação ainda não definida.
+- Risco de expor segredos em repositório, Wiki, issues ou pipeline.
+- Necessidade de manter coerência entre Wiki, issues, branches e documentação técnica.
 
-## 15. Indicadores de evolução
+---
+
+## 16. Indicadores de evolução
 
 Os seguintes indicadores podem ser utilizados para acompanhar o projeto:
 
 - Sete de sete formulários analisados.
-- Cinco documentos principais produzidos ou atualizados.
-- Dois formulários definidos como núcleo do MVP.
-- Regras de negócio documentadas.
-- Modelo de dados preliminar criado.
+- Dois formulários definidos como núcleo inicial do MVP.
+- MVP e Fluxo Digital documentado.
+- Regras de Negócio documentadas.
+- Modelo de Dados v0.4 criado e revisado para PostgreSQL e Entity Framework Core.
+- Arquitetura arc42 v0.2 criada e atualizada com a stack.
+- Segurança e Privacidade v0.1 criada.
+- Estratégia de Testes v0.3 criada e atualizada com a stack.
+- Guia de Execução, Configuração, Deploy e Operação v0.2 criado e atualizado.
+- Decisão de Stack Tecnológica v0.2 documentada.
 - Wiki criada e organizada.
 - Issues criadas para acompanhamento.
 - Pendências classificadas.
+- Stack principal definida pela equipe.
+- SDK .NET 8.0.417 identificado no ambiente principal.
+- Pipeline ainda não criada.
+- Código ainda não implementado.
+- Banco ainda não implementado.
+- Deploy ainda não realizado.
 - Validação formal ainda não concluída.
-- Implementação ainda não iniciada.
 
-## 16. Próximas atualizações
+---
+
+## 17. Próximas atualizações
 
 Este documento deverá ser atualizado após:
 
-- A apresentação semanal.
-- Feedback dos professores.
-- Reunião com o cliente.
-- Validação dos requisitos.
+- Validação da versão .NET 8 LTS pelos professores.
+- Definição das ferramentas complementares do frontend.
+- Definição das ferramentas de testes, lint e cobertura.
+- Validação do MVP com o cliente.
 - Validação das regras de negócio.
 - Validação do Modelo de Dados.
-- Definição da arquitetura.
-- Definição da stack.
+- Definição de perfis e permissões.
+- Organização do monorepo.
+- Criação da solução backend.
+- Criação da aplicação frontend.
+- Configuração do PostgreSQL local.
+- Criação do Docker Compose.
+- Criação da pipeline inicial.
+- Definição de homologação.
+- Criação da infraestrutura na OCI.
 - Início da implementação.
 - Alteração do escopo.
 
-## 17. Status final
+---
 
-**Status geral:** Levantamento e documentação preliminar avançados.
+## 18. Status final
 
-**Versão do documento:** 0.2.
+**Status geral:** Documentação estratégica e técnica preliminar avançada; validações e preparação do ambiente pendentes.
+
+**Versão do documento:** 0.3.
 
 **Formulários analisados:** 7 de 7.
 
 **Foco inicial:** Formulários nº 01 e nº 02.
 
-**Regras de Negócio:** Documento criado e publicado na Wiki.
+**MVP e Fluxo Digital:** Documento v0.1 criado e publicado na Wiki.
 
-**Modelo de Dados:** Documento preliminar criado, versão 0.2.
+**Regras de Negócio:** Documento v0.1 criado e publicado na Wiki.
+
+**Modelo de Dados:** Documento preliminar v0.4 criado, revisado para PostgreSQL e Entity Framework Core.
+
+**Arquitetura de Software:** Documento arc42 v0.2 criado e atualizado com a stack.
+
+**Segurança e Privacidade:** Documento v0.1 criado e publicado na Wiki.
+
+**Estratégia de Testes:** Documento v0.3 criado e atualizado com a stack.
+
+**Guia de Execução, Configuração, Deploy e Operação:** Documento v0.2 criado e atualizado com a stack.
+
+**Decisão de Stack Tecnológica:** Documento v0.2 criado; decisão confirmada pela equipe e pendente de validação pelos professores.
+
+**Frontend:** React + TypeScript.
+
+**Backend:** ASP.NET Core Web API + C#.
+
+**Banco de dados:** PostgreSQL.
+
+**ORM e migrations:** Entity Framework Core.
+
+**Arquitetura:** Clean Architecture adaptada ao MVP e monólito modular.
+
+**Infraestrutura e entrega:** Docker, Docker Compose, GitHub Actions e VM Linux na OCI.
+
+**Versão do .NET:** .NET 8 LTS proposta, pendente de validação pelos professores.
 
 **Validação pelo cliente:** Pendente.
 
 **Validação institucional:** Pendente.
 
-**Arquitetura inicial:** Pendente.
-
-**Segurança e Privacidade:** Pendente de consolidação.
-
-**Estratégia de Testes:** Pendente de consolidação.
+**Validação pelos professores:** Pendente.
 
 **Implementação:** Ainda não iniciada.
 
-**Próximo passo:** Apresentar a evolução do projeto, consolidar o feedback e iniciar a definição da arquitetura.
+**Pipeline:** Ainda não criada.
+
+**Deploy:** Ainda não realizado.
+
+**Próximo passo:** Validar as decisões pendentes, confirmar .NET 8 LTS, definir ferramentas complementares e preparar o monorepo e o ambiente local antes de iniciar a implementação.
 
 **Responsáveis pela documentação:**
 
 - José Ernandes Gonçalves Costa.
 - Raíssa Beatriz Marinho dos Santos.
 
-Este documento representa o estado conhecido do projeto até o momento. As informações preliminares e pendentes deverão ser atualizadas conforme forem validadas pelos responsáveis pelo processo.
+Este documento representa o estado conhecido do projeto até o momento. As informações preliminares e pendentes deverão ser atualizadas conforme forem validadas pelos responsáveis pelo processo, pela equipe e pelos professores.
+
+---
