@@ -43,7 +43,7 @@ Esta wiki centraliza toda a documentação do projeto integrador: visão, requis
 
 ### Arquitetura
 
-- [Arquitetura e Modelagem de Dados](Arquitetura-e-Modelagem-de-Dados)
+- [Arquitetura de Software](Arquitetura-de-Software)
 - [Modelo de Dados](Modelo-de-Dados)
 
 ### Segurança
