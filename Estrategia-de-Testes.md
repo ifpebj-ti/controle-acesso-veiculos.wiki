@@ -941,37 +941,3 @@ As evidências esperadas durante a implementação incluem:
 **Ambiente de homologação:** Ainda não existe ou não foi confirmado  
 **Testes de carga:** Futuros  
 **Implementação:** Ainda não iniciada  
-
-### Principais alterações da versão 0.2
-
-- Corrigida a meta de cobertura: 70% passa a ser uma meta preliminar da equipe, sujeita à validação dos professores e às possibilidades da stack escolhida.
-- Atualizada a referência da issue para **#12 — Criar estratégia de testes**, identificada no GitHub.
-- Reforçado que pipeline, cobertura, ferramentas de teste, homologação, testes de carga e implementação ainda não existem ou não foram confirmados.
-- Mantida a estrutura de testes unitários, integração, API, interface, aceitação, exploratórios, segurança, privacidade, contingência e desempenho.
-- Mantido o foco do MVP nos Formulários nº 01 e nº 02.
-- Mantidos os Formulários nº 03 a nº 07 como contexto ou expansão futura.
-- Mantida a distinção entre testes previstos para o MVP, testes condicionais, testes futuros e itens fora do escopo.
-
-### Próxima etapa recomendada
-
-A próxima etapa recomendada é:
-
-```text
-Consolidar o planejamento do primeiro incremento de implementação
-```
-
-Antes de iniciar o desenvolvimento, ainda será necessário:
-
-1. Confirmar o MVP com o Setor de Transporte e os responsáveis pelo processo.
-2. Confirmar os campos necessários dos Formulários nº 01 e nº 02.
-3. Definir a stack tecnológica com a equipe e os professores.
-4. Definir o ambiente de desenvolvimento.
-5. Confirmar e manter vinculada a Issue #12 de Estratégia de Testes.
-6. Definir o primeiro incremento de implementação.
-7. Planejar a configuração inicial de lint, build, testes e pipeline.
-8. Criar as primeiras issues técnicas de implementação.
-9. Definir como ocorrerão revisão por Pull Request, execução local e demonstração.
-10. Iniciar a implementação somente após a validação das decisões críticas.
-
-
-Foi revisado o documento preliminar **Estratégia de Testes — versão 0.2**.
