@@ -33,6 +33,7 @@ Esta wiki centraliza toda a documentação do projeto integrador: visão, requis
 - [Ata da Reunião com o Setor de Transporte](Ata-da-Reunião-com-o-Setor-de-Transporte)
 - [Status do Projeto](Status-do-Projeto)
 - [Requisitos e Backlog](Requisitos-e-Backlog)
+- [MVP e Fluxo Digital](MVP-e-Fluxo-Digital)
 - [Regras de Negócio](Regras-de-Negócio)
 
 
