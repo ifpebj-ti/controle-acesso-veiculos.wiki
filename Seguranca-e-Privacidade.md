@@ -903,42 +903,7 @@ Este documento poderá ser considerado validado quando:
 - Não depender de catraca, câmera, sensor ou reconhecimento de placas no MVP.
 - Prever backup, recuperação e contingência, ainda dependentes de infraestrutura e validação.
 
-### Próxima etapa recomendada
-
-Após a revisão deste documento, a próxima atividade recomendada é criar o documento:
-
-```text
-Estratégia de Testes
-```
-
-Ele deve definir testes para:
-
-- Registro de entrada.
-- Registro de saída.
-- Veículos institucionais.
-- Quilometragem.
-- Itinerário.
-- Perfis e permissões.
-- Auditoria.
-- Correções.
-- Validações de dados.
-- Contingência.
-- Segurança.
-- Qualidade de código.
-- Pipeline e testes automatizados.
-
-### Mensagem de commit sugerida
-
-```text
-docs: adicionar segurança e privacidade v0.1
-```
-
-### Comentário sugerido para a Issue #11
-
-```markdown
-## Atualização
-
-Foi criado o documento preliminar **Segurança e Privacidade v0.1**.
+preliminar **Segurança e Privacidade v0.1**.
 
 O documento aborda:
 
