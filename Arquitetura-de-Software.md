@@ -5,8 +5,8 @@
 **Disciplina:** Projeto Integrador — Práticas Reais de Software e Segurança  
 **Equipe:** José Ernandes Gonçalves Costa; Raíssa Beatriz Marinho dos Santos  
 **Cliente inicial:** Eurico Lopes — Setor de Transporte  
-**Versão:** 0.3  
-**Status:** Arquitetura atualizada após a estruturação inicial do monorepo; pendente de validação pelos professores e responsáveis pelo processo  
+**Versão:** 0.4  
+**Status:** Preliminar — arquitetura atualizada após a estruturação inicial do monorepo; pendente de validação pelos professores e responsáveis pelo processo  
 **Data de referência:** Agosto de 2026  
 **Estrutura documental:** arc42 adaptado ao escopo do projeto  
 **Issue relacionada:** #9 — Definir arquitetura inicial  
@@ -26,6 +26,20 @@ A arquitetura segue as doze seções principais do arc42, adaptadas ao escopo do
 O objetivo é orientar decisões de estrutura, componentes, segurança, dados, testes, implantação e evolução, considerando a stack tecnológica definida e o estado real da implementação.
 
 A arquitetura não representa um sistema completo. A estrutura inicial do monorepo foi criada, mas as funcionalidades de negócio, a integração efetiva com PostgreSQL, a autenticação e as telas funcionais ainda serão implementadas.
+
+O documento utiliza como base:
+
+- Processo Atual da Portaria — versão 0.4.
+- Visão do Projeto — versão 0.2.
+- Requisitos e Backlog — versão 0.3.
+- MVP e Fluxo Digital — versão 0.1.
+- Regras de Negócio — versão 0.1.
+- Modelo de Dados — versão 0.3.
+- Segurança e Privacidade — versão 0.1.
+- Estratégia de Testes — versão 0.2.
+- Decisão de Stack Tecnológica — versão 0.3.
+- Feedback mais recente do cliente e dos participantes da apresentação.
+- Formulários nº 01 e nº 02 como referência principal do MVP.
 
 ### 1.2. Problema de negócio
 
@@ -223,8 +237,8 @@ flowchart LR
 flowchart LR
     Usuario[Usuário autenticado]
     Navegador[Navegador web]
-    Frontend[Frontend React + TypeScript]
-    Backend[Backend ASP.NET Core Web API]
+    Frontend[Frontend React + TypeScript + Vite]
+    Backend[Backend ASP.NET Core Web API + .NET 10]
     Banco[(PostgreSQL)]
     Backup[Rotina de backup futura]
     OCI[VM Linux na OCI]
@@ -370,6 +384,19 @@ A arquitetura ainda não define:
 - Domínio.
 - Certificado HTTPS.
 - Configuração final do banco em produção.
+
+### 4.5. Decisão sobre a versão do .NET
+
+O ambiente de desenvolvimento utiliza o SDK .NET 10 e o projeto backend utiliza `net10.0`.
+
+A equipe propõe manter:
+
+```text
+.NET 10
+Target Framework: net10.0
+```
+
+A decisão deverá ser validada pelos professores e mantida compatível com a infraestrutura de desenvolvimento, os containers e a OCI.
 
 ---
 
@@ -955,27 +982,57 @@ O procedimento operacional oficial ainda precisa ser validado com a portaria e o
 
 **Situação:** Ainda não implementada.
 
-### ADR-006 — Manter fluxo institucional separado do acesso geral
+### ADR-006 — Utilizar React, TypeScript, Vite e Tailwind CSS 4
 
-**Status:** Preliminar.
+**Status:** Confirmada como direcionamento técnico.
 
-**Contexto:** O Formulário nº 01 possui campos próprios de motorista, quilometragem, horários e itinerário, enquanto o Formulário nº 02 representa o fluxo geral.
+**Contexto:** O projeto precisa de uma interface web para a portaria e o Setor de Transporte, com formulários, consultas e componentes reutilizáveis.
 
-**Decisão:** Modelar o fluxo institucional separadamente, com vínculo opcional ao registro geral.
+**Decisão:** Utilizar React com TypeScript, Vite e Tailwind CSS 4.
 
-**Pendências:** Confirmar o significado de “veículo”, itinerário e a relação entre os dois fluxos.
+**Situação:** Estrutura inicial do frontend criada; telas e fluxos ainda não implementados.
+
+**Consequências:** A organização interna de componentes, estado, cliente HTTP e validação de formulários ainda precisa ser definida.
 
 ### ADR-007 — Não tornar RG ou CPF obrigatório antes da validação
 
 **Status:** Proposta de privacidade.
 
-**Decisão:** Não exigir RG ou CPF no MVP até que necessidade, finalidade, acesso e retenção sejam validados.
+**Contexto:** O Formulário nº 02 contém campo para RG ou CPF, mas a necessidade e a finalidade ainda não foram formalmente definidas.
+
+**Decisão:** Não exigir RG ou CPF no MVP até validação pelos responsáveis.
+
+**Consequências:** O modelo poderá evoluir caso o campo seja aprovado, mas não haverá coleta obrigatória prematura.
 
 ### ADR-008 — Não depender de catraca, câmera ou reconhecimento de placa no MVP
 
-**Status:** Confirmado como direcionamento de escopo.
+**Status:** Confirmada como direcionamento de escopo.
 
-**Decisão:** O MVP deverá operar independentemente de catraca, câmera, sensor ou reconhecimento automático de placas.
+**Contexto:** A catraca está quebrada e não há infraestrutura validada para automação, câmeras ou reconhecimento de placas.
+
+**Decisão:** O MVP funcionará sem integração com equipamentos físicos.
+
+**Consequências:** O controle inicial será realizado pelo usuário no sistema, e integrações futuras serão tratadas separadamente.
+
+### ADR-009 — Usar GitHub Actions para CI/CD
+
+**Status:** Confirmada como direcionamento técnico.
+
+**Contexto:** O projeto utiliza GitHub, branch principal protegida, Pull Requests e exige automação de qualidade e entrega.
+
+**Decisão:** Utilizar GitHub Actions para lint, build, testes e etapas futuras de containerização e deploy.
+
+**Situação:** Workflows iniciais criados e validados; pipeline ainda será ampliada conforme o código evoluir.
+
+### ADR-010 — Utilizar Docker e Docker Compose
+
+**Status:** Confirmada como direcionamento técnico.
+
+**Contexto:** A disciplina exige conteinerização e o projeto precisa de ambientes reproduzíveis.
+
+**Decisão:** Utilizar Docker para empacotamento e Docker Compose para ambiente local, quando os serviços estiverem configurados.
+
+**Situação:** Estrutura inicial criada; imagens e serviços ainda precisam ser validados.
 
 ---
 
@@ -983,66 +1040,65 @@ O procedimento operacional oficial ainda precisa ser validado com a portaria e o
 
 ### 10.1. Usabilidade
 
-- A interface deverá reduzir passos no registro de entrada e saída.
-- Usuários deverão localizar registros por placa, veículo ou filtros aprovados.
-- A troca de turno deverá permitir visualizar registros abertos.
-- Mensagens de validação deverão ser claras.
-
-**Situação:** Requisitos preliminares; interface funcional ainda não implementada.
+| Cenário | Resposta esperada | Situação |
+|---|---|---|
+| Porteiro registra entrada em horário de pico | Interface permite localizar ou cadastrar veículo e condutor com poucos passos | Preliminar |
+| Vigilante assume turno | Sistema mostra registros abertos conforme permissão | Proposta |
+| Usuário novo utiliza o sistema | Campos e mensagens são compreensíveis | Proposta |
+| Setor de Transporte consulta multa antiga | Sistema permite buscar motorista, veículo, placa e período | Proposta |
 
 ### 10.2. Segurança
 
-- Usuários não autenticados deverão ser impedidos de acessar operações internas.
-- Permissões deverão ser verificadas no backend.
-- Senhas deverão ser armazenadas somente como hash.
-- Dados pessoais deverão ser protegidos e minimizados.
-
-**Situação:** Requisitos documentados; implementação pendente.
+| Cenário | Resposta esperada | Situação |
+|---|---|---|
+| Usuário não autenticado tenta acessar o sistema | Sistema exige autenticação | Proposta |
+| Porteiro tenta corrigir registro sem permissão | Sistema bloqueia a operação | Proposta |
+| Usuário tenta acessar RG/CPF sem necessidade aprovada | Sistema restringe a visualização | Pendente |
+| Senha é persistida | Sistema armazena apenas hash | Proposta |
 
 ### 10.3. Rastreabilidade
 
-- Registros deverão associar usuário, data e horário.
-- Correções deverão preservar valores anteriores e motivo.
-- Operações relevantes deverão ser auditáveis.
-
-**Situação:** Proposta; implementação pendente.
+| Cenário | Resposta esperada | Situação |
+|---|---|---|
+| Registro é criado | Sistema armazena usuário, data e horário | Proposta |
+| Registro é corrigido | Sistema preserva valor anterior, novo valor, motivo e responsável | Proposta |
+| Veículo institucional retorna | Sistema registra operação e responsável | Proposta |
+| Setor de Transporte confere registro | Ação poderá ser identificada se aprovada para auditoria | Preliminar |
 
 ### 10.4. Desempenho
 
-Metas numéricas dependem do levantamento de volume, dispositivos e infraestrutura.
-
-- Busca por placa deverá responder em tempo adequado para atendimento.
-- Consultas históricas deverão substituir buscas manuais em papel.
-- O sistema deverá manter estabilidade conforme o volume medido.
-
-**Situação:** Pendente de medição.
+| Cenário | Resposta esperada | Situação |
+|---|---|---|
+| Busca por placa em horário de pico | Sistema responde em tempo adequado | Pendente |
+| Consulta por período histórico | Sistema retorna dados sem busca manual em papéis | Proposta |
+| Vários usuários consultam simultaneamente | Sistema mantém estabilidade conforme volume medido | Pendente |
 
 ### 10.5. Disponibilidade e contingência
 
-- A rede indisponível deverá acionar procedimento aprovado.
-- A aplicação indisponível deverá permitir registro temporário conforme regra institucional.
-- A catraca indisponível não deverá impedir o uso do sistema.
-- A recuperação de dados deverá depender de backup validado.
-
-**Situação:** Parcialmente documentada; procedimento oficial pendente.
+| Cenário | Resposta esperada | Situação |
+|---|---|---|
+| Rede indisponível | Portaria segue procedimento aprovado | Pendente |
+| Sistema indisponível | Registros são feitos temporariamente e lançados depois conforme regra | Pendente |
+| Catraca indisponível | Sistema continua funcionando sem integração física | Informado |
+| Falha de banco | Dados podem ser recuperados por backup validado | Proposta |
 
 ### 10.6. Manutenibilidade
 
-- Regras de negócio deverão ficar concentradas na camada adequada.
-- O frontend e o backend deverão manter contratos claros.
-- Pull Requests deverão ser utilizados para alterações na branch principal.
-- Lint e build deverão permanecer automatizados na CI.
-
-**Situação:** Estrutura inicial e CI implementadas; funcionalidades pendentes.
+| Cenário | Resposta esperada | Situação |
+|---|---|---|
+| Regra de placa muda após validação | Alteração é concentrada na camada de negócio | Proposta |
+| Campo RG/CPF é aprovado ou removido | Modelo e interface evoluem sem reestruturar o sistema inteiro | Proposta |
+| Novo fluxo futuro é aprovado | Pode ser adicionado como módulo sem comprometer o MVP | Proposta |
+| Defeito é identificado | Logs, testes e Pull Requests apoiam correção controlada | Proposta |
 
 ### 10.7. Privacidade
 
-- Dados sem finalidade aprovada não deverão ser coletados.
-- Documentos pessoais deverão ter acesso restrito e auditável.
-- Exportações deverão depender de autorização.
-- Retenção e descarte deverão seguir política institucional.
-
-**Situação:** Requisitos preliminares; política definitiva pendente.
+| Cenário | Resposta esperada | Situação |
+|---|---|---|
+| Campo não possui finalidade aprovada | Não é coletado no MVP | Proposta |
+| Documento pessoal é necessário | Acesso é restrito e auditável conforme política aprovada | Pendente |
+| Usuário exporta dados | Exportação depende de autorização e pode ser auditada | Pendente |
+| Dados atingem prazo de retenção | Tratamento segue política institucional definida | Pendente |
 
 ---
 
@@ -1050,32 +1106,36 @@ Metas numéricas dependem do levantamento de volume, dispositivos e infraestrutu
 
 ### 11.1. Riscos
 
-| Risco | Impacto | Mitigação |
-|---|---|---|
-| Regras institucionais não formalizadas | Implementação de comportamento incorreto | Validar antes de codificar regras pendentes |
-| MVP crescer com eventos, mototáxis e residentes | Atraso e complexidade excessiva | Manter esses fluxos como condicionais |
-| Infraestrutura da portaria desconhecida | Dificuldade de implantação | Levantar dispositivos, rede e disponibilidade |
-| Dependência de rede | Interrupção do registro digital | Definir contingência com os responsáveis |
-| Catraca quebrada | Expectativa de automação incorreta | Não depender de integração física no MVP |
-| Dados pessoais sem finalidade validada | Risco de privacidade | Não exigir RG/CPF até validação |
-| Permissões indefinidas | Acesso indevido ou bloqueio operacional | Validar matriz de perfis |
-| Volume de acessos não medido | Metas de desempenho inadequadas | Levantar horários e volume de pico |
-| Docker Compose não validado integrado | Ambiente local inconsistente | Criar issue específica de validação |
-| EF Core ainda não configurado | Persistência não implementada | Criar issue de integração PostgreSQL |
-| Testes de negócio ainda inexistentes | Regressões não detectadas | Criar projetos e estratégia de testes |
+| Risco | Impacto | Mitigação preliminar | Situação |
+|---|---|---|---|
+| Regras institucionais não formalizadas | Implementação de comportamento incorreto | Manter pendências e validar antes de implementar | Pendente |
+| MVP crescer com eventos, mototáxis e residentes | Atraso e complexidade excessiva | Manter fluxos condicionais | Preliminar |
+| Infraestrutura da portaria desconhecida | Dificuldade de implantação e uso | Levantar dispositivos, rede e disponibilidade | Pendente |
+| Dependência de rede | Interrupção do registro digital | Definir contingência | Pendente |
+| Catraca quebrada | Expectativa incorreta de automação | Não depender de integração física no MVP | Informado |
+| Dados pessoais sem finalidade validada | Risco de privacidade | Não exigir RG/CPF até validação | Proposta |
+| Documentos físicos históricos | Migração incompleta ou esforço excessivo | Não assumir migração total no MVP | Preliminar |
+| Dados duplicados entre fluxos | Inconsistência em veículo institucional | Revisar modelo de dados | Preliminar |
+| Permissões indefinidas | Acesso indevido ou bloqueio operacional | Validar matriz de perfis | Pendente |
+| Volume de acessos não medido | Metas de desempenho inadequadas | Levantar horários de pico | Pendente |
+| Curva de aprendizado de .NET 10, React e Docker | Atraso no primeiro incremento | Manter escopo pequeno e dividir responsabilidades | Preliminar |
+| Integração PostgreSQL ainda não configurada | Persistência não validada | Configurar EF Core e migrations em issue específica | Pendente |
+| OCI ainda não implantada | Deploy e operação não demonstráveis | Planejar VM e rede depois do MVP local | Futuro |
 
 ### 11.2. Dívida técnica prevista
 
-| Item | Consequência | Tratamento proposto |
-|---|---|---|
-| Arquitetura interna do frontend ainda não detalhada | Código pode crescer sem convenção | Criar issue de arquitetura frontend |
-| Autenticação específica pendente | Segurança sem implementação técnica definida | Registrar decisão antes do login |
-| Infraestrutura não confirmada | Implantação permanece preliminar | Validar ambiente antes do deploy |
-| Perfis sem matriz definitiva | Autorização pode precisar de revisão | Documentar matriz e validar com setores |
-| RG/CPF pendente | Modelo pode exigir ajuste futuro | Não utilizar sem aprovação |
-| Contingência indefinida | Processo pode falhar em indisponibilidade | Criar procedimento com a portaria |
-| Testes automatizados de negócio inexistentes | CI valida estrutura, não regras de negócio | Criar testes por incremento |
-| Cobertura não medida | Qualidade não possui métrica quantitativa | Configurar ferramenta futuramente |
+| Item | Consequência | Tratamento proposto | Situação |
+|---|---|---|---|
+| Autenticação não implementada | Operações ainda não possuem controle real | Criar módulo específico antes do uso operacional | Pendente |
+| EF Core não configurado | Modelo ainda não persistido | Criar DbContext, configurações e migrations | Pendente |
+| Frontend sem fluxos funcionais | Não há operação real pela interface | Criar telas do primeiro incremento | Pendente |
+| Docker ainda não validado | Ambiente não é reproduzível ainda | Construir e testar imagens | Pendente |
+| Pipeline inicial limitada | Qualidade ainda não cobre o sistema | Expandir workflows conforme o código evoluir | Pendente |
+| Perfis sem matriz definitiva | Autorização pode precisar de revisão | Validar permissões com responsáveis | Pendente |
+| RG/CPF pendente | Modelo pode exigir ajuste futuro | Não coletar sem aprovação | Pendente |
+| Campo “veículo” indefinido | Pode gerar modelagem inadequada | Validar antes de fixar o significado | Pendente |
+| Contingência indefinida | Processo pode falhar em indisponibilidade | Criar procedimento antes de operação real | Pendente |
+| Observabilidade futura | Diagnóstico em produção será limitado inicialmente | Planejar logs, métricas e alertas | Futuro |
 
 ---
 
@@ -1083,91 +1143,114 @@ Metas numéricas dependem do levantamento de volume, dispositivos e infraestrutu
 
 | Termo | Definição |
 |---|---|
-| ASP.NET Core | Framework utilizado para construir a API web do backend |
+| API | Interface de programação utilizada para comunicação entre frontend e backend |
 | Auditoria | Registro de ações relevantes realizadas no sistema |
+| ASP.NET Core | Framework utilizado para desenvolver a API backend |
+| Categoria de acesso | Classificação da situação de entrada ou saída de veículo |
 | C# | Linguagem utilizada no backend |
-| Clean Architecture | Organização que separa domínio, aplicação, infraestrutura e interface |
-| Docker | Tecnologia de conteinerização utilizada na estrutura inicial |
-| Entity Framework Core | ORM previsto para persistência e migrations no backend .NET |
-| GitHub Actions | Plataforma de automação utilizada nos workflows de CI |
-| Migrations | Alterações versionadas do esquema do banco |
-| Monólito modular | Aplicação única organizada em módulos internos separados |
-| MVP | Produto Mínimo Viável |
-| OCI | Oracle Cloud Infrastructure, prevista para hospedagem futura |
+| Clean Architecture | Organização arquitetural que separa domínio, aplicação, infraestrutura e entrada |
+| Condutor | Pessoa que conduz o veículo no acesso geral |
+| Container | Unidade empacotada para executar aplicação e dependências de forma reproduzível |
+| Catraca | Equipamento físico da portaria, informado como quebrado |
+| Correção controlada | Alteração autorizada que preserva histórico |
+| Docker | Plataforma de conteinerização |
+| Docker Compose | Ferramenta para executar múltiplos serviços localmente |
+| Entity Framework Core | ORM utilizado para mapear entidades e executar migrations |
+| Entrada | Registro do início do acesso de veículo |
+| Formulário nº 01 | Controle de saída e entrada dos veículos do campus |
+| Formulário nº 02 | Controle geral de entrada e saída de veículos |
+| GitHub Actions | Serviço de automação de workflows e CI/CD |
+| Itinerário | Campo do Formulário nº 01 relacionado à movimentação institucional |
+| Migrations | Versionamento das alterações do esquema do banco |
+| Monólito modular | Aplicação única organizada internamente em módulos e camadas |
+| Motorista institucional | Pessoa relacionada à utilização de veículo institucional |
+| MVP | Menor conjunto de funcionalidades capaz de atender ao fluxo principal |
+| OCI | Oracle Cloud Infrastructure, utilizada como infraestrutura futura |
 | PostgreSQL | Banco de dados relacional escolhido para o projeto |
-| React | Biblioteca utilizada no frontend |
-| Registro de acesso | Registro digital de entrada e saída de veículo |
-| Tailwind CSS | Ferramenta de estilização utilizada no frontend |
-| TypeScript | Linguagem utilizada no frontend |
-| Usuário | Pessoa autenticada que realiza operações no sistema |
+| Pessoa relacionada | Pessoa cadastrada por possuir relação com veículo ou operação veicular |
+| Perfil | Conjunto preliminar de permissões de usuário |
+| Placa | Identificação do veículo registrada nos formulários |
+| Portaria | Local onde ocorre o controle inicial de acesso |
+| Porteiro | Profissional que realiza o registro inicial |
+| React | Biblioteca utilizada na interface web |
+| Registro de acesso | Registro de entrada ou saída de veículo |
+| Setor de Transporte | Setor que confere e consulta os registros |
+| Saída | Registro do encerramento de acesso ou saída de veículo |
+| Tailwind CSS | Framework de estilos utilizado no frontend |
+| TypeScript | Linguagem com tipagem estática utilizada no frontend |
+| Vite | Ferramenta de build e desenvolvimento do frontend |
+| Usuário | Pessoa autenticada que realiza operações |
 | Veículo institucional | Veículo relacionado à operação do campus |
-| Vite | Ferramenta de desenvolvimento e build do frontend |
+| Vigilante | Profissional que apoia a continuidade do processo |
 
 ---
 
 ## 13. Status, validação e próximas etapas
 
 **Documento:** Arquitetura de Software — arc42  
-**Versão:** 0.3  
-**Status:** Arquitetura atualizada após a estruturação inicial do monorepo; pendente de validação pelos professores e responsáveis pelo processo  
+**Versão:** 0.4  
+**Status:** Preliminar — arquitetura atualizada após estruturação inicial do monorepo; pendente de validação pelos professores e responsáveis pelo processo  
 **Núcleo considerado:** Formulários nº 01 e nº 02  
 **MVP:** Preliminar  
-**Stack:** React + TypeScript + Vite + Tailwind CSS 4; ASP.NET Core Web API + C# + .NET 10; PostgreSQL; Entity Framework Core previsto  
-**Arquitetura:** Clean Architecture adaptada ao MVP; monólito modular  
-**Infraestrutura:** Docker; Docker Compose; GitHub Actions; VM Linux futura na OCI  
-**Implementação:** Estrutura inicial do monorepo criada; funcionalidades de negócio ainda não implementadas  
-**Issue relacionada:** #9 — Definir arquitetura inicial  
-**Issue de implementação:** #16 — Estruturar monorepo inicial  
+**Stack:** React, TypeScript, Vite, Tailwind CSS 4, ASP.NET Core Web API, C#, .NET 10, PostgreSQL, Entity Framework Core, Docker, Docker Compose, GitHub Actions e OCI futura  
+**Monorepo:** Estrutura inicial criada  
+**Backend:** Estrutura inicial criada e compilada; regras e endpoints ainda não implementados  
+**Frontend:** Estrutura inicial criada; telas e fluxos ainda não implementados  
+**PostgreSQL:** Definido; integração ainda não configurada  
+**EF Core:** Definido; DbContext, migrations e repositórios ainda não configurados  
+**Docker:** Estrutura inicial criada; imagens e serviços ainda não validados  
+**CI/CD:** Workflows iniciais criados e validados; pipeline ainda será ampliada  
+**OCI:** Direcionamento definido; VM, rede e deploy ainda não configurados  
+**Autenticação:** Não implementada  
+**Auditoria:** Não implementada  
+**Implementação de negócio:** Não iniciada  
 
-### Estado por componente
+### 13.1. Principais decisões documentadas
 
-| Componente | Situação |
-|---|---|
-| Monorepo | Criado e integrado à `main` |
-| Backend | Projetos iniciais criados e compilados |
-| Frontend | React, TypeScript, Vite e Tailwind CSS 4 configurados e compilados |
-| PostgreSQL | Definido; ainda não integrado |
-| Entity Framework Core | Definido; ainda não configurado |
-| Dockerfiles | Criados; validação integrada pendente |
-| Docker Compose | Criado; validação integrada pendente |
-| GitHub Actions | Criado e validado com checks aprovados |
-| Testes de negócio | Ainda não implementados |
-| Autenticação | Ainda não implementada |
-| Auditoria | Ainda não implementada |
-| Deploy | Ainda não realizado |
+- Aplicação web.
+- Monólito modular.
+- Clean Architecture adaptada.
+- React, TypeScript, Vite e Tailwind CSS 4.
+- ASP.NET Core Web API com C# e .NET 10.
+- PostgreSQL.
+- Entity Framework Core e migrations.
+- Docker e Docker Compose.
+- GitHub Actions.
+- VM Linux na OCI como infraestrutura futura.
+- Separação entre fluxo geral e fluxo institucional.
+- Não obrigatoriedade de RG/CPF antes da validação.
+- Não dependência de catraca, câmera ou reconhecimento de placa no MVP.
 
-### Principais alterações da versão 0.3
+### 13.2. Principais pendências
 
-- Atualizado o status de arquitetura proposta para arquitetura parcialmente implementada.
-- Registrado o resultado da Issue #16.
-- Substituído o direcionamento de .NET 8 por .NET 10 e `net10.0`.
-- Registrado o formato `.slnx` da solução backend.
-- Registrados React, TypeScript, Vite e Tailwind CSS 4 no frontend.
-- Registrada a configuração de Tailwind por meio do plugin `@tailwindcss/vite`.
-- Atualizada a estrutura real do monorepo.
-- Registrados Dockerfiles e Docker Compose iniciais.
-- Registrados os workflows reais de GitHub Actions.
-- Registrada a validação local de lint e build do frontend.
-- Registrada a validação local de restore, build e teste do backend.
-- Mantidas como pendentes as funcionalidades de negócio, PostgreSQL integrado, EF Core, autenticação, auditoria e testes de negócio.
-
-### Pendências principais
-
-- Validar o documento com os professores e responsáveis pelo processo.
-- Confirmar campos obrigatórios dos Formulários nº 01 e nº 02.
-- Confirmar necessidade de RG ou CPF.
-- Confirmar significado do campo “veículo”.
-- Confirmar obrigatoriedade da placa por categoria.
-- Confirmar significado de itinerário.
-- Definir matriz de perfis e permissões.
+- Validar a arquitetura com os professores.
+- Confirmar compatibilidade do .NET 10 com os requisitos da disciplina.
+- Configurar EF Core.
+- Criar DbContext.
+- Criar configurações de entidades.
+- Criar primeira migration.
 - Definir autenticação e autorização.
-- Definir arquitetura interna do frontend.
-- Definir cliente HTTP e bibliotecas complementares.
-- Configurar Entity Framework Core e PostgreSQL.
-- Criar migrations.
-- Criar projetos de testes.
-- Validar Docker Compose integrado.
-- Definir proxy reverso, HTTPS, logs e monitoramento.
-- Definir contingência em caso de falha de rede ou sistema.
-- Confirmar infraestrutura da portaria.
-- Definir ambiente de homologação e estratégia de deploy.
+- Criar frontend interno.
+- Definir cliente HTTP e validação de formulários.
+- Criar endpoints do primeiro incremento.
+- Validar Dockerfiles e Docker Compose.
+- Ampliar pipeline.
+- Criar testes unitários e de integração.
+- Definir contingência.
+- Definir infraestrutura OCI.
+- Definir backup e recuperação.
+
+### 13.3. Próxima etapa recomendada
+
+A próxima etapa recomendada é trabalhar na **Issue #16 — Estruturar monorepo inicial**, caso ainda não tenha sido encerrada, e em seguida criar issues técnicas menores para:
+
+1. Configurar EF Core e PostgreSQL.
+2. Criar DbContext e configurações.
+3. Criar primeira migration.
+4. Criar entidades do MVP.
+5. Criar autenticação e perfis.
+6. Criar endpoints de pessoas e veículos.
+7. Criar registro de entrada.
+8. Criar registro de saída.
+9. Criar testes iniciais.
+10. Validar Docker e pipeline.
