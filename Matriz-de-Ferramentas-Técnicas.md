@@ -5,8 +5,8 @@
 **Disciplina:** Projeto Integrador — Práticas Reais de Software e Segurança  
 **Equipe:** José Ernandes Gonçalves Costa; Raíssa Beatriz Marinho dos Santos  
 **Cliente inicial:** Eurico Lopes — Setor de Transporte  
-**Versão:** 0.2  
-**Status:** Atualizado com decisões de frontend e backend  
+**Versão:** 0.3  
+**Status:** Parcialmente implementado e validado localmente  
 **Data de referência:** Agosto de 2026  
 **Documentos relacionados:** Decisão de Stack Tecnológica v0.2; Arquitetura de Software — arc42 v0.2; Estratégia de Testes v0.3; Guia de Execução, Configuração, Deploy e Operação v0.2; Segurança e Privacidade v0.1  
 
@@ -14,11 +14,11 @@
 
 ## 1. Objetivo
 
-Este documento apresenta uma matriz de ferramentas técnicas para apoiar a preparação do ambiente de desenvolvimento do projeto Controle de Acesso de Veículos.
+Este documento apresenta a matriz de ferramentas técnicas do projeto Controle de Acesso de Veículos.
 
-A matriz tem como objetivo transformar as decisões gerais de stack em escolhas práticas para:
+A matriz transforma as decisões gerais de stack em escolhas práticas para:
 
-- Criar o monorepo.
+- Organizar e manter o monorepo.
 - Desenvolver o frontend.
 - Desenvolver o backend.
 - Persistir dados.
@@ -26,11 +26,11 @@ A matriz tem como objetivo transformar as decisões gerais de stack em escolhas 
 - Executar testes.
 - Aplicar lint e formatação.
 - Criar containers.
-- Configurar pipeline.
+- Configurar pipeline de integração contínua.
 - Preparar deploy futuro na OCI.
 - Proteger credenciais e dependências.
 
-Este documento não representa ferramentas já instaladas, configuradas ou implementadas. As escolhas classificadas como propostas devem ser discutidas antes da criação do ambiente real.
+Este documento diferencia ferramentas confirmadas, implementadas, propostas, pendentes e futuras. Uma ferramenta classificada como proposta ou futura não deve ser considerada configurada no projeto.
 
 ---
 
@@ -44,11 +44,12 @@ Este documento não representa ferramentas já instaladas, configuradas ou imple
 | Banco de dados | PostgreSQL | Confirmada pela equipe |
 | ORM | Entity Framework Core | Confirmada como direcionamento técnico |
 | Migrations | Entity Framework Core Migrations | Confirmada como direcionamento técnico |
-| Arquitetura | Clean Architecture adaptada ao MVP | Confirmada como direcionamento arquitetural |
+| Arquitetura backend | Clean Architecture adaptada ao MVP | Confirmada como direcionamento arquitetural |
 | Estilo arquitetural | Monólito modular | Confirmada como direcionamento arquitetural |
 | Containerização | Docker e Docker Compose | Confirmados como direcionamento técnico |
 | CI/CD | GitHub Actions | Confirmado como direcionamento técnico |
 | Infraestrutura futura | VM Linux na OCI | Confirmada como direcionamento de implantação |
+| Licença | Apache License 2.0 | Implementada no repositório |
 
 ---
 
@@ -56,49 +57,51 @@ Este documento não representa ferramentas já instaladas, configuradas ou imple
 
 ### 3.1. Matriz principal
 
-| Área | Ferramenta recomendada | Finalidade | Situação |
+| Área | Ferramenta | Finalidade | Situação |
 |---|---|---|---|
-| Runtime backend | .NET 10 SDK | Criar e executar a API ASP.NET Core | Confirmada pela equipe |
-| API backend | ASP.NET Core Web API | Expor endpoints e organizar a camada HTTP | Confirmada pela equipe |
-| Linguagem backend | C# | Implementar regras, casos de uso e persistência | Confirmada pela equipe |
-| Arquitetura backend | Clean Architecture adaptada | Separar Domain, Application, Infrastructure e API | Confirmada como direcionamento |
-| Banco de dados | PostgreSQL | Persistir dados relacionais e auditoria | Confirmada pela equipe |
-| ORM | Entity Framework Core | Mapear entidades, consultas e relações | Confirmada como direcionamento |
-| Migrations | Entity Framework Core Migrations | Versionar evolução do banco | Confirmada como direcionamento |
+| Runtime backend | .NET 10 SDK | Criar, restaurar, compilar e executar a API | Implementado e validado localmente |
+| API backend | ASP.NET Core Web API | Expor endpoints e organizar a camada HTTP | Estrutura inicial criada |
+| Linguagem backend | C# | Implementar regras, casos de uso e persistência | Implementado na estrutura inicial |
+| Arquitetura backend | Clean Architecture adaptada | Separar Domain, Application, Infrastructure e API | Estrutura inicial criada |
+| Solução backend | `.slnx` | Organizar projetos .NET na solução | Implementada |
+| Banco de dados | PostgreSQL | Persistir dados relacionais e auditoria | Definido; integração pendente |
+| ORM | Entity Framework Core | Mapear entidades, consultas e relações | Definido; ainda não instalado/configurado |
+| Migrations | Entity Framework Core Migrations | Versionar evolução do banco | Definido; ainda não configurado |
 | Testes unitários backend | xUnit | Testar domínio, regras e casos de uso | Proposta recomendada |
-| Assertions backend | FluentAssertions | Melhorar legibilidade de asserts em testes | Proposta recomendada |
+| Assertions backend | FluentAssertions | Melhorar legibilidade de asserts | Proposta recomendada |
 | Testes de integração backend | WebApplicationFactory + PostgreSQL de teste | Testar API, EF Core e persistência | Proposta recomendada |
-| Testes de banco em container | Testcontainers for .NET | Subir PostgreSQL temporário em testes de integração | Futuro recomendado |
+| Testes de banco em container | Testcontainers for .NET | Subir PostgreSQL temporário em testes | Futuro recomendado |
 | Documentação da API | Swagger / OpenAPI | Documentar e testar endpoints da API | Proposta recomendada |
-| Validação backend | Data Annotations ou FluentValidation | Validar requisições e DTOs | Pendente de discussão |
-| Logging backend | ILogger do ASP.NET Core | Registrar logs básicos da aplicação | Proposta recomendada |
-| Frontend | React + TypeScript + Vite + Tailwind CSS | Construir interface web | Confirmada pela equipe e orientadora |
-| Ferramenta de build frontend | Vite | Criar, desenvolver e gerar build do frontend React | Confirmada pela equipe e orientadora |
-| Gerenciador de dependências frontend | npm | Gerenciar dependências inicialmente | Proposta recomendada |
+| Validação backend | Data Annotations ou FluentValidation | Validar requisições e DTOs | Pendente de decisão |
+| Logging backend | ILogger do ASP.NET Core | Registrar logs técnicos da aplicação | Proposta recomendada |
+| Frontend | React + TypeScript + Vite + Tailwind CSS | Construir a interface web | Implementado e validado localmente |
+| Ferramenta de build frontend | Vite | Executar desenvolvimento e gerar build | Implementada e validada localmente |
+| Estilização frontend | Tailwind CSS 4 + `@tailwindcss/vite` | Criar interface responsiva e componentes customizados | Implementada e validada localmente |
+| Gerenciador de dependências frontend | npm | Instalar dependências e executar scripts | Implementado |
 | Cliente HTTP frontend | Axios | Comunicar frontend com backend | Proposta recomendada |
 | Roteamento frontend | React Router | Organizar páginas e rotas | Proposta recomendada |
 | Formulários frontend | React Hook Form | Gerenciar formulários e validações | Proposta recomendada |
 | Validação frontend | Zod | Validar formulários e dados no frontend | Proposta recomendada |
-| Componentes visuais | Tailwind CSS | Estilização utilitária e componentes customizados | Confirmada pela equipe e orientadora |
 | Testes unitários frontend | Vitest | Testar componentes e utilitários React | Proposta recomendada |
 | Testes de interface frontend | Testing Library | Testar interação com componentes React | Proposta recomendada |
 | Testes ponta a ponta | Playwright | Testar fluxos completos no navegador | Futuro recomendado |
-| Lint frontend | ESLint | Analisar padrões e problemas no código | Proposta recomendada |
+| Lint frontend | ESLint | Analisar padrões e problemas no código | Implementado e validado localmente |
 | Formatação frontend | Prettier | Padronizar formatação de código | Proposta recomendada |
-| Lint backend | dotnet format ou analyzers .NET | Analisar formatação e regras de código C# | Pendente de discussão |
-| Formatação backend | dotnet format | Padronizar formatação de C# | Proposta recomendada |
-| Containerização | Docker | Empacotar aplicação e dependências | Confirmada como direcionamento |
-| Orquestração local | Docker Compose | Subir frontend, backend e PostgreSQL localmente | Confirmada como direcionamento |
-| CI/CD | GitHub Actions | Automatizar lint, build, testes e imagens | Confirmada como direcionamento |
+| Lint backend | `dotnet format` ou analyzers .NET | Analisar formatação e regras de código C# | Pendente de discussão |
+| Formatação backend | `dotnet format` | Padronizar formatação de C# | Proposta recomendada |
+| Padronização global | EditorConfig | Padronizar estilos e indentação no monorepo | Implementado |
+| Containerização | Docker | Empacotar aplicação e dependências | Estrutura inicial criada |
+| Orquestração local | Docker Compose | Subir frontend, backend e PostgreSQL | Estrutura inicial criada; execução integrada pendente de validação |
+| CI/CD | GitHub Actions | Automatizar lint, build e testes | Implementado e validado no Pull Request |
 | Dependências | Dependabot | Alertar sobre dependências vulneráveis | Proposta recomendada |
-| Segredos | GitHub Secret Scanning | Identificar segredos expostos | Proposta recomendada |
-| Análise de imagem | Trivy ou ferramenta equivalente | Analisar vulnerabilidades de imagem Docker | Futuro recomendado |
-| Teste de carga | k6 | Executar testes de carga básicos | Futuro recomendado |
-| Proxy reverso | Caddy ou Nginx | Encaminhar tráfego e configurar HTTPS na VM | Pendente de discussão |
-| HTTPS | Let's Encrypt ou mecanismo equivalente | Proteger acesso à aplicação | Futuro |
-| Infraestrutura | Oracle Cloud Infrastructure | Hospedar VM Linux e aplicação | Confirmada como direcionamento |
+| Segredos | GitHub Secret Scanning | Identificar credenciais expostas | Proposta recomendada |
+| Análise de imagens | Trivy ou equivalente | Analisar vulnerabilidades de imagens Docker | Futuro recomendado |
+| Teste de carga | k6 | Executar testes básicos de carga | Futuro recomendado |
+| Proxy reverso | Caddy ou Nginx | Encaminhar tráfego e configurar HTTPS | Pendente de discussão |
+| HTTPS | Let's Encrypt ou equivalente | Proteger acesso à aplicação | Futuro |
+| Infraestrutura | Oracle Cloud Infrastructure | Hospedar a aplicação em VM Linux | Futuro |
 | Monitoramento | A definir | Acompanhar logs, métricas e traces | Pendente |
-| Backup | pg_dump ou estratégia equivalente | Gerar backup do PostgreSQL | Futuro recomendado |
+| Backup | `pg_dump` ou equivalente | Gerar backup do PostgreSQL | Futuro recomendado |
 
 ---
 
@@ -106,16 +109,27 @@ Este documento não representa ferramentas já instaladas, configuradas ou imple
 
 ### 4.1. .NET 10 e ASP.NET Core Web API
 
-**Recomendação:**
+**Tecnologias adotadas:**
 
 ```text
 .NET 10
 ASP.NET Core Web API
 C#
 Target Framework: net10.0
+Formato de solução: .slnx
 ```
 
-**Motivos:**
+**Situação atual:**
+
+- Solução backend criada.
+- Projetos Domain, Application, Infrastructure e API criados.
+- Referências entre projetos configuradas.
+- Restore executado com sucesso.
+- Build executado com sucesso.
+- Comando inicial de testes executado sem falhas.
+- Workflow de CI configurado para compilar a solução `.slnx`.
+
+**Motivos da adoção:**
 
 - Decisão confirmada pela equipe.
 - Compatibilidade com APIs web.
@@ -123,12 +137,32 @@ Target Framework: net10.0
 - Compatibilidade com PostgreSQL.
 - Compatibilidade com Docker e Linux.
 - Adequação para futura VM Linux na OCI.
-- Aproveitamento da experiência da pessoa responsável pelo backend.
-- Suporte até maio de 2027, cobrindo todo o período do projeto.
+- Suporte até maio de 2027.
+- Ferramentas e SDK disponíveis no ambiente de desenvolvimento.
 
-### 4.2. Entity Framework Core
+### 4.2. Estrutura inicial do backend
 
-**Recomendação:**
+```text
+src/backend/
+├── ControleAcessoVeiculos.slnx
+├── ControleAcessoVeiculos.API/
+├── ControleAcessoVeiculos.Application/
+├── ControleAcessoVeiculos.Domain/
+└── ControleAcessoVeiculos.Infrastructure/
+```
+
+**Responsabilidades previstas:**
+
+| Projeto | Responsabilidade |
+|---|---|
+| Domain | Entidades, regras de negócio, contratos e objetos de valor |
+| Application | Casos de uso, DTOs, interfaces e orquestração de regras |
+| Infrastructure | Persistência, integrações externas, EF Core e implementações de interfaces |
+| API | Endpoints HTTP, configuração da aplicação, autenticação e injeção de dependências |
+
+### 4.3. Entity Framework Core
+
+**Tecnologias previstas:**
 
 ```text
 Entity Framework Core
@@ -138,7 +172,7 @@ Entity Framework Core Migrations
 
 **Finalidade:**
 
-- Mapear entidades C# para tabelas.
+- Mapear entidades C# para tabelas PostgreSQL.
 - Configurar relacionamentos.
 - Executar consultas.
 - Criar migrations.
@@ -153,7 +187,9 @@ Entity Framework Core Migrations
 - Não executar migrations em produção sem backup e procedimento aprovado.
 - Compreender SQL, índices, joins e transações mesmo usando ORM.
 
-### 4.3. xUnit
+**Situação:** Definido como direcionamento técnico; ainda não instalado ou configurado.
+
+### 4.4. xUnit
 
 **Recomendação:**
 
@@ -180,9 +216,9 @@ Correção sem motivo é rejeitada.
 Usuário sem permissão não corrige registro.
 ```
 
-**Situação:** Proposta recomendada.
+**Situação:** Proposta recomendada; projetos de teste ainda não criados.
 
-### 4.4. FluentAssertions
+### 4.5. FluentAssertions
 
 **Recomendação:**
 
@@ -203,7 +239,7 @@ registro.Status.Should().Be(StatusRegistroAcesso.Aberto);
 
 **Situação:** Proposta recomendada.
 
-### 4.5. Testes de integração
+### 4.6. Testes de integração
 
 **Recomendação inicial:**
 
@@ -232,7 +268,7 @@ Testcontainers for .NET
 
 **Situação:** Proposta recomendada.
 
-### 4.6. Swagger / OpenAPI
+### 4.7. Swagger / OpenAPI
 
 **Recomendação:**
 
@@ -255,9 +291,7 @@ Swagger / OpenAPI
 
 **Situação:** Proposta recomendada.
 
-### 4.7. Validação de DTOs
-
-Existem duas opções iniciais:
+### 4.8. Validação de DTOs
 
 | Opção | Vantagem | Situação |
 |---|---|---|
@@ -271,11 +305,11 @@ Usar Data Annotations para regras simples e avaliar FluentValidation
 para regras mais complexas de entrada, saída, quilometragem e correção.
 ```
 
-A decisão não precisa ser tomada antes de criar a solução, mas deve ser tomada antes de implementar os primeiros endpoints.
+A decisão deve ser tomada antes da implementação dos primeiros endpoints.
 
 **Situação:** Pendente de discussão.
 
-### 4.8. Logs do backend
+### 4.9. Logs do backend
 
 **Recomendação inicial:**
 
@@ -307,49 +341,63 @@ ILogger do ASP.NET Core
 
 ## 5. Ferramentas do frontend
 
-### 5.1. Vite
+### 5.1. React, TypeScript e Vite
 
-**Recomendação:**
+**Tecnologias adotadas:**
 
 ```text
+React
+TypeScript
 Vite
-```
-
-**Finalidade:**
-
-- Criar projeto React com TypeScript.
-- Executar ambiente local de desenvolvimento.
-- Gerar build de produção.
-- Integrar Tailwind CSS, ESLint e Prettier.
-- Integrar ferramentas de lint e testes.
-
-**Motivos:**
-
-- Configuração inicial simples.
-- Boa integração com React e TypeScript.
-- Desenvolvimento rápido.
-- Adequado ao MVP.
-- Confirmado pela orientadora como padrão do projeto.
-
-**Situação:** Confirmada pela equipe e orientadora.
-
-### 5.2. npm
-
-**Recomendação:**
-
-```text
 npm
 ```
 
+**Situação atual:**
+
+- Projeto React com TypeScript criado.
+- Dependências instaladas com npm.
+- ESLint executado sem erros.
+- Build executado com sucesso por meio de `npm run build`.
+- Aplicação iniciada localmente por meio de `npm run dev`.
+
 **Finalidade:**
 
-- Instalar dependências.
-- Executar scripts.
-- Gerenciar o projeto frontend.
+- Criar a interface web.
+- Executar ambiente local de desenvolvimento.
+- Gerar build de produção.
+- Integrar ferramentas de qualidade e testes.
+- Preparar futuras telas do sistema.
 
-A equipe poderá avaliar outro gerenciador futuramente, mas não deve misturar mais de um gerenciador de dependências no mesmo frontend.
+### 5.2. Tailwind CSS 4
 
-**Situação:** Proposta recomendada.
+**Tecnologias adotadas:**
+
+```text
+Tailwind CSS 4
+@tailwindcss/vite
+```
+
+**Configuração adotada:**
+
+```text
+Plugin do Tailwind integrado ao Vite.
+Importação global de Tailwind por meio de @import "tailwindcss".
+```
+
+**Finalidade:**
+
+- Estilização utilitária.
+- Criar componentes customizados.
+- Manter consistência visual.
+- Permitir flexibilidade de design.
+- Criar interfaces responsivas.
+
+**Situação atual:**
+
+- Plugin `@tailwindcss/vite` instalado.
+- Configuração adicionada ao `vite.config.ts`.
+- Build validado localmente.
+- Configurações legadas de PostCSS removidas.
 
 ### 5.3. React Router
 
@@ -362,6 +410,7 @@ React Router
 **Finalidade:**
 
 - Organizar páginas.
+- Criar rotas do sistema.
 - Proteger rotas autenticadas futuramente.
 - Separar telas de entrada, saída, consultas, veículos institucionais e administração.
 
@@ -420,45 +469,21 @@ Axios
 
 **Situação:** Proposta recomendada.
 
-### 5.7. Estilização com Tailwind CSS
-
-**Recomendação:**
-
-```text
-Tailwind CSS
-```
-
-**Finalidade:**
-
-- Estilização utilitária.
-- Criar componentes customizados.
-- Manter consistência visual.
-- Permitir flexibilidade de design.
-
-**Motivos:**
-
-- Confirmado pela orientadora como padrão do projeto.
-- Alta flexibilidade para criar interfaces personalizadas.
-- Amplamente usado em projetos modernos.
-- Boa integração com React e TypeScript.
-
-**Situação:** Confirmada pela equipe e orientadora.
-
-### 5.8. Testes de frontend
+### 5.7. Testes de frontend
 
 **Recomendação:**
 
 ```text
 Vitest
 Testing Library
-Playwright (futuro)
+Playwright no futuro
 ```
 
 **Finalidade:**
 
 - Vitest: testar componentes e utilitários.
 - Testing Library: testar interação com componentes React.
-- Playwright: testes ponta a ponta futuros.
+- Playwright: testar fluxos completos no navegador.
 
 **Situação:** Proposta recomendada.
 
@@ -471,37 +496,35 @@ Playwright (futuro)
 | Ferramenta | Finalidade | Situação |
 |---|---|---|
 | `dotnet format` | Formatar código C# | Proposta recomendada |
-| Analyzers .NET | Identificar problemas e padrões no código | Proposta |
-| EditorConfig | Padronizar estilo no repositório | Proposta recomendada |
+| Analyzers .NET | Identificar problemas e padrões | Pendente de decisão |
+| EditorConfig | Padronizar estilo no repositório | Implementado |
 | xUnit | Testes unitários | Proposta recomendada |
 | FluentAssertions | Assertions legíveis | Proposta recomendada |
-| Cobertura .NET | Medir cobertura | Pendente de ferramenta |
+| Cobertura .NET | Medir cobertura de testes | Pendente de ferramenta |
 
 ### 6.2. Frontend
 
 | Ferramenta | Finalidade | Situação |
 |---|---|---|
-| ESLint | Analisar código TypeScript e React | Proposta recomendada |
+| ESLint | Analisar código TypeScript e React | Implementado e validado localmente |
 | Prettier | Padronizar formatação | Proposta recomendada |
-| EditorConfig | Padronizar estilo no repositório | Proposta recomendada |
+| EditorConfig | Padronizar estilo no repositório | Implementado |
 | Vitest | Testes unitários frontend | Proposta recomendada |
 | Testing Library | Testar componentes React | Proposta recomendada |
 | Playwright | Testes ponta a ponta | Futuro recomendado |
 
 ### 6.3. EditorConfig
 
-**Recomendação:**
+**Situação atual:**
 
-Criar futuramente um arquivo `.editorconfig` na raiz do monorepo.
+O arquivo `.editorconfig` foi criado na raiz do monorepo.
 
-Finalidade:
+**Finalidade:**
 
 - Padronizar indentação.
 - Padronizar quebras de linha.
 - Evitar diferenças de formatação entre Windows e Linux.
 - Melhorar consistência entre C#, TypeScript, JSON, YAML e Markdown.
-
-**Situação:** Proposta recomendada.
 
 ---
 
@@ -509,7 +532,7 @@ Finalidade:
 
 ### 7.1. Docker
 
-**Direcionamento confirmado:**
+**Tecnologia adotada:**
 
 ```text
 Docker
@@ -523,11 +546,15 @@ Docker
 - Preparar deploy futuro.
 - Facilitar execução em VM Linux na OCI.
 
-**Situação:** Confirmada como direcionamento.
+**Situação atual:**
+
+- Dockerfile inicial do backend criado.
+- Dockerfile inicial do frontend criado.
+- Execução completa ainda precisa ser validada.
 
 ### 7.2. Docker Compose
 
-**Direcionamento confirmado:**
+**Tecnologia adotada:**
 
 ```text
 Docker Compose
@@ -542,19 +569,23 @@ postgresql
 proxy reverso futuro
 ```
 
-**Situação:** Confirmada como direcionamento.
+**Situação atual:**
 
-### 7.3. Estrutura futura
+- Arquivo `docker-compose.yml` inicial criado.
+- Serviços de frontend, backend e PostgreSQL definidos.
+- Execução integrada ainda precisa ser validada antes de ser considerada pronta para uso.
+
+### 7.3. Estrutura atual
 
 ```text
 infrastructure/
 └── docker/
     ├── frontend/
-    │   └── Dockerfile
+    │   ├── Dockerfile
+    │   └── nginx.conf
     ├── backend/
     │   └── Dockerfile
-    ├── docker-compose.yml
-    └── docker-compose.override.yml
+    └── docker-compose.yml
 ```
 
 ### 7.4. Segurança de containers
@@ -573,49 +604,59 @@ infrastructure/
 
 ### 8.1. GitHub Actions
 
-**Direcionamento confirmado:**
+**Tecnologia adotada:**
 
 ```text
 GitHub Actions
 ```
 
-**Situação:** Confirmada como direcionamento.
+**Situação atual:**
 
-### 8.2. Pipeline planejada
+- Workflow de backend criado.
+- Workflow de frontend criado.
+- Checks executados com sucesso no Pull Request da estrutura inicial.
+- Workflow backend configurado para utilizar o arquivo `ControleAcessoVeiculos.slnx`.
+- Workflow frontend configurado para instalar dependências, executar lint e gerar build.
+
+### 8.2. Pipeline atual
 
 ```text
-Configurar .NET
+Push ou Pull Request
     ↓
-Configurar frontend
+Checkout do código
     ↓
-Restaurar dependências
+Configuração de .NET ou Node.js
     ↓
-Lint backend
+Restauração ou instalação de dependências
     ↓
-Lint frontend
+Lint do frontend
     ↓
-Build backend
+Build do backend
     ↓
-Build frontend
+Build do frontend
     ↓
-Testes backend
+Execução de testes existentes
+```
+
+### 8.3. Evoluções previstas
+
+```text
+Testes unitários
     ↓
-Testes frontend
+Testes de integração
     ↓
-Testes de integração, quando configurados
-    ↓
-Cobertura, quando configurada
+Cobertura de testes
     ↓
 Análise de dependências
     ↓
-Build de imagem, quando aplicável
+Build de imagens Docker
     ↓
-Análise de imagem, quando configurada
+Análise de vulnerabilidades de imagens
     ↓
-Publicação ou deploy futuro
+Publicação e deploy futuro
 ```
 
-### 8.3. Dependabot
+### 8.4. Dependabot
 
 **Recomendação:**
 
@@ -631,7 +672,7 @@ Dependabot
 
 **Situação:** Proposta recomendada.
 
-### 8.4. Secret Scanning
+### 8.5. Secret Scanning
 
 **Recomendação:**
 
@@ -647,15 +688,13 @@ GitHub Secret Scanning
 
 **Situação:** Proposta recomendada.
 
-### 8.5. Análise de imagens
+### 8.6. Análise de imagens
 
-Opções futuras:
+**Opções futuras:**
 
 ```text
 Trivy ou ferramenta equivalente
 ```
-
-A ferramenta específica deve ser definida quando os containers existirem.
 
 **Situação:** Futuro recomendado.
 
@@ -671,11 +710,11 @@ A ferramenta específica deve ser definida quando os containers existirem.
 VM Linux na OCI
 ```
 
-**Situação:** Confirmada como direcionamento.
+**Situação:** Futuro; infraestrutura ainda não criada.
 
 ### 9.2. Conhecimentos necessários
 
-Antes da criação de infraestrutura, a equipe deverá compreender:
+Antes da criação da infraestrutura, a equipe deverá compreender:
 
 - IAM.
 - MFA.
@@ -706,8 +745,6 @@ Antes da criação de infraestrutura, a equipe deverá compreender:
 
 ### 9.4. Proxy reverso
 
-Opções para discussão:
-
 | Opção | Característica |
 |---|---|
 | Nginx | Maduro, muito utilizado e flexível |
@@ -725,27 +762,37 @@ Adiar a escolha até a etapa de deploy.
 
 ### 10.1. Pendências do frontend
 
-- Versão do runtime JavaScript (Node.js).
-- Configuração do Tailwind CSS.
-- Estratégia de temas e cores.
-- Gerenciamento de estado (se necessário).
-- Estrutura de pastas e organização de componentes.
+- Cliente HTTP: Axios ou Fetch API.
+- React Router.
+- React Hook Form.
+- Zod.
+- Prettier.
+- Vitest.
+- Testing Library.
+- Estrutura interna de pastas e componentes.
+- Estratégia de temas, cores e design system.
+- Gerenciamento de estado, se necessário.
 - Estratégia de autenticação e autorização no frontend.
 
 ### 10.2. Pendências do backend
 
+- Entity Framework Core e provider PostgreSQL.
 - Biblioteca de autenticação.
 - Estratégia de token ou sessão.
 - Data Annotations ou FluentValidation.
-- Ferramenta complementar de testes de integração.
+- xUnit e FluentAssertions.
+- Projetos de testes.
+- Estratégia de testes de integração.
 - Ferramenta de cobertura.
 - Analyzers específicos.
 - Estratégia de logs mais avançada.
+- Swagger/OpenAPI.
 - Formato de erros da API.
 - Estratégia de seed de dados.
 
 ### 10.3. Pendências de infraestrutura
 
+- Validação do Docker Compose.
 - Ambiente de homologação.
 - Estratégia de PostgreSQL na OCI.
 - Proxy reverso.
@@ -762,62 +809,58 @@ Adiar a escolha até a etapa de deploy.
 
 ---
 
-## 11. Ordem recomendada de definição
+## 11. Ordem recomendada de execução
 
 ```text
-1. Confirmar .NET 10 com a equipe (já confirmado)
+1. Atualizar documentos com o resultado da Issue #16
     ↓
-2. Definir ferramentas mínimas do frontend com Raíssa (em andamento)
+2. Estruturar arquitetura inicial do frontend
     ↓
-3. Definir ferramentas de backend e testes
+3. Definir e instalar bibliotecas frontend necessárias
     ↓
-4. Atualizar documentos com decisões aprovadas
+4. Definir e instalar ferramentas de testes backend
     ↓
-5. Criar issue técnica de estrutura inicial do monorepo
+5. Modelar banco de dados e entidades do domínio
     ↓
-6. Criar monorepo real
+6. Configurar Entity Framework Core e PostgreSQL
     ↓
-7. Criar solução backend
+7. Criar migrations iniciais
     ↓
-8. Criar aplicação frontend
+8. Implementar autenticação e autorização
     ↓
-9. Configurar PostgreSQL local ou containerizado
+9. Criar primeiros endpoints do MVP
     ↓
-10. Criar Docker Compose inicial
+10. Criar primeiras telas do MVP
     ↓
-11. Configurar lint, build e testes
+11. Validar Docker Compose integrado
     ↓
-12. Criar pipeline inicial
+12. Evoluir CI com testes e cobertura
     ↓
-13. Criar primeiras issues de implementação
-    ↓
-14. Iniciar o primeiro incremento
+13. Planejar deploy e infraestrutura na OCI
 ```
 
 ---
 
 ## 12. Próximas decisões recomendadas
 
-### 12.1. Decisão imediata
+### 12.1. Próxima atividade
 
-A primeira decisão pendente é:
+A próxima atividade recomendada é estruturar a arquitetura inicial do frontend.
+
+A atividade deverá definir:
 
 ```text
-Confirmar ferramentas complementares de frontend com Raíssa:
-- npm
-- Axios
-- React Router
-- React Hook Form
-- Zod
-- ESLint
-- Prettier
-- Vitest
-- Testing Library
+- Organização de components, pages, routes, services, hooks, types e utils.
+- React Router e rotas iniciais.
+- Cliente HTTP centralizado.
+- Convenções para componentes reutilizáveis.
+- Layout base da aplicação.
+- Página inicial temporária.
 ```
 
-### 12.2. Decisão seguinte
+### 12.2. Decisão backend seguinte
 
-Depois da confirmação do frontend, a equipe deverá confirmar:
+Depois da estrutura inicial do frontend, a equipe deverá confirmar:
 
 ```text
 - xUnit.
@@ -826,16 +869,18 @@ Depois da confirmação do frontend, a equipe deverá confirmar:
 - Swagger/OpenAPI.
 - Data Annotations ou FluentValidation.
 - dotnet format.
-- EditorConfig.
+- Analyzers .NET.
+- Entity Framework Core com provider PostgreSQL.
 ```
 
 ### 12.3. Decisão de infraestrutura
 
-Depois disso, a equipe deverá planejar:
+Depois da implementação inicial do MVP, a equipe deverá planejar:
 
 ```text
+- Validação do Docker Compose.
 - Estratégia de containers.
-- Pipeline de CI/CD.
+- Evolução da pipeline de CI/CD.
 - Infraestrutura na OCI.
 - Proxy reverso.
 - HTTPS.
@@ -848,25 +893,29 @@ Depois disso, a equipe deverá planejar:
 ## 13. Status, validação e próximas etapas
 
 **Documento:** Matriz de Ferramentas Técnicas  
-**Versão:** 0.2  
-**Status:** Atualizado com decisões de frontend e backend  
+**Versão:** 0.3  
+**Status:** Parcialmente implementado e validado localmente  
 **Stack principal:** Definida pela equipe e orientadora  
 **Ferramentas complementares:** Parcialmente definidas ou pendentes  
-**Código:** Ainda não implementado  
-**Banco:** Ainda não implementado  
-**Containers:** Ainda não implementados  
-**Pipeline:** Ainda não criada  
+**Código:** Estrutura inicial do monorepo criada  
+**Backend:** Estrutura Clean Architecture criada e compilada  
+**Frontend:** React, Vite, TypeScript, Tailwind CSS 4 e ESLint configurados e validados  
+**Banco:** PostgreSQL definido; ainda não integrado à aplicação  
+**Containers:** Dockerfiles e Docker Compose iniciais criados; execução integrada pendente  
+**Pipeline:** GitHub Actions criada e validada com checks aprovados  
 **Deploy:** Ainda não realizado  
 
-### Principais recomendações
+### Principais decisões e situação atual
 
-- Backend com .NET 10, ASP.NET Core, xUnit e Entity Framework Core.
-- Banco PostgreSQL.
-- Frontend com React, TypeScript, Vite e Tailwind CSS.
-- Qualidade com ESLint, Prettier, dotnet format e EditorConfig.
-- Docker e Docker Compose.
-- GitHub Actions.
-- Dependabot e Secret Scanning.
-- OCI para VM Linux.
-- Testcontainers e Playwright como evoluções futuras recomendadas.
-- Proxy reverso e monitoramento adiados para a fase de deploy.
+- Backend estruturado com .NET 10, ASP.NET Core Web API e Clean Architecture adaptada.
+- Solução backend criada no formato `.slnx`.
+- Restore, build e execução inicial de testes do backend validados localmente.
+- Banco de dados definido como PostgreSQL; schema, migrations e integração via Entity Framework Core ainda serão implementados.
+- Frontend criado com React, TypeScript, Vite e Tailwind CSS 4.
+- Tailwind CSS configurado com o plugin oficial `@tailwindcss/vite`.
+- Lint e build do frontend validados localmente.
+- Docker Compose, Dockerfiles e workflows do GitHub Actions criados.
+- Workflow de backend ajustado para utilizar `ControleAcessoVeiculos.slnx`.
+- GitHub Actions validado com checks de backend e frontend aprovados no Pull Request da estrutura inicial.
+- Testes automatizados de domínio, integração e ponta a ponta ainda não foram implementados.
+- OCI, proxy reverso, monitoramento, backup e deploy permanecem fora do escopo atual.
