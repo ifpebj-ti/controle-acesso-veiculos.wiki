@@ -36,7 +36,7 @@ O documento utiliza como base:
 - Regras de Negócio — versão 0.1.
 - Modelo de Dados — versão 0.3.
 - Segurança e Privacidade — versão 0.1.
-- Estratégia de Testes — versão 0.2.
+- Estratégia de Testes — versão 0.3.
 - Decisão de Stack Tecnológica — versão 0.3.
 - Feedback mais recente do cliente e dos participantes da apresentação.
 - Formulários nº 01 e nº 02 como referência principal do MVP.
@@ -237,7 +237,7 @@ flowchart LR
 flowchart LR
     Usuario[Usuário autenticado]
     Navegador[Navegador web]
-    Frontend[Frontend React + TypeScript + Vite]
+    Frontend[Frontend React + TypeScript + Vite + Tailwind CSS]
     Backend[Backend ASP.NET Core Web API + .NET 10]
     Banco[(PostgreSQL)]
     Backup[Rotina de backup futura]
@@ -406,8 +406,8 @@ A decisão deverá ser validada pelos professores e mantida compatível com a in
 
 ```mermaid
 flowchart TB
-    UI[Interface Web<br/>React + TypeScript + Vite]
-    API[API<br/>ASP.NET Core Web API]
+    UI[Interface Web<br/>React + TypeScript + Vite + Tailwind CSS]
+    API[API<br/>ASP.NET Core Web API + .NET 10]
     Auth[Autenticação e Autorização futuras]
     Access[Serviço de Registros de Acesso]
     Institutional[Serviço de Veículos Institucionais]
@@ -615,101 +615,212 @@ flowchart TB
 
 ### 6.1. Registro de entrada geral
 
-Fluxo arquitetural previsto:
+```mermaid
+sequenceDiagram
+    actor Operador as Porteiro ou Vigilante
+    participant UI as React + TypeScript
+    participant API as ASP.NET Core Web API
+    participant Auth as Autorização
+    participant Access as Serviço de Acesso
+    participant EF as Entity Framework Core
+    participant DB as PostgreSQL
+    participant Audit as Auditoria
 
-```text
-1. Porteiro ou vigilante inicia o registro na interface.
-2. React envia os dados à API.
-3. A API valida usuário e permissão.
-4. A camada Application valida os dados de entrada.
-5. O serviço de acesso cria o registro aberto.
-6. Infrastructure persiste os dados no PostgreSQL por meio do EF Core.
-7. A auditoria registra a criação, quando essa regra for implementada.
-8. A API retorna a confirmação à interface.
+    Operador->>UI: Inicia registro de entrada
+    UI->>API: Envia dados da entrada
+    API->>Auth: Valida usuário e permissão
+    Auth-->>API: Usuário autorizado
+    API->>Access: Registra entrada
+    Access->>EF: Persiste pessoa e veículo
+    EF->>DB: Salva dados
+    Access->>EF: Cria RegistroAcesso aberto
+    EF->>DB: Salva registro
+    Access->>Audit: Registra criação
+    Audit->>DB: Salva auditoria
+    API-->>UI: Confirmação do registro
 ```
 
-**Estado:** fluxo documentado; não implementado.
+**Resultado esperado:**
+
+- O acesso fica registrado com data, horário, veículo, condutor, objetivo, categoria e usuário responsável.
+- O registro permanece aberto até a saída, salvo fluxo excepcional validado.
+- O sistema aplica somente os campos obrigatórios aprovados para a categoria.
+
+**Situação:** Fluxo documentado; implementação pendente.
 
 ### 6.2. Registro de saída geral
 
-```text
-1. Usuário autorizado localiza um acesso aberto.
-2. A interface solicita os registros à API.
-3. A API valida permissões.
-4. A camada de aplicação localiza o registro aberto.
-5. O usuário confirma a saída.
-6. O serviço atualiza data, horário e status.
-7. A auditoria registra o encerramento, quando implementada.
-8. A API retorna a confirmação.
+```mermaid
+sequenceDiagram
+    actor Operador as Porteiro ou Vigilante
+    participant UI as React + TypeScript
+    participant API as ASP.NET Core Web API
+    participant Auth as Autorização
+    participant Access as Serviço de Acesso
+    participant EF as Entity Framework Core
+    participant DB as PostgreSQL
+    participant Audit as Auditoria
+
+    Operador->>UI: Localiza acesso aberto
+    UI->>API: Solicita registros por placa ou veículo
+    API->>Auth: Valida usuário e permissão
+    Auth-->>API: Usuário autorizado
+    API->>Access: Localiza registro aberto
+    Access->>EF: Consulta RegistroAcesso
+    EF->>DB: Busca registro
+    DB-->>EF: Retorna registro
+    EF-->>Access: Registro encontrado
+    Access-->>API: Registro disponível
+    API-->>UI: Exibe acesso aberto
+    Operador->>UI: Confirma saída
+    UI->>API: Envia encerramento
+    API->>Access: Registra data, hora e status
+    Access->>EF: Atualiza RegistroAcesso
+    EF->>DB: Salva alteração
+    Access->>Audit: Registra encerramento
+    Audit->>DB: Salva auditoria
+    API-->>UI: Confirma saída registrada
 ```
 
-**Estado:** fluxo documentado; não implementado.
+**Resultado esperado:**
+
+- A saída encerra o acesso aberto.
+- O usuário responsável pela saída é rastreável.
+- Uma saída duplicada deve ser impedida ou sinalizada.
+- Caso não exista entrada correspondente, o comportamento deve seguir procedimento ainda pendente de validação.
+
+**Situação:** Fluxo documentado; implementação pendente.
 
 ### 6.3. Saída e retorno de veículo institucional
 
-```text
-1. Usuário autorizado informa veículo, motorista, quilometragem e itinerário.
-2. A API valida e registra a saída institucional.
-3. A persistência salva a viagem em uso.
-4. Usuário autorizado localiza o veículo em uso.
-5. Informa retorno e quilometragem de entrada.
-6. A aplicação valida a quilometragem.
-7. A persistência encerra a viagem.
-8. A auditoria registra as operações, quando implementada.
+```mermaid
+sequenceDiagram
+    actor Operador as Usuário autorizado
+    participant UI as React + TypeScript
+    participant API as ASP.NET Core Web API
+    participant Institutional as Serviço Institucional
+    participant EF as Entity Framework Core
+    participant DB as PostgreSQL
+    participant Audit as Auditoria
+
+    Operador->>UI: Inicia saída institucional
+    UI->>API: Envia veículo, motorista, km e itinerário
+    API->>Institutional: Valida e registra saída
+    Institutional->>EF: Cria viagem em uso
+    EF->>DB: Salva UsoVeiculoInstitucional
+    Institutional->>Audit: Registra saída
+    Audit->>DB: Salva auditoria
+    API-->>UI: Confirma saída
+
+    Operador->>UI: Localiza veículo em uso
+    UI->>API: Envia retorno com km e horário
+    API->>Institutional: Registra retorno
+    Institutional->>Institutional: Valida quilometragem
+    Institutional->>EF: Atualiza viagem como concluída
+    EF->>DB: Salva retorno
+    Institutional->>Audit: Registra retorno
+    Audit->>DB: Salva auditoria
+    API-->>UI: Confirma retorno
 ```
 
-**Estado:** fluxo documentado; não implementado.
+**Resultado esperado:**
+
+- Uma saída institucional contém veículo, motorista, data, horário, quilometragem e itinerário.
+- Um retorno completa horário e quilometragem de entrada.
+- Quilometragem de entrada inferior à de saída deve ser sinalizada e somente tratada por correção autorizada.
+- O vínculo com `RegistroAcesso` pode existir, mas é opcional no modelo atual.
+
+**Situação:** Fluxo documentado; implementação pendente.
 
 ### 6.4. Consulta e conferência
 
-```text
-1. Usuário autenticado acessa a área de consulta.
-2. React solicita dados à API.
-3. A API verifica permissões.
-4. A camada Application aplica filtros autorizados.
-5. O EF Core consulta o PostgreSQL, quando integrado.
-6. A API retorna somente dados permitidos.
-7. O sistema apresenta os resultados.
-8. O Setor de Transporte realiza conferência conforme permissão aprovada.
+```mermaid
+sequenceDiagram
+    actor Usuario as Usuário autorizado
+    participant UI as React + TypeScript
+    participant API as ASP.NET Core Web API
+    participant Auth as Autorização
+    participant Query as Serviço de Consultas
+    participant EF as Entity Framework Core
+    participant DB as PostgreSQL
+
+    Usuario->>UI: Informa filtros de consulta
+    UI->>API: Solicita registros
+    API->>Auth: Valida perfil e permissões
+    Auth-->>API: Consulta autorizada
+    API->>Query: Processa filtros
+    Query->>EF: Executa consulta
+    EF->>DB: Consulta registros
+    DB-->>EF: Retorna dados
+    EF-->>Query: Retorna resultado
+    Query-->>API: Resultado filtrado
+    API-->>UI: Exibe dados permitidos
 ```
 
-**Estado:** fluxo documentado; não implementado.
+**Resultado esperado:**
+
+- Usuários consultam somente dados permitidos por seus perfis.
+- O Setor de Transporte consegue pesquisar por placa, veículo, condutor, motorista e período.
+- Registros históricos são recuperados sem consulta manual aos arquivos físicos.
+
+**Situação:** Fluxo documentado; implementação pendente.
 
 ### 6.5. Correção rastreável
 
-```text
-1. Usuário autorizado localiza o registro.
-2. A API verifica permissão de correção.
-3. O usuário seleciona o campo e informa justificativa.
-4. A Application preserva o valor anterior.
-5. O novo valor é validado.
-6. Infrastructure atualiza o registro.
-7. A auditoria registra usuário, data, motivo, valor anterior e novo valor.
+```mermaid
+sequenceDiagram
+    actor Usuario as Usuário autorizado
+    participant UI as React + TypeScript
+    participant API as ASP.NET Core Web API
+    participant Auth as Autorização
+    participant Domain as Regras de Negócio
+    participant EF as Entity Framework Core
+    participant DB as PostgreSQL
+    participant Audit as Auditoria
+
+    Usuario->>UI: Seleciona registro para correção
+    UI->>API: Envia campo, novo valor e motivo
+    API->>Auth: Verifica permissão
+    Auth-->>API: Correção autorizada
+    API->>Domain: Valida correção
+    Domain->>EF: Preserva valor anterior
+    EF->>DB: Atualiza registro
+    Domain->>Audit: Cria auditoria
+    Audit->>DB: Salva valor anterior, novo valor e motivo
+    API-->>UI: Confirma correção
 ```
 
-**Estado:** fluxo documentado; não implementado.
+**Resultado esperado:**
+
+- Somente usuários autorizados realizam correções.
+- O motivo da correção é armazenado.
+- O valor anterior permanece disponível na auditoria.
+- A alteração pode ser conferida posteriormente.
+
+**Situação:** Fluxo documentado; implementação pendente.
 
 ### 6.6. Contingência
 
-O comportamento definitivo em caso de indisponibilidade ainda não foi aprovado.
+```mermaid
+flowchart TD
+    Falha[Falha de rede ou sistema]
+    Decisao{Procedimento de contingência aprovado?}
+    Temporario[Registrar temporariamente no meio definido]
+    Comunicar[Comunicar Setor de Transporte, quando aplicável]
+    Sistema[Aplicação disponível novamente]
+    Lancar[Lançar registro posteriormente]
+    Auditoria[Registrar justificativa e auditoria]
 
-Proposta preliminar:
-
-```text
-Indisponibilidade identificada
-    ↓
-Porteiro ou vigilante utiliza procedimento de contingência aprovado
-    ↓
-Registro temporário em meio definido pela instituição
-    ↓
-Comunicação ao Setor de Transporte, quando aplicável
-    ↓
-Registro posterior no sistema por usuário autorizado
-    ↓
-Auditoria do lançamento posterior e da justificativa
+    Falha --> Decisao
+    Decisao -->|Sim| Temporario
+    Decisao -->|Não definido| Comunicar
+    Temporario --> Comunicar
+    Comunicar --> Sistema
+    Sistema --> Lancar
+    Lancar --> Auditoria
 ```
 
-**Situação:** Pendente.
+**Situação:** Procedimento operacional pendente de validação.
 
 ---
 
@@ -1014,7 +1125,7 @@ O procedimento operacional oficial ainda precisa ser validado com a portaria e o
 
 **Consequências:** O controle inicial será realizado pelo usuário no sistema, e integrações futuras serão tratadas separadamente.
 
-### ADR-009 — Usar GitHub Actions para CI/CD
+### ADR-009 — Utilizar GitHub Actions para CI/CD
 
 **Status:** Confirmada como direcionamento técnico.
 
@@ -1033,6 +1144,28 @@ O procedimento operacional oficial ainda precisa ser validado com a portaria e o
 **Decisão:** Utilizar Docker para empacotamento e Docker Compose para ambiente local, quando os serviços estiverem configurados.
 
 **Situação:** Estrutura inicial criada; imagens e serviços ainda precisam ser validados.
+
+### ADR-011 — Utilizar monorepo
+
+**Status:** Confirmada como direcionamento de organização.
+
+**Contexto:** O projeto possui frontend, backend, infraestrutura, workflows e documentação relacionados ao mesmo produto.
+
+**Decisão:** Manter frontend, backend, infraestrutura e automações no mesmo repositório.
+
+**Consequências:** Facilita rastreabilidade, Pull Requests e sincronização das versões, mas exige organização clara de pastas.
+
+### ADR-012 — Utilizar OCI como infraestrutura futura
+
+**Status:** Confirmada como direcionamento de implantação.
+
+**Contexto:** A equipe definiu uma VM Linux na OCI para uma etapa futura de implantação.
+
+**Decisão:** Planejar a implantação futura em VM Linux na Oracle Cloud Infrastructure.
+
+**Situação:** Infraestrutura ainda não criada ou configurada.
+
+**Consequências:** A equipe deverá estudar rede, firewall, IAM, SSH, containers, backup e custos antes do deploy.
 
 ---
 
@@ -1163,6 +1296,7 @@ O procedimento operacional oficial ainda precisa ser validado com a portaria e o
 | Itinerário | Campo do Formulário nº 01 relacionado à movimentação institucional |
 | Migrations | Versionamento das alterações do esquema do banco |
 | Monólito modular | Aplicação única organizada internamente em módulos e camadas |
+| Monorepo | Repositório único para diferentes partes do mesmo projeto |
 | Motorista institucional | Pessoa relacionada à utilização de veículo institucional |
 | MVP | Menor conjunto de funcionalidades capaz de atender ao fluxo principal |
 | OCI | Oracle Cloud Infrastructure, utilizada como infraestrutura futura |
@@ -1182,6 +1316,7 @@ O procedimento operacional oficial ainda precisa ser validado com a portaria e o
 | Usuário | Pessoa autenticada que realiza operações |
 | Veículo institucional | Veículo relacionado à operação do campus |
 | Vigilante | Profissional que apoia a continuidade do processo |
+| Uso de veículo institucional | Registro de saída, retorno, motorista, quilometragem e itinerário |
 
 ---
 
@@ -1189,7 +1324,7 @@ O procedimento operacional oficial ainda precisa ser validado com a portaria e o
 
 **Documento:** Arquitetura de Software — arc42  
 **Versão:** 0.4  
-**Status:** Preliminar — arquitetura atualizada após estruturação inicial do monorepo; pendente de validação pelos professores e responsáveis pelo processo  
+**Status:** Preliminar — arquitetura atualizada após a estruturação inicial do monorepo; pendente de validação pelos professores e responsáveis pelo processo  
 **Núcleo considerado:** Formulários nº 01 e nº 02  
 **MVP:** Preliminar  
 **Stack:** React, TypeScript, Vite, Tailwind CSS 4, ASP.NET Core Web API, C#, .NET 10, PostgreSQL, Entity Framework Core, Docker, Docker Compose, GitHub Actions e OCI futura  
@@ -1217,6 +1352,7 @@ O procedimento operacional oficial ainda precisa ser validado com a portaria e o
 - Docker e Docker Compose.
 - GitHub Actions.
 - VM Linux na OCI como infraestrutura futura.
+- Monorepo.
 - Separação entre fluxo geral e fluxo institucional.
 - Não obrigatoriedade de RG/CPF antes da validação.
 - Não dependência de catraca, câmera ou reconhecimento de placa no MVP.
