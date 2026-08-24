@@ -5,8 +5,8 @@
 **Disciplina:** Projeto Integrador — Práticas Reais de Software e Segurança  
 **Equipe:** José Ernandes Gonçalves Costa; Raíssa Beatriz Marinho dos Santos  
 **Cliente inicial:** Eurico Lopes — Setor de Transporte  
-**Versão:** 0.1  
-**Status:** Preliminar — pendente de discussão da equipe e validação pelos professores  
+**Versão:** 0.2  
+**Status:** Atualizado com decisões de frontend e backend  
 **Data de referência:** Agosto de 2026  
 **Documentos relacionados:** Decisão de Stack Tecnológica v0.2; Arquitetura de Software — arc42 v0.2; Estratégia de Testes v0.3; Guia de Execução, Configuração, Deploy e Operação v0.2; Segurança e Privacidade v0.1  
 
@@ -38,9 +38,9 @@ Este documento não representa ferramentas já instaladas, configuradas ou imple
 
 | Categoria | Decisão | Situação |
 |---|---|---|
-| Frontend | React + TypeScript | Confirmada pela equipe |
+| Frontend | React + TypeScript + Vite + Tailwind CSS | Confirmada pela equipe e orientadora |
 | Backend | ASP.NET Core Web API + C# | Confirmada pela equipe |
-| Versão backend | .NET 8 LTS e `net8.0` | Proposta, pendente de validação pelos professores |
+| Versão backend | .NET 10 e `net10.0` | Confirmada pela equipe |
 | Banco de dados | PostgreSQL | Confirmada pela equipe |
 | ORM | Entity Framework Core | Confirmada como direcionamento técnico |
 | Migrations | Entity Framework Core Migrations | Confirmada como direcionamento técnico |
@@ -58,7 +58,7 @@ Este documento não representa ferramentas já instaladas, configuradas ou imple
 
 | Área | Ferramenta recomendada | Finalidade | Situação |
 |---|---|---|---|
-| Runtime backend | .NET 8 SDK | Criar e executar a API ASP.NET Core | Proposta, pendente de validação dos professores |
+| Runtime backend | .NET 10 SDK | Criar e executar a API ASP.NET Core | Confirmada pela equipe |
 | API backend | ASP.NET Core Web API | Expor endpoints e organizar a camada HTTP | Confirmada pela equipe |
 | Linguagem backend | C# | Implementar regras, casos de uso e persistência | Confirmada pela equipe |
 | Arquitetura backend | Clean Architecture adaptada | Separar Domain, Application, Infrastructure e API | Confirmada como direcionamento |
@@ -72,14 +72,14 @@ Este documento não representa ferramentas já instaladas, configuradas ou imple
 | Documentação da API | Swagger / OpenAPI | Documentar e testar endpoints da API | Proposta recomendada |
 | Validação backend | Data Annotations ou FluentValidation | Validar requisições e DTOs | Pendente de discussão |
 | Logging backend | ILogger do ASP.NET Core | Registrar logs básicos da aplicação | Proposta recomendada |
-| Frontend | React + TypeScript | Construir interface web | Confirmada pela equipe |
-| Ferramenta de build frontend | Vite | Criar, desenvolver e gerar build do frontend React | Proposta recomendada |
+| Frontend | React + TypeScript + Vite + Tailwind CSS | Construir interface web | Confirmada pela equipe e orientadora |
+| Ferramenta de build frontend | Vite | Criar, desenvolver e gerar build do frontend React | Confirmada pela equipe e orientadora |
 | Gerenciador de dependências frontend | npm | Gerenciar dependências inicialmente | Proposta recomendada |
-| Cliente HTTP frontend | Axios ou Fetch API | Comunicar frontend com backend | Pendente de discussão |
+| Cliente HTTP frontend | Axios | Comunicar frontend com backend | Proposta recomendada |
 | Roteamento frontend | React Router | Organizar páginas e rotas | Proposta recomendada |
 | Formulários frontend | React Hook Form | Gerenciar formulários e validações | Proposta recomendada |
 | Validação frontend | Zod | Validar formulários e dados no frontend | Proposta recomendada |
-| Componentes visuais | A definir | Criar componentes de interface | Pendente |
+| Componentes visuais | Tailwind CSS | Estilização utilitária e componentes customizados | Confirmada pela equipe e orientadora |
 | Testes unitários frontend | Vitest | Testar componentes e utilitários React | Proposta recomendada |
 | Testes de interface frontend | Testing Library | Testar interação com componentes React | Proposta recomendada |
 | Testes ponta a ponta | Playwright | Testar fluxos completos no navegador | Futuro recomendado |
@@ -104,31 +104,27 @@ Este documento não representa ferramentas já instaladas, configuradas ou imple
 
 ## 4. Ferramentas do backend
 
-### 4.1. .NET 8 e ASP.NET Core Web API
+### 4.1. .NET 10 e ASP.NET Core Web API
 
 **Recomendação:**
 
 ```text
-.NET 8 LTS
+.NET 10
 ASP.NET Core Web API
 C#
-Target Framework: net8.0
+Target Framework: net10.0
 ```
 
 **Motivos:**
 
-- SDK 8.0.417 identificado no ambiente principal.
-- Runtime ASP.NET Core 8.0.23 identificado.
+- Decisão confirmada pela equipe.
 - Compatibilidade com APIs web.
 - Compatibilidade com Entity Framework Core.
 - Compatibilidade com PostgreSQL.
 - Compatibilidade com Docker e Linux.
 - Adequação para futura VM Linux na OCI.
 - Aproveitamento da experiência da pessoa responsável pelo backend.
-
-**Pendente:**
-
-- Validação pelos professores antes de criar a solução backend.
+- Suporte até maio de 2027, cobrindo todo o período do projeto.
 
 ### 4.2. Entity Framework Core
 
@@ -184,6 +180,8 @@ Correção sem motivo é rejeitada.
 Usuário sem permissão não corrige registro.
 ```
 
+**Situação:** Proposta recomendada.
+
 ### 4.4. FluentAssertions
 
 **Recomendação:**
@@ -232,6 +230,8 @@ Testcontainers for .NET
 - Testar resposta de erros.
 - Evitar testes que usem apenas mocks em fluxos críticos.
 
+**Situação:** Proposta recomendada.
+
 ### 4.6. Swagger / OpenAPI
 
 **Recomendação:**
@@ -253,6 +253,8 @@ Swagger / OpenAPI
 - Não expor Swagger publicamente em produção sem decisão e proteção adequadas.
 - Não expor exemplos com senhas, tokens ou dados pessoais reais.
 
+**Situação:** Proposta recomendada.
+
 ### 4.7. Validação de DTOs
 
 Existem duas opções iniciais:
@@ -270,6 +272,8 @@ para regras mais complexas de entrada, saída, quilometragem e correção.
 ```
 
 A decisão não precisa ser tomada antes de criar a solução, mas deve ser tomada antes de implementar os primeiros endpoints.
+
+**Situação:** Pendente de discussão.
 
 ### 4.8. Logs do backend
 
@@ -297,6 +301,8 @@ ILogger do ASP.NET Core
 - Segredos.
 - Dados pessoais desnecessários.
 
+**Situação:** Proposta recomendada.
+
 ---
 
 ## 5. Ferramentas do frontend
@@ -314,6 +320,7 @@ Vite
 - Criar projeto React com TypeScript.
 - Executar ambiente local de desenvolvimento.
 - Gerar build de produção.
+- Integrar Tailwind CSS, ESLint e Prettier.
 - Integrar ferramentas de lint e testes.
 
 **Motivos:**
@@ -322,10 +329,13 @@ Vite
 - Boa integração com React e TypeScript.
 - Desenvolvimento rápido.
 - Adequado ao MVP.
+- Confirmado pela orientadora como padrão do projeto.
+
+**Situação:** Confirmada pela equipe e orientadora.
 
 ### 5.2. npm
 
-**Recomendação inicial:**
+**Recomendação:**
 
 ```text
 npm
@@ -338,6 +348,8 @@ npm
 - Gerenciar o projeto frontend.
 
 A equipe poderá avaliar outro gerenciador futuramente, mas não deve misturar mais de um gerenciador de dependências no mesmo frontend.
+
+**Situação:** Proposta recomendada.
 
 ### 5.3. React Router
 
@@ -353,6 +365,8 @@ React Router
 - Proteger rotas autenticadas futuramente.
 - Separar telas de entrada, saída, consultas, veículos institucionais e administração.
 
+**Situação:** Proposta recomendada.
+
 ### 5.4. React Hook Form
 
 **Recomendação:**
@@ -367,6 +381,8 @@ React Hook Form
 - Validar campos.
 - Controlar erros de preenchimento.
 - Reduzir repetição em telas de entrada, saída e veículos institucionais.
+
+**Situação:** Proposta recomendada.
 
 ### 5.5. Zod
 
@@ -385,57 +401,66 @@ Zod
 
 A validação do frontend não substitui a validação no backend.
 
+**Situação:** Proposta recomendada.
+
 ### 5.6. Cliente HTTP
-
-Existem duas opções iniciais:
-
-| Opção | Vantagem | Situação |
-|---|---|---|
-| Fetch API | Nativa no navegador, sem dependência extra | Opção possível |
-| Axios | Interceptors, configuração centralizada e tratamento de requisições | Opção recomendada para discussão |
-
-**Recomendação inicial:**
-
-```text
-Avaliar Axios para centralizar URL da API, interceptors de autenticação,
-tratamento de erros e configuração futura de tokens.
-```
-
-### 5.7. Biblioteca de componentes
-
-A biblioteca de componentes ainda deve ser discutida com Raíssa.
-
-Opções a avaliar:
-
-| Opção | Característica |
-|---|---|
-| Material UI | Biblioteca ampla e madura |
-| shadcn/ui | Componentes personalizáveis e modernos |
-| Chakra UI | Componentes acessíveis e diretos |
-| Tailwind CSS | Estilização utilitária, exige maior decisão de design |
 
 **Recomendação:**
 
 ```text
-Não decidir sozinho. Raíssa deve avaliar a biblioteca conforme
-UX/UI, velocidade de desenvolvimento, acessibilidade, consistência
-visual e facilidade de manutenção.
+Axios
 ```
+
+**Finalidade:**
+
+- Centralizar URL da API.
+- Configurar interceptors de autenticação.
+- Tratar erros de requisição.
+- Facilitar configuração futura de tokens.
+
+**Situação:** Proposta recomendada.
+
+### 5.7. Estilização com Tailwind CSS
+
+**Recomendação:**
+
+```text
+Tailwind CSS
+```
+
+**Finalidade:**
+
+- Estilização utilitária.
+- Criar componentes customizados.
+- Manter consistência visual.
+- Permitir flexibilidade de design.
+
+**Motivos:**
+
+- Confirmado pela orientadora como padrão do projeto.
+- Alta flexibilidade para criar interfaces personalizadas.
+- Amplamente usado em projetos modernos.
+- Boa integração com React e TypeScript.
+
+**Situação:** Confirmada pela equipe e orientadora.
 
 ### 5.8. Testes de frontend
 
-Recomendação preliminar:
+**Recomendação:**
 
 ```text
 Vitest
 Testing Library
+Playwright (futuro)
 ```
 
-Futuro:
+**Finalidade:**
 
-```text
-Playwright para fluxos ponta a ponta
-```
+- Vitest: testar componentes e utilitários.
+- Testing Library: testar interação com componentes React.
+- Playwright: testes ponta a ponta futuros.
+
+**Situação:** Proposta recomendada.
 
 ---
 
@@ -476,6 +501,8 @@ Finalidade:
 - Evitar diferenças de formatação entre Windows e Linux.
 - Melhorar consistência entre C#, TypeScript, JSON, YAML e Markdown.
 
+**Situação:** Proposta recomendada.
+
 ---
 
 ## 7. Containerização
@@ -496,6 +523,8 @@ Docker
 - Preparar deploy futuro.
 - Facilitar execução em VM Linux na OCI.
 
+**Situação:** Confirmada como direcionamento.
+
 ### 7.2. Docker Compose
 
 **Direcionamento confirmado:**
@@ -512,6 +541,8 @@ backend
 postgresql
 proxy reverso futuro
 ```
+
+**Situação:** Confirmada como direcionamento.
 
 ### 7.3. Estrutura futura
 
@@ -547,6 +578,8 @@ infrastructure/
 ```text
 GitHub Actions
 ```
+
+**Situação:** Confirmada como direcionamento.
 
 ### 8.2. Pipeline planejada
 
@@ -596,6 +629,8 @@ Dependabot
 - Criar Pull Requests de atualização.
 - Ajudar a acompanhar atualizações de dependências.
 
+**Situação:** Proposta recomendada.
+
 ### 8.4. Secret Scanning
 
 **Recomendação:**
@@ -610,6 +645,8 @@ GitHub Secret Scanning
 - Apoiar proteção de tokens, senhas e chaves.
 - Evitar exposição de credenciais OCI ou banco.
 
+**Situação:** Proposta recomendada.
+
 ### 8.5. Análise de imagens
 
 Opções futuras:
@@ -619,6 +656,8 @@ Trivy ou ferramenta equivalente
 ```
 
 A ferramenta específica deve ser definida quando os containers existirem.
+
+**Situação:** Futuro recomendado.
 
 ---
 
@@ -631,6 +670,8 @@ A ferramenta específica deve ser definida quando os containers existirem.
 ```text
 VM Linux na OCI
 ```
+
+**Situação:** Confirmada como direcionamento.
 
 ### 9.2. Conhecimentos necessários
 
@@ -684,19 +725,15 @@ Adiar a escolha até a etapa de deploy.
 
 ### 10.1. Pendências do frontend
 
-- Versão do runtime JavaScript.
-- Gerenciador de dependências.
-- Ferramenta de build.
-- Biblioteca de componentes.
-- Cliente HTTP.
-- Gerenciamento de estado.
-- Validação de formulários.
-- Ferramentas de testes.
-- Ferramentas de lint e cobertura.
+- Versão do runtime JavaScript (Node.js).
+- Configuração do Tailwind CSS.
+- Estratégia de temas e cores.
+- Gerenciamento de estado (se necessário).
+- Estrutura de pastas e organização de componentes.
+- Estratégia de autenticação e autorização no frontend.
 
 ### 10.2. Pendências do backend
 
-- Validação formal de .NET 8 LTS.
 - Biblioteca de autenticação.
 - Estratégia de token ou sessão.
 - Data Annotations ou FluentValidation.
@@ -705,7 +742,6 @@ Adiar a escolha até a etapa de deploy.
 - Analyzers específicos.
 - Estratégia de logs mais avançada.
 - Formato de erros da API.
-- OpenAPI/Swagger.
 - Estratégia de seed de dados.
 
 ### 10.3. Pendências de infraestrutura
@@ -729,9 +765,9 @@ Adiar a escolha até a etapa de deploy.
 ## 11. Ordem recomendada de definição
 
 ```text
-1. Confirmar .NET 8 LTS com os professores
+1. Confirmar .NET 10 com a equipe (já confirmado)
     ↓
-2. Definir ferramentas mínimas do frontend com Raíssa
+2. Definir ferramentas mínimas do frontend com Raíssa (em andamento)
     ↓
 3. Definir ferramentas de backend e testes
     ↓
@@ -767,30 +803,21 @@ Adiar a escolha até a etapa de deploy.
 A primeira decisão pendente é:
 
 ```text
-Confirmar .NET 8 LTS com os professores.
+Confirmar ferramentas complementares de frontend com Raíssa:
+- npm
+- Axios
+- React Router
+- React Hook Form
+- Zod
+- ESLint
+- Prettier
+- Vitest
+- Testing Library
 ```
-
-Sem essa confirmação, a equipe não deve criar a solução backend definitiva.
 
 ### 12.2. Decisão seguinte
 
-Depois da confirmação de .NET 8, a próxima conversa deve ser com Raíssa para decidir:
-
-```text
-- Vite.
-- npm.
-- Biblioteca de componentes.
-- Cliente HTTP.
-- React Hook Form.
-- Zod.
-- ESLint.
-- Prettier.
-- Ferramentas de teste frontend.
-```
-
-### 12.3. Decisão backend seguinte
-
-Depois disso, a equipe deverá confirmar:
+Depois da confirmação do frontend, a equipe deverá confirmar:
 
 ```text
 - xUnit.
@@ -802,14 +829,28 @@ Depois disso, a equipe deverá confirmar:
 - EditorConfig.
 ```
 
+### 12.3. Decisão de infraestrutura
+
+Depois disso, a equipe deverá planejar:
+
+```text
+- Estratégia de containers.
+- Pipeline de CI/CD.
+- Infraestrutura na OCI.
+- Proxy reverso.
+- HTTPS.
+- Monitoramento.
+- Backup.
+```
+
 ---
 
 ## 13. Status, validação e próximas etapas
 
 **Documento:** Matriz de Ferramentas Técnicas  
-**Versão:** 0.1  
-**Status:** Preliminar — pendente de discussão da equipe e validação pelos professores  
-**Stack principal:** Definida pela equipe  
+**Versão:** 0.2  
+**Status:** Atualizado com decisões de frontend e backend  
+**Stack principal:** Definida pela equipe e orientadora  
 **Ferramentas complementares:** Parcialmente definidas ou pendentes  
 **Código:** Ainda não implementado  
 **Banco:** Ainda não implementado  
@@ -819,9 +860,9 @@ Depois disso, a equipe deverá confirmar:
 
 ### Principais recomendações
 
-- Backend com .NET 8, ASP.NET Core, xUnit e Entity Framework Core.
+- Backend com .NET 10, ASP.NET Core, xUnit e Entity Framework Core.
 - Banco PostgreSQL.
-- Frontend com React, TypeScript, Vite, React Hook Form e Zod.
+- Frontend com React, TypeScript, Vite e Tailwind CSS.
 - Qualidade com ESLint, Prettier, dotnet format e EditorConfig.
 - Docker e Docker Compose.
 - GitHub Actions.
@@ -829,3 +870,15 @@ Depois disso, a equipe deverá confirmar:
 - OCI para VM Linux.
 - Testcontainers e Playwright como evoluções futuras recomendadas.
 - Proxy reverso e monitoramento adiados para a fase de deploy.
+
+### Próxima etapa recomendada
+
+A próxima atividade deve ser discutir e confirmar as ferramentas complementares de frontend e backend listadas como propostas recomendadas.
+
+Depois das confirmações, a equipe deve criar a issue de estrutura inicial do monorepo.
+
+### Mensagem de commit sugerida
+
+```text
+docs: atualizar matriz de ferramentas tecnicas v0.2
+```
