@@ -1,928 +1,184 @@
 # Segurança e Privacidade
 
-**Projeto:** Controle de Acesso de Veículos  
-**Instituição:** Instituto Federal de Pernambuco — Campus Belo Jardim  
-**Disciplina:** Projeto Integrador — Práticas Reais de Software e Segurança  
-**Equipe:** José Ernandes Gonçalves Costa; Raíssa Beatriz Marinho dos Santos  
-**Cliente inicial:** Eurico Lopes — Setor de Transporte  
-**Versão:** 0.1  
-**Status:** Preliminar — pendente de validação pela equipe, pelos professores, pelo Setor de Transporte e pelos responsáveis institucionais                         
-**Data de referência:** Agosto de 2026  
-**Documentos relacionados:** MVP e Fluxo Digital v0.1; Arquitetura de Software — arc42 v0.1; Modelo de Dados v0.3; Regras de Negócio v0.1; Requisitos e Backlog v0.3  
+**Estado:** diretrizes iniciais definidas; controles de aplicação ainda pendentes
 
----
+**Referências:** Issues #11, #20, #23, #25 e #26
 
-## 1. Objetivo
+## Objetivo
 
-Este documento define diretrizes preliminares de segurança e privacidade para o sistema de Controle de Acesso de Veículos do IFPE Campus Belo Jardim.
+Orientar o tratamento seguro e proporcional de dados relacionados a pessoas,
+veículos, acessos, usos institucionais, usuários e auditoria. Este documento não
+substitui normas do IFPE ou orientação jurídica e administrativa.
 
-O objetivo é orientar a futura implementação do sistema para que os registros de veículos, condutores, motoristas, usuários, viagens institucionais e alterações sejam tratados de forma controlada, rastreável e proporcional à finalidade do processo.
+## Princípios
 
-O documento não substitui normas institucionais, políticas formais de segurança, orientações jurídicas ou decisões administrativas. As medidas classificadas como propostas, preliminares ou pendentes deverão ser validadas antes da implementação definitiva.
-
----
-
-## 2. Escopo
-
-### 2.1. Incluído no escopo
-
-Este documento considera a proteção de dados e operações relacionadas ao MVP:
-
-- Autenticação de usuários internos.
-- Perfis e permissões.
-- Registros de entrada e saída de veículos.
-- Veículos institucionais.
-- Motoristas e condutores relacionados a veículos.
-- Placas.
-- Objetivos de acesso.
-- Quilometragem e itinerário de veículos institucionais.
-- Consultas operacionais e históricas.
-- Correções controladas.
-- Auditoria.
-- Backup e recuperação.
-- Retenção de dados.
-- Contingência.
-- Exportação autorizada.
-- Registros técnicos e operacionais relevantes.
-
-### 2.2. Itens condicionais
-
-Os itens abaixo só deverão receber controles específicos caso entrem no MVP ou sejam aprovados posteriormente:
-
-- RG ou CPF.
-- Registro de recusa de acesso.
-- Veículos que permanecem no campus.
-- Mototáxis.
-- Eventos com veículos.
-- Ocorrências.
-- Veículos de discentes residentes.
-- Exportação de relatórios.
-- Integrações com sistemas institucionais.
-
-### 2.3. Fora do escopo inicial
-
-- Reconhecimento facial.
-- Reconhecimento automático de placas.
-- Integração com câmeras.
-- Integração com sensores.
-- Automação da catraca ou cancela.
-- Gestão geral de crachás.
-- Controle geral de pedestres.
-- Controle geral de visitantes sem veículo.
-- Controle completo de servidores ou terceirizados sem relação com veículo.
-- Vigilância completa do campus.
-
----
-
-## 3. Classificação das informações
-
-| Classificação | Significado |
+| Princípio | Aplicação no projeto |
 |---|---|
-| Confirmado em documento | Informação identificada diretamente nos formulários analisados ou nos documentos do projeto. |
-| Confirmado em reunião | Informação validada verbalmente por responsável pelo processo. |
-| Informado | Informação relatada por participante, ainda sujeita a confirmação adicional. |
-| Preliminar | Entendimento inicial usado para orientar o projeto. |
-| Proposta | Medida de solução sugerida para futura implementação. |
-| Futuro | Possibilidade de evolução posterior ao MVP. |
-| Pendente | Informação que precisa ser confirmada antes da implementação definitiva. |
-| Fora do escopo | Item não pertencente ao núcleo inicial do projeto. |
+| Finalidade | Tratar dados somente para controle veicular e responsabilidades associadas |
+| Minimização | Não copiar automaticamente todos os campos dos formulários físicos |
+| Menor privilégio | Cada perfil deve acessar somente as operações necessárias |
+| Rastreabilidade | Relacionar operações relevantes ao usuário, data e registro |
+| Integridade | Corrigir sem apagar silenciosamente o histórico |
+| Segurança por padrão | Configurações restritivas e segredos fora do código |
+| Privacidade desde a concepção | Avaliar necessidade antes de persistir ou exibir um campo |
 
----
+## Dados do MVP
 
-## 4. Contexto de segurança
-
-O sistema será utilizado para substituir ou apoiar o controle manual de veículos atualmente registrado em formulários físicos.
-
-O processo atual possui riscos relacionados a:
-
-- Consulta demorada de documentos físicos.
-- Dificuldade para localizar registros históricos.
-- Dificuldade para identificar motoristas associados a veículos institucionais.
-- Possibilidade de preenchimento incompleto ou ilegível.
-- Necessidade de refazer formulários quando ocorre erro.
-- Ausência de histórico digital de alterações.
-- Dependência de listas e planilhas que podem estar desatualizadas.
-- Troca de turno entre porteiro e vigilante.
-- Possível exposição indevida de dados pessoais em formulários e consultas.
-- Ausência de controles digitais consolidados de acesso, auditoria e permissões.
-
-A solução digital deve reduzir esses riscos sem coletar dados desnecessários ou transformar hipóteses em regras institucionais definitivas.
-
----
-
-## 5. Princípios de segurança e privacidade
-
-### SP-01 — Finalidade
-
-Os dados devem ser utilizados somente para finalidades relacionadas ao controle de acesso, movimentação, consulta, conferência, segurança operacional e responsabilização administrativa de veículos.
-
-**Classificação:** Proposta.
-
-### SP-02 — Minimização de dados
-
-O sistema deve coletar somente os dados necessários para cada fluxo aprovado no MVP.
-
-Campos sem finalidade identificada não devem ser incluídos apenas porque existem em formulários físicos ou planilhas antigas.
-
-**Classificação:** Proposta.
-
-### SP-03 — Menor privilégio
-
-Cada usuário deve possuir apenas as permissões necessárias para executar suas atividades.
-
-**Classificação:** Proposta.
-
-### SP-04 — Rastreabilidade
-
-Operações relevantes devem poder ser relacionadas ao usuário responsável, à data, ao horário e ao registro afetado.
-
-**Classificação:** Proposta.
-
-### SP-05 — Integridade
-
-Registros operacionais e históricos não devem ser alterados ou removidos silenciosamente.
-
-Correções devem preservar histórico conforme permissão e justificativa.
-
-**Classificação:** Proposta.
-
-### SP-06 — Segurança por padrão
-
-A implementação deve iniciar com configurações restritivas, acesso autenticado, perfis mínimos, validação de dados e registro de operações relevantes.
-
-**Classificação:** Proposta.
-
-### SP-07 — Privacidade desde a concepção
-
-A necessidade de cada campo deve ser analisada antes de sua inclusão no banco, na interface, em consultas ou em relatórios.
-
-**Classificação:** Proposta.
-
-### SP-08 — Contingência controlada
-
-A indisponibilidade da rede, do sistema ou do dispositivo não deve levar à perda de registros ou à ausência completa de rastreabilidade.
-
-**Classificação:** Pendente.
-
----
-
-## 6. Dados tratados
-
-### 6.1. Dados do núcleo inicial
-
-| Dado | Entidade ou fluxo relacionado | Finalidade preliminar | Classificação |
-|---|---|---|---|
-| Nome da pessoa relacionada | Pessoa; RegistroAcesso; UsoVeiculoInstitucional | Identificar condutor, motorista ou responsável | Confirmado em documento |
-| Placa | Veículo; RegistroAcesso | Identificar e consultar veículo | Confirmado em documento |
-| Veículo | Veículo; RegistroAcesso | Identificar veículo conforme definição futura do campo | Confirmado em documento e pendente |
-| Horário de entrada | RegistroAcesso | Registrar início do acesso | Confirmado em documento |
-| Horário de saída | RegistroAcesso | Registrar encerramento do acesso | Confirmado em documento |
-| Objetivo | RegistroAcesso | Registrar finalidade do acesso | Confirmado em documento |
-| Motorista | UsoVeiculoInstitucional | Identificar responsável por veículo institucional | Confirmado em documento |
-| Quilometragem de saída | UsoVeiculoInstitucional | Registrar saída de veículo institucional | Confirmado em documento |
-| Quilometragem de entrada | UsoVeiculoInstitucional | Registrar retorno de veículo institucional | Confirmado em documento |
-| Itinerário | UsoVeiculoInstitucional | Registrar informação de deslocamento institucional | Confirmado em documento e pendente |
-| Usuário responsável | Usuário; Auditoria | Rastrear operação no sistema | Proposta |
-| Perfil de acesso | Perfil; Usuário | Controlar permissões | Proposta |
-| Histórico de alterações | Auditoria | Rastrear correções e mudanças | Proposta |
-
-### 6.2. Dados pessoais pendentes de confirmação
-
-| Dado | Situação atual | Decisão necessária |
+| Dado | Finalidade | Situação |
 |---|---|---|
-| RG | Campo presente no Formulário nº 02 | Confirmar necessidade, finalidade, obrigatoriedade, acesso e retenção |
-| CPF | Campo presente no Formulário nº 02 | Confirmar necessidade, finalidade, obrigatoriedade, acesso e retenção |
-| Tipo de vínculo | Pode ser útil em fluxos específicos | Confirmar se é necessário no MVP |
-| Identificação institucional | Pode ser necessária para alguns perfis ou fluxos | Confirmar finalidade e origem |
-| Telefone | Não identificado como necessário no núcleo inicial | Não coletar sem finalidade aprovada |
-| E-mail | Não identificado como necessário no núcleo inicial | Não coletar sem finalidade aprovada |
-| Marca, modelo e cor | Não são campos confirmados dos formulários veiculares | Não coletar sem finalidade aprovada |
-| Identificação patrimonial | Pode ser relevante para veículo institucional | Confirmar existência e necessidade |
-| Número de frota | Pode ser relevante para veículo institucional | Confirmar existência e necessidade |
-
-### 6.3. Dados de autenticação
-
-| Dado | Finalidade | Diretriz |
-|---|---|---|
-| Username ou identificador de usuário | Identificar conta autenticada | Deve ser único |
-| Senha | Autenticação | Nunca armazenar em texto puro |
-| Senha hash | Validação de senha | Deve ser armazenada usando algoritmo adequado de derivação de senha |
-| Perfil | Autorização | Deve definir permissões operacionais |
-| Situação do usuário | Controle de acesso | Usuários inativos não devem acessar o sistema |
-| Último acesso | Auditoria operacional futura | Pode ser incluído após validação |
-
----
-
-## 7. Autenticação
-
-### 7.1. Uso de contas individuais
-
-Cada operação relevante deve ser realizada por um usuário autenticado individualmente.
-
-Não deve haver compartilhamento de credenciais entre porteiros, vigilantes, Setor de Transporte ou administradores.
-
-**Classificação:** Proposta.
-
-### 7.2. Armazenamento de senha
-
-As senhas nunca devem ser armazenadas em texto puro.
-
-O sistema deve armazenar somente um hash de senha produzido por mecanismo adequado de derivação de senha.
-
-A escolha do algoritmo e da biblioteca dependerá da stack tecnológica futura.
-
-**Classificação:** Proposta.
-
-### 7.3. Política de senha
-
-A política definitiva de senha será definida após a escolha da stack e validação técnica.
-
-A proposta inicial é exigir:
-
-- Senha individual.
-- Tamanho mínimo adequado.
-- Proibição de senhas comuns ou fracas, quando suportado.
-- Alteração de senha por mecanismo autenticado.
-- Armazenamento exclusivo de hash.
-- Proteção contra tentativa excessiva de login.
-
-**Classificação:** Proposta.
-
-### 7.4. Bloqueio e recuperação de acesso
-
-Ainda precisa ser definido:
-
-- Quem pode criar usuários.
-- Quem pode redefinir senhas.
-- Como será feita a recuperação de acesso.
-- Quando um usuário deve ser bloqueado.
-- Como registrar tentativas de acesso inválidas.
-- Se haverá autenticação institucional integrada no futuro.
-
-**Classificação:** Pendente.
-
----
-
-## 8. Autorização e perfis
-
-### 8.1. Perfis preliminares
-
-| Perfil | Operações preliminares | Classificação |
-|---|---|---|
-| Porteiro | Registrar entrada, registrar saída e consultar dados operacionais necessários | Preliminar |
-| Vigilante | Dar continuidade aos registros, registrar saída e consultar acessos em aberto conforme permissão | Preliminar |
-| Setor de Transporte | Consultar, conferir, pesquisar históricos e corrigir registros conforme permissão | Preliminar |
-| Setor de Segurança | Consultar informações relacionadas a atividades, restrições e ocorrências, se aprovadas | Preliminar |
-| SEGAI | Consultar ou gerenciar dados de veículos de residentes, se esse fluxo for aprovado | Preliminar |
-| Administrador | Gerenciar contas, perfis, parâmetros e configurações técnicas | Proposta |
-
-### 8.2. Matriz preliminar de permissões
-
-| Operação | Porteiro | Vigilante | Setor de Transporte | Setor de Segurança | SEGAI | Administrador |
-|---|---:|---:|---:|---:|---:|---:|
-| Registrar entrada | Sim | Conforme validação | Não obrigatório | Não definido | Não definido | Sim |
-| Registrar saída | Sim | Conforme validação | Não obrigatório | Não definido | Não definido | Sim |
-| Registrar veículo institucional | Conforme validação | Conforme validação | Sim, conforme validação | Não definido | Não definido | Sim |
-| Consultar registros operacionais | Sim | Sim | Sim | Conforme necessidade | Conforme necessidade | Sim |
-| Consultar histórico | Conforme necessidade | Conforme necessidade | Sim | Conforme necessidade | Conforme necessidade | Sim |
-| Corrigir registros | Não definido | Não definido | Conforme validação | Não definido | Não definido | Sim, conforme política |
-| Conferir registros | Não | Não | Sim | Não definido | Não definido | Sim |
-| Gerenciar pessoas e veículos | Conforme necessidade | Conforme necessidade | Conforme validação | Não definido | Conforme fluxo | Sim |
-| Gerenciar usuários e perfis | Não | Não | Não definido | Não | Não | Sim |
-| Exportar registros | Não definido | Não definido | Conforme autorização | Não definido | Não definido | Conforme autorização |
-
-Esta matriz não representa permissões institucionais definitivas. Ela deverá ser validada com os responsáveis pelo processo.
-
-### 8.3. Princípio do menor privilégio
-
-A autorização deve ser concedida conforme a necessidade operacional do usuário.
-
-Exemplos:
-
-- O porteiro não deve possuir acesso administrativo sem necessidade.
-- O Setor de Transporte não deve alterar registros sem que a regra de correção esteja aprovada.
-- RG ou CPF, se aprovados, não devem ficar visíveis para todos os perfis.
-- A exportação de dados deve ser limitada a usuários autorizados.
-- Usuários inativos não devem realizar operações.
-
-**Classificação:** Proposta.
-
----
-
-## 9. Proteção de dados pessoais
-
-### 9.1. Nome
-
-O nome do condutor ou motorista é necessário para identificar pessoas relacionadas a acessos e viagens institucionais.
-
-A visualização deve ser limitada aos usuários que necessitam da informação para operação, consulta, conferência ou responsabilização administrativa.
-
-**Classificação:** Confirmado em documento.
-
-### 9.2. RG e CPF
-
-RG ou CPF aparecem no Formulário nº 02, mas sua necessidade no fluxo digital ainda não foi confirmada.
-
-Antes de incluir esses dados, deve ser validado:
-
-- Se o documento é realmente necessário para o controle veicular.
-- Se RG, CPF ou ambos devem ser aceitos.
-- Em quais categorias de acesso ele será necessário.
-- Quem poderá visualizar o dado.
-- Quem poderá exportar esse dado.
-- Qual será o prazo de retenção.
-- Qual justificativa operacional ou institucional fundamenta a coleta.
-
-Enquanto essas questões não forem aprovadas, RG e CPF não devem ser exigidos como campo obrigatório no MVP.
-
-**Classificação:** Confirmado em documento e pendente.
-
-### 9.3. Placas de veículos
-
-A placa é um dado necessário para identificar e consultar veículos, conforme os Formulários nº 01 e nº 02.
-
-A obrigatoriedade da placa em todas as categorias ainda precisa ser confirmada, especialmente para possíveis exceções institucionais.
-
-**Classificação:** Confirmado em documento e pendente quanto à obrigatoriedade.
-
-### 9.4. Itinerário e quilometragem
-
-O itinerário, a quilometragem e o motorista são dados relacionados aos veículos institucionais.
-
-Esses dados devem ser acessíveis apenas a usuários que necessitem deles para operação, conferência, consulta histórica ou responsabilização administrativa.
-
-O significado detalhado de “itinerário” ainda precisa ser validado.
-
-**Classificação:** Confirmado em documento e pendente quanto ao significado do itinerário.
-
-### 9.5. Dados não aprovados
-
-Os seguintes dados não devem ser coletados no MVP sem finalidade validada:
-
-- Telefone.
-- E-mail.
-- Endereço.
-- Marca.
-- Modelo.
-- Cor.
-- Documento adicional.
-- Foto.
-- Imagem de câmera.
-- Dados biométricos.
-- Localização em tempo real.
-- Informações sem relação direta com o controle veicular.
-
-**Classificação:** Proposta baseada em minimização de dados.
-
----
-
-## 10. Auditoria e rastreabilidade
-
-### 10.1. Operações auditáveis
-
-O sistema deve registrar auditoria para operações relevantes, incluindo:
-
-- Criação de registro de entrada.
-- Encerramento de registro por saída.
-- Criação de uso de veículo institucional.
-- Registro de retorno de veículo institucional.
-- Alteração de dados relevantes.
-- Correção de registro.
-- Cancelamento, se essa funcionalidade for aprovada.
-- Criação, inativação ou alteração de usuário.
-- Alteração de perfil ou permissão.
-- Exportação de dados, se aprovada.
-- Consulta de dados pessoais restritos, se aprovada.
-
-**Classificação:** Proposta.
-
-### 10.2. Dados da auditoria
-
-O registro de auditoria deve conter, quando aplicável:
-
-- Usuário responsável.
-- Data e horário.
-- Entidade ou registro alterado.
-- Tipo de ação.
-- Valor anterior.
-- Novo valor.
-- Motivo da correção.
-- Identificação técnica da origem, se definida pela arquitetura.
-
-**Classificação:** Proposta.
-
-### 10.3. Correções controladas
-
-Erros não devem exigir a exclusão silenciosa do registro original.
-
-A correção deve:
-
-1. Ser realizada por usuário autorizado.
-2. Exigir justificativa.
-3. Preservar o valor anterior.
-4. Registrar o novo valor.
-5. Registrar data, horário e usuário.
-6. Permitir conferência posterior pelo Setor de Transporte, quando aplicável.
-
-**Classificação:** Proposta.
-
-### 10.4. Consulta de auditoria
-
-A consulta do histórico de auditoria deve ser restrita a perfis autorizados.
-
-A definição definitiva de quais perfis poderão consultar detalhes de auditoria ainda é pendente.
-
-**Classificação:** Pendente.
-
----
-
-## 11. Integridade e validação
-
-### 11.1. Integridade de registros
-
-O sistema deve evitar ou sinalizar:
-
-- Registro de saída duplicada.
-- Encerramento de acesso já encerrado.
-- Quilometragem de entrada menor que quilometragem de saída.
-- Datas e horários inconsistentes.
-- Veículo institucional com múltiplas viagens em aberto, salvo regra validada.
-- Alteração de registro sem auditoria.
-- Usuário inativo realizando operações.
-- Acesso a operações sem permissão.
-
-**Classificação:** Proposta.
-
-### 11.2. Validações pendentes
-
-As validações abaixo dependem de confirmação:
-
-- Obrigatoriedade da placa por categoria.
-- Obrigatoriedade de RG ou CPF.
-- Formato aceito para RG ou CPF.
-- Significado do campo “veículo”.
-- Tipos oficiais de veículos.
-- Formato do objetivo.
-- Significado do itinerário.
-- Regras oficiais para veículos sem placa.
-- Regras oficiais para motociclistas sem capacete.
-- Procedimento para registro sem entrada correspondente.
-- Procedimento para veículo que permanece no campus.
-
-**Classificação:** Pendente.
-
-### 11.3. Validação no servidor
-
-As validações importantes não devem depender apenas da interface.
-
-A camada de aplicação deve validar regras de negócio e autorização antes de persistir os dados.
-
-**Classificação:** Proposta.
-
----
-
-## 12. Proteção de dados em trânsito e em repouso
-
-### 12.1. Dados em trânsito
-
-Quando o sistema for implantado em ambiente acessível por rede, a comunicação entre navegador e aplicação deve utilizar conexão protegida.
-
-A tecnologia definitiva dependerá do ambiente de implantação, mas a proposta é utilizar HTTPS com certificado válido.
-
-**Classificação:** Proposta.
-
-### 12.2. Dados em repouso
-
-O banco de dados deve possuir controles de acesso restritos ao ambiente necessário para execução da aplicação e administração autorizada.
-
-A estratégia de criptografia de dados sensíveis em repouso dependerá da infraestrutura e da necessidade de armazenamento de RG ou CPF.
-
-**Classificação:** Proposta.
-
-### 12.3. Segredos e configurações
-
-Senhas, chaves, tokens, strings de conexão e outros segredos não devem ser gravados no código-fonte, commits, Wiki ou arquivos públicos.
-
-A implementação futura deve utilizar mecanismo apropriado de configuração segura para cada ambiente.
-
-**Classificação:** Proposta.
-
-### 12.4. Dependências
-
-As dependências utilizadas no projeto devem ser acompanhadas para evitar vulnerabilidades conhecidas.
-
-O projeto deve observar alertas do Dependabot e corrigir vulnerabilidades altas ou críticas antes da implantação.
-
-**Classificação:** Confirmado em documento da disciplina.
-
----
-
-## 13. Backup, recuperação e retenção
-
-### 13.1. Backup
-
-O sistema deve possuir uma estratégia de backup para preservar cadastros, registros de acesso, viagens institucionais, usuários, perfis e auditoria.
-
-A estratégia deve definir futuramente:
-
-- Frequência dos backups.
-- Local de armazenamento.
-- Proteção do acesso aos backups.
-- Retenção de cópias.
-- Responsável pela verificação.
-- Procedimento de restauração.
-- Testes periódicos de recuperação.
-
-**Classificação:** Proposta.
-
-### 13.2. Recuperação
-
-Em caso de falha de banco de dados, servidor, exclusão indevida ou incidente, a equipe deve possuir procedimento documentado para recuperar os dados a partir de cópia válida.
-
-O procedimento técnico depende da infraestrutura, que ainda não foi definida.
-
-**Classificação:** Proposta.
-
-### 13.3. Retenção
-
-Foi informado que os formulários físicos permanecem arquivados por cinco anos.
-
-Ainda não foi confirmado se esse prazo decorre de norma institucional, obrigação administrativa ou prática interna.
-
-O prazo de retenção digital não deve ser definido automaticamente a partir do prazo físico. Ele precisa ser validado pela instituição.
-
-**Classificação:** Informado e pendente.
-
-### 13.4. Descarte e anonimização
-
-Quando houver política institucional de descarte ou expiração de dados, o processo deve considerar:
-
-- Retenção necessária para finalidade operacional e administrativa.
-- Necessidade de preservação de auditoria.
-- Necessidade de backup.
-- Exclusão lógica ou física conforme regra aprovada.
-- Anonimização, quando aplicável.
-- Registro da operação de descarte, quando necessário.
-
-**Classificação:** Pendente.
-
----
-
-## 14. Exportação e relatórios
-
-### 14.1. Exportação de dados
-
-A exportação de registros deve ocorrer somente quando houver necessidade operacional ou administrativa aprovada.
-
-A exportação deve considerar:
-
-- Perfil autorizado.
-- Finalidade da solicitação.
-- Dados mínimos necessários.
-- Registro do usuário responsável.
-- Data e horário.
-- Tipo de informação exportada.
-- Proteção do arquivo gerado, quando aplicável.
-
-**Classificação:** Proposta.
-
-### 14.2. Dados pessoais em exportações
-
-RG ou CPF, caso sejam aprovados futuramente, não devem ser incluídos em relatórios ou exportações gerais sem necessidade validada.
-
-**Classificação:** Proposta.
-
-### 14.3. Relatórios avançados
-
-Relatórios gerenciais avançados não fazem parte obrigatória do MVP.
-
-Consultas básicas por placa, veículo, condutor, motorista e período possuem prioridade maior.
-
-**Classificação:** Fora do escopo inicial para relatórios avançados.
-
----
-
-## 15. Logs e monitoramento
-
-### 15.1. Logs de aplicação
-
-A aplicação deve registrar erros técnicos relevantes para facilitar diagnóstico e manutenção.
-
-Os logs não devem registrar senhas, hashes de senha, tokens, documentos pessoais completos ou outros dados sensíveis sem necessidade.
-
-**Classificação:** Proposta.
-
-### 15.2. Monitoramento
-
-A implantação futura deve considerar monitoramento de:
-
-- Disponibilidade da aplicação.
-- Erros técnicos.
-- Uso de recursos.
-- Falhas de autenticação.
-- Falhas de backup.
-- Eventos de segurança relevantes.
-
-Ferramentas de métricas, logs centralizados e traces ainda não foram definidas.
-
-**Classificação:** Futuro.
-
-### 15.3. Alertas
-
-Alertas técnicos poderão ser configurados futuramente para:
-
-- Indisponibilidade da aplicação.
-- Falha de backup.
-- Erros recorrentes.
-- Tentativas excessivas de autenticação.
-- Falhas de banco de dados.
-- Espaço insuficiente de armazenamento.
-
-**Classificação:** Futuro.
-
----
-
-## 16. Contingência
-
-### 16.1. Indisponibilidade de rede
-
-O procedimento definitivo para falta de rede ainda precisa ser validado com a portaria e o Setor de Transporte.
-
-A proposta preliminar é:
-
-```text
-Falha de rede identificada
-    ↓
-Porteiro ou vigilante utiliza procedimento temporário aprovado
-    ↓
-Registro é realizado em meio definido pela instituição
-    ↓
-Ocorrência é comunicada quando necessário
-    ↓
-Registro é lançado posteriormente no sistema
-    ↓
-Lançamento posterior possui justificativa e auditoria
-```
-
-**Classificação:** Pendente.
-
-### 16.2. Indisponibilidade do sistema
-
-O procedimento de contingência deve considerar:
-
-- Registro temporário aprovado.
-- Comunicação ao responsável técnico ou Setor de Transporte.
-- Registro posterior dos dados.
-- Identificação da indisponibilidade.
-- Auditoria do lançamento posterior.
-- Verificação de dados duplicados após retorno do sistema.
-
-**Classificação:** Pendente.
-
-### 16.3. Catraca quebrada
-
-A catraca está sem motor, empenada e quebrada.
-
-O MVP não deve depender da automação da catraca para registrar acessos ou operar o controle veicular.
-
-**Classificação:** Informado.
-
-### 16.4. Falha de dispositivo
-
-Ainda precisa ser confirmado:
-
-- Se haverá computador ou tablet disponível na portaria.
-- Se haverá dispositivo alternativo.
-- Quem será responsável pelo suporte.
-- Como o operador deve agir em caso de falha do dispositivo.
-
-**Classificação:** Pendente.
-
----
-
-## 17. Gestão de incidentes
-
-### 17.1. Incidentes considerados
-
-Exemplos de incidentes que deverão ser considerados futuramente:
-
-- Acesso indevido a conta de usuário.
-- Perda ou exposição de dados.
-- Alteração não autorizada de registros.
-- Indisponibilidade do sistema.
-- Falha de backup.
-- Uso indevido de exportação.
-- Comprometimento de credenciais.
-- Vulnerabilidade alta ou crítica identificada em dependência.
-
-**Classificação:** Proposta.
-
-### 17.2. Procedimento preliminar
-
-O procedimento de resposta a incidentes deverá ser definido antes da implantação e pode incluir:
-
-1. Identificar o incidente.
-2. Registrar data, horário e responsável pelo registro.
-3. Conter o problema quando possível.
-4. Preservar evidências necessárias.
-5. Comunicar responsáveis técnicos e institucionais.
-6. Corrigir ou recuperar o serviço.
-7. Avaliar impacto nos registros e dados.
-8. Registrar lições aprendidas e ações preventivas.
-
-**Classificação:** Proposta.
-
-### 17.3. Responsáveis
-
-Os responsáveis formais por resposta a incidentes ainda precisam ser definidos.
-
-A equipe do projeto não deve assumir automaticamente responsabilidades institucionais de segurança, infraestrutura ou proteção de dados sem definição formal.
-
-**Classificação:** Pendente.
-
----
-
-## 18. Desenvolvimento seguro
-
-### 18.1. Princípios de implementação
-
-A implementação futura deve considerar:
-
-- Validação de dados no servidor.
-- Controle de autorização em cada operação protegida.
-- Armazenamento de senha somente como hash.
-- Proteção de segredos e variáveis de ambiente.
-- Tratamento seguro de erros.
-- Registro de auditoria.
-- Proteção contra alteração indevida de registros.
-- Revisão por Pull Request.
-- Testes antes de merge.
-- Dependabot e análise de vulnerabilidades.
-- Uso de branch protegida.
-- Pipeline de CI/CD conforme evolução do projeto.
-
-**Classificação:** Proposta e confirmado em documento da disciplina.
-
-### 18.2. Revisão de código
-
-Toda alteração de código relacionada a autenticação, autorização, auditoria, acesso a dados ou exportação deve passar por Pull Request e revisão antes do merge na branch principal.
-
-**Classificação:** Confirmado em documento da disciplina.
-
-### 18.3. Testes de segurança
-
-A estratégia de testes futura deve incluir, quando aplicável:
-
-- Testes de autenticação.
-- Testes de autorização por perfil.
-- Testes de acesso indevido.
-- Testes de validação de entrada.
-- Testes de correção e auditoria.
-- Testes de exposição de dados pessoais.
-- Testes de exportação autorizada.
-- Testes de contingência.
-- Testes de vulnerabilidades em dependências.
-- Testes de recuperação de backup, quando a infraestrutura existir.
-
-**Classificação:** Proposta.
-
----
-
-## 19. Riscos de segurança e privacidade
-
-| Risco | Impacto | Mitigação preliminar | Classificação |
-|---|---|---|---|
-| RG ou CPF coletado sem finalidade validada | Exposição desnecessária de dado pessoal | Não exigir documento até validação | Pendente |
-| Credenciais compartilhadas | Perda de rastreabilidade | Exigir contas individuais | Proposta |
-| Senha armazenada em texto puro | Comprometimento de contas | Armazenar apenas hash | Proposta |
-| Perfil com permissão excessiva | Alteração ou consulta indevida | Aplicar menor privilégio | Proposta |
-| Correções sem histórico | Perda de integridade e rastreabilidade | Auditoria com motivo e valores anterior/novo | Proposta |
-| Falha de rede | Interrupção dos registros digitais | Definir contingência | Pendente |
-| Falha de backup | Perda de dados históricos | Definir backup e testar recuperação | Proposta |
-| Exportação sem controle | Exposição de informações | Restringir exportação e registrar operação | Proposta |
-| Dependência vulnerável | Risco técnico conhecido | Monitorar Dependabot e atualizar dependências | Confirmado em documento da disciplina |
-| Catraca quebrada | Dependência indevida de automação | MVP independente de equipamento físico | Informado |
-| Registros físicos antigos | Dificuldade de migração e consulta | Não assumir migração completa no MVP | Preliminar |
-| Infraestrutura não confirmada | Proteções técnicas inadequadas | Validar ambiente antes de implantação | Pendente |
-
----
-
-## 20. Pendências para validação
-
-As questões abaixo precisam ser confirmadas antes da implementação definitiva:
-
-### 20.1. Dados e privacidade
-
-- RG ou CPF será necessário no fluxo veicular?
-- Qual documento será aceito: RG, CPF ou ambos?
-- Em quais situações o documento será obrigatório?
-- Quem poderá visualizar documentos pessoais?
-- Qual é o prazo de retenção desses dados?
-- O campo “veículo” representa tipo, modelo, identificação patrimonial, número de frota ou outra informação?
-- A placa será obrigatória em todas as categorias?
-- Telefone, e-mail, marca, modelo, cor, patrimônio ou frota possuem finalidade no MVP?
-
-### 20.2. Perfis e permissões
-
-- O vigilante terá as mesmas permissões do porteiro?
-- Quem poderá criar usuários?
-- Quem poderá inativar usuários?
-- Quem poderá redefinir senhas?
-- Quem poderá corrigir registros?
-- Quem poderá consultar históricos?
-- Quem poderá consultar auditoria?
-- Quem poderá exportar dados?
-- Quais permissões serão atribuídas ao Setor de Segurança?
-- Quais permissões serão atribuídas ao SEGAI?
-
-### 20.3. Retenção, backup e contingência
-
-- O prazo atual de cinco anos é obrigatório?
-- Qual será o prazo de retenção digital?
-- O sistema substituirá completamente os formulários físicos?
-- Qual será o procedimento de backup?
-- Quem será responsável por verificar backups?
-- Como será testada a recuperação?
-- Como a portaria atuará sem rede?
-- Como a portaria atuará se o sistema estiver indisponível?
-- Há dispositivo alternativo disponível na portaria?
-- Quem será responsável pelo suporte técnico?
-
-### 20.4. Implantação e resposta a incidentes
-
-- Onde o sistema será implantado?
-- Haverá servidor institucional, VM ou nuvem pública?
-- Como será garantido o acesso seguro por HTTPS?
-- Quem responderá a incidentes de segurança?
-- Quem será responsável por monitorar vulnerabilidades e dependências?
-- Quais logs deverão ser armazenados?
-- Qual será a política de exportação e compartilhamento de dados?
-
----
-
-## 21. Critérios de validação
-
-Este documento poderá ser considerado validado quando:
-
-- As informações de segurança forem revisadas pela equipe.
-- Os professores validarem as diretrizes técnicas aplicáveis ao projeto.
-- O Setor de Transporte confirmar os dados necessários ao processo.
-- A portaria confirmar a viabilidade operacional dos controles propostos.
-- A necessidade de RG ou CPF for confirmada ou descartada.
-- A matriz de perfis e permissões for definida.
-- A política de retenção digital for orientada pela instituição.
-- O procedimento de contingência for definido.
-- A estratégia de backup e recuperação for definida conforme a infraestrutura.
-- A stack e o ambiente de implantação forem escolhidos.
-- As medidas aprovadas forem transformadas em requisitos, tarefas, testes e controles de implementação.
-
----
-
-## 22. Status, validação e próximas etapas
-
-**Documento:** Segurança e Privacidade  
-**Versão:** 0.1  
-**Status:** Preliminar — pendente de validação pela equipe, pelos professores e pelos responsáveis pelo processo  
-**Núcleo considerado:** Formulários nº 01 e nº 02  
-**MVP:** Preliminar  
-**Stack tecnológica:** Não definida  
-**Infraestrutura:** Pendente de confirmação  
-**Implementação:** Não iniciada  
-**Issue relacionada:** #11 — Criar documento de segurança e privacidade  
-
-### Principais decisões documentadas
-
-- Coletar somente dados necessários ao fluxo veicular.
-- Não tornar RG ou CPF obrigatório antes da validação.
-- Utilizar autenticação com contas individuais.
-- Armazenar senha somente como hash.
-- Aplicar autorização por perfil e menor privilégio.
-- Manter auditoria de operações relevantes e correções.
-- Não permitir alteração silenciosa de registros importantes.
-- Restringir exportações e consultas de dados pessoais.
-- Não depender de catraca, câmera, sensor ou reconhecimento de placas no MVP.
-- Prever backup, recuperação e contingência, ainda dependentes de infraestrutura e validação.
-
-preliminar **Segurança e Privacidade v0.1**.
-
-O documento aborda:
-
-- Princípios de finalidade, minimização de dados, menor privilégio e rastreabilidade.
-- Autenticação com contas individuais e senha armazenada somente como hash.
-- Perfis e permissões preliminares.
-- Proteção de dados pessoais, incluindo RG ou CPF como dado pendente de validação.
-- Auditoria, correção controlada e integridade dos registros.
-- Backup, recuperação, retenção, exportação, logs e monitoramento.
-- Contingência para falha de rede, sistema e dispositivo.
-- Gestão preliminar de incidentes.
-- Riscos e pendências para validação.
-
-## Pendências antes do encerramento
-
-- Validar necessidade de RG ou CPF.
-- Definir matriz final de perfis e permissões.
-- Definir retenção digital, backup e recuperação.
-- Definir contingência operacional.
-- Confirmar infraestrutura e ambiente de implantação.
-- Validar diretrizes com equipe, professores e responsáveis pelo processo.
-```
+| Nome | Identificar condutor ou motorista | Necessário ao fluxo atual |
+| Placa ou identificação do veículo | Identificar e consultar o veículo | Ao menos uma identificação necessária |
+| Documento | Diferenciar pessoa quando houver finalidade | Opcional; necessidade institucional pendente |
+| Tipo de vínculo | Contextualizar relação com a instituição | Opcional; valores pendentes de validação |
+| Entrada e saída | Controlar permanência | Necessário |
+| Objetivo | Registrar finalidade do acesso | Necessário |
+| Itinerário e quilometragem | Controlar uso institucional | Necessário nesse fluxo |
+| E-mail de usuário | Identificação da conta | Previsto; autenticação pendente |
+| Senha | Autenticação | Somente hash pode ser persistido |
+
+Documento pessoal não deve se tornar obrigatório sem finalidade confirmada,
+base institucional, necessidade operacional e definição de acesso e retenção.
+
+## Controles existentes
+
+- `.env` e segredos locais ignorados pelo Git;
+- `.env.example` e appsettings com valores fictícios;
+- connection string injetada por configuração;
+- separação do Domain em relação a EF Core e ASP.NET Core;
+- propriedade `SenhaHash`, sem senha em texto simples no modelo;
+- documento opcional e consistente em tipo/número no PR #27;
+- auditoria modelada com dados anteriores e novos em `jsonb` no PR #27;
+- usuário responsável modelado nos registros do PR #27;
+- migrations revisadas e aplicadas deliberadamente;
+- auditoria manual de vulnerabilidades NuGet realizada na Issue #23;
+- branch protegida, revisão por PR e CI.
+
+Esses controles são uma fundação. Eles não equivalem a um sistema pronto para
+produção.
+
+## Controles ainda não implementados
+
+### Identidade e acesso
+
+- autenticação com contas individuais;
+- algoritmo e parâmetros de hash de senha;
+- autorização baseada em políticas/perfis;
+- recuperação e bloqueio de conta;
+- proteção contra força bruta;
+- encerramento e expiração de sessão.
+
+### API
+
+- validação padronizada de entrada;
+- tratamento de erros sem vazamento de detalhes internos;
+- rate limiting quando aplicável;
+- CORS restrito por ambiente;
+- HTTPS em ambiente publicado;
+- limites para payloads e consultas;
+- auditoria automática de operações.
+
+### Infraestrutura
+
+- usuário PostgreSQL com menor privilégio por ambiente;
+- secrets manager ou mecanismo equivalente em produção;
+- scanner de dependências e imagens;
+- imagens endurecidas e execução sem privilégios desnecessários;
+- backup, restauração testada e criptografia conforme infraestrutura;
+- monitoramento, alertas e resposta a incidentes.
+
+## Perfis preliminares
+
+| Perfil | Responsabilidade esperada |
+|---|---|
+| Porteiro | Registrar e encerrar acessos conforme permissão |
+| Vigilante | Consultar e dar continuidade aos registros de turno |
+| Transporte | Consultar e conferir usos institucionais |
+| Administrador | Gerenciar contas, perfis e parâmetros autorizados |
+
+A matriz final deve ser validada com os responsáveis. Até isso ocorrer, nenhum
+perfil deve receber permissões amplas por conveniência.
+
+## Auditoria
+
+Devem ser auditáveis:
+
+- inclusão e correção de registros;
+- encerramento de acesso e retorno institucional;
+- alteração de cadastros sensíveis;
+- ativação e inativação de usuários;
+- login e logout;
+- consultas ou exportações sensíveis, se aprovadas.
+
+Logs técnicos e auditoria de negócio são mecanismos diferentes. Nenhum deles
+deve registrar senha, connection string, token ou documento completo sem
+necessidade e proteção formalmente definidas.
+
+## Retenção e descarte
+
+O prazo de retenção digital ainda não foi validado. Antes de produção, devem ser
+definidos:
+
+- finalidade de cada categoria de dado;
+- responsável pelo tratamento;
+- prazo e justificativa;
+- regras de acesso durante a retenção;
+- descarte, anonimização ou bloqueio;
+- preservação necessária para auditoria.
+
+## Backup e recuperação
+
+Uma estratégia válida deve informar frequência, retenção, local, criptografia,
+responsável, monitoramento e procedimento de restauração. Backup não testado não
+deve ser considerado recuperável.
+
+## Contingência
+
+O MVP não deve depender de catraca, câmera ou reconhecimento automático. O IFPE
+precisa validar um procedimento temporário para indisponibilidade de rede,
+aplicação ou dispositivo e uma forma controlada de reconciliar registros depois.
+
+## Resposta a incidentes
+
+O procedimento futuro deve incluir:
+
+1. identificação e registro do incidente;
+2. contenção sem destruição de evidências;
+3. avaliação de impacto e dados envolvidos;
+4. comunicação aos responsáveis institucionais;
+5. recuperação e validação;
+6. análise de causa e ações preventivas.
+
+## Checklist de desenvolvimento seguro
+
+- [ ] Issue e risco identificados;
+- [ ] entrada validada no servidor;
+- [ ] autorização aplicada no caso de uso e endpoint;
+- [ ] nenhum segredo ou dado pessoal real no diff;
+- [ ] logs revisados;
+- [ ] testes positivos e negativos;
+- [ ] dependências avaliadas;
+- [ ] migration e rollback revisados quando aplicável;
+- [ ] documentação e modelo de ameaças atualizados.
+
+## Riscos prioritários
+
+| Risco | Tratamento esperado |
+|---|---|
+| Documento coletado sem necessidade | Manter opcional até validação |
+| Credenciais compartilhadas | Contas individuais e auditoria |
+| Senha armazenada incorretamente | Hash forte e política definida |
+| Permissão excessiva | Políticas de menor privilégio |
+| Correção sem histórico | Auditoria automática e justificativa |
+| Segredo versionado | Prevenção, scanner e rotação imediata |
+| Banco exposto | Restringir rede e credenciais por ambiente |
+| Perda de dados | Backup e restauração testados |
+| Indisponibilidade na portaria | Contingência validada |
+
+## Próxima evolução
+
+A Issue #26 deve produzir a modelagem de ameaças e o guia detalhado de
+desenvolvimento seguro. A Issue #25 deve implementar hardening de CI e containers.
+Autenticação e autorização exigem Issue própria antes de qualquer endpoint de
+negócio ser exposto.
+
+**Última revisão:** 26 de agosto de 2026 — Issue #8.
