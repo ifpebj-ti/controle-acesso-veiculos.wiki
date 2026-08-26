@@ -924,7 +924,7 @@ Uma tarefa será considerada concluída quando:
 
 **Arquitetura:** Ainda pendente.
 
-**Implementação:** Ainda não iniciada.
+**Implementação:** Fundação técnica iniciada; requisitos funcionais ainda não implementados.
 
 Este documento deverá ser atualizado após:
 

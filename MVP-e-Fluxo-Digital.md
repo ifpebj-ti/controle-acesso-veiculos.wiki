@@ -531,7 +531,7 @@ Ainda não devem ser definidos definitivamente:
 
 **Arquitetura:** Ainda não definida.
 
-**Implementação:** Ainda não iniciada.
+**Implementação:** Fundação técnica iniciada; fluxos funcionais ainda não implementados.
 
 **Responsáveis:**
 
