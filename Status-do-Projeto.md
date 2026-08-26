@@ -1,5 +1,14 @@
 # Status do Projeto
 
+> **Atualização de implementação — 26 de agosto de 2026:** o monorepo, as
+> pipelines iniciais, os containers, o backend .NET 10 e a persistência com EF
+> Core/PostgreSQL já foram implementados. O modelo inicial do MVP e 12 testes de
+> domínio foram integrados pelo PR #27. A fundação de testes de Application,
+> API e PostgreSQL está em revisão no
+> [PR #28](https://github.com/ifpebj-ti/controle-acesso-veiculos/pull/28), com
+> CI aprovada. As seções históricas abaixo serão revisadas pontualmente pela
+> Issue #8; seu levantamento funcional e acadêmico permanece válido.
+
 ## 1. Identificação
 
 **Projeto:** Controle de Acesso de Veículos  

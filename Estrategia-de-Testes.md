@@ -13,6 +13,37 @@
 
 ---
 
+## Atualização de implementação — 26 de agosto de 2026
+
+Esta atualização complementa o planejamento detalhado abaixo e deve prevalecer
+quando houver divergência de status. O conteúdo acadêmico e a estratégia completa
+foram preservados para revisão da equipe.
+
+Estado atual:
+
+- 12 testes unitários do Domain foram integrados pelo PR #27;
+- o PR [#28](https://github.com/ifpebj-ti/controle-acesso-veiculos/pull/28)
+  adiciona 1 teste arquitetural da Application e 5 testes de integração;
+- os testes de integração utilizam PostgreSQL 16 real e descartável por
+  Testcontainers, sem provider InMemory;
+- todas as migrations são aplicadas no setup dos testes;
+- schema, constraint única, relacionamento pessoa-veículo, `/health` e
+  `/weatherforecast` são validados;
+- a CI do PR #28 aprovou os 18 testes e publicou resultados TRX e cobertura
+  Cobertura como artefato;
+- dados e credenciais de testes são exclusivamente fictícios.
+
+Ferramentas confirmadas: .NET 10, xUnit, `WebApplicationFactory`, EF Core 10,
+PostgreSQL 16, Testcontainers.PostgreSql 4.14 e coverlet.collector.
+
+Metas de cobertura, testes dos futuros casos de uso, testes end-to-end, carga,
+segurança e homologação continuam como evolução. O percentual de cobertura não
+deve ser usado isoladamente como medida de qualidade.
+
+**Rastreabilidade:** Issues #23 e #24; PRs #27 e #28.
+
+---
+
 ## 1. Objetivo
 
 Este documento define a estratégia preliminar de testes para o sistema de Controle de Acesso de Veículos do IFPE Campus Belo Jardim.

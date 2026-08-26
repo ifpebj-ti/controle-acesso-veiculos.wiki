@@ -13,6 +13,32 @@
 
 ---
 
+## Atualização operacional — 26 de agosto de 2026
+
+O guia foi criado antes da fundação técnica. Atualmente já existem monorepo,
+backend .NET 10, frontend React, PostgreSQL 16, Docker Compose e pipelines de CI.
+Quando houver divergência de status nas seções históricas, esta atualização e o
+README versionado representam a execução disponível.
+
+Validação básica a partir da raiz:
+
+```bash
+dotnet restore src/backend/ControleAcessoVeiculos.slnx
+dotnet build src/backend/ControleAcessoVeiculos.slnx --no-restore
+dotnet test src/backend/ControleAcessoVeiculos.slnx --no-build --no-restore
+```
+
+Os testes de integração do PR #28 exigem Docker disponível, criam PostgreSQL 16
+isolado e removem o container automaticamente. A CI publica TRX e Cobertura.
+Instruções operacionais atuais e comandos de migration também estão no README.
+
+Produção, OCI, HTTPS, backup, observabilidade e resposta a incidentes continuam
+planejados e não devem ser apresentados como implementados.
+
+**Rastreabilidade:** Issues #20, #23 e #24; PRs #21, #27 e #28.
+
+---
+
 ## 1. Objetivo
 
 Este documento apresenta o planejamento preliminar de execução, configuração, deploy e operação do sistema de Controle de Acesso de Veículos do IFPE Campus Belo Jardim.
