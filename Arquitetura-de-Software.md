@@ -15,6 +15,12 @@
 
 ---
 
+> **Atualização de segurança — Issue #26:** as fronteiras de confiança e riscos
+> da arquitetura agora estão detalhados em [Modelagem de Ameaças](Modelagem-de-Ameacas).
+> O arc42 completo abaixo permanece como documento arquitetural principal.
+
+---
+
 ## 1. Introdução e objetivos
 
 ### 1.1. Objetivo do documento

@@ -12,6 +12,14 @@
 
 ---
 
+> **Atualização — Issue #26:** a modelagem STRIDE e o guia seguro foram criados
+> como documentos complementares. Consulte [Modelagem de Ameaças](Modelagem-de-Ameacas)
+> e [Guia de Boas Práticas de Desenvolvimento Seguro](Guia-de-Boas-Praticas-de-Desenvolvimento-Seguro).
+> A fonte versionada está em revisão no
+> [PR #32](https://github.com/ifpebj-ti/controle-acesso-veiculos/pull/32).
+
+---
+
 ## 1. Objetivo
 
 Este documento define diretrizes preliminares de segurança e privacidade para o sistema de Controle de Acesso de Veículos do IFPE Campus Belo Jardim.
@@ -885,9 +893,9 @@ Este documento poderá ser considerado validado quando:
 **Status:** Preliminar — pendente de validação pela equipe, pelos professores e pelos responsáveis pelo processo  
 **Núcleo considerado:** Formulários nº 01 e nº 02  
 **MVP:** Preliminar  
-**Stack tecnológica:** Não definida  
+**Stack tecnológica:** React, ASP.NET Core/.NET 10, EF Core e PostgreSQL
 **Infraestrutura:** Pendente de confirmação  
-**Implementação:** Não iniciada  
+**Implementação:** Fundação técnica iniciada; controles funcionais de segurança pendentes
 **Issue relacionada:** #11 — Criar documento de segurança e privacidade  
 
 ### Principais decisões documentadas
@@ -903,20 +911,6 @@ Este documento poderá ser considerado validado quando:
 - Não depender de catraca, câmera, sensor ou reconhecimento de placas no MVP.
 - Prever backup, recuperação e contingência, ainda dependentes de infraestrutura e validação.
 
-preliminar **Segurança e Privacidade v0.1**.
-
-O documento aborda:
-
-- Princípios de finalidade, minimização de dados, menor privilégio e rastreabilidade.
-- Autenticação com contas individuais e senha armazenada somente como hash.
-- Perfis e permissões preliminares.
-- Proteção de dados pessoais, incluindo RG ou CPF como dado pendente de validação.
-- Auditoria, correção controlada e integridade dos registros.
-- Backup, recuperação, retenção, exportação, logs e monitoramento.
-- Contingência para falha de rede, sistema e dispositivo.
-- Gestão preliminar de incidentes.
-- Riscos e pendências para validação.
-
 ## Pendências antes do encerramento
 
 - Validar necessidade de RG ou CPF.
@@ -925,4 +919,3 @@ O documento aborda:
 - Definir contingência operacional.
 - Confirmar infraestrutura e ambiente de implantação.
 - Validar diretrizes com equipe, professores e responsáveis pelo processo.
-```
