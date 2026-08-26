@@ -1,8 +1,8 @@
 # 🚗 Controle de Acesso de Veículos
 
-### 📍Bem-vindo(a) à Wiki do Projeto Integrador – Controle de Acesso de Veículos.
+### 📍 Bem-vindo(a) à Wiki do Projeto Integrador — Controle de Acesso de Veículos
 
-## Sobre o projeto:
+## Sobre o projeto
 
 Sistema para registrar, acompanhar e auditar o acesso de veículos ao IFPE, apoiando:
 - o setor de transporte,
@@ -13,9 +13,16 @@ na organização dos registros e na segurança do campus.
 
 Esta wiki centraliza toda a documentação do projeto integrador: visão, requisitos, arquitetura, segurança, operação, testes e status das sprints.
 
+> **Estado em 26/08/2026:** a base técnica do monorepo, frontend, backend,
+> PostgreSQL, containers e integração contínua está criada. O modelo de dados do
+> MVP está implementado; os casos de uso, endpoints de negócio e telas
+> operacionais ainda estão em desenvolvimento. Consulte o
+> [Status do Projeto](Status-do-Projeto) para distinguir entregas concluídas,
+> mudanças em revisão e itens planejados.
+
 ---
 
-## 👥 Equipe do Projeto
+## 👥 Equipe do projeto
 
 | Nome | Função | Responsabilidades |
 |------|--------|-------------------|
@@ -43,7 +50,7 @@ Esta wiki centraliza toda a documentação do projeto integrador: visão, requis
 
 ### Arquitetura
 
-- [Arquitetura de Software](Arquitetura-de-Software)
+- [Arquitetura de Software — arc42](Arquitetura-de-Software)
 - [Modelo de Dados](Modelo-de-Dados)
 - [Decisão de Stack Tecnológica](Decisão-de-Stack-Tecnológica)
 - [Matriz de Ferramentas Técnicas](Matriz-de-Ferramentas-Técnicas)
@@ -57,7 +64,7 @@ Esta wiki centraliza toda a documentação do projeto integrador: visão, requis
 ### Operação
 
 - [Guia de Execução, Configuração, Deploy e Operação](Guia-de-Execucao-Configuracao-Deploy-e-Operacao)
-- [Manual de Uso](Manual-de-Uso)
+- [Manual de Uso — produto em construção](Manual-de-Uso)
 
 ### Qualidade
 

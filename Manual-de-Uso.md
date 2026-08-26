@@ -1,0 +1,119 @@
+# Manual de Uso
+
+**Projeto:** Controle de Acesso de Veículos  
+**Instituição:** Instituto Federal de Pernambuco — Campus Belo Jardim  
+**Versão:** 0.1  
+**Status:** Estrutura inicial — produto ainda não disponível para operação real  
+**Data de referência:** 26 de agosto de 2026  
+
+---
+
+## 1. Finalidade deste documento
+
+Este manual será a referência de uso do sistema para porteiros, vigilantes, Setor de Transporte e demais perfis que forem validados. Ele existe desde o início para que instruções operacionais acompanhem a implementação e sejam verificadas com usuários reais.
+
+O documento não representa uma aplicação pronta. Em 26 de agosto de 2026, o repositório possui a fundação técnica, a interface inicial, a API, o banco e a integração contínua, mas ainda não possui telas nem endpoints de negócio para executar os fluxos da portaria.
+
+Para instalação, configuração, migrations, containers e diagnóstico técnico, consulte o [Guia de Execução, Configuração, Deploy e Operação](Guia-de-Execucao-Configuracao-Deploy-e-Operacao).
+
+---
+
+## 2. Quem utilizará o sistema
+
+Os perfis abaixo são preliminares e dependem de validação institucional:
+
+| Perfil | Uso esperado |
+|---|---|
+| Porteiro | Registrar e consultar entradas e saídas durante o atendimento |
+| Vigilante | Dar continuidade aos registros e à conferência na troca de turno |
+| Setor de Transporte | Consultar histórico e conferir o uso de veículos institucionais |
+| Administrador autorizado | Gerenciar usuários e configurações permitidas |
+
+Permissões definitivas não devem ser inferidas deste manual. Elas serão documentadas após a validação dos papéis e da política de acesso.
+
+---
+
+## 3. O que já pode ser verificado
+
+### 3.1. Interface web inicial
+
+O frontend React possui estrutura de navegação, layout e página inicial para desenvolvimento. As telas do MVP ainda não estão implementadas, portanto essa interface não deve ser usada na operação da portaria.
+
+### 3.2. Disponibilidade da API
+
+Desenvolvedores e responsáveis por QA podem verificar a disponibilidade técnica da API pelos endpoints iniciais:
+
+```text
+GET /health
+GET /weatherforecast
+```
+
+`/health` informa que o processo da API está respondendo. Ele não comprova, sozinho, que todos os fluxos de negócio ou dependências externas estão saudáveis. `/weatherforecast` é um endpoint de exemplo do template e não faz parte do produto final.
+
+### 3.3. Persistência
+
+O esquema PostgreSQL é criado por migrations do Entity Framework Core. A existência das tabelas não significa que o sistema já oferece cadastro ou operação ao usuário; esses fluxos dependem das camadas de aplicação, API e interface.
+
+---
+
+## 4. Fluxos que o manual deverá cobrir
+
+Quando as funcionalidades forem implementadas e validadas, este manual deverá explicar, com capturas de tela sem dados reais:
+
+1. Entrar e sair do sistema com segurança.
+2. Localizar ou cadastrar pessoa e veículo.
+3. Registrar entrada de veículo.
+4. Registrar saída de veículo.
+5. Consultar acessos abertos e histórico.
+6. Registrar saída e retorno de veículo institucional.
+7. Informar motorista, quilometragem e itinerário.
+8. Corrigir um registro com justificativa e rastreabilidade.
+9. Conferir registros conforme a permissão do perfil.
+10. Encerrar a sessão e agir em caso de indisponibilidade.
+
+O conteúdo deverá seguir o [MVP e Fluxo Digital](MVP-e-Fluxo-Digital), os [Requisitos e Backlog](Requisitos-e-Backlog) e as [Regras de Negócio](Regras-de-Negócio). Divergências devem gerar uma issue antes de alterar o comportamento do produto.
+
+---
+
+## 5. Segurança, privacidade e uso responsável
+
+- Não utilizar dados reais em ambientes de desenvolvimento, demonstração ou documentação.
+- Não compartilhar senha, sessão ou conta entre usuários.
+- Não registrar documento pessoal sem finalidade e autorização confirmadas.
+- Não inserir segredos em capturas de tela, issues, logs ou exemplos.
+- Não corrigir ou excluir registros de forma a apagar o histórico operacional.
+- Comunicar incidentes e indisponibilidades pelo processo institucional que vier a ser definido.
+
+Consulte também [Segurança e Privacidade](Seguranca-e-Privacidade), [Modelagem de Ameaças](Modelagem-de-Ameacas) e o [Guia de Boas Práticas de Desenvolvimento Seguro](Guia-de-Boas-Praticas-de-Desenvolvimento-Seguro).
+
+---
+
+## 6. Critérios para evoluir este manual
+
+Cada fluxo somente deverá ser marcado como disponível quando:
+
+- existir uma issue e uma implementação revisada;
+- os critérios de aceite estiverem validados;
+- houver teste proporcional ao risco;
+- o perfil autorizado estiver definido;
+- a instrução tiver sido conferida contra a versão executável;
+- imagens e exemplos não contiverem dados pessoais ou credenciais;
+- a equipe ou o responsável pelo processo tiver revisado a orientação de uso.
+
+---
+
+## 7. Pendências
+
+- Validar os perfis e permissões com os responsáveis.
+- Implementar autenticação, casos de uso, endpoints e telas do MVP.
+- Definir o procedimento de contingência da portaria.
+- Realizar teste de usabilidade com representantes dos perfis operacionais.
+- Substituir esta estrutura por instruções verificadas e imagens seguras à medida que cada fluxo for entregue.
+
+---
+
+## 8. Histórico
+
+| Versão | Data | Alteração |
+|---|---|---|
+| 0.1 | 26/08/2026 | Estrutura inicial criada, com distinção explícita entre base técnica e funcionalidades disponíveis |
