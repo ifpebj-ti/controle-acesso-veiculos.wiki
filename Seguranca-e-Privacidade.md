@@ -46,9 +46,9 @@ base institucional, necessidade operacional e definição de acesso e retenção
 - connection string injetada por configuração;
 - separação do Domain em relação a EF Core e ASP.NET Core;
 - propriedade `SenhaHash`, sem senha em texto simples no modelo;
-- documento opcional e consistente em tipo/número no PR #27;
-- auditoria modelada com dados anteriores e novos em `jsonb` no PR #27;
-- usuário responsável modelado nos registros do PR #27;
+- documento opcional e consistente em tipo/número, integrado pelo PR #27;
+- auditoria modelada com dados anteriores e novos em `jsonb`;
+- usuário responsável modelado nos registros de acesso e uso institucional;
 - migrations revisadas e aplicadas deliberadamente;
 - auditoria manual de vulnerabilidades NuGet realizada na Issue #23;
 - branch protegida, revisão por PR e CI.

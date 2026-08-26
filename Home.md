@@ -12,7 +12,7 @@ validados, decisões técnicas, implementação disponível e trabalho planejado
 - Persistência com Entity Framework Core 10 e PostgreSQL 16.
 - Ambiente local com Docker Compose.
 - CI de backend e frontend no GitHub Actions.
-- Modelo de dados ampliado e testes de domínio em revisão no
+- Modelo de dados ampliado e testes de domínio integrados pelo
   [PR #27](https://github.com/ifpebj-ti/controle-acesso-veiculos/pull/27).
 
 Consulte [Status do Projeto](Status-do-Projeto) para o detalhamento e as

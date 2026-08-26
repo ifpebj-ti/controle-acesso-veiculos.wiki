@@ -12,8 +12,8 @@ O levantamento do processo, a definição inicial do MVP e a fundação técnica
 monorepo estão concluídos. O backend já compila em .NET 10, possui persistência
 inicial com PostgreSQL e EF Core, ambiente Docker e pipelines de CI.
 
-O modelo de dados alinhado aos fluxos dos Formulários nº 01 e nº 02 está em
-revisão no PR #27. Endpoints de negócio, autenticação, autorização e interface
+O modelo de dados alinhado aos fluxos dos Formulários nº 01 e nº 02 foi integrado
+pelo PR #27. Endpoints de negócio, autenticação, autorização e interface
 funcional ainda não fazem parte da versão disponível.
 
 ## Disponível na `main`
@@ -29,7 +29,7 @@ funcional ainda não fazem parte da versão disponível.
 | CI | Restore, build e test do backend; validação do frontend | Workflows do GitHub Actions |
 | Documentação | Visão, processo, requisitos, arquitetura, segurança, testes e operação | Issues #3–#15 |
 
-## Em revisão
+## Entregue pelo PR #27
 
 ### PR #27 — alinhamento do modelo de dados
 
@@ -45,15 +45,15 @@ implementa a Issue #23:
 - 12 testes unitários de domínio;
 - validações locais, Docker e CI aprovadas.
 
-Esses itens só serão considerados disponíveis na `main` após revisão e merge.
+Esses itens estão disponíveis na `main` desde 26 de agosto de 2026.
 
-## Backlog técnico aberto
+## Acompanhamento técnico
 
 | Issue | Objetivo | Situação |
 |---:|---|---|
-| #8 | Sincronizar e estruturar a Wiki | Em andamento |
+| #8 | Sincronizar e estruturar a Wiki | Concluída |
 | #22 | Revisar análise de concorrência | Aberta |
-| #23 | Alinhar modelo de dados e persistência | PR #27 em revisão |
+| #23 | Alinhar modelo de dados e persistência | Concluída pelo PR #27 |
 | #24 | Ampliar a fundação de testes automatizados | Aberta; testes de domínio iniciados no PR #27 |
 | #25 | Fortalecer CI/CD e segurança dos containers | Aberta |
 | #26 | Criar modelagem de ameaças e guia seguro | Aberta |
@@ -81,12 +81,10 @@ Esses itens só serão considerados disponíveis na `main` após revisão e merg
 
 ## Próxima sequência recomendada
 
-1. Revisar e, quando autorizado, integrar o PR #27.
-2. Concluir a sincronização da Wiki pela Issue #8.
-3. Evoluir testes automatizados pela Issue #24.
-4. Implementar hardening de CI e containers pela Issue #25.
-5. Criar a modelagem de ameaças pela Issue #26.
-6. Abrir uma Issue específica para o primeiro caso de uso do backend.
+1. Evoluir testes automatizados pela Issue #24.
+2. Implementar hardening de CI e containers pela Issue #25.
+3. Criar a modelagem de ameaças pela Issue #26.
+4. Abrir uma Issue específica para o primeiro caso de uso do backend.
 
 ## Critério de atualização
 

@@ -56,11 +56,11 @@ ControleAcessoVeiculos.Domain
 
 | Projeto | Responsabilidade | Estado |
 |---|---|---|
-| Domain | Entidades, enums e invariantes | Entidades iniciais implementadas; ampliação em revisão no PR #27 |
+| Domain | Entidades, enums e invariantes | Modelo inicial do MVP implementado |
 | Application | Casos de uso, DTOs e contratos | Estrutura criada; casos de uso pendentes |
 | Infrastructure | EF Core, PostgreSQL, migrations e integrações | Persistência inicial implementada |
 | API | Configuração HTTP, DI, middlewares e endpoints | Bootstrap, OpenAPI em desenvolvimento e endpoints técnicos |
-| Domain.Tests | Testes unitários do domínio | Em revisão no PR #27 |
+| Domain.Tests | Testes unitários do domínio | 12 testes integrados pelo PR #27 |
 
 Regras de negócio não devem ser implementadas no `DbContext`, em configurações
 do EF Core ou diretamente em endpoints.
@@ -81,8 +81,8 @@ Princípios:
 - migrations não são executadas automaticamente no startup;
 - segredos não são versionados.
 
-A migration inicial está na `main`. O PR #27 adiciona uma migration de evolução
-com proteção contra inferência insegura de dados legados.
+As migrations inicial e de alinhamento estão na `main`. A segunda possui
+proteção contra inferência insegura de dados legados.
 
 ## Execução em containers
 

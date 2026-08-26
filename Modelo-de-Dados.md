@@ -4,7 +4,7 @@
 
 **Mapeamento:** Entity Framework Core 10 com Fluent API
 
-**Estado:** persistência inicial na `main`; alinhamento do MVP em revisão no PR #27
+**Estado:** modelo inicial do MVP integrado à `main` pelo PR #27
 
 **Referências:** Issues #10, #20 e #23
 
@@ -15,8 +15,7 @@ O modelo atende aos dois fluxos prioritários:
 - entrada e saída geral de veículos, baseado no Formulário nº 02;
 - saída e retorno de veículos institucionais, baseado no Formulário nº 01.
 
-O PR #27 mantém nove entidades no schema `dbo`. Até o merge, as alterações
-descritas como “em revisão” ainda não fazem parte da `main`.
+O modelo mantém nove entidades no schema `dbo` e está versionado por migrations.
 
 ## Diagrama de relacionamentos
 
@@ -165,7 +164,7 @@ migrations versionadas, que são a fonte executável do schema.
 | Migration | Estado | Finalidade |
 |---|---|---|
 | `InitialCreate` | Na `main` | Persistência inicial da Issue #20 |
-| `AlignMvpDataModel` | PR #27 | Evolução para o modelo dos Formulários nº 01 e nº 02 |
+| `AlignMvpDataModel` | Na `main` | Evolução do PR #27 para os Formulários nº 01 e nº 02 |
 
 A migration de alinhamento:
 

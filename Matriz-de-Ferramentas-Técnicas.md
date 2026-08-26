@@ -30,9 +30,9 @@ planejadas.
 
 | Área | Ferramenta | Uso | Estado |
 |---|---|---|---|
-| Testes backend | xUnit | Testes unitários | Em revisão no PR #27 |
-| Runner | Microsoft.NET.Test.Sdk | Execução de testes .NET | Em revisão no PR #27 |
-| Cobertura | coverlet.collector | Coleta de cobertura | Pacote no PR #27; política pendente |
+| Testes backend | xUnit | Testes unitários | Implementado inicialmente |
+| Runner | Microsoft.NET.Test.Sdk | Execução de testes .NET | Implementado |
+| Cobertura | coverlet.collector | Coleta de cobertura | Pacote configurado; política pendente |
 | Lint frontend | ESLint | Qualidade estática | Implementado |
 | Formatação frontend | Prettier | Formatação | Dependência instalada |
 | Formatação backend | `dotnet format` | Regras do `.editorconfig` | Uso manual; CI ampliada na Issue #25 |

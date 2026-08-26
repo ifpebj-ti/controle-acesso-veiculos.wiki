@@ -75,7 +75,7 @@ dotnet build src/backend/ControleAcessoVeiculos.slnx --no-restore
 dotnet test src/backend/ControleAcessoVeiculos.slnx --no-build --no-restore
 ```
 
-O projeto de testes estará disponível na solução após o merge do PR #27.
+O projeto de testes faz parte da solução desde o PR #27.
 
 ### Aplicar migrations
 

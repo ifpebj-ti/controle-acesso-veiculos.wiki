@@ -12,7 +12,7 @@
 | Backend | C#, ASP.NET Core e .NET 10 (`net10.0`) | Implementado |
 | Persistência | Entity Framework Core 10 e Npgsql | Implementado |
 | Banco | PostgreSQL 16 | Implementado no ambiente local |
-| Testes backend | xUnit | Em revisão no PR #27 |
+| Testes backend | xUnit | Implementado inicialmente pelo PR #27 |
 | Containers | Docker, Docker Compose, Nginx e imagens oficiais .NET | Implementado |
 | CI | GitHub Actions | Implementado |
 | Hospedagem | VM Linux na OCI | Planejada, não implementada |

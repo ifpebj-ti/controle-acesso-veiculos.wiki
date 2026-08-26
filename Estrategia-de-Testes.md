@@ -1,6 +1,6 @@
 # Estratégia de Testes
 
-**Estado:** CI básica implementada; testes unitários iniciais em revisão no PR #27
+**Estado:** CI e testes unitários iniciais implementados; integração pendente
 
 **Referências:** Issues #12, #23, #24 e #25
 
@@ -28,8 +28,8 @@ automatizadas.
 | Camada | Ferramenta | Estado |
 |---|---|---|
 | Build backend | .NET SDK 10 | Executado pela CI |
-| Testes unitários | xUnit | 12 testes em revisão no PR #27 |
-| Cobertura | coverlet.collector | Pacote configurado no PR #27; meta pendente |
+| Testes unitários | xUnit | 12 testes integrados pelo PR #27 |
+| Cobertura | coverlet.collector | Pacote configurado; meta pendente |
 | Testes de integração | A definir | Não implementados |
 | Testes HTTP | A definir | Smoke test manual dos endpoints técnicos |
 | Testes frontend | A definir | Lint e build existem; testes funcionais não |
