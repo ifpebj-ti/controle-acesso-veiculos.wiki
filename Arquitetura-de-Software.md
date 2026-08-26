@@ -5,9 +5,9 @@
 **Disciplina:** Projeto Integrador — Práticas Reais de Software e Segurança  
 **Equipe:** José Ernandes Gonçalves Costa; Raíssa Beatriz Marinho dos Santos  
 **Cliente inicial:** Eurico Lopes — Setor de Transporte  
-**Versão:** 0.4  
-**Status:** Preliminar — arquitetura atualizada após a estruturação inicial do monorepo; pendente de validação pelos professores e responsáveis pelo processo  
-**Data de referência:** Agosto de 2026  
+**Versão:** 0.5<br>
+**Status:** Arquitetura base e persistência implementadas; funcionalidades do MVP e implantação permanecem em evolução<br>
+**Data de referência:** 26 de agosto de 2026<br>
 **Estrutura documental:** arc42 adaptado ao escopo do projeto  
 **Issue relacionada:** #9 — Definir arquitetura inicial  
 **Issue de implementação:** #16 — Estruturar monorepo inicial  
@@ -15,7 +15,11 @@
 
 ---
 
-> **Atualização de segurança — Issue #26:** as fronteiras de confiança e riscos
+> **Atualização de implementação e segurança — 26/08/2026:** as quatro camadas
+> do backend, o frontend inicial, o PostgreSQL via EF Core, as migrations, os
+> containers e os workflows de CI já possuem estrutura no repositório. O modelo
+> de dados do MVP está implementado, mas casos de uso, autenticação, endpoints de
+> negócio e telas operacionais ainda não estão prontos. As fronteiras de confiança e riscos
 > da arquitetura agora estão detalhados em [Modelagem de Ameaças](Modelagem-de-Ameacas).
 > O arc42 completo abaixo permanece como documento arquitetural principal.
 
@@ -31,7 +35,7 @@ A arquitetura segue as doze seções principais do arc42, adaptadas ao escopo do
 
 O objetivo é orientar decisões de estrutura, componentes, segurança, dados, testes, implantação e evolução, considerando a stack tecnológica definida e o estado real da implementação.
 
-A arquitetura não representa um sistema completo. A estrutura inicial do monorepo foi criada, mas as funcionalidades de negócio, a integração efetiva com PostgreSQL, a autenticação e as telas funcionais ainda serão implementadas.
+A arquitetura não representa um sistema completo. A estrutura do monorepo e a integração com PostgreSQL estão implementadas, mas casos de uso, endpoints de negócio, autenticação e telas funcionais ainda serão implementados.
 
 O documento utiliza como base:
 
@@ -1258,7 +1262,7 @@ O procedimento operacional oficial ainda precisa ser validado com a portaria e o
 | Permissões indefinidas | Acesso indevido ou bloqueio operacional | Validar matriz de perfis | Pendente |
 | Volume de acessos não medido | Metas de desempenho inadequadas | Levantar horários de pico | Pendente |
 | Curva de aprendizado de .NET 10, React e Docker | Atraso no primeiro incremento | Manter escopo pequeno e dividir responsabilidades | Preliminar |
-| Integração PostgreSQL ainda não configurada | Persistência não validada | Configurar EF Core e migrations em issue específica | Pendente |
+| Persistência ainda sem uso por casos de negócio | O esquema existe, mas não há operação funcional completa | Integrar casos de uso e endpoints em issues específicas | Pendente |
 | OCI ainda não implantada | Deploy e operação não demonstráveis | Planejar VM e rede depois do MVP local | Futuro |
 
 ### 11.2. Dívida técnica prevista
@@ -1266,7 +1270,7 @@ O procedimento operacional oficial ainda precisa ser validado com a portaria e o
 | Item | Consequência | Tratamento proposto | Situação |
 |---|---|---|---|
 | Autenticação não implementada | Operações ainda não possuem controle real | Criar módulo específico antes do uso operacional | Pendente |
-| EF Core não configurado | Modelo ainda não persistido | Criar DbContext, configurações e migrations | Pendente |
+| Casos de uso ainda não implementados | O modelo persistido não está disponível ao usuário | Implementar a camada Application e expor endpoints revisados | Pendente |
 | Frontend sem fluxos funcionais | Não há operação real pela interface | Criar telas do primeiro incremento | Pendente |
 | Docker ainda não validado | Ambiente não é reproduzível ainda | Construir e testar imagens | Pendente |
 | Pipeline inicial limitada | Qualidade ainda não cobre o sistema | Expandir workflows conforme o código evoluir | Pendente |
@@ -1329,22 +1333,22 @@ O procedimento operacional oficial ainda precisa ser validado com a portaria e o
 ## 13. Status, validação e próximas etapas
 
 **Documento:** Arquitetura de Software — arc42  
-**Versão:** 0.4  
-**Status:** Preliminar — arquitetura atualizada após a estruturação inicial do monorepo; pendente de validação pelos professores e responsáveis pelo processo  
+**Versão:** 0.5<br>
+**Status:** Arquitetura base e persistência implementadas; validação acadêmica e evolução funcional pendentes<br>
 **Núcleo considerado:** Formulários nº 01 e nº 02  
 **MVP:** Preliminar  
 **Stack:** React, TypeScript, Vite, Tailwind CSS 4, ASP.NET Core Web API, C#, .NET 10, PostgreSQL, Entity Framework Core, Docker, Docker Compose, GitHub Actions e OCI futura  
 **Monorepo:** Estrutura inicial criada  
-**Backend:** Estrutura inicial criada e compilada; regras e endpoints ainda não implementados  
+**Backend:** Domínio e persistência do MVP implementados; casos de uso e endpoints de negócio ainda não implementados<br>
 **Frontend:** Estrutura inicial criada; telas e fluxos ainda não implementados  
-**PostgreSQL:** Definido; integração ainda não configurada  
-**EF Core:** Definido; DbContext, migrations e repositórios ainda não configurados  
-**Docker:** Estrutura inicial criada; imagens e serviços ainda não validados  
+**PostgreSQL:** Serviço local configurado e modelo inicial versionado<br>
+**EF Core:** DbContext, configurações Fluent API e duas migrations implementados<br>
+**Docker:** Dockerfiles e Compose configurados; endurecimento adicional rastreado na Issue #25<br>
 **CI/CD:** Workflows iniciais criados e validados; pipeline ainda será ampliada  
 **OCI:** Direcionamento definido; VM, rede e deploy ainda não configurados  
 **Autenticação:** Não implementada  
-**Auditoria:** Não implementada  
-**Implementação de negócio:** Não iniciada  
+**Auditoria:** Entidade e persistência implementadas; captura automática das operações ainda pendente<br>
+**Implementação de negócio:** Modelo de domínio iniciado; casos de uso ainda não iniciados<br>
 
 ### 13.1. Principais decisões documentadas
 
@@ -1367,32 +1371,24 @@ O procedimento operacional oficial ainda precisa ser validado com a portaria e o
 
 - Validar a arquitetura com os professores.
 - Confirmar compatibilidade do .NET 10 com os requisitos da disciplina.
-- Configurar EF Core.
-- Criar DbContext.
-- Criar configurações de entidades.
-- Criar primeira migration.
 - Definir autenticação e autorização.
-- Criar frontend interno.
+- Criar telas funcionais no frontend.
 - Definir cliente HTTP e validação de formulários.
 - Criar endpoints do primeiro incremento.
-- Validar Dockerfiles e Docker Compose.
-- Ampliar pipeline.
-- Criar testes unitários e de integração.
+- Endurecer Dockerfiles, Compose e pipeline na Issue #25.
+- Integrar a fundação ampliada de testes após revisão da PR #28.
 - Definir contingência.
 - Definir infraestrutura OCI.
 - Definir backup e recuperação.
 
 ### 13.3. Próxima etapa recomendada
 
-A próxima etapa recomendada é trabalhar na **Issue #16 — Estruturar monorepo inicial**, caso ainda não tenha sido encerrada, e em seguida criar issues técnicas menores para:
+A estruturação do monorepo (#16), a persistência inicial (#20) e o alinhamento do modelo (#23) foram concluídos. As próximas entregas técnicas devem seguir issues menores e revisáveis:
 
-1. Configurar EF Core e PostgreSQL.
-2. Criar DbContext e configurações.
-3. Criar primeira migration.
-4. Criar entidades do MVP.
-5. Criar autenticação e perfis.
-6. Criar endpoints de pessoas e veículos.
-7. Criar registro de entrada.
-8. Criar registro de saída.
-9. Criar testes iniciais.
-10. Validar Docker e pipeline.
+1. Revisar e integrar a fundação de testes da PR #28.
+2. Endurecer containers e CI/CD na Issue #25.
+3. Implementar autenticação e autorização na Issue #29.
+4. Definir retenção, backup e contingência na Issue #30.
+5. Implementar controles transversais e auditoria na Issue #31.
+6. Criar casos de uso e endpoints do primeiro incremento em issues próprias.
+7. Integrar as telas do frontend somente após definir contratos e critérios de aceite.

@@ -5,11 +5,17 @@
 **Disciplina:** Projeto Integrador — Práticas Reais de Software e Segurança  
 **Equipe:** José Ernandes Gonçalves Costa; Raíssa Beatriz Marinho dos Santos  
 **Cliente inicial:** Eurico Lopes — Setor de Transporte  
-**Versão do documento:** 0.4  
-**Status:** Preliminar — decisões de persistência confirmadas pela equipe, revisão técnica pendente de validação pelos professores e pelos responsáveis pelo processo  
-**Data de referência:** Agosto de 2026  
+**Versão do documento:** 0.5<br>
+**Status:** Modelo físico inicial implementado; regras institucionais e evolução do MVP ainda pendentes de validação<br>
+**Data de referência:** 26 de agosto de 2026<br>
 **Issue relacionada:** #10 — Modelar entidades de dados  
-**Documentos relacionados:** MVP e Fluxo Digital v0.1; Requisitos e Backlog v0.3; Regras de Negócio v0.1; Arquitetura de Software — arc42 v0.2; Segurança e Privacidade v0.1; Estratégia de Testes v0.3; Guia de Execução, Configuração, Deploy e Operação v0.2; Decisão de Stack Tecnológica v0.2  
+**Documentos relacionados:** MVP e Fluxo Digital; Requisitos e Backlog; Regras de Negócio; Arquitetura de Software — arc42; Segurança e Privacidade; Estratégia de Testes; Guia de Execução, Configuração, Deploy e Operação; Decisão de Stack Tecnológica<br>
+
+> **Como ler este documento:** a versão 0.5 distingue o banco implementado da
+> baseline conceitual que orientou a modelagem. As seções 7 e 13 preservam a
+> proposta histórica baseada em UUID para registrar a evolução da decisão; elas
+> não são o contrato físico atual nem devem ser executadas. O estado físico
+> autoritativo está na seção 3.2 e nas migrations versionadas no repositório.
 
 ---
 
@@ -34,10 +40,10 @@ O modelo considera apenas os dados necessários ao fluxo inicial do MVP.
 
 A existência de um campo no formulário físico não significa que ele será automaticamente mantido no sistema. Cada campo deverá ser validado conforme sua finalidade, necessidade operacional, proteção de dados e utilidade para consultas futuras.
 
-Este modelo servirá como base para:
+Este modelo serve como base para:
 
-- Implementação futura do banco PostgreSQL.
-- Criação futura de migrations com Entity Framework Core.
+- Evolução controlada do banco PostgreSQL já implementado.
+- Revisão de novas migrations do Entity Framework Core.
 - Criação de validações.
 - Controle de acesso.
 - Auditoria.
@@ -45,7 +51,7 @@ Este modelo servirá como base para:
 - Casos de uso da camada de aplicação.
 - Configurações da camada de infraestrutura.
 
-Este documento não representa o banco de dados implementado, as migrations implementadas ou o modelo físico definitivo.
+Este documento representa a intenção funcional e resume o modelo físico inicial. As migrations e o snapshot do Entity Framework Core no repositório são a fonte técnica executável; regras pendentes não devem ser tratadas como definitivas.
 
 ---
 
@@ -111,9 +117,9 @@ Esses fluxos somente deverão ser adicionados ao modelo principal depois de vali
 | Stack — Dados | Migrations | Entity Framework Core Migrations | Confirmada como direcionamento técnico |
 | Stack — Backend | Framework | ASP.NET Core Web API | Confirmada pela equipe |
 | Stack — Backend | Linguagem | C# | Confirmada pela equipe |
-| Stack — Backend | Versão | .NET 8 LTS com target `net8.0` | Proposta, pendente de validação pelos professores |
-| Arquitetura | Persistência | Camada Infrastructure implementará EF Core e PostgreSQL | Confirmada como direcionamento arquitetural |
-| Infraestrutura | Banco local e integração | PostgreSQL local ou containerizado | Proposta |
+| Stack — Backend | Versão | .NET 10 com target `net10.0` | Implementada no repositório |
+| Arquitetura | Persistência | Camada Infrastructure concentra EF Core e PostgreSQL | Implementada |
+| Infraestrutura | Banco local e integração | PostgreSQL 16 containerizado ou instância local compatível | Configurado |
 | Infraestrutura | Banco em produção | PostgreSQL conforme estratégia futura na OCI | Pendente |
 
 ### 3.2. Consequências para o modelo
@@ -127,7 +133,30 @@ A decisão de usar PostgreSQL e Entity Framework Core implica que:
 - As migrations deverão ser revisadas antes de aplicação em cada ambiente.
 - Consultas deverão considerar índices futuros para placa, períodos, motorista, veículo e registros em aberto.
 - O uso de ORM não elimina a necessidade de entender SQL, transações, índices e integridade referencial.
-- Este documento continua lógico e preliminar; não representa migrations prontas para execução.
+- Novas mudanças devem partir do modelo implementado e gerar migrations revisáveis; o SQL histórico da seção 13 não deve ser executado.
+
+### 3.3. Estado físico implementado
+
+O backend utiliza .NET 10, Entity Framework Core 10 e Npgsql. O `ControleAcessoVeiculosDbContext` aplica configurações Fluent API na camada Infrastructure e mapeia as tabelas no schema `dbo` do PostgreSQL 16.
+
+| Entidade | Identificador e relações principais | Dados implementados relevantes |
+|---|---|---|
+| Pessoa | `integer` gerado pelo banco | nome, tipo/número de documento opcionais, vínculo, e-mail opcional, ativo e datas |
+| Veiculo | `integer` gerado pelo banco | placa opcional, identificação alternativa, tipo, vínculo institucional, marca, modelo, cor, ano, ativo e datas |
+| PessoaVeiculo | FKs inteiras para Pessoa e Veiculo | tipo de relação, vigência opcional, ativo e datas |
+| CategoriaAcesso | `integer` gerado pelo banco | nome, descrição, validade opcional, ativo e datas |
+| Perfil | `integer` gerado pelo banco | nome único, descrição, ativo e datas |
+| Usuario | FKs inteiras para Pessoa e Perfil | e-mail único, hash da senha, ativo e datas |
+| RegistroAcesso | FKs para Veiculo, Pessoa, CategoriaAcesso e usuários responsáveis | entrada/saída, objetivo, status, observação e datas |
+| UsoVeiculoInstitucional | FKs para Veiculo, motorista, RegistroAcesso opcional e usuários responsáveis | saída/retorno, quilometragem, itinerário, status e datas |
+| Auditoria | FK para Usuario e identificador inteiro do registro afetado | entidade, ação, estados anterior/posterior em `jsonb`, detalhes e data/hora |
+
+As migrations versionadas são:
+
+1. `InitialCreate`, que criou a fundação inicial.
+2. `AlignMvpDataModel`, que alinhou entidades, relações, restrições e dados de auditoria ao modelo do MVP.
+
+A migration de alinhamento preserva pessoas, veículos e vínculos existentes. Se houver registros de acesso antigos sem objetivo ou usuários responsáveis inferíveis, ela interrompe a atualização para evitar fabricar dados.
 
 ---
 
@@ -210,7 +239,12 @@ As entidades preliminares do MVP são:
 
 ---
 
-## 7. Entidades e atributos
+## 7. Entidades e atributos — baseline conceitual v0.4
+
+> Esta seção preserva a proposta anterior à implementação para fins acadêmicos
+> e de rastreabilidade. Tipos UUID, nomes e obrigatoriedades abaixo podem divergir
+> do banco atual. Para desenvolvimento e operação, use a seção 3.3, as entidades,
+> as configurações Fluent API e as migrations do repositório.
 
 ### 7.1. Pessoa
 
@@ -619,11 +653,11 @@ erDiagram
 
 ---
 
-## 13. Modelo lógico preliminar para PostgreSQL
+## 13. Modelo lógico histórico para PostgreSQL — não executar
 
-A ordem abaixo respeita as dependências entre tabelas.
+A ordem abaixo registra a proposta conceitual v0.4 e suas dependências entre tabelas.
 
-O SQL é lógico e preliminar. Ele não representa migration pronta para produção e não deve ser executado antes da criação do projeto, configuração do Entity Framework Core, validação das entidades e revisão da equipe.
+O SQL não representa o banco implementado nem uma migration pronta para produção e não deve ser executado. Ele foi preservado para explicar a evolução entre a proposta baseada em UUID e o modelo físico baseado em inteiros gerados pelo banco.
 
 ```sql
 CREATE TABLE pessoa (
@@ -734,14 +768,14 @@ CREATE TABLE auditoria (
 
 ### 13.1. Observações sobre o modelo lógico
 
-- O tipo `uuid` é recomendado para identificadores, mas sua geração será definida na implementação.
+- O tipo `uuid` foi considerado nesta baseline, mas a implementação adotou `integer` gerado pelo banco.
 - O tipo `jsonb` é recomendado para os dados de auditoria no PostgreSQL por permitir armazenamento estruturado e consultas futuras.
 - `TIMESTAMPTZ` é uma proposta para registros de criação, alteração e auditoria; a equipe deverá padronizar estratégia de fuso horário.
 - Campos de placa, documento, tipo de veículo, objetivo e itinerário ainda possuem pendências de negócio.
 - Índices deverão ser definidos depois de validar os padrões de consulta e o volume de acessos.
 - Restrições como `CHECK`, `UNIQUE` condicional e índices parciais poderão ser adicionadas após validação das regras.
-- O mapeamento final será implementado por configurações do Entity Framework Core na camada Infrastructure.
-- Migrations serão criadas somente após aprovação do modelo e criação da solução backend.
+- O mapeamento atual está implementado por configurações do Entity Framework Core na camada Infrastructure.
+- Mudanças futuras devem ser feitas por migrations novas; este SQL histórico não deve ser convertido diretamente em produção.
 
 ---
 
@@ -882,8 +916,8 @@ Essa matriz é preliminar e deverá ser validada.
 | Controlar perfis | Usuário e Perfil | Modelado preliminarmente |
 | Registrar correções | Auditoria | Modelado preliminarmente |
 | Persistência relacional | Todas as entidades principais | Modelado preliminarmente |
-| Migrations versionadas | Infrastructure e banco PostgreSQL | Planejado |
-| Integridade referencial | Chaves estrangeiras | Modelado preliminarmente |
+| Migrations versionadas | Infrastructure e banco PostgreSQL | Implementado |
+| Integridade referencial | Chaves estrangeiras | Implementado no modelo físico inicial |
 
 ---
 
@@ -913,9 +947,8 @@ O feedback recebido provocou as seguintes decisões de modelagem:
 - As permissões definitivas ainda não foram aprovadas.
 - O fluxo de veículos de discentes residentes ainda não está detalhado.
 - Eventos, mototáxis, permanências e ocorrências ainda não estão consolidados.
-- A versão do .NET 8 ainda depende de validação pelos professores.
-- O SQL ainda não é uma migration de produção.
-- As configurações de Entity Framework Core ainda não foram implementadas.
+- O SQL conceitual v0.4 foi preservado apenas como registro histórico e não é uma migration.
+- O modelo implementado ainda pode mudar após validação das regras institucionais.
 - A estratégia de índices ainda não foi definida.
 - A política de retenção ainda não foi definida.
 - A infraestrutura do PostgreSQL na OCI ainda não foi definida.
@@ -932,23 +965,18 @@ O feedback recebido provocou as seguintes decisões de modelagem:
 6. Confirmar o formato do objetivo.
 7. Confirmar o significado do itinerário.
 8. Validar perfis e permissões.
-9. Validar formalmente o uso de .NET 8 LTS.
-10. Organizar o monorepo.
-11. Criar a solução backend.
-12. Configurar Entity Framework Core.
-13. Configurar PostgreSQL local ou containerizado.
-14. Criar configurações de entidades na camada Infrastructure.
-15. Criar migrations somente após aprovação do modelo.
-16. Criar testes de integridade e integração.
-17. Atualizar a Issue #10.
+9. Revisar toda migration futura antes de aplicá-la.
+10. Validar testes de integração PostgreSQL em revisão na PR #28.
+11. Definir retenção, backup e recuperação na Issue #30.
+12. Atualizar este documento quando uma regra aprovada alterar o modelo físico.
 
 ---
 
 ## 21. Status, validação e próximas etapas
 
 **Documento:** Modelo de Dados — Controle de Acesso de Veículos  
-**Versão:** 0.4  
-**Status:** Preliminar — decisões de persistência confirmadas pela equipe, revisão técnica pendente de validação pelos professores e pelos responsáveis pelo processo  
+**Versão:** 0.5<br>
+**Status:** Modelo físico inicial implementado; validação funcional e institucional pendente<br>
 **Formulários considerados:** 7 de 7  
 **Núcleo do MVP:** Formulários nº 01 e nº 02  
 **Feedback do cliente:** Favorável à digitalização e à melhoria do processo atual  
@@ -956,14 +984,14 @@ O feedback recebido provocou as seguintes decisões de modelagem:
 **ORM:** Entity Framework Core confirmado como direcionamento técnico  
 **Migrations:** Entity Framework Core Migrations confirmado como direcionamento técnico  
 **Backend:** ASP.NET Core Web API com C#  
-**Versão do .NET:** .NET 8 LTS proposta, pendente de validação pelos professores  
+**Versão do .NET:** .NET 10 com target `net10.0`, implementada<br>
 **Arquitetura:** Clean Architecture adaptada ao MVP e monólito modular  
 **Validação pelo Setor de Transporte:** Pendente  
 **Validação pela portaria:** Pendente  
 **Validação dos perfis:** Pendente  
 **Aprovação do modelo lógico:** Pendente  
-**Implementação do banco:** Ainda não iniciada  
-**Migrations:** Ainda não implementadas  
+**Implementação do banco:** DbContext, configurações Fluent API e modelo PostgreSQL implementados<br>
+**Migrations:** `InitialCreate` e `AlignMvpDataModel` versionadas<br>
 **Responsáveis pela documentação:**
 
 - José Ernandes Gonçalves Costa.
@@ -983,3 +1011,11 @@ O feedback recebido provocou as seguintes decisões de modelagem:
 - Adicionadas pendências sobre índices, fuso horário, estratégia de migrations e infraestrutura PostgreSQL.
 - Mantido que o banco, as migrations, o Entity Framework Core e o código ainda não foram implementados.
 - Mantidas como pendentes as regras institucionais, RG/CPF, placa, campo “veículo”, itinerário, perfis e retenção.
+
+### Principais alterações da versão 0.5
+
+- Separado o modelo físico implementado da baseline conceitual v0.4.
+- Registrados .NET 10, EF Core 10, PostgreSQL 16 e schema `dbo`.
+- Documentadas as nove entidades e as duas migrations versionadas.
+- Marcados UUIDs e SQL conceitual como registro histórico não executável.
+- Preservadas as pendências funcionais e institucionais que a implementação técnica não pode decidir.

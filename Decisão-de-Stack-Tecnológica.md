@@ -5,9 +5,9 @@
 **Disciplina:** Projeto Integrador — Práticas Reais de Software e Segurança  
 **Equipe:** José Ernandes Gonçalves Costa; Raíssa Beatriz Marinho dos Santos  
 **Cliente inicial:** Eurico Lopes — Setor de Transporte  
-**Versão:** 0.3  
-**Status:** Stack principal definida; estrutura inicial implementada e validada  
-**Data de referência:** Agosto de 2026  
+**Versão:** 0.4<br>
+**Status:** Stack principal e persistência inicial implementadas; entrega e operação em evolução<br>
+**Data de referência:** 26 de agosto de 2026<br>
 **Issue relacionada:** #14 — Documentar decisão de stack tecnológica  
 **Issues relacionadas à implementação:** #16 — Estruturar monorepo inicial  
 
@@ -59,7 +59,7 @@ O MVP está concentrado nos Formulários nº 01 e nº 02 e deve contemplar preli
 - Auditoria.
 - Perfis e permissões.
 
-A estrutura inicial do monorepo já foi criada. Funcionalidades de negócio, banco integrado, autenticação e telas funcionais ainda não foram implementados.
+A estrutura inicial do monorepo e a persistência PostgreSQL já foram criadas. Casos de uso, endpoints de negócio, autenticação e telas funcionais ainda não foram implementados.
 
 O frontend será responsabilidade principal de **Raíssa Beatriz Marinho dos Santos**.
 
@@ -83,9 +83,9 @@ Backend, banco de dados, DevSecOps, infraestrutura e QA terão responsabilidade 
 | Stack — Backend | Linguagem | C# | Implementado na estrutura inicial |
 | Stack — Backend | Versão | .NET 10 e `net10.0` | Implementado e validado |
 | Stack — Backend | Solução | `.slnx` | Implementada |
-| Stack — Dados | Banco de dados | PostgreSQL | Confirmado; integração pendente |
-| Stack — Dados | ORM | Entity Framework Core | Confirmado; configuração pendente |
-| Stack — Dados | Migrações | Entity Framework Core Migrations | Confirmado; configuração pendente |
+| Stack — Dados | Banco de dados | PostgreSQL 16 | Configurado para desenvolvimento e containers |
+| Stack — Dados | ORM | Entity Framework Core 10 com Npgsql | Implementado |
+| Stack — Dados | Migrações | Entity Framework Core Migrations | Duas migrations versionadas |
 | Arquitetura | Organização interna do backend | Clean Architecture adaptada ao MVP | Estrutura inicial criada |
 | Arquitetura | Estilo de aplicação | Monólito modular | Confirmado |
 | Infraestrutura | Containerização | Docker e Docker Compose | Estrutura inicial criada |
@@ -624,8 +624,8 @@ Build
 - Checks de backend aprovados.
 - Checks de frontend aprovados.
 - Cobertura ainda não medida.
-- Testes automatizados de negócio ainda não implementados.
-- Build de imagens ainda não automatizado.
+- Doze testes de domínio integrados à `main`; fundação ampliada de testes em revisão na PR #28.
+- Build de imagens ainda não automatizado no CI.
 - Deploy ainda não configurado.
 
 ---
@@ -687,11 +687,8 @@ Backup e monitoramento
 
 ### 13.1. Frontend
 
-- Estrutura interna de componentes, páginas, rotas, serviços, hooks, tipos e utilitários.
-- React Router.
-- Axios ou Fetch API.
-- React Hook Form.
-- Zod.
+- Implementar telas e fluxos funcionais do MVP na estrutura existente.
+- Integrar serviços HTTP aos endpoints quando seus contratos forem definidos.
 - Prettier.
 - Vitest.
 - Testing Library.
@@ -701,11 +698,9 @@ Backup e monitoramento
 
 ### 13.2. Backend
 
-- Entity Framework Core.
-- Provider PostgreSQL.
-- `DbContext`.
-- Migrations.
-- xUnit.
+- Casos de uso da camada Application.
+- Endpoints de negócio e seus contratos.
+- Evolução dos testes xUnit após revisão da PR #28.
 - FluentAssertions.
 - Swagger/OpenAPI.
 - Autenticação.
@@ -778,7 +773,7 @@ A implementação inicial exige manter sincronizados:
 |---|---|
 | Arquitetura de Software — arc42 | Registrar monorepo, camadas backend, estrutura frontend, CI e Docker Compose |
 | Matriz de Ferramentas Técnicas | Registrar ferramentas implementadas, validadas e pendentes |
-| Estratégia de Testes | Registrar build e lint validados; testes de negócio pendentes |
+| Estratégia de Testes | Registrar os 12 testes de domínio na `main` e a fundação ampliada em revisão |
 | Guia de Execução, Configuração, Deploy e Operação | Registrar comandos reais para .NET 10, Vite e Tailwind CSS 4 |
 | Segurança e Privacidade | Registrar `.gitignore`, Apache 2.0, proteção de segredos e CI inicial |
 | README do repositório | Registrar estrutura real e instruções locais atualizadas |
@@ -789,8 +784,8 @@ A implementação inicial exige manter sincronizados:
 ## 16. Status, validação e próximas etapas
 
 **Documento:** Decisão de Stack Tecnológica  
-**Versão:** 0.3  
-**Status:** Stack principal definida; estrutura inicial implementada e validada  
+**Versão:** 0.4<br>
+**Status:** Stack principal e persistência inicial implementadas; entrega e operação em evolução<br>
 **Issue relacionada:** #14 — Documentar decisão de stack tecnológica  
 **Issue de implementação:** #16 — Estruturar monorepo inicial  
 
@@ -802,11 +797,12 @@ A implementação inicial exige manter sincronizados:
 | Backend | Estrutura inicial criada e compilada |
 | Frontend | Criado, lintado e compilado |
 | Tailwind CSS 4 | Configurado e validado |
-| PostgreSQL | Definido; integração pendente |
-| Entity Framework Core | Definido; configuração pendente |
-| Dockerfiles | Criados; validação integrada pendente |
-| Docker Compose | Criado; validação integrada pendente |
+| PostgreSQL 16 | Configurado no Compose e integrado ao backend |
+| Entity Framework Core 10 | DbContext, Fluent API e migrations implementados |
+| Dockerfiles | Frontend e backend criados; endurecimento adicional pendente (#25) |
+| Docker Compose | Frontend, backend e PostgreSQL configurados |
 | GitHub Actions | Criado e validado |
-| Testes de negócio | Ainda não implementados |
+| Testes de domínio | 12 testes integrados à `main` |
+| Testes ampliados | Application, API e PostgreSQL em revisão na PR #28 |
 | Deploy | Ainda não realizado |
 | OCI | Ainda não configurada |
