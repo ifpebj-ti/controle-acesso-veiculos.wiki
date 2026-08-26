@@ -5,9 +5,9 @@
 **Disciplina:** Projeto Integrador — Práticas Reais de Software e Segurança  
 **Equipe:** José Ernandes Gonçalves Costa; Raíssa Beatriz Marinho dos Santos  
 **Cliente inicial:** Eurico Lopes — Setor de Transporte  
-**Versão:** 0.1  
-**Status:** Preliminar — análise inicial pendente de validação  
-**Data de referência:** Agosto de 2026  
+**Versão:** 0.2<br>
+**Status:** Pesquisa revisada — pendente de revisão da equipe e validação institucional quando houver impacto no MVP<br>
+**Data de referência:** 26 de agosto de 2026<br>
 **Área:** Produto  
 
 ---
@@ -110,9 +110,30 @@ As soluções foram comparadas pelos seguintes critérios:
 - Privacidade.
 - Possibilidade de implantação.
 
+### 4.1. Método e força das evidências
+
+A revisão de 26 de agosto de 2026 consultou páginas públicas oficiais dos próprios fornecedores. Para evitar conclusões indevidas, o documento usa três níveis de evidência:
+
+- **Identificado:** a funcionalidade aparece explicitamente na fonte consultada.
+- **Parcial:** a fonte apresenta função relacionada, mas não comprova todo o critério avaliado.
+- **Não identificado:** a página consultada não fornece evidência suficiente; isso não significa que a solução não possua a função.
+
+As páginas comerciais descrevem capacidades, mas não permitem confirmar qualidade, preço, disponibilidade contratual, desempenho, conformidade, experiência de uso ou adequação à infraestrutura do campus. Não houve demonstração, contratação, teste prático nem contato comercial. As decisões do MVP continuam fundamentadas nos Formulários nº 01 e nº 02, no levantamento local e na validação do cliente.
+
 ---
 
 ## 5. Soluções e referências analisadas
+
+| Solução | Categoria | Público-alvo indicado pela fonte | Relação principal com o IFPE | Uso no MVP | Uso futuro | Consulta |
+|---|---|---|---|---|---|---|
+| DIMEP | Controle de acesso veicular integrado | Organizações que precisam controlar fluxo veicular | Referência de histórico, relatórios e automação física | Apenas conceitos de registro e consulta | LPR, RFID, totens e cancelas | 26/08/2026 |
+| Inex Technologies | Controle de acesso para comunidades e visitantes | Condomínios e comunidades controladas | Referência de permissões e autorizações temporárias | Não recomendado como fluxo completo | LPR, RFID e acessos temporários | 26/08/2026 |
+| Infleet | Conteúdo e solução de gestão de frota | Operações e gestores de frota | Referência mais próxima do fluxo de veículos institucionais | Motorista, movimentação e quilometragem, quando confirmados pelo processo local | Relatórios e evolução da gestão de frota | 26/08/2026 |
+| Sunell | Videomonitoramento e controle veicular | Operações com infraestrutura de segurança física | Referência de ANPR e automação | Nenhuma dependência no MVP | Câmeras, ANPR e barreiras | 26/08/2026 |
+| SEC System | Controle de acesso veicular | Condomínios e empresas | Referência de integração entre identificação e acesso físico | Apenas conceitos de registro e histórico | TAG/RFID, LPR, CFTV e cancelas | 26/08/2026 |
+| Placa.AI | Automação de acesso por reconhecimento de placas | Estacionamentos e locais com portões controlados | Referência especializada em leitura automática de placas | Não recomendado | LPR e automação de portões | 26/08/2026 |
+
+Os detalhes, pontos positivos, limitações e fontes de cada referência são apresentados a seguir. O público-alvo foi resumido conforme o posicionamento das páginas consultadas, sem avaliação comercial independente.
 
 ### 5.1. DIMEP — Controle de Acesso Veicular
 
@@ -430,13 +451,34 @@ A funcionalidade deve ser considerada futuramente, com avaliação de:
 | SEC System | Sim | Parcial | Não identificada | Não identificada | Sim | Sim | Sim | Baixa para o MVP |
 | Placa.AI | Sim | Parcial | Não identificada | Não identificada | Sim | Sim | Sim | Baixa para o MVP; possível futuro |
 
+### 6.1. Matriz de decisão para o IFPE
+
+| Critério | Evidência nas soluções analisadas | Necessidade do IFPE | MVP | Futuro | Observação |
+|---|---|---|:---:|:---:|---|
+| Cadastro de veículos | Identificado em soluções de acesso e frota | Necessário | Sim |  | RF-MVP-01; origem principal no processo local |
+| Cadastro de condutores | Mais evidente na referência de frota; parcial nas de portaria | Necessário | Sim |  | RF-MVP-02, RF-MVP-03 e RF-MVP-13 |
+| Registro de entrada | Identificado em diferentes categorias | Necessário | Sim |  | RF-MVP-04 |
+| Registro de saída | Identificado em diferentes categorias | Necessário | Sim |  | RF-MVP-05 |
+| Consulta por placa | Identificado ou relacionado a LPR nas soluções de acesso | Necessário | Sim |  | Consulta manual no MVP; RF-MVP-06 |
+| Consulta por motorista | Identificado principalmente na gestão de frota | Necessário | Sim |  | RF-MVP-06 e RF-MVP-13 |
+| Quilometragem | Identificada na referência de gestão de frota | Necessária para veículo institucional | Sim |  | RF-MVP-11; exigência originada no Formulário nº 01 |
+| Itinerário | Parcial; destino e movimentação aparecem na gestão de frota | Necessário para veículo institucional | Sim |  | RF-MVP-12; significado exato ainda precisa de validação |
+| Auditoria | Histórico/relatórios identificados; trilha de auditoria completa não foi comprovada em todas | Melhoria importante | Sim |  | RF-MVP-16, RF-MVP-17 e RNF-12 |
+| Reconhecimento de placas | Identificado em DIMEP, Inex, Sunell, SEC System e Placa.AI | Não necessário inicialmente | Não | Sim | Depende de câmera, precisão, privacidade e infraestrutura |
+| Câmeras | Identificadas nas soluções voltadas a automação e segurança | Não confirmado | Não | Sim | Exige finalidade, retenção e avaliação de impacto |
+| Catraca ou cancela | Identificada em parte das soluções de acesso | Não necessária no MVP | Não | Sim | Equipamento atual e viabilidade precisam ser confirmados |
+| Estacionamento | Relacionado a soluções especializadas, sem necessidade local definida | Ainda não definido | Não | Possível | Não criar requisito sem levantamento próprio |
+| Controle de pedestres | Relacionado a plataformas amplas de acesso, mas não ao foco analisado | Fora do foco inicial | Não | Possível | Deve permanecer em outro fluxo ou projeto |
+
+“Sim” na coluna MVP registra o escopo já sustentado pelos documentos internos; não significa que a concorrência criou ou aprovou o requisito. Campo vazio significa que não há classificação futura adicional necessária.
+
 ---
 
 ## 7. Funcionalidades observadas no mercado
 
-### 7.1. Funcionalidades comuns
+### 7.1. Funcionalidades recorrentes na amostra
 
-A análise identificou como comuns:
+A amostra de seis páginas apresenta, com diferentes níveis de detalhe, funções recorrentes como:
 
 - Registro de entrada.
 - Registro de saída.
@@ -446,7 +488,7 @@ A análise identificou como comuns:
 - Identificação por placa.
 - Autorizações.
 - Relatórios.
-- Auditoria.
+- Histórico, relatórios ou rastreabilidade; uma trilha de auditoria completa não foi confirmada em todas as soluções.
 - Integração com equipamentos.
 
 ### 7.2. Funcionalidades avançadas
@@ -687,20 +729,17 @@ No MVP, a equipe deve evitar coletar imagens, biometria ou localização sem nec
 
 ## 16. Impacto nos requisitos
 
-A análise reforça os seguintes requisitos:
+A análise oferece referências externas para requisitos que já possuem origem local:
 
-- Registrar entrada.
-- Registrar saída.
-- Cadastrar veículo.
-- Cadastrar pessoa relacionada.
-- Consultar por placa.
-- Consultar por motorista.
-- Consultar por período.
-- Controlar veículo institucional.
-- Registrar quilometragem.
-- Registrar itinerário.
-- Registrar auditoria.
-- Controlar permissões.
+| Tema | Requisitos relacionados | Origem que prevalece |
+|---|---|---|
+| Veículo e pessoa relacionada | RF-MVP-01 a RF-MVP-03 | Formulários e levantamento local |
+| Entrada, saída e consulta | RF-MVP-04 a RF-MVP-07 | Formulário nº 02 e operação da portaria |
+| Veículo institucional, quilometragem e itinerário | RF-MVP-10 a RF-MVP-13 | Formulário nº 01 e Setor de Transporte |
+| Perfis, responsável e correção | RF-MVP-15 a RF-MVP-17 | Necessidade de controle e rastreabilidade |
+| Segurança, privacidade e auditoria | RNF-05, RNF-06, RNF-10 e RNF-12 | Risco do projeto e regras institucionais |
+
+Nenhum requisito novo foi criado nesta revisão. Em especial, “itinerário” continua dependendo da definição institucional sobre representar destino, trajeto ou ambos.
 
 A análise não justifica, sozinha, a criação de requisitos para:
 
@@ -809,31 +848,24 @@ A análise de concorrência apoia a priorização, mas o levantamento local, os 
 
 ## 20. Fontes consultadas
 
-| Fonte | Tema |
-|---|---|
-| [DIMEP — Controle de acesso veicular](https://www.dimep.com.br/controle-de-acesso-veicular/) | Software, LPR, RFID, cancelas e gestão veicular |
-| [Inex Technologies — Gated Community Entry System](https://inextechnologies.com/gated-community-entry-system-2/) | Visitantes, veículos autorizados, permissões temporárias e LPR |
-| [Infleet — Controle de entrada e saída de veículos](https://infleet.com.br/blog/controle-de-entrada-e-saida-de-veiculos-como-estruturar/) | Motorista, horários, destino, retorno e controle de frota |
-| [Sunell — Vehicle Access Control Solutions](https://www.sunellsecurity.com/solutions/by-application/vehicle-access-control/) | ANPR, alertas, barreiras e controle automatizado |
-| [SEC System — Controle de acesso veicular](https://secsystem.com.br/servicos/controle-de-acesso-veicular/) | RFID, LPR, cancelas, portões e CFTV |
-| [Placa.AI — Access Control](https://www.placa.ai/access-control/) | Reconhecimento automático de placas e controle de portões |
-
-**Data da consulta:** Agosto de 2026.
+| Fonte oficial | Tema observado | Consulta | Disponibilidade |
+|---|---|---|---|
+| [DIMEP — Controle de acesso veicular](https://www.dimep.com.br/controle-de-acesso-veicular/) | Software, LPR, RFID, cancelas e gestão veicular | 26/08/2026 | Acessível |
+| [Inex Technologies — Gated Community Entry System](https://inextechnologies.com/gated-community-entry-system-2/) | Visitantes, permissões de acesso, LPR e RFID | 26/08/2026 | Acessível |
+| [Infleet — Controle de entrada e saída de veículos](https://infleet.com.br/blog/controle-de-entrada-e-saida-de-veiculos-como-estruturar/) | Motorista, movimentação, quilometragem, histórico e gestão de frota | 26/08/2026 | Acessível |
+| [Sunell — Vehicle Access Control Solutions](https://www.sunellsecurity.com/solutions/by-application/vehicle-access-control/) | ANPR e controle automatizado | 26/08/2026 | Acessível |
+| [SEC System — Controle de acesso veicular](https://secsystem.com.br/servicos/controle-de-acesso-veicular/) | RFID, LPR, cancelas, portões e CFTV | 26/08/2026 | Acessível |
+| [Placa.AI — Access Control](https://www.placa.ai/access-control/) | Reconhecimento automático de placas e automação de portões | 26/08/2026 | Acessível |
 
 ---
 
 ## 21. Próximas etapas
 
-1. Revisar a análise com a equipe.
-2. Verificar se as fontes são suficientes.
-3. Adicionar outras soluções, se necessário.
-4. Confirmar quais funcionalidades impactam o MVP.
-5. Atualizar o documento MVP e Fluxo Digital, se necessário.
-6. Atualizar Requisitos e Backlog, se necessário.
-7. Revisar o Modelo de Dados, somente se houver mudança aprovada.
-8. Registrar decisões no GitHub Project.
-9. Publicar a versão revisada na Wiki.
-10. Relacionar esta análise à issue correspondente.
+1. Revisar a versão 0.2 com a equipe.
+2. Confirmar com o cliente apenas os pontos que possam alterar o MVP, especialmente o significado de itinerário.
+3. Manter LPR, câmeras, RFID, cancelas e estacionamento fora do MVP até existir necessidade validada.
+4. Abrir issue específica antes de qualquer alteração aprovada em requisitos, modelo de dados ou arquitetura.
+5. Reavaliar as fontes se a equipe considerar contratar, integrar ou testar uma solução externa.
 
 ---
 
@@ -841,9 +873,9 @@ A análise de concorrência apoia a priorização, mas o levantamento local, os 
 
 **Documento:** Análise de Concorrência.
 
-**Versão:** 0.1.
+**Versão:** 0.2.
 
-**Status:** Preliminar — análise inicial concluída, pendente de revisão da equipe.
+**Status:** Pesquisa revisada e publicada — pendente de revisão da equipe.
 
 **Área:** Produto.
 
@@ -851,7 +883,7 @@ A análise de concorrência apoia a priorização, mas o levantamento local, os 
 
 **MVP impactado:** Formulários nº 01 e nº 02.
 
-**Implementação:** Não alterada diretamente por esta análise.
+**Implementação:** Não alterada; nenhum requisito novo foi criado por esta análise.
 
 **Validação pelo cliente:** Pendente, caso a análise provoque mudança no MVP.
 
