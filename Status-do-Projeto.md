@@ -20,15 +20,15 @@
 - Raíssa Beatriz Marinho dos Santos.
 
 **Cliente inicial:** Eurico Lopes — Setor de Transporte  
-**Data de referência:** Agosto de 2026  
-**Versão do documento:** 0.3  
-**Status geral:** Documentação estratégica e técnica preliminar avançada; validação formal, organização do monorepo e preparação do ambiente de desenvolvimento pendentes  
+**Data de referência:** 26 de agosto de 2026<br>
+**Versão do documento:** 0.4<br>
+**Status geral:** Fundação técnica e persistência implementadas; funcionalidades do MVP, segurança operacional e implantação pendentes<br>
 
 ---
 
 ## 2. Situação atual
 
-O projeto está na fase de consolidação da documentação, validação de decisões técnicas e preparação para iniciar a implementação de forma organizada.
+O projeto está na fase de implementação incremental. O levantamento, o escopo do MVP e a arquitetura continuam sujeitos à validação, enquanto a fundação técnica já está versionada.
 
 A equipe avançou da etapa de levantamento e análise documental para a definição preliminar do MVP, arquitetura, segurança, testes, operação e stack tecnológica.
 
@@ -48,7 +48,9 @@ Já existem documentos estruturados sobre:
 - Organização da Wiki.
 - Acompanhamento das atividades no GitHub.
 
-O projeto ainda não entrou na fase de implementação do sistema.
+Já estão implementados o monorepo, o frontend inicial, o backend .NET 10, o domínio e a persistência do modelo inicial, o PostgreSQL 16 no Compose, as migrations, os Dockerfiles, os workflows iniciais e 12 testes de domínio. A PR #28 amplia a suíte para Application, API e PostgreSQL e aguarda revisão obrigatória.
+
+Ainda não estão implementados os casos de uso, endpoints de negócio, autenticação/autorização, telas operacionais, ambiente de homologação, deploy, backup e monitoramento. Por isso, o sistema não está pronto para uso real na portaria.
 
 As decisões documentadas continuam preliminares até serem validadas pela equipe, pelos professores, pelo cliente e pelos responsáveis envolvidos no processo.
 
@@ -158,8 +160,8 @@ Foram criados ou atualizados os seguintes documentos:
 | Requisitos e Backlog | 0.3 | Preliminar, atualizado após definição do MVP |
 | MVP e Fluxo Digital | 0.1 | Preliminar, publicado na Wiki |
 | Regras de Negócio | 0.1 | Preliminar, publicada na Wiki |
-| Modelo de Dados | 0.4 | Preliminar, revisado para PostgreSQL e Entity Framework Core |
-| Arquitetura de Software — arc42 | 0.2 | Preliminar, atualizada com a stack |
+| Modelo de Dados | 0.5 | Modelo físico inicial separado da baseline conceitual histórica |
+| Arquitetura de Software — arc42 | 0.5 | Estado da persistência e pendências funcionais atualizados |
 | Segurança e Privacidade | 0.1 | Preliminar, publicada na Wiki |
 | Estratégia de Testes | 0.3 | Preliminar, atualizada com a stack |
 | Guia de Execução, Configuração, Deploy e Operação | 0.2 | Preliminar, atualizada com a stack |
@@ -385,15 +387,16 @@ Infraestrutura e entrega
 - VM Linux na OCI
 ```
 
-A versão do backend está direcionada para:
+A versão implementada do backend é:
 
 ```text
-.NET 8 LTS
-Target Framework: net8.0
-SDK identificado no ambiente principal: 8.0.417
+.NET 10
+Target Framework: net10.0
+Entity Framework Core: 10
+PostgreSQL: 16
 ```
 
-A versão .NET 8 LTS ainda deverá ser validada pelos professores antes da criação definitiva da solução backend.
+A compatibilidade acadêmica da stack ainda pode ser revisada com os professores, mas a documentação deve registrar o estado implementado e não uma proposta anterior.
 
 ---
 
@@ -562,10 +565,14 @@ Ainda precisam ser confirmados:
 | Modelo de Dados | 0.4 | Preliminar, revisado para PostgreSQL e Entity Framework Core |
 | Arquitetura de Software — arc42 | 0.2 | Preliminar, atualizada com a stack |
 | Segurança e Privacidade | 0.1 | Preliminar, publicada na Wiki |
-| Estratégia de Testes | 0.3 | Preliminar, atualizada com a stack |
-| Guia de Execução, Configuração, Deploy e Operação | 0.2 | Preliminar, atualizado com a stack |
-| Decisão de Stack Tecnológica | 0.2 | Decisão confirmada pela equipe, pendente de validação pelos professores |
-| Status do Projeto | 0.3 | Atualizado continuamente |
+| Estratégia de Testes | 0.4 | Testes na `main` e suíte ampliada em revisão documentados |
+| Guia de Execução, Configuração, Deploy e Operação | 0.3 | Execução local atual separada do planejamento de produção |
+| Decisão de Stack Tecnológica | 0.4 | Stack e persistência implementadas documentadas |
+| Modelagem de Ameaças | 0.1 | Publicada; controles derivados rastreados em issues |
+| Guia de Desenvolvimento Seguro | 0.1 | Publicado e relacionado ao repositório |
+| Manual de Uso | 0.1 | Estrutura honesta para produto ainda em construção |
+| Análise de Concorrência | 0.2 | Fontes e matriz de decisão revisadas; revisão da equipe pendente |
+| Status do Projeto | 0.4 | Atualizado continuamente |
 
 ---
 
@@ -577,12 +584,23 @@ O estado das issues deve ser confirmado diretamente no GitHub antes de encerrar 
 |---:|---|---|
 | #7 | Criar regras de negócio iniciais | Documento criado e publicado; issue considerada concluída |
 | #8 | Estruturar a Wiki do projeto | Em andamento |
-| #9 | Definir arquitetura inicial | Arquitetura arc42 v0.2 criada; pendente de validação |
-| #10 | Modelar entidades de dados | Modelo de Dados v0.4 criado; pendente de validação |
+| #9 | Definir arquitetura inicial | Arquitetura arc42 evoluída para v0.5; validação contínua |
+| #10 | Modelar entidades de dados | Modelo de Dados evoluído para v0.5 e implementado inicialmente |
 | #11 | Criar documento de segurança e privacidade | Documento v0.1 criado; pendente de validação |
 | #12 | Criar estratégia de testes | Documento v0.3 criado; pendente de validação |
 | #13 | Criar guia de execução, configuração, deploy e operação | Documento v0.2 criado; pendente de validação |
-| #14 | Documentar decisão de stack tecnológica | Documento v0.2 criado; pendente de validação pelos professores |
+| #14 | Documentar decisão de stack tecnológica | Documento evoluído para v0.4; stack implementada |
+| #16 | Estruturar monorepo inicial | Concluída e integrada à `main` |
+| #18 | Estruturar frontend inicial | Concluída e integrada à `main` |
+| #20 | Persistência PostgreSQL | Concluída e integrada à `main` |
+| #22 | Análise de concorrência | Versão 0.2 publicada; revisão da equipe pendente |
+| #23 | Alinhar modelo do MVP | Concluída pelo PR #27 |
+| #24 | Fundação de testes | Implementada na PR #28; revisão obrigatória pendente |
+| #25 | CI/CD e containers | Pendente; depende da integração da PR #28 |
+| #26 | Modelo de ameaças e guia seguro | Implementada na PR #32; revisão obrigatória pendente |
+| #29 | Autenticação e autorização | Backlog aberto |
+| #30 | Retenção, backup e contingência | Backlog aberto |
+| #31 | Controles da API e auditoria | Backlog aberto |
 
 ---
 
@@ -594,14 +612,9 @@ O estado das issues deve ser confirmado diretamente no GitHub antes de encerrar 
 - Validação do Modelo de Dados.
 - Organização dos links da Wiki.
 - Organização das issues.
-- Confirmação da versão .NET 8 LTS pelos professores.
-- Definição das ferramentas complementares do frontend.
-- Definição das ferramentas de testes, lint e cobertura.
-- Planejamento do monorepo.
-- Planejamento do ambiente local.
-- Planejamento de PostgreSQL local ou containerizado.
-- Planejamento de Docker Compose.
-- Planejamento de pipeline inicial.
+- Revisão das PRs #28 e #32 conforme a proteção da branch.
+- Revisão da Wiki completa pela equipe.
+- Endurecimento de containers e CI/CD na Issue #25.
 - Planejamento de infraestrutura futura na OCI.
 - Definição de perfis e permissões.
 - Consolidação de segurança, privacidade, backup e contingência.
@@ -641,7 +654,6 @@ O estado das issues deve ser confirmado diretamente no GitHub antes de encerrar 
 
 ### 11.3. Backend e arquitetura
 
-- Validar formalmente .NET 8 LTS com os professores.
 - Definir autenticação.
 - Definir autorização.
 - Definir formato de erros da API.
@@ -650,22 +662,17 @@ O estado das issues deve ser confirmado diretamente no GitHub antes de encerrar 
 - Definir tratamento de exceções.
 - Definir padrão de DTOs.
 - Definir padrão de respostas.
-- Definir configuração final de Entity Framework Core.
-- Definir estratégia de migrations.
+- Revisar migrations futuras e sua aplicação por ambiente.
 - Definir estratégia de PostgreSQL na OCI.
 
 ### 11.4. Frontend
 
-- Definir runtime e versão.
-- Definir gerenciador de dependências.
-- Definir ferramenta de build.
 - Definir biblioteca de componentes.
 - Definir gerenciamento de estado.
-- Definir cliente HTTP.
-- Definir validação de formulários.
+- Validar cliente HTTP e formulários quando houver contratos de API.
 - Definir estratégia de autenticação.
 - Definir testes de interface.
-- Definir lint e cobertura.
+- Definir testes e cobertura do frontend; ESLint já está configurado.
 
 ### 11.5. Segurança e privacidade
 
@@ -682,12 +689,10 @@ O estado das issues deve ser confirmado diretamente no GitHub antes de encerrar 
 
 ### 11.6. Qualidade e testes
 
-- Definir ferramentas de testes backend.
 - Definir ferramentas de testes frontend.
-- Definir ferramenta de lint.
-- Definir ferramenta de cobertura.
-- Definir testes de integração com PostgreSQL.
-- Definir pipeline.
+- Definir lint/format do backend.
+- Integrar cobertura e testes PostgreSQL após revisão da PR #28.
+- Endurecer pipeline na Issue #25.
 - Definir ambiente de homologação.
 - Definir teste de carga.
 - Definir scanner de dependências.
@@ -712,51 +717,33 @@ O estado das issues deve ser confirmado diretamente no GitHub antes de encerrar 
 
 ## 12. Próximo marco
 
-O próximo marco do projeto é concluir a validação das decisões técnicas e preparar o ambiente de desenvolvimento antes do início da implementação.
+O próximo marco do projeto é transformar a fundação técnica em um primeiro fluxo vertical seguro e testável, sem ampliar o MVP.
 
 A sequência recomendada é:
 
 ```text
-Validar documentos e decisões técnicas
+Revisar e integrar as PRs #28 e #32
     ↓
-Confirmar .NET 8 LTS
+Endurecer containers e CI/CD (#25)
     ↓
-Definir ferramentas pendentes de frontend, testes e qualidade
+Definir autenticação e autorização (#29)
     ↓
-Atualizar documentos finais necessários
+Implementar um caso de uso e endpoint do MVP
     ↓
-Organizar monorepo
+Integrar a primeira tela operacional
     ↓
-Criar solução backend
-    ↓
-Criar aplicação frontend
-    ↓
-Configurar PostgreSQL local ou containerizado
-    ↓
-Configurar Docker Compose
-    ↓
-Configurar lint, build e testes
-    ↓
-Criar pipeline inicial
-    ↓
-Criar primeiras issues técnicas
-    ↓
-Iniciar implementação
+Validar o fluxo com testes e critérios de aceite
 ```
 
-Antes do desenvolvimento, a equipe deverá confirmar:
+Antes de disponibilizar qualquer fluxo para uso, a equipe deverá confirmar:
 
 - MVP.
 - Campos dos Formulários nº 01 e nº 02.
-- .NET 8 LTS.
-- Ferramentas principais do frontend.
-- Ferramentas de testes.
-- Ferramentas de lint.
-- Estrutura do monorepo.
-- Ambiente local.
-- PostgreSQL.
-- Estratégia inicial de Docker Compose.
-- Primeiras issues técnicas.
+- Perfis e permissões.
+- Regras e campos do fluxo implementado.
+- Proteção de dados e auditoria necessárias.
+- Testes proporcionais ao risco.
+- Procedimento de contingência.
 
 ---
 
@@ -776,8 +763,8 @@ Recebemos feedback positivo sobre o levantamento.
 Criamos o MVP e Fluxo Digital.
 Criamos regras de negócio e um modelo de dados preliminar.
 Documentamos arquitetura, segurança, testes e operação.
-Definimos a stack tecnológica de forma preliminar.
-Agora precisamos validar as decisões finais, preparar o ambiente e iniciar o primeiro incremento de implementação.
+Implementamos a fundação técnica, o domínio e a persistência inicial.
+Agora precisamos revisar as mudanças abertas e entregar o primeiro fluxo vertical do MVP.
 ```
 
 A equipe deve deixar claro que:
@@ -785,12 +772,12 @@ A equipe deve deixar claro que:
 - O levantamento avançou.
 - Os documentos foram estruturados.
 - O escopo foi reduzido para o núcleo veicular.
-- A implementação ainda não começou.
+- A implementação técnica começou, mas o produto ainda não possui fluxo operacional completo.
 - A validação com o cliente ainda é necessária.
-- O Modelo de Dados ainda é preliminar.
-- A versão .NET 8 LTS ainda depende de validação pelos professores.
-- A infraestrutura, pipeline, containers e deploy ainda não foram implementados.
-- A próxima fase será preparar o ambiente e iniciar o primeiro incremento após as validações necessárias.
+- O Modelo de Dados físico inicial está implementado e as regras institucionais continuam preliminares.
+- .NET 10, PostgreSQL, containers e CI inicial estão implementados.
+- Homologação, produção, backup, monitoramento e deploy ainda não foram implementados.
+- A próxima fase é integrar a base de testes e entregar um fluxo de negócio seguro e revisado.
 
 ---
 
@@ -821,7 +808,7 @@ Esses itens não devem ser tratados como requisitos obrigatórios do primeiro in
 - Regras institucionais ainda não formalizadas.
 - Campos dos formulários ainda sem obrigatoriedade definida.
 - Dependência da validação do cliente.
-- Dependência da validação dos professores para .NET 8 LTS.
+- Necessidade de validar com os professores a adequação acadêmica das decisões implementadas.
 - Infraestrutura da portaria ainda não confirmada.
 - Catraca quebrada.
 - Possível indisponibilidade de rede.
@@ -830,9 +817,9 @@ Esses itens não devem ser tratados como requisitos obrigatórios do primeiro in
 - Dificuldade de migração dos documentos físicos antigos.
 - Necessidade de proteção de dados pessoais.
 - Dependência de definição dos perfis e permissões.
-- Ferramentas complementares do frontend ainda não definidas.
-- Ferramentas de testes, lint e cobertura ainda não definidas.
-- Pipeline ainda não criada.
+- Testes automatizados do frontend ainda não definidos.
+- Lint/format do backend e metas de qualidade ainda não definidos.
+- Workflows ainda não incluem imagens, scanners ou deploy.
 - Ambiente de homologação ainda não confirmado.
 - Infraestrutura de deploy na OCI ainda não configurada.
 - Estratégia de backup e recuperação ainda não definida.
@@ -849,20 +836,20 @@ Os seguintes indicadores podem ser utilizados para acompanhar o projeto:
 - Dois formulários definidos como núcleo inicial do MVP.
 - MVP e Fluxo Digital documentado.
 - Regras de Negócio documentadas.
-- Modelo de Dados v0.4 criado e revisado para PostgreSQL e Entity Framework Core.
-- Arquitetura arc42 v0.2 criada e atualizada com a stack.
+- Modelo de Dados v0.5 sincronizado com PostgreSQL e Entity Framework Core.
+- Arquitetura arc42 v0.5 sincronizada com o estado técnico.
 - Segurança e Privacidade v0.1 criada.
-- Estratégia de Testes v0.3 criada e atualizada com a stack.
-- Guia de Execução, Configuração, Deploy e Operação v0.2 criado e atualizado.
-- Decisão de Stack Tecnológica v0.2 documentada.
+- Estratégia de Testes v0.4 sincronizada com testes e CI.
+- Guia de Execução, Configuração, Deploy e Operação v0.3 sincronizado.
+- Decisão de Stack Tecnológica v0.4 documentada.
 - Wiki criada e organizada.
 - Issues criadas para acompanhamento.
 - Pendências classificadas.
 - Stack principal definida pela equipe.
-- SDK .NET 8.0.417 identificado no ambiente principal.
-- Pipeline ainda não criada.
-- Código ainda não implementado.
-- Banco ainda não implementado.
+- Backend em .NET 10 e frontend React estruturados.
+- PostgreSQL 16, EF Core e duas migrations implementados.
+- 12 testes de domínio integrados e 18 testes aprovados na PR #28.
+- Workflows iniciais de backend e frontend implementados.
 - Deploy ainda não realizado.
 - Validação formal ainda não concluída.
 
@@ -872,19 +859,14 @@ Os seguintes indicadores podem ser utilizados para acompanhar o projeto:
 
 Este documento deverá ser atualizado após:
 
-- Validação da versão .NET 8 LTS pelos professores.
-- Definição das ferramentas complementares do frontend.
-- Definição das ferramentas de testes, lint e cobertura.
+- Revisão das PRs #28 e #32.
+- Definição de testes automatizados do frontend e lint/format do backend.
 - Validação do MVP com o cliente.
 - Validação das regras de negócio.
 - Validação do Modelo de Dados.
 - Definição de perfis e permissões.
-- Organização do monorepo.
-- Criação da solução backend.
-- Criação da aplicação frontend.
-- Configuração do PostgreSQL local.
-- Criação do Docker Compose.
-- Criação da pipeline inicial.
+- Implementação dos casos de uso, endpoints e telas do MVP.
+- Endurecimento do Docker Compose e dos workflows.
 - Definição de homologação.
 - Criação da infraestrutura na OCI.
 - Início da implementação.
@@ -894,9 +876,9 @@ Este documento deverá ser atualizado após:
 
 ## 18. Status final
 
-**Status geral:** Documentação estratégica e técnica preliminar avançada; validações e preparação do ambiente pendentes.
+**Status geral:** Fundação técnica e persistência implementadas; produto operacional ainda em construção.
 
-**Versão do documento:** 0.3.
+**Versão do documento:** 0.4.
 
 **Formulários analisados:** 7 de 7.
 
@@ -906,17 +888,17 @@ Este documento deverá ser atualizado após:
 
 **Regras de Negócio:** Documento v0.1 criado e publicado na Wiki.
 
-**Modelo de Dados:** Documento preliminar v0.4 criado, revisado para PostgreSQL e Entity Framework Core.
+**Modelo de Dados:** Versão 0.5 distingue a baseline conceitual do modelo físico implementado.
 
-**Arquitetura de Software:** Documento arc42 v0.2 criado e atualizado com a stack.
+**Arquitetura de Software:** Documento arc42 v0.5 atualizado sem remover o contexto acadêmico.
 
 **Segurança e Privacidade:** Documento v0.1 criado e publicado na Wiki.
 
-**Estratégia de Testes:** Documento v0.3 criado e atualizado com a stack.
+**Estratégia de Testes:** Documento v0.4 registra testes na `main` e suíte ampliada em revisão.
 
-**Guia de Execução, Configuração, Deploy e Operação:** Documento v0.2 criado e atualizado com a stack.
+**Guia de Execução, Configuração, Deploy e Operação:** Documento v0.3 separa execução atual de produção planejada.
 
-**Decisão de Stack Tecnológica:** Documento v0.2 criado; decisão confirmada pela equipe e pendente de validação pelos professores.
+**Decisão de Stack Tecnológica:** Documento v0.4 sincronizado com a implementação.
 
 **Frontend:** React + TypeScript.
 
@@ -930,7 +912,7 @@ Este documento deverá ser atualizado após:
 
 **Infraestrutura e entrega:** Docker, Docker Compose, GitHub Actions e VM Linux na OCI.
 
-**Versão do .NET:** .NET 8 LTS proposta, pendente de validação pelos professores.
+**Versão do .NET:** .NET 10 com target `net10.0`.
 
 **Validação pelo cliente:** Pendente.
 
@@ -938,13 +920,13 @@ Este documento deverá ser atualizado após:
 
 **Validação pelos professores:** Pendente.
 
-**Implementação:** Ainda não iniciada.
+**Implementação:** Fundação frontend/backend, domínio e persistência iniciados; fluxos funcionais pendentes.
 
-**Pipeline:** Ainda não criada.
+**Pipeline:** Workflows iniciais implementados; endurecimento pendente na Issue #25.
 
 **Deploy:** Ainda não realizado.
 
-**Próximo passo:** Validar as decisões pendentes, confirmar .NET 8 LTS, definir ferramentas complementares e preparar o monorepo e o ambiente local antes de iniciar a implementação.
+**Próximo passo:** Revisar as PRs abertas, endurecer a entrega e implementar o primeiro fluxo vertical seguro do MVP.
 
 **Responsáveis pela documentação:**
 
