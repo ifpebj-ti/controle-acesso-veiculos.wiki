@@ -1,0 +1,143 @@
+# Modelagem de Ameaças
+
+**Método:** STRIDE aplicado a um diagrama de fluxo de dados
+
+**Escopo:** produto, frontend, backend, banco, CI/CD, containers e operação
+
+**Status:** versão 1.0 em revisão no [PR #32](https://github.com/ifpebj-ti/controle-acesso-veiculos/pull/32)
+
+**Issue:** [#26](https://github.com/ifpebj-ti/controle-acesso-veiculos/issues/26)
+
+## Objetivo
+
+Identificar antecipadamente ameaças aos dados, aos registros operacionais, às
+credenciais, à auditoria e à disponibilidade da portaria. A modelagem não afirma
+que controles planejados já estão implementados.
+
+A fonte versionada e revisável por Pull Request está em
+`docs/security/threat-model.md` no repositório.
+
+## Metodologia
+
+STRIDE considera:
+
+- **S — Spoofing:** falsificação de identidade;
+- **T — Tampering:** adulteração de dados ou componentes;
+- **R — Repudiation:** negação de uma ação sem evidência suficiente;
+- **I — Information Disclosure:** divulgação indevida;
+- **D — Denial of Service:** indisponibilidade;
+- **E — Elevation of Privilege:** obtenção de permissão indevida.
+
+O processo segue quatro etapas: representar o desenho, localizar fronteiras de
+confiança, enumerar ameaças e acompanhar as mitigações.
+
+## Ativos principais
+
+- dados pessoais e documentos opcionais;
+- placas, vínculos e histórico de acesso;
+- itinerários e quilometragens institucionais;
+- credenciais, sessões, perfis e permissões;
+- auditoria e logs;
+- banco, migrations e backups;
+- código, workflows, imagens e dependências;
+- continuidade operacional da portaria.
+
+## Atores
+
+- porteiro, vigilante e Setor de Transporte;
+- administrador autorizado;
+- equipe de desenvolvimento, infraestrutura e QA;
+- usuário externo ou autenticado mal-intencionado;
+- atacante com acesso à rede, dispositivo ou credencial;
+- serviço, dependência ou imagem comprometida.
+
+## Fluxo de dados e fronteiras
+
+```mermaid
+flowchart LR
+    Usuario[Usuário]
+    Browser[Navegador]
+    Frontend[React e Nginx]
+    Api[ASP.NET Core API]
+    Db[(PostgreSQL)]
+    Audit[Logs e auditoria]
+    Backup[(Backup futuro)]
+    GitHub[GitHub Actions]
+    Registry[Registry futuro]
+    Oci[OCI futura]
+
+    Usuario --> Browser
+    Browser -->|B1| Frontend
+    Frontend -->|B2| Api
+    Api -->|B3| Db
+    Api -->|B4| Audit
+    Db -->|B5| Backup
+    GitHub -->|B6| Registry
+    Registry -->|B7| Oci
+```
+
+| Fronteira | Estado |
+|---|---|
+| B1 — dispositivo/rede para frontend | Local implementado; produção pendente |
+| B2 — navegador para API | Autenticação e autorização pendentes |
+| B3 — API para PostgreSQL | Implementado localmente |
+| B4 — aplicação para auditoria | Modelo criado; automação pendente |
+| B5 — banco para backup | Não implementado |
+| B6 — repositório para CI/artefatos | CI inicial implementada |
+| B7 — registry para OCI | Não implementado |
+
+## Riscos prioritários
+
+| ID | Categoria | Risco | Nível | Mitigação rastreada |
+|---|---|---|---|---|
+| TM-01 | Spoofing | Credencial compartilhada ou roubada | Alto | Issue #29 |
+| TM-03 | Tampering | Alteração de IDs, status, horário ou quilometragem | Alto | Issues #29 e #31 |
+| TM-05 | Tampering | Workflow, dependência ou imagem comprometida | Alto | Issue #25 |
+| TM-06 | Repudiation | Operador nega inclusão ou correção | Alto | Issues #29 e #31 |
+| TM-07 | Disclosure | Erro ou log expõe dado, token ou configuração | Alto | Issue #31 |
+| TM-09 | Disclosure | Segredo entra no Git, imagem, artefato ou Wiki | Alto | Issue #25 |
+| TM-12 | DoS | Falha de rede, API ou banco interrompe a portaria | Alto | Issues #25 e #30 |
+| TM-13 | Elevation | Usuário executa operação acima do perfil | Alto | Issue #29 |
+| TM-15 | Disclosure | Backup desprotegido expõe histórico | Alto | Issue #30 |
+| TM-16 | Disclosure | Retenção mantém dado sem finalidade | Alto | Issue #30 |
+| TM-17 | Tampering | Migration causa perda ou transformação inválida | Alto | Issues #23 e #30 |
+| TM-18 | Repudiation | Operação persiste sem trilha de auditoria | Alto | Issue #31 |
+
+A matriz completa contém probabilidade, impacto, controles atuais, riscos
+residuais e responsáveis na fonte versionada.
+
+## Controles existentes
+
+- separação arquitetural entre camadas;
+- migrations versionadas e revisadas;
+- falha explícita diante de migração semanticamente insegura;
+- dados de testes fictícios;
+- `.env` ignorado e exemplos sem credenciais reais;
+- branch protegida, PRs e CI;
+- testes com PostgreSQL real no PR #28;
+- auditoria de dependências NuGet nas Issues #23 e #24.
+
+## Risco residual
+
+O risco atual continua alto para identidade, autorização, auditoria e
+continuidade. A aplicação não deve ser apresentada como pronta para exposição
+pública ou produção.
+
+## Mitigações abertas
+
+- [#25 — CI/CD e containers](https://github.com/ifpebj-ti/controle-acesso-veiculos/issues/25)
+- [#29 — autenticação e autorização](https://github.com/ifpebj-ti/controle-acesso-veiculos/issues/29)
+- [#30 — retenção, backup e contingência](https://github.com/ifpebj-ti/controle-acesso-veiculos/issues/30)
+- [#31 — segurança transversal e auditoria](https://github.com/ifpebj-ti/controle-acesso-veiculos/issues/31)
+
+## Gatilhos de revisão
+
+Revisar quando houver novo endpoint, perfil, dado pessoal, exportação,
+integração, mudança de autenticação, implantação, backup, incidente ou alteração
+de fronteira de confiança.
+
+## Referências
+
+- [Microsoft Threat Modeling Tool](https://learn.microsoft.com/en-us/azure/security/develop/threat-modeling-tool)
+- [OWASP ASVS](https://owasp.org/www-project-application-security-verification-standard/)
+- [NIST SSDF SP 800-218](https://csrc.nist.gov/pubs/sp/800/218/final)
