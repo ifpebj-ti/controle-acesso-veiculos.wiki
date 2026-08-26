@@ -5,9 +5,9 @@
 **Disciplina:** Projeto Integrador — Práticas Reais de Software e Segurança  
 **Equipe:** José Ernandes Gonçalves Costa; Raíssa Beatriz Marinho dos Santos  
 **Cliente inicial:** Eurico Lopes — Setor de Transporte  
-**Versão:** 0.2  
-**Status:** Preliminar — decisões de stack confirmadas pela equipe, pendente de validação pelos professores e pelos responsáveis pelo processo  
-**Data de referência:** Agosto de 2026  
+**Versão:** 0.3<br>
+**Status:** Execução local e containers documentados; deploy e operação de produção pendentes<br>
+**Data de referência:** 26 de agosto de 2026<br>
 **Issue relacionada:** #13 — Criar guia de execução, configuração, deploy e operação  
 **Documentos relacionados:** MVP e Fluxo Digital v0.1; Requisitos e Backlog v0.3; Modelo de Dados v0.3; Arquitetura de Software — arc42 v0.2; Segurança e Privacidade v0.1; Estratégia de Testes v0.2; Decisão de Stack Tecnológica v0.2  
 
@@ -41,11 +41,11 @@ planejados e não devem ser apresentados como implementados.
 
 ## 1. Objetivo
 
-Este documento apresenta o planejamento preliminar de execução, configuração, deploy e operação do sistema de Controle de Acesso de Veículos do IFPE Campus Belo Jardim.
+Este documento apresenta as instruções disponíveis e o planejamento de execução, configuração, deploy e operação do sistema de Controle de Acesso de Veículos do IFPE Campus Belo Jardim.
 
 O objetivo é orientar a equipe sobre como o ambiente de desenvolvimento deverá ser organizado, como a aplicação deverá ser configurada, como o código deverá ser versionado, como as alterações deverão passar por revisão, como a conteinerização e a pipeline deverão ser planejadas e como a solução poderá ser operada após a implementação.
 
-Este documento não afirma que a aplicação, o banco de dados, os containers, a pipeline, os ambientes, o deploy, o monitoramento ou o backup já existem. As instruções dependentes de ferramentas ainda não definidas utilizam placeholders e deverão ser atualizadas progressivamente.
+O desenvolvimento local, o banco, os containers e os workflows iniciais já possuem configuração no repositório. Homologação, produção, deploy, monitoramento e backup ainda não existem; instruções dessas áreas permanecem como planejamento e usam placeholders explícitos.
 
 O documento separa explicitamente:
 
@@ -75,8 +75,8 @@ Este guia aborda preliminarmente:
 - Execução local planejada.
 - Testes locais planejados.
 - Lint e build planejados.
-- Conteinerização futura.
-- Pipeline futura.
+- Conteinerização local.
+- Pipeline inicial e sua evolução.
 - Ambientes de desenvolvimento, homologação e produção.
 - Estratégia preliminar de deploy.
 - Operação inicial.
@@ -87,12 +87,7 @@ Este guia aborda preliminarmente:
 
 ### 2.2. Fora do escopo desta versão
 
-- Implementar a aplicação.
-- Criar código de backend ou frontend.
-- Criar banco de dados real.
-- Criar migrations reais.
-- Criar imagens de container.
-- Criar pipeline funcional.
+- Implementar casos de uso, endpoints ou telas.
 - Executar deploy real.
 - Configurar infraestrutura de produção.
 - Criar monitoramento funcional.
@@ -122,7 +117,7 @@ Este guia aborda preliminarmente:
 
 ### 4.1. Situação atual
 
-O projeto encontra-se na fase de documentação e planejamento técnico.
+O projeto encontra-se na fase de implementação incremental, com fundação técnica criada e funcionalidades do MVP ainda pendentes.
 
 Já foram produzidos documentos relacionados a:
 
@@ -137,7 +132,7 @@ Já foram produzidos documentos relacionados a:
 - Estratégia de Testes.
 - Decisão de Stack Tecnológica.
 
-A implementação ainda não foi iniciada.
+A implementação inclui o monorepo, frontend inicial, backend .NET 10, modelo de domínio, persistência PostgreSQL, containers, CI e testes de domínio. O produto ainda não está disponível para operação real.
 
 ### 4.2. Decisões técnicas registradas
 
@@ -145,13 +140,13 @@ A implementação ainda não foi iniciada.
 |---|---|---|
 | Stack — Frontend | React + TypeScript | Confirmada pela equipe |
 | Stack — Backend | ASP.NET Core Web API + C# | Confirmada pela equipe |
-| Stack — Backend | .NET 8 LTS com target `net8.0` | Proposta baseada no SDK identificado; pendente de validação pelos professores |
-| Stack — Dados | PostgreSQL | Confirmada pela equipe |
-| Stack — Dados | Entity Framework Core e Migrations | Confirmada como direcionamento técnico |
+| Stack — Backend | .NET 10 com target `net10.0` | Implementada |
+| Stack — Dados | PostgreSQL 16 | Configurado localmente e no Compose |
+| Stack — Dados | Entity Framework Core 10, Npgsql e Migrations | Implementados |
 | Arquitetura | Clean Architecture adaptada ao MVP | Confirmada como direcionamento arquitetural |
 | Arquitetura | Monólito modular | Confirmada como direcionamento arquitetural |
-| Infraestrutura | Docker e Docker Compose | Confirmada como direcionamento técnico |
-| Infraestrutura | GitHub Actions | Confirmada como direcionamento técnico |
+| Infraestrutura | Docker e Docker Compose | Configurados; endurecimento pendente na Issue #25 |
+| Infraestrutura | GitHub Actions | Workflows iniciais implementados |
 | Infraestrutura | VM Linux na OCI | Confirmada como direcionamento de implantação |
 | Segurança | Autenticação específica | Pendente |
 | Infraestrutura | Proxy reverso e HTTPS | Pendentes |
@@ -162,23 +157,23 @@ A implementação ainda não foi iniciada.
 
 | Item | Situação |
 |---|---|
-| SDK .NET identificado no ambiente principal | 8.0.417 |
-| Runtime ASP.NET Core identificado | 8.0.23 |
-| Target framework do backend | `net8.0` proposto, pendente de validação pelos professores |
-| Código-fonte da aplicação | Não implementado |
-| Backend | Não implementado |
-| Frontend | Não implementado |
-| Banco de dados PostgreSQL | Não implementado |
-| Migrations | Não implementadas |
-| Ambiente local | Não definido tecnicamente |
+| SDK requerido pelo projeto | .NET 10 |
+| Runtime ASP.NET Core | 10.x |
+| Target framework do backend | `net10.0` |
+| Código-fonte da aplicação | Fundação técnica implementada; funcionalidades do MVP pendentes |
+| Backend | Domínio, API inicial e persistência implementados |
+| Frontend | Estrutura React criada; telas funcionais pendentes |
+| Banco de dados PostgreSQL | PostgreSQL 16 configurado |
+| Migrations | `InitialCreate` e `AlignMvpDataModel` versionadas |
+| Ambiente local | Documentado no README e neste guia |
 | Ambiente de homologação | Não existe ou não foi confirmado |
 | Ambiente de produção | Não definido |
-| Containerização | Não implementada |
-| Pipeline | Não criada |
-| Lint | Não configurado |
-| Build | Não configurado |
-| Testes automatizados | Não implementados |
-| Cobertura de testes | Não medida |
+| Containerização | Dockerfiles e Compose configurados |
+| Pipeline | Workflows iniciais de backend e frontend implementados |
+| Lint | ESLint configurado no frontend |
+| Build | Backend e frontend configurados na CI |
+| Testes automatizados | 12 testes de domínio na `main`; suíte ampliada em revisão na PR #28 |
+| Cobertura de testes | Coleta e artefato em revisão na PR #28; meta não definida |
 | Monitoramento | Não implementado |
 | Backup | Não configurado |
 | Deploy | Não realizado |
@@ -187,15 +182,9 @@ A implementação ainda não foi iniciada.
 
 Este guia deve ser atualizado progressivamente quando a equipe definir ou implementar:
 
-- Validação formal da versão do .NET.
-- Estrutura real do monorepo.
-- Ferramentas de frontend.
-- Ferramentas de testes.
-- Ferramentas de lint.
-- Banco de dados local.
-- Variáveis de ambiente reais.
-- Docker.
-- Pipeline.
+- Funcionalidades do MVP e seus testes.
+- Autenticação, autorização e auditoria operacional.
+- Endurecimento dos containers e workflows.
 - Infraestrutura na OCI.
 - Deploy.
 - Monitoramento.
@@ -208,7 +197,7 @@ Este guia deve ser atualizado progressivamente quando a equipe definir ou implem
 
 ### 5.1. Pré-requisitos gerais
 
-Antes de iniciar a implementação, cada integrante deverá possuir:
+Para contribuir com a implementação, cada integrante deverá possuir:
 
 - Conta GitHub com acesso ao repositório.
 - Git instalado.
@@ -226,10 +215,10 @@ Antes de iniciar a implementação, cada integrante deverá possuir:
 | Item | Direcionamento atual | Situação |
 |---|---|---|
 | Sistema operacional | Windows 64 bits no ambiente principal | Confirmado no ambiente principal |
-| SDK .NET | 8.0.417 | Confirmado no ambiente principal |
-| Runtime ASP.NET Core | 8.0.23 | Confirmado no ambiente principal |
-| Versão do .NET do projeto | .NET 8 LTS | Pendente de validação pelos professores |
-| Target framework | `net8.0` | Proposto |
+| SDK .NET | 10.x | Obrigatório para o backend |
+| Runtime ASP.NET Core | 10.x | Utilizado pela API |
+| Versão do .NET do projeto | .NET 10 | Implementada |
+| Target framework | `net10.0` | Implementado |
 | IDE ou editor backend | A definir pela equipe | Pendente |
 | Ferramenta de testes backend | xUnit e ferramentas complementares | Preliminar |
 | ORM | Entity Framework Core | Confirmado como direcionamento técnico |
@@ -707,11 +696,10 @@ A aplicação ainda não foi implementada.
 
 A stack principal foi definida, mas as ferramentas complementares, o monorepo real, o banco local, os containers e os comandos de execução ainda não foram criados.
 
-Por isso, os comandos desta seção continuam como placeholders e deverão ser atualizados após:
+Os comandos históricos desta seção devem ser comparados com a atualização operacional e o README. Placeholders só permanecem para ambientes ainda não definidos, como homologação e produção. Os comandos locais devem usar:
 
-- Validação do .NET 8 LTS.
-- Criação do monorepo.
-- Definição das ferramentas do frontend.
+- .NET 10 e a solução `src/backend/ControleAcessoVeiculos.slnx`.
+- npm e os scripts versionados em `src/frontend/package.json`.
 - Criação da solução backend.
 - Configuração do PostgreSQL.
 - Configuração do Docker Compose.
@@ -790,7 +778,7 @@ dotnet build
 <COMANDO_EXECUTAR_BUILD_FRONTEND>
 ```
 
-Os comandos `dotnet` são direcionamentos previstos e dependem da criação futura da solução backend com .NET 8.
+Os comandos `dotnet` são executáveis com o SDK .NET 10 a partir da solução versionada. Caso um exemplo desta baseline use caminho diferente, prevalecem os comandos da atualização operacional e do README.
 
 ### 10.4. Endereços locais previstos
 
@@ -949,7 +937,7 @@ Os comandos são direcionamentos para Docker Compose e deverão ser validados qu
 Quando a containerização for implementada, a equipe deverá considerar:
 
 - Imagens base atualizadas.
-- Imagens oficiais compatíveis com .NET 8, PostgreSQL e a ferramenta de frontend definida.
+- Imagens oficiais compatíveis com .NET 10, PostgreSQL 16 e o frontend definido.
 - Dependências sem vulnerabilidades conhecidas críticas.
 - Não inclusão de segredos nas imagens.
 - Usuário não privilegiado, quando aplicável.
@@ -967,7 +955,7 @@ Quando a containerização for implementada, a equipe deverá considerar:
 
 A pipeline deverá automatizar verificações de qualidade antes do merge e, futuramente, apoiar a geração de artefatos, imagens e deploy.
 
-A pipeline ainda não foi criada.
+A pipeline inicial já existe para backend e frontend. Build de imagens, scanners e deploy continuam como evolução da Issue #25.
 
 **Classificação:** Confirmado.
 
@@ -1477,7 +1465,6 @@ O MVP não deve depender da catraca para operar o controle de veículos.
 
 ### 21.1. Backend e dados
 
-- Confirmar formalmente o uso de .NET 8 LTS.
 - Definir autenticação.
 - Definir autorização.
 - Definir formato de erros da API.
@@ -1486,33 +1473,26 @@ O MVP não deve depender da catraca para operar o controle de veículos.
 - Definir tratamento de exceções.
 - Definir padrão de DTOs.
 - Definir padrão de respostas.
-- Confirmar o Modelo de Dados v0.3.
-- Definir nomes finais das tabelas.
-- Definir chaves e índices.
+- Validar mudanças futuras do Modelo de Dados antes de gerar migrations.
+- Revisar índices a partir dos padrões reais de consulta.
 - Definir política de seed.
 - Definir estratégia de migrations em Docker, homologação e OCI.
 
 ### 21.2. Frontend
 
-- Definir runtime e versão.
-- Definir gerenciador de dependências.
-- Definir ferramenta de build.
 - Definir biblioteca de componentes.
 - Definir gerenciamento de estado.
-- Definir cliente HTTP.
-- Definir validação de formulários.
+- Validar o cliente HTTP e a validação de formulários existentes quando houver contratos de API.
 - Definir estratégia de autenticação.
 - Definir testes de interface.
 
 ### 21.3. Qualidade e automação
 
-- Definir ferramentas de lint.
-- Definir ferramentas de testes.
-- Definir ferramenta de cobertura.
-- Definir testes de integração com PostgreSQL.
+- Definir lint/format do backend e testes do frontend.
+- Integrar a cobertura e os testes PostgreSQL após revisão da PR #28.
 - Definir scanner de dependências.
 - Definir scanner de imagem Docker.
-- Definir pipeline inicial.
+- Endurecer os workflows na Issue #25.
 - Definir ambiente de homologação.
 - Definir teste de carga.
 - Definir observabilidade.
@@ -1549,17 +1529,17 @@ O MVP não deve depender da catraca para operar o controle de veículos.
 ## 22. Status, validação e próximas etapas
 
 **Documento:** Guia de Execução, Configuração, Deploy e Operação  
-**Versão:** 0.2  
-**Status:** Preliminar — decisões de stack confirmadas pela equipe, pendente de validação pelos professores e pelos responsáveis pelo processo  
+**Versão:** 0.3<br>
+**Status:** Execução local e containers documentados; deploy e operação de produção pendentes<br>
 **Issue relacionada:** #13 — Criar guia de execução, configuração, deploy e operação  
 
 ### Stack de aplicação
 
 - Frontend: React + TypeScript.
 - Backend: ASP.NET Core Web API + C#.
-- Versão do .NET: .NET 8 LTS proposta, pendente de validação pelos professores.
-- Banco de dados: PostgreSQL.
-- ORM: Entity Framework Core.
+- Versão do .NET: .NET 10 com target `net10.0`.
+- Banco de dados: PostgreSQL 16.
+- ORM: Entity Framework Core 10 com Npgsql.
 - Migrações: Entity Framework Core Migrations.
 
 ### Arquitetura
@@ -1580,18 +1560,18 @@ O MVP não deve depender da catraca para operar o controle de veículos.
 
 ### Estado de implementação
 
-- Código: Ainda não implementado.
-- Banco: Ainda não implementado.
-- Migrations: Ainda não implementadas.
-- Ambiente local: Ainda não definido tecnicamente.
+- Código: Fundação frontend/backend e modelo de domínio implementados; funcionalidades do MVP pendentes.
+- Banco: PostgreSQL integrado ao backend.
+- Migrations: Duas migrations versionadas.
+- Ambiente local: Configurado e documentado.
 - Homologação: Ainda não existe ou não foi confirmada.
 - Produção: Ainda não definida.
-- Containerização: Ainda não implementada.
-- Pipeline: Ainda não criada.
-- Lint: Ainda não configurado.
-- Build: Ainda não configurado.
-- Testes automatizados: Ainda não implementados.
-- Cobertura real: Ainda não medida.
+- Containerização: Dockerfiles e Compose configurados.
+- Pipeline: Workflows iniciais implementados.
+- Lint: ESLint configurado no frontend; lint/format do backend pendente.
+- Build: Backend e frontend configurados na CI.
+- Testes automatizados: 12 testes na `main`; suíte ampliada em revisão.
+- Cobertura real: Artefato em revisão na PR #28; meta não definida.
 - Monitoramento: Ainda não implementado.
 - Backup: Ainda não configurado.
 - Deploy: Ainda não realizado.
@@ -1602,27 +1582,25 @@ O MVP não deve depender da catraca para operar o controle de veículos.
 - Incluída a Decisão de Stack Tecnológica v0.2 como documento relacionado.
 - Registrados React e TypeScript como stack de frontend.
 - Registrados ASP.NET Core Web API e C# como stack de backend.
-- Registrado .NET 8 LTS como proposta baseada no SDK 8.0.417 identificado no ambiente principal, pendente de validação pelos professores.
+- Registrada a proposta histórica de .NET 8 que orientou a versão 0.2; a versão 0.3 documenta o .NET 10 implementado.
 - Registrados PostgreSQL, Entity Framework Core e Migrations como direcionamentos de persistência.
 - Registradas Clean Architecture adaptada e monólito modular como decisões arquiteturais.
 - Registrados Docker, Docker Compose, GitHub Actions e OCI como direcionamentos de infraestrutura e entrega.
 - Atualizados os placeholders e comandos previstos para refletir o backend .NET e PostgreSQL.
-- Mantido que frontend, backend, banco, migrations, containers, pipeline, homologação, produção, monitoramento, backup e deploy ainda não foram implementados.
+- Preservada a baseline anterior à implementação e separadas as pendências reais de homologação, produção, monitoramento, backup e deploy.
+
+### Principais alterações da versão 0.3
+
+- Documentados monorepo, frontend, backend .NET 10, EF Core, PostgreSQL e migrations existentes.
+- Registrados Dockerfiles, Compose, workflows e testes atuais.
+- Mantidos como planejamento apenas os ambientes e controles ainda inexistentes.
 
 ### Próximas etapas
 
 1. Validar o documento com os professores.
-2. Confirmar formalmente a utilização de .NET 8 LTS.
-3. Atualizar a Estratégia de Testes com xUnit, testes de integração e ferramentas futuras.
-4. Revisar o Modelo de Dados conforme PostgreSQL e Entity Framework Core.
-5. Atualizar o Status do Projeto.
-6. Organizar o monorepo real.
-7. Criar a solução backend somente após confirmar o .NET 8 LTS.
-8. Definir e configurar o ambiente local.
-9. Configurar o PostgreSQL local ou containerizado.
-10. Criar o primeiro Docker Compose.
-11. Definir ferramentas de lint, testes e cobertura.
-12. Configurar lint, build e testes.
-13. Criar a pipeline inicial.
-14. Criar as primeiras issues técnicas.
-15. Iniciar a implementação do primeiro incremento.
+2. Revisar e integrar a fundação ampliada de testes da PR #28.
+3. Endurecer containers e workflows na Issue #25.
+4. Implementar autenticação e autorização na Issue #29.
+5. Definir retenção, backup, recuperação e contingência na Issue #30.
+6. Implementar controles transversais e auditoria na Issue #31.
+7. Definir homologação e produção antes de qualquer deploy.

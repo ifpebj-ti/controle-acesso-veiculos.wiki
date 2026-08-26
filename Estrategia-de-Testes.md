@@ -5,9 +5,9 @@
 **Disciplina:** Projeto Integrador — Práticas Reais de Software e Segurança  
 **Equipe:** José Ernandes Gonçalves Costa; Raíssa Beatriz Marinho dos Santos  
 **Cliente inicial:** Eurico Lopes — Setor de Transporte  
-**Versão:** 0.3  
-**Status:** Preliminar — decisões de stack confirmadas pela equipe, pendente de validação pelos professores e pelos responsáveis pelo processo  
-**Data de referência:** Agosto de 2026  
+**Versão:** 0.4<br>
+**Status:** Fundação de testes de domínio implementada e suíte ampliada em revisão; estratégia funcional pendente de evolução<br>
+**Data de referência:** 26 de agosto de 2026<br>
 **Documentos relacionados:** MVP e Fluxo Digital v0.1; Requisitos e Backlog v0.3; Regras de Negócio v0.1; Modelo de Dados v0.3; Arquitetura de Software — arc42 v0.2; Segurança e Privacidade v0.1; Decisão de Stack Tecnológica v0.2; Guia de Execução, Configuração, Deploy e Operação v0.2  
 **Issue relacionada:** #12 — Criar estratégia de testes  
 
@@ -50,9 +50,9 @@ Este documento define a estratégia preliminar de testes para o sistema de Contr
 
 O objetivo é orientar como o projeto deverá verificar a qualidade do sistema antes, durante e após a implementação do MVP, considerando os fluxos de entrada e saída de veículos, os veículos institucionais, as consultas, as permissões, a auditoria, a segurança, a privacidade e a contingência.
 
-A estratégia não declara que testes, pipelines, cobertura, ambiente de homologação ou implantação já existem. Ela define o planejamento para que essas práticas sejam adotadas durante a implementação.
+A estratégia distingue o que já existe — testes de domínio e CI na `main`, além da suíte ampliada em revisão — do planejamento ainda não implementado, como homologação, carga, segurança e testes dos futuros casos de uso.
 
-A estratégia foi atualizada para refletir as decisões técnicas confirmadas pela equipe, sem tratar ferramentas, código, pipeline, cobertura ou ambientes como já implementados.
+A baseline acadêmica foi preservada, mas as tabelas de estado desta versão prevalecem quando houver divergência com o planejamento original.
 
 ---
 
@@ -146,9 +146,9 @@ Não fazem parte dos testes obrigatórios do primeiro incremento:
 |---|---|---|
 | Frontend | React + TypeScript | Confirmada pela equipe |
 | Backend | ASP.NET Core Web API + C# | Confirmada pela equipe |
-| Versão do backend | .NET 8 LTS com target `net8.0` | Proposta baseada no SDK identificado, pendente de validação pelos professores |
-| Banco de dados | PostgreSQL | Confirmada pela equipe |
-| ORM e migrations | Entity Framework Core e Migrations | Confirmada como direcionamento técnico |
+| Versão do backend | .NET 10 com target `net10.0` | Implementada |
+| Banco de dados | PostgreSQL 16 | Configurado para desenvolvimento e integração |
+| ORM e migrations | Entity Framework Core 10, Npgsql e Migrations | Implementados |
 
 ### 4.2. Arquitetura
 
@@ -174,15 +174,15 @@ Não fazem parte dos testes obrigatórios do primeiro incremento:
 
 | Área | Direcionamento | Situação |
 |---|---|---|
-| Testes backend | xUnit e ferramentas complementares | Preliminar |
-| Testes de integração | PostgreSQL e ferramenta complementar a definir | Preliminar |
-| Testes de API | Ferramentas compatíveis com ASP.NET Core | Pendente |
+| Testes backend | xUnit | Implementado |
+| Testes de integração | xUnit, Testcontainers.PostgreSql e PostgreSQL 16 | Em revisão na PR #28 |
+| Testes de API | `WebApplicationFactory` | Em revisão na PR #28 |
 | Testes frontend | Ferramenta a definir | Pendente |
 | Testes de interface ou ponta a ponta | Ferramenta a definir | Pendente |
-| Cobertura backend | Ferramenta a definir | Pendente |
+| Cobertura backend | coverlet.collector e artefato Cobertura | Em revisão na PR #28 |
 | Testes de carga | Ferramenta a definir | Futuro |
 | Lint backend | Ferramenta a definir | Pendente |
-| Lint frontend | Ferramenta a definir | Pendente |
+| Lint frontend | ESLint | Implementado no workflow inicial |
 
 ---
 
@@ -920,7 +920,7 @@ Cada funcionalidade implementada deve estar relacionada a uma issue com:
 
 ### 19.2. Pull Requests
 
-Quando a implementação começar, Pull Requests devem incluir:
+Pull Requests devem incluir:
 
 - Referência à issue.
 - Descrição da alteração.
@@ -934,7 +934,7 @@ Quando a implementação começar, Pull Requests devem incluir:
 
 ### 19.3. Pipeline
 
-A pipeline futura deve considerar progressivamente:
+A pipeline existente executa restore, build e testes do backend e lint/build do frontend. A PR #28 acrescenta publicação de TRX e cobertura. A evolução deve considerar progressivamente:
 
 ```text
 Configuração do .NET e frontend
@@ -960,9 +960,9 @@ análise de imagem, quando aplicável
 publicação de imagem ou deploy, quando definido
 ```
 
-A pipeline ainda não foi criada.
+Build de imagens, análise de imagens e deploy continuam pendentes e estão relacionados à Issue #25.
 
-**Classificação:** Futuro.
+**Classificação:** Parcialmente implementado.
 
 ### 19.4. Evidências
 
@@ -1006,8 +1006,8 @@ As evidências esperadas durante a implementação incluem:
 
 | Risco ou limitação | Impacto | Tratamento preliminar | Classificação |
 |---|---|---|---|
-| Versão do .NET pendente de validação | Projeto backend pode ser criado antes de orientação formal | Confirmar .NET 8 LTS antes da criação da solução | Pendente |
-| Ferramentas de teste não definidas | Não há comandos ou relatórios reais | Definir ferramentas após organizar o monorepo | Pendente |
+| Casos de uso ainda não implementados | A cobertura atual não verifica fluxos funcionais completos | Adicionar testes junto de cada caso de uso | Pendente |
+| Fundação ampliada ainda em revisão | Os testes de Application, API e PostgreSQL ainda não estão na `main` | Revisar e integrar a PR #28 sem contornar a proteção da branch | Em revisão |
 | Infraestrutura não confirmada | Testes de implantação e carga ficam adiados | Validar ambiente antes da implantação | Pendente |
 | Regras institucionais pendentes | Casos de teste podem mudar | Manter cenários condicionais e não implementar como regra definitiva | Pendente |
 | Volume de acessos não medido | Metas de desempenho não podem ser definidas | Levantar horários de pico e volume | Pendente |
@@ -1015,9 +1015,8 @@ As evidências esperadas durante a implementação incluem:
 | MVP pode crescer excessivamente | Aumento de cenários e atraso | Manter fluxos condicionais fora do núcleo | Preliminar |
 | Catraca quebrada | Não permite testes de integração física | Não depender de automação no MVP | Informado |
 | Não há ambiente de homologação confirmado | Limita testes integrados e demonstrações | Planejar ambiente após definir infraestrutura | Pendente |
-| Código ainda não implementado | Não há execução real de testes | Usar este documento como planejamento inicial | Confirmado |
-| Pipeline ainda não criada | Não há execução automatizada em CI | Planejar configuração após organização do monorepo | Confirmado |
-| Cobertura ainda não medida | Não há indicador real de testes | Medir somente após implementação e escolha de ferramenta | Confirmado |
+| Frontend sem testes automatizados | Regressões de interface ainda dependem de lint e build | Definir Vitest/Testing Library com a equipe de frontend | Pendente |
+| Cobertura sem meta aprovada | O número isolado pode induzir conclusão inadequada | Medir por risco e não bloquear apenas por percentual | Pendente |
 
 ---
 
@@ -1025,7 +1024,6 @@ As evidências esperadas durante a implementação incluem:
 
 ### 22.1. Backend e dados
 
-- Confirmar formalmente o uso de .NET 8 LTS.
 - Definir autenticação.
 - Definir autorização.
 - Definir formato de erros da API.
@@ -1035,31 +1033,26 @@ As evidências esperadas durante a implementação incluem:
 - Definir padrão de DTOs.
 - Definir padrão de respostas.
 - Confirmar o Modelo de Dados v0.3.
-- Definir testes de integração com PostgreSQL.
-- Definir ferramenta de cobertura backend.
+- Integrar os testes de PostgreSQL e API após revisão da PR #28.
+- Definir critérios de cobertura por risco.
 - Definir ferramenta de análise de qualidade backend.
 
 ### 22.2. Frontend
 
-- Definir runtime e versão.
-- Definir gerenciador de dependências.
-- Definir ferramenta de build.
 - Definir biblioteca de componentes.
 - Definir gerenciamento de estado.
-- Definir cliente HTTP.
-- Definir validação de formulários.
+- Validar a arquitetura existente do cliente HTTP e dos formulários quando houver endpoints.
 - Definir estratégia de autenticação.
 - Definir testes de interface.
-- Definir ferramenta de lint e cobertura.
+- Definir ferramentas de teste e cobertura do frontend; ESLint já está configurado.
 
 ### 22.3. Qualidade e automação
 
-- Definir ferramentas de lint.
-- Definir ferramentas de testes.
-- Definir ferramenta de cobertura.
+- Definir lint/format do backend e ferramentas de teste do frontend.
+- Integrar publicação de cobertura da PR #28.
 - Definir scanner de dependências.
 - Definir scanner de imagem Docker.
-- Definir pipeline inicial.
+- Endurecer e ampliar os workflows na Issue #25.
 - Definir ambiente de homologação.
 - Definir teste de carga.
 - Definir observabilidade.
@@ -1087,8 +1080,8 @@ As evidências esperadas durante a implementação incluem:
 ## 23. Status, validação e próximas etapas
 
 **Documento:** Estratégia de Testes  
-**Versão:** 0.3  
-**Status:** Preliminar — decisões de stack confirmadas pela equipe, pendente de validação pelos professores e pelos responsáveis pelo processo  
+**Versão:** 0.4<br>
+**Status:** Fundação de domínio implementada; testes de Application, API e PostgreSQL em revisão<br>
 **Núcleo considerado:** Formulários nº 01 e nº 02  
 **MVP:** Preliminar  
 **Issue relacionada:** #12 — Criar estratégia de testes  
@@ -1097,7 +1090,7 @@ As evidências esperadas durante a implementação incluem:
 
 - Frontend: React + TypeScript.
 - Backend: ASP.NET Core Web API + C#.
-- Versão do .NET: .NET 8 LTS proposta, pendente de validação pelos professores.
+- Versão do .NET: .NET 10 com target `net10.0`.
 - Banco de dados: PostgreSQL.
 - ORM: Entity Framework Core.
 - Migrações: Entity Framework Core Migrations.
@@ -1107,15 +1100,16 @@ As evidências esperadas durante a implementação incluem:
 
 ### Estado atual
 
-- Ferramentas de teste: Ainda não definidas completamente.
-- xUnit: Direcionamento preliminar para testes backend.
-- Pipeline: Ainda não criada.
-- Cobertura real: Ainda não medida.
+- Ferramentas de teste backend: xUnit implementado; Testcontainers e `WebApplicationFactory` em revisão.
+- Testes na `main`: 12 testes de domínio.
+- Suíte da PR #28: 18 testes aprovados pela CI.
+- Pipeline: Workflows de backend e frontend implementados; artefatos de teste/cobertura em revisão.
+- Cobertura: Coletada como Cobertura na PR #28, sem meta percentual aprovada.
 - Ambiente de homologação: Ainda não existe ou não foi confirmado.
 - Testes de carga: Futuros.
-- Código: Ainda não implementado.
-- Banco: Ainda não implementado.
-- Containers: Ainda não implementados.
+- Código: Domínio e persistência implementados; casos de uso pendentes.
+- Banco: PostgreSQL/EF Core implementados; integração automatizada em revisão.
+- Containers: Estrutura implementada; endurecimento pendente na Issue #25.
 - Deploy: Ainda não realizado.
 
 ### Principais alterações da versão 0.3
@@ -1123,28 +1117,28 @@ As evidências esperadas durante a implementação incluem:
 - Atualizada a referência da Arquitetura de Software para a versão 0.2.
 - Incluídos Guia de Execução v0.2 e Decisão de Stack Tecnológica v0.2 como documentos relacionados.
 - Registrados React e TypeScript como tecnologias do frontend.
-- Registrados ASP.NET Core Web API, C# e .NET 8 LTS como direcionamento do backend.
+- Registrados ASP.NET Core Web API, C# e a proposta histórica de .NET 8 como direcionamento da versão 0.3; a versão 0.4 registra o .NET 10 implementado.
 - Registrados PostgreSQL, Entity Framework Core e Migrations como direcionamentos de persistência.
 - Registradas Clean Architecture adaptada e monólito modular como decisões arquiteturais.
 - Registrados Docker, Docker Compose, GitHub Actions e OCI como direcionamentos de infraestrutura.
 - Incluído xUnit como ferramenta preliminar para testes unitários backend.
 - Atualizados testes de integração para considerar Entity Framework Core e PostgreSQL.
 - Incluídos cenários de segurança para `appsettings`, variáveis de ambiente e segredos de pipeline.
-- Mantido que ferramentas de teste, lint, cobertura, pipeline, homologação, testes de carga e implementação ainda não foram definidos ou criados.
+- Preservada a baseline de planejamento que antecedeu a implementação.
+
+### Principais alterações da versão 0.4
+
+- Registrados os 12 testes de domínio integrados à `main`.
+- Documentados os testes arquiteturais, de API e PostgreSQL em revisão na PR #28.
+- Registrados Testcontainers, `WebApplicationFactory`, coverlet e artefatos da CI.
+- Separadas as lacunas reais de frontend, segurança, carga e homologação.
 
 ### Próximas etapas
 
 1. Validar o documento com os professores.
-2. Confirmar formalmente a utilização de .NET 8 LTS.
-3. Definir ferramentas de testes backend e frontend.
-4. Revisar o Modelo de Dados conforme PostgreSQL e Entity Framework Core.
-5. Atualizar o Status do Projeto.
-6. Organizar o monorepo real.
-7. Criar a solução backend somente após confirmar o .NET 8 LTS.
-8. Definir e configurar o ambiente local.
-9. Configurar PostgreSQL local ou containerizado.
-10. Criar o primeiro Docker Compose.
-11. Configurar lint, build e testes.
-12. Criar a pipeline inicial.
-13. Criar as primeiras issues técnicas.
-14. Iniciar a implementação do primeiro incremento.
+2. Revisar e integrar a PR #28.
+3. Adicionar testes a cada caso de uso e endpoint novo.
+4. Definir e implementar testes do frontend com a responsável pela área.
+5. Endurecer os workflows na Issue #25.
+6. Definir testes de autenticação, autorização e auditoria nas Issues #29 e #31.
+7. Planejar homologação, carga e contingência quando houver ambiente e volume conhecidos.
