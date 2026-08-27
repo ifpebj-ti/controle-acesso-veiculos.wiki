@@ -47,6 +47,7 @@ Esta wiki centraliza toda a documentação do projeto integrador: visão, requis
 ### Produto
 
 - [Análise de Concorrência](Analise-de-Concorrencia)
+- [Possibilidades de Evolução Acadêmica](Possibilidades-de-Evolucao-Academica)
 
 ### Arquitetura
 
