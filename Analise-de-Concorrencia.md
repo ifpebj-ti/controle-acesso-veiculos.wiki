@@ -5,9 +5,9 @@
 **Disciplina:** Projeto Integrador — Práticas Reais de Software e Segurança  
 **Equipe:** José Ernandes Gonçalves Costa; Raíssa Beatriz Marinho dos Santos  
 **Cliente inicial:** Eurico Lopes — Setor de Transporte  
-**Versão:** 0.2<br>
+**Versão:** 0.3<br>
 **Status:** Pesquisa revisada — pendente de revisão da equipe e validação institucional quando houver impacto no MVP<br>
-**Data de referência:** 26 de agosto de 2026<br>
+**Data de referência:** 27 de agosto de 2026<br>
 **Área:** Produto  
 
 ---
@@ -132,6 +132,7 @@ As páginas comerciais descrevem capacidades, mas não permitem confirmar qualid
 | Sunell | Videomonitoramento e controle veicular | Operações com infraestrutura de segurança física | Referência de ANPR e automação | Nenhuma dependência no MVP | Câmeras, ANPR e barreiras | 26/08/2026 |
 | SEC System | Controle de acesso veicular | Condomínios e empresas | Referência de integração entre identificação e acesso físico | Apenas conceitos de registro e histórico | TAG/RFID, LPR, CFTV e cancelas | 26/08/2026 |
 | Placa.AI | Automação de acesso por reconhecimento de placas | Estacionamentos e locais com portões controlados | Referência especializada em leitura automática de placas | Não recomendado | LPR e automação de portões | 26/08/2026 |
+| Axis License Plate Verifier | Reconhecimento de placas executado na borda | Tráfego, estacionamento e controle de acesso | Referência de arquitetura, listas, eventos e operação sem servidor dedicado | Nenhuma dependência no MVP | Avaliação de câmeras e reconhecimento assistido | 27/08/2026 |
 
 Os detalhes, pontos positivos, limitações e fontes de cada referência são apresentados a seguir. O público-alvo foi resumido conforme o posicionamento das páginas consultadas, sem avaliação comercial independente.
 
@@ -440,6 +441,48 @@ A funcionalidade deve ser considerada futuramente, com avaliação de:
 
 ---
 
+### 5.7. Axis License Plate Verifier — processamento na borda
+
+A página oficial apresenta uma aplicação de reconhecimento de placas executada em câmeras compatíveis para cenários de tráfego, estacionamento e controle de acesso.
+
+#### Funcionalidades identificadas
+
+- Reconhecimento de placas na borda.
+- Listas permitidas e bloqueadas.
+- Registro de eventos e imagens reduzidas.
+- Pesquisa de eventos.
+- Identificação complementar de características do veículo em configurações compatíveis.
+- Operação indicada sem servidor dedicado para a função principal.
+
+#### Pontos positivos como referência
+
+- Demonstra que o reconhecedor pode ser isolado do núcleo de negócio.
+- Reforça a necessidade de contratos de integração, eventos e modo degradado.
+- Ajuda a comparar processamento local, latência e dependência de infraestrutura.
+
+#### Limitações para o IFPE
+
+- É solução comercial e proprietária.
+- Depende de equipamentos, compatibilidade e configuração específicas.
+- A página pública não comprova desempenho no cenário do campus.
+- Listas e automação não definem as regras institucionais do IFPE.
+- Não deve se tornar dependência do MVP.
+
+**Fonte:** [Axis — AXIS License Plate Verifier](https://www.axis.com/products/axis-license-plate-verifier)
+
+**Data da consulta:** 27 de agosto de 2026.
+
+### 5.8. Referências acadêmicas para a evolução com IA
+
+RodoSol-ALPR e UFPR-ALPR não são concorrentes comerciais. Foram incluídos como referências técnicas para avaliar futuramente reconhecimento de placas brasileiras sem começar por uma coleta no campus.
+
+- [RodoSol-ALPR](https://github.com/raysonlaroca/rodosol-alpr-dataset): base com 20.000 imagens de pedágio, carros e motocicletas, placas antigas e Mercosul e diferentes condições ambientais.
+- [UFPR-ALPR](https://github.com/raysonlaroca/ufpr-alpr-dataset): base histórica com 4.500 imagens anotadas de 150 veículos e três dispositivos de captura.
+
+Ambas possuem condições de uso acadêmico e não comercial que devem ser aceitas e respeitadas. Resultados nesses datasets não comprovam desempenho na portaria: ângulo, iluminação, movimento, câmera e distribuição dos veículos mudam entre contextos. Essa limitação de generalização deve fazer parte de qualquer experimento futuro.
+
+---
+
 ## 6. Comparação geral
 
 | Solução ou referência | Entrada e saída | Motorista | Quilometragem | Itinerário | Consulta histórica | Placa automática | Equipamentos físicos | Adequação ao MVP |
@@ -450,6 +493,7 @@ A funcionalidade deve ser considerada futuramente, com avaliação de:
 | Sunell | Sim | Parcial | Não é foco principal | Não é foco principal | Sim | Sim | Sim | Baixa para o MVP |
 | SEC System | Sim | Parcial | Não identificada | Não identificada | Sim | Sim | Sim | Baixa para o MVP |
 | Placa.AI | Sim | Parcial | Não identificada | Não identificada | Sim | Sim | Sim | Baixa para o MVP; possível futuro |
+| Axis License Plate Verifier | Sim | Parcial | Não identificada | Não identificada | Sim | Sim | Sim | Baixa para o MVP; referência forte para evolução técnica |
 
 ### 6.1. Matriz de decisão para o IFPE
 
@@ -557,9 +601,9 @@ A consulta por placa, veículo, motorista e período deve fazer parte do MVP.
 
 O sistema deve manter histórico de correções e alterações.
 
-### DP-05 — Reconhecimento automático de placas fica para o futuro
+### DP-05 — Reconhecimento automático de placas é evolução futura planejada
 
-A tecnologia é relevante, mas depende de infraestrutura, câmeras, privacidade e integração física.
+A tecnologia faz parte da visão futura do produto, mas será implementada depois da validação do núcleo manual digital. Depende de infraestrutura, câmeras, privacidade, avaliação técnica e autorizações próprias.
 
 ### DP-06 — O MVP não deve depender de equipamentos
 
@@ -696,6 +740,8 @@ A análise reforça que a arquitetura deve:
 - Permitir evolução modular.
 - Não depender de equipamentos físicos no MVP.
 - Permitir futuras integrações com câmeras e placas.
+- Isolar um futuro reconhecedor por contrato, sem acoplar o domínio a câmera, fornecedor ou modelo.
+- Preservar o fluxo manual quando o reconhecedor estiver indisponível ou com baixa confiança.
 - Possuir controles de acesso.
 - Proteger dados pessoais.
 - Ser simples o suficiente para o primeiro incremento.
@@ -724,6 +770,8 @@ Caso essas funcionalidades sejam adotadas no futuro, será necessário avaliar:
 - Controle de exportação.
 
 No MVP, a equipe deve evitar coletar imagens, biometria ou localização sem necessidade validada.
+
+Na evolução com IA, a placa reconhecida deve começar como sugestão: o operador confirma, corrige ou rejeita. Automação física exige uma etapa posterior, nova análise de risco e aprovação institucional explícita.
 
 ---
 
@@ -807,7 +855,7 @@ Catraca automática
 Controle de estacionamento
 ```
 
-Essas tecnologias podem ser evoluções futuras, mas não são necessárias para validar o primeiro produto.
+Essas tecnologias fazem parte da evolução futura planejada, mas não são necessárias para validar o primeiro produto e não devem bloquear sua entrega.
 
 ---
 
@@ -856,14 +904,17 @@ A análise de concorrência apoia a priorização, mas o levantamento local, os 
 | [Sunell — Vehicle Access Control Solutions](https://www.sunellsecurity.com/solutions/by-application/vehicle-access-control/) | ANPR e controle automatizado | 26/08/2026 | Acessível |
 | [SEC System — Controle de acesso veicular](https://secsystem.com.br/servicos/controle-de-acesso-veicular/) | RFID, LPR, cancelas, portões e CFTV | 26/08/2026 | Acessível |
 | [Placa.AI — Access Control](https://www.placa.ai/access-control/) | Reconhecimento automático de placas e automação de portões | 26/08/2026 | Acessível |
+| [Axis — AXIS License Plate Verifier](https://www.axis.com/products/axis-license-plate-verifier) | LPR na borda, listas, eventos e controle de acesso | 27/08/2026 | Acessível |
+| [RodoSol-ALPR](https://github.com/raysonlaroca/rodosol-alpr-dataset) | Dataset brasileiro, placas antigas e Mercosul e generalização entre bases | 27/08/2026 | Acessível; licença acadêmica e não comercial |
+| [UFPR-ALPR](https://github.com/raysonlaroca/ufpr-alpr-dataset) | Dataset acadêmico brasileiro de carros e motocicletas | 27/08/2026 | Acessível; licença acadêmica e não comercial |
 
 ---
 
 ## 21. Próximas etapas
 
-1. Revisar a versão 0.2 com a equipe.
+1. Revisar a versão 0.3 com a equipe.
 2. Confirmar com o cliente apenas os pontos que possam alterar o MVP, especialmente o significado de itinerário.
-3. Manter LPR, câmeras, RFID, cancelas e estacionamento fora do MVP até existir necessidade validada.
+3. Manter LPR e câmeras no roadmap futuro, fora do MVP; definir experimento, privacidade e arquitetura antes da implementação.
 4. Abrir issue específica antes de qualquer alteração aprovada em requisitos, modelo de dados ou arquitetura.
 5. Reavaliar as fontes se a equipe considerar contratar, integrar ou testar uma solução externa.
 
@@ -873,7 +924,7 @@ A análise de concorrência apoia a priorização, mas o levantamento local, os 
 
 **Documento:** Análise de Concorrência.
 
-**Versão:** 0.2.
+**Versão:** 0.3.
 
 **Status:** Pesquisa revisada e publicada — pendente de revisão da equipe.
 
