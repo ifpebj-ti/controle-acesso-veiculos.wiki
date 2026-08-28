@@ -5,9 +5,9 @@
 **Disciplina:** Projeto Integrador — Práticas Reais de Software e Segurança  
 **Equipe:** José Ernandes Gonçalves Costa; Raíssa Beatriz Marinho dos Santos  
 **Cliente inicial:** Eurico Lopes — Setor de Transporte  
-**Versão:** 0.4<br>
-**Status:** Stack principal e persistência inicial implementadas; entrega e operação em evolução<br>
-**Data de referência:** 26 de agosto de 2026<br>
+**Versão:** 0.5<br>
+**Status:** Stack, persistência, segurança inicial e primeiro fluxo vertical implementados; entrega e operação em evolução<br>
+**Data de referência:** 28 de agosto de 2026<br>
 **Issue relacionada:** #14 — Documentar decisão de stack tecnológica  
 **Issues relacionadas à implementação:** #16 — Estruturar monorepo inicial  
 
@@ -59,7 +59,7 @@ O MVP está concentrado nos Formulários nº 01 e nº 02 e deve contemplar preli
 - Auditoria.
 - Perfis e permissões.
 
-A estrutura inicial do monorepo e a persistência PostgreSQL já foram criadas. Casos de uso, endpoints de negócio, autenticação e telas funcionais ainda não foram implementados.
+A estrutura do monorepo, a persistência PostgreSQL, autenticação e o primeiro caso de uso operacional já foram implementados. Os demais casos de uso e as telas funcionais permanecem pendentes.
 
 O frontend será responsabilidade principal de **Raíssa Beatriz Marinho dos Santos**.
 
@@ -624,7 +624,7 @@ Build
 - Checks de backend aprovados.
 - Checks de frontend aprovados.
 - Cobertura ainda não medida.
-- Doze testes de domínio integrados à `main`; fundação ampliada de testes em revisão na PR #28.
+- 40 testes de Domain, Application, API e PostgreSQL integrados à `main`.
 - Build de imagens ainda não automatizado no CI.
 - Deploy ainda não configurado.
 
@@ -700,7 +700,7 @@ Backup e monitoramento
 
 - Casos de uso da camada Application.
 - Endpoints de negócio e seus contratos.
-- Evolução dos testes xUnit após revisão da PR #28.
+- Evolução contínua dos testes xUnit conforme novos fluxos e riscos.
 - FluentAssertions.
 - Swagger/OpenAPI.
 - Autenticação.
@@ -773,7 +773,7 @@ A implementação inicial exige manter sincronizados:
 |---|---|
 | Arquitetura de Software — arc42 | Registrar monorepo, camadas backend, estrutura frontend, CI e Docker Compose |
 | Matriz de Ferramentas Técnicas | Registrar ferramentas implementadas, validadas e pendentes |
-| Estratégia de Testes | Registrar os 12 testes de domínio na `main` e a fundação ampliada em revisão |
+| Estratégia de Testes | Registrar os 40 testes integrados e a evolução por risco |
 | Guia de Execução, Configuração, Deploy e Operação | Registrar comandos reais para .NET 10, Vite e Tailwind CSS 4 |
 | Segurança e Privacidade | Registrar `.gitignore`, Apache 2.0, proteção de segredos e CI inicial |
 | README do repositório | Registrar estrutura real e instruções locais atualizadas |
@@ -802,7 +802,7 @@ A implementação inicial exige manter sincronizados:
 | Dockerfiles | Frontend e backend criados; endurecimento adicional pendente (#25) |
 | Docker Compose | Frontend, backend e PostgreSQL configurados |
 | GitHub Actions | Criado e validado |
-| Testes de domínio | 12 testes integrados à `main` |
-| Testes ampliados | Application, API e PostgreSQL em revisão na PR #28 |
+| Testes de domínio | 18 testes integrados à `main` |
+| Testes ampliados | 5 de Application e 17 de integração com API/PostgreSQL na `main` |
 | Deploy | Ainda não realizado |
 | OCI | Ainda não configurada |

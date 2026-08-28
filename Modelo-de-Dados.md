@@ -5,9 +5,9 @@
 **Disciplina:** Projeto Integrador — Práticas Reais de Software e Segurança  
 **Equipe:** José Ernandes Gonçalves Costa; Raíssa Beatriz Marinho dos Santos  
 **Cliente inicial:** Eurico Lopes — Setor de Transporte  
-**Versão do documento:** 0.5<br>
-**Status:** Modelo físico inicial implementado; regras institucionais e evolução do MVP ainda pendentes de validação<br>
-**Data de referência:** 26 de agosto de 2026<br>
+**Versão do documento:** 0.6<br>
+**Status:** Modelo físico e primeiro fluxo transacional implementados; regras institucionais e evolução do MVP ainda pendentes de validação<br>
+**Data de referência:** 28 de agosto de 2026<br>
 **Issue relacionada:** #10 — Modelar entidades de dados  
 **Documentos relacionados:** MVP e Fluxo Digital; Requisitos e Backlog; Regras de Negócio; Arquitetura de Software — arc42; Segurança e Privacidade; Estratégia de Testes; Guia de Execução, Configuração, Deploy e Operação; Decisão de Stack Tecnológica<br>
 
@@ -16,6 +16,12 @@
 > proposta histórica baseada em UUID para registrar a evolução da decisão; elas
 > não são o contrato físico atual nem devem ser executadas. O estado físico
 > autoritativo está na seção 3.2 e nas migrations versionadas no repositório.
+
+> **Baseline física atual:** quatro migrations estão na `main`. A migration
+> `PreventDuplicateOpenVehicleAccess` adiciona um índice único parcial que
+> permite somente um registro `Aberto` por veículo. O fluxo geral cria ou
+> reutiliza pessoa, veículo, vínculo e categoria dentro de uma transação. Sem
+> documento, uma nova pessoa é criada para evitar associação indevida por nome.
 
 ---
 
@@ -966,7 +972,7 @@ O feedback recebido provocou as seguintes decisões de modelagem:
 7. Confirmar o significado do itinerário.
 8. Validar perfis e permissões.
 9. Revisar toda migration futura antes de aplicá-la.
-10. Validar testes de integração PostgreSQL em revisão na PR #28.
+10. Ampliar os testes de integração PostgreSQL junto de cada novo fluxo.
 11. Definir retenção, backup e recuperação na Issue #30.
 12. Atualizar este documento quando uma regra aprovada alterar o modelo físico.
 
@@ -1016,6 +1022,6 @@ O feedback recebido provocou as seguintes decisões de modelagem:
 
 - Separado o modelo físico implementado da baseline conceitual v0.4.
 - Registrados .NET 10, EF Core 10, PostgreSQL 16 e schema `dbo`.
-- Documentadas as nove entidades e as duas migrations versionadas.
+- Documentadas as nove entidades e as quatro migrations versionadas.
 - Marcados UUIDs e SQL conceitual como registro histórico não executável.
 - Preservadas as pendências funcionais e institucionais que a implementação técnica não pode decidir.

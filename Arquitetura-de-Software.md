@@ -5,9 +5,9 @@
 **Disciplina:** Projeto Integrador — Práticas Reais de Software e Segurança  
 **Equipe:** José Ernandes Gonçalves Costa; Raíssa Beatriz Marinho dos Santos  
 **Cliente inicial:** Eurico Lopes — Setor de Transporte  
-**Versão:** 0.5<br>
-**Status:** Arquitetura base e persistência implementadas; funcionalidades do MVP e implantação permanecem em evolução<br>
-**Data de referência:** 26 de agosto de 2026<br>
+**Versão:** 0.6<br>
+**Status:** Arquitetura base, segurança inicial e primeiro fluxo vertical implementados; produto e implantação permanecem em evolução<br>
+**Data de referência:** 28 de agosto de 2026<br>
 **Estrutura documental:** arc42 adaptado ao escopo do projeto  
 **Issue relacionada:** #9 — Definir arquitetura inicial  
 **Issue de implementação:** #16 — Estruturar monorepo inicial  
@@ -15,11 +15,13 @@
 
 ---
 
-> **Atualização de implementação e segurança — 26/08/2026:** as quatro camadas
-> do backend, o frontend inicial, o PostgreSQL via EF Core, as migrations, os
-> containers e os workflows de CI já possuem estrutura no repositório. O modelo
-> de dados do MVP está implementado, mas casos de uso, autenticação, endpoints de
-> negócio e telas operacionais ainda não estão prontos. As fronteiras de confiança e riscos
+> **Baseline arquitetural — 28/08/2026:** as quatro camadas do backend, o
+> frontend inicial, PostgreSQL via EF Core, quatro migrations, containers, CI,
+> autenticação JWT, provisionamento de contas e o primeiro fluxo de acesso estão
+> na `main`. O fluxo segue `API → Application → Domain`, com persistência em
+> Infrastructure, transação e restrição concorrente no PostgreSQL. Telas,
+> auditoria transversal, fluxo institucional e produção ainda não estão prontos.
+> As fronteiras de confiança e riscos
 > da arquitetura agora estão detalhados em [Modelagem de Ameaças](Modelagem-de-Ameacas).
 > O arc42 completo abaixo permanece como documento arquitetural principal.
 
@@ -35,7 +37,7 @@ A arquitetura segue as doze seções principais do arc42, adaptadas ao escopo do
 
 O objetivo é orientar decisões de estrutura, componentes, segurança, dados, testes, implantação e evolução, considerando a stack tecnológica definida e o estado real da implementação.
 
-A arquitetura não representa um sistema completo. A estrutura do monorepo e a integração com PostgreSQL estão implementadas, mas casos de uso, endpoints de negócio, autenticação e telas funcionais ainda serão implementados.
+A arquitetura não representa um sistema completo. A estrutura do monorepo, PostgreSQL, autenticação e o primeiro caso de uso operacional estão implementados, mas os demais fluxos, as telas funcionais e a operação de produção ainda serão implementados.
 
 O documento utiliza como base:
 
@@ -474,7 +476,7 @@ flowchart TB
 
 **Tecnologias:** ASP.NET Core Web API, C# e .NET 10.
 
-**Estado atual:** projeto API criado e compilado; endpoints de negócio ainda não implementados.
+**Estado atual:** API criada, autenticada e com o primeiro endpoint vertical de negócio implementado; demais fluxos pendentes.
 
 **Responsabilidades previstas:**
 
@@ -1339,10 +1341,10 @@ O procedimento operacional oficial ainda precisa ser validado com a portaria e o
 **MVP:** Preliminar  
 **Stack:** React, TypeScript, Vite, Tailwind CSS 4, ASP.NET Core Web API, C#, .NET 10, PostgreSQL, Entity Framework Core, Docker, Docker Compose, GitHub Actions e OCI futura  
 **Monorepo:** Estrutura inicial criada  
-**Backend:** Domínio e persistência do MVP implementados; casos de uso e endpoints de negócio ainda não implementados<br>
+**Backend:** Domínio, persistência, segurança inicial e primeiro caso de uso vertical implementados; demais fluxos pendentes<br>
 **Frontend:** Estrutura inicial criada; telas e fluxos ainda não implementados  
 **PostgreSQL:** Serviço local configurado e modelo inicial versionado<br>
-**EF Core:** DbContext, configurações Fluent API e duas migrations implementados<br>
+**EF Core:** DbContext, configurações Fluent API e quatro migrations implementados<br>
 **Docker:** Dockerfiles e Compose configurados; endurecimento adicional rastreado na Issue #25<br>
 **CI/CD:** Workflows iniciais criados e validados; pipeline ainda será ampliada  
 **OCI:** Direcionamento definido; VM, rede e deploy ainda não configurados  
@@ -1376,7 +1378,7 @@ O procedimento operacional oficial ainda precisa ser validado com a portaria e o
 - Definir cliente HTTP e validação de formulários.
 - Criar endpoints do primeiro incremento.
 - Endurecer Dockerfiles, Compose e pipeline na Issue #25.
-- Integrar a fundação ampliada de testes após revisão da PR #28.
+- Ampliar os testes automatizados junto de cada novo fluxo.
 - Definir contingência.
 - Definir infraestrutura OCI.
 - Definir backup e recuperação.
@@ -1385,10 +1387,10 @@ O procedimento operacional oficial ainda precisa ser validado com a portaria e o
 
 A estruturação do monorepo (#16), a persistência inicial (#20) e o alinhamento do modelo (#23) foram concluídos. As próximas entregas técnicas devem seguir issues menores e revisáveis:
 
-1. Revisar e integrar a fundação de testes da PR #28.
-2. Endurecer containers e CI/CD na Issue #25.
-3. Implementar autenticação e autorização na Issue #29.
-4. Definir retenção, backup e contingência na Issue #30.
-5. Implementar controles transversais e auditoria na Issue #31.
+1. Validar o fluxo geral, as categorias e a matriz de perfis com o cliente.
+2. Integrar o frontend com a API operacional.
+3. Implementar controles transversais e auditoria na Issue #31.
+4. Implementar o fluxo de veículos institucionais.
+5. Definir retenção, backup e contingência na Issue #30.
 6. Criar casos de uso e endpoints do primeiro incremento em issues próprias.
 7. Integrar as telas do frontend somente após definir contratos e critérios de aceite.

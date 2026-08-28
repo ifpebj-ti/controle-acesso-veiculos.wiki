@@ -5,18 +5,19 @@
 **Disciplina:** Projeto Integrador — Práticas Reais de Software e Segurança  
 **Equipe:** José Ernandes Gonçalves Costa; Raíssa Beatriz Marinho dos Santos  
 **Cliente inicial:** Eurico Lopes — Setor de Transporte  
-**Versão:** 0.3<br>
-**Status:** Execução local e containers documentados; deploy e operação de produção pendentes<br>
-**Data de referência:** 26 de agosto de 2026<br>
+**Versão:** 0.4<br>
+**Status:** Execução local, segurança inicial e containers documentados; deploy e operação de produção pendentes<br>
+**Data de referência:** 28 de agosto de 2026<br>
 **Issue relacionada:** #13 — Criar guia de execução, configuração, deploy e operação  
 **Documentos relacionados:** MVP e Fluxo Digital v0.1; Requisitos e Backlog v0.3; Modelo de Dados v0.3; Arquitetura de Software — arc42 v0.2; Segurança e Privacidade v0.1; Estratégia de Testes v0.2; Decisão de Stack Tecnológica v0.2  
 
 ---
 
-## Atualização operacional — 26 de agosto de 2026
+## Baseline operacional — 28 de agosto de 2026
 
 O guia foi criado antes da fundação técnica. Atualmente já existem monorepo,
-backend .NET 10, frontend React, PostgreSQL 16, Docker Compose e pipelines de CI.
+backend .NET 10, frontend React, PostgreSQL 16, Docker Compose, pipelines de CI,
+autenticação e o primeiro fluxo operacional.
 Quando houver divergência de status nas seções históricas, esta atualização e o
 README versionado representam a execução disponível.
 
@@ -28,14 +29,14 @@ dotnet build src/backend/ControleAcessoVeiculos.slnx --no-restore
 dotnet test src/backend/ControleAcessoVeiculos.slnx --no-build --no-restore
 ```
 
-Os testes de integração do PR #28 exigem Docker disponível, criam PostgreSQL 16
+Os 17 testes de integração exigem Docker disponível, criam PostgreSQL 16
 isolado e removem o container automaticamente. A CI publica TRX e Cobertura.
 Instruções operacionais atuais e comandos de migration também estão no README.
 
 Produção, OCI, HTTPS, backup, observabilidade e resposta a incidentes continuam
 planejados e não devem ser apresentados como implementados.
 
-**Rastreabilidade:** Issues #20, #23 e #24; PRs #21, #27 e #28.
+**Rastreabilidade:** Issues #20, #23, #24, #29 e #47; PRs #21, #27, #28, #45, #46 e #48.
 
 ---
 
@@ -117,7 +118,7 @@ Este guia aborda preliminarmente:
 
 ### 4.1. Situação atual
 
-O projeto encontra-se na fase de implementação incremental, com fundação técnica criada e funcionalidades do MVP ainda pendentes.
+O projeto encontra-se na fase de implementação incremental, com fundação técnica, segurança inicial e primeiro fluxo operacional implementados.
 
 Já foram produzidos documentos relacionados a:
 
@@ -132,7 +133,7 @@ Já foram produzidos documentos relacionados a:
 - Estratégia de Testes.
 - Decisão de Stack Tecnológica.
 
-A implementação inclui o monorepo, frontend inicial, backend .NET 10, modelo de domínio, persistência PostgreSQL, containers, CI e testes de domínio. O produto ainda não está disponível para operação real.
+A implementação inclui o monorepo, frontend inicial, backend .NET 10, modelo de domínio, persistência PostgreSQL, containers, CI, 40 testes, autenticação e o fluxo geral de entrada/saída. O produto ainda não está disponível para operação real.
 
 ### 4.2. Decisões técnicas registradas
 
@@ -145,10 +146,10 @@ A implementação inclui o monorepo, frontend inicial, backend .NET 10, modelo d
 | Stack — Dados | Entity Framework Core 10, Npgsql e Migrations | Implementados |
 | Arquitetura | Clean Architecture adaptada ao MVP | Confirmada como direcionamento arquitetural |
 | Arquitetura | Monólito modular | Confirmada como direcionamento arquitetural |
-| Infraestrutura | Docker e Docker Compose | Configurados; endurecimento pendente na Issue #25 |
-| Infraestrutura | GitHub Actions | Workflows iniciais implementados |
+| Infraestrutura | Docker e Docker Compose | Configurados e endurecidos para o estágio atual |
+| Infraestrutura | GitHub Actions | Build, testes, cobertura e scans implementados |
 | Infraestrutura | VM Linux na OCI | Confirmada como direcionamento de implantação |
-| Segurança | Autenticação específica | Pendente |
+| Segurança | Autenticação e contas individuais | Fundação implementada; ciclo completo pendente |
 | Infraestrutura | Proxy reverso e HTTPS | Pendentes |
 | Operação | Logs, métricas e traces | Pendentes |
 | Operação | Backup e recuperação | Pendentes |
@@ -160,11 +161,11 @@ A implementação inclui o monorepo, frontend inicial, backend .NET 10, modelo d
 | SDK requerido pelo projeto | .NET 10 |
 | Runtime ASP.NET Core | 10.x |
 | Target framework do backend | `net10.0` |
-| Código-fonte da aplicação | Fundação técnica implementada; funcionalidades do MVP pendentes |
-| Backend | Domínio, API inicial e persistência implementados |
+| Código-fonte da aplicação | Fundação e primeiro fluxo vertical implementados |
+| Backend | Domínio, Application, API, segurança inicial e persistência implementados |
 | Frontend | Estrutura React criada; telas funcionais pendentes |
 | Banco de dados PostgreSQL | PostgreSQL 16 configurado |
-| Migrations | `InitialCreate` e `AlignMvpDataModel` versionadas |
+| Migrations | Quatro migrations versionadas |
 | Ambiente local | Documentado no README e neste guia |
 | Ambiente de homologação | Não existe ou não foi confirmado |
 | Ambiente de produção | Não definido |
@@ -172,8 +173,8 @@ A implementação inclui o monorepo, frontend inicial, backend .NET 10, modelo d
 | Pipeline | Workflows iniciais de backend e frontend implementados |
 | Lint | ESLint configurado no frontend |
 | Build | Backend e frontend configurados na CI |
-| Testes automatizados | 12 testes de domínio na `main`; suíte ampliada em revisão na PR #28 |
-| Cobertura de testes | Coleta e artefato em revisão na PR #28; meta não definida |
+| Testes automatizados | 40 testes na `main`, incluindo 17 com PostgreSQL via Testcontainers |
+| Cobertura de testes | Coleta e artefato implementados; meta não definida |
 | Monitoramento | Não implementado |
 | Backup | Não configurado |
 | Deploy | Não realizado |
@@ -1489,7 +1490,7 @@ O MVP não deve depender da catraca para operar o controle de veículos.
 ### 21.3. Qualidade e automação
 
 - Definir lint/format do backend e testes do frontend.
-- Integrar a cobertura e os testes PostgreSQL após revisão da PR #28.
+- Ampliar cobertura e testes PostgreSQL junto dos próximos fluxos.
 - Definir scanner de dependências.
 - Definir scanner de imagem Docker.
 - Endurecer os workflows na Issue #25.
@@ -1570,8 +1571,8 @@ O MVP não deve depender da catraca para operar o controle de veículos.
 - Pipeline: Workflows iniciais implementados.
 - Lint: ESLint configurado no frontend; lint/format do backend pendente.
 - Build: Backend e frontend configurados na CI.
-- Testes automatizados: 12 testes na `main`; suíte ampliada em revisão.
-- Cobertura real: Artefato em revisão na PR #28; meta não definida.
+- Testes automatizados: 40 testes na `main`.
+- Cobertura real: Artefato publicado pela CI; meta não definida.
 - Monitoramento: Ainda não implementado.
 - Backup: Ainda não configurado.
 - Deploy: Ainda não realizado.
@@ -1598,9 +1599,9 @@ O MVP não deve depender da catraca para operar o controle de veículos.
 ### Próximas etapas
 
 1. Validar o documento com os professores.
-2. Revisar e integrar a fundação ampliada de testes da PR #28.
-3. Endurecer containers e workflows na Issue #25.
-4. Implementar autenticação e autorização na Issue #29.
+2. Integrar o frontend com o primeiro fluxo operacional.
+3. Validar perfis, categorias e campos com o cliente.
+4. Implementar controles transversais e auditoria na Issue #31.
 5. Definir retenção, backup, recuperação e contingência na Issue #30.
-6. Implementar controles transversais e auditoria na Issue #31.
+6. Planejar homologação antes de qualquer produção.
 7. Definir homologação e produção antes de qualquer deploy.
