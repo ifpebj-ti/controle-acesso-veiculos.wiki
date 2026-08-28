@@ -11,6 +11,13 @@
 **Status:** Preliminar — pendente de validação  
 **Data de referência:** Agosto de 2026  
 
+> **Baseline de implementação — 28/08/2026:** o primeiro recorte do Formulário
+> nº 02 está implementado na API: autenticação, entrada, consulta de acessos
+> abertos e saída. Nome do condutor, placa, objetivo e categoria são obrigatórios;
+> documento e detalhes do veículo permanecem opcionais. Categorias, perfis e
+> campos continuam hipóteses sujeitas à validação. O fluxo institucional do
+> Formulário nº 01 e as telas operacionais ainda não foram implementados.
+
 ## 2. Objetivo
 
 Este documento define o escopo preliminar do MVP e o fluxo digital inicial para o sistema de Controle de Acesso de Veículos do IFPE Campus Belo Jardim.

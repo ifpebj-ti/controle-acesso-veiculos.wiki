@@ -2,9 +2,9 @@
 
 **Projeto:** Controle de Acesso de Veículos  
 **Instituição:** Instituto Federal de Pernambuco — Campus Belo Jardim  
-**Versão:** 0.1  
-**Status:** Estrutura inicial — produto ainda não disponível para operação real  
-**Data de referência:** 26 de agosto de 2026  
+**Versão:** 0.2<br>
+**Status:** Primeiro fluxo disponível apenas para desenvolvimento e QA; produto ainda não liberado para operação real<br>
+**Data de referência:** 28 de agosto de 2026<br>
 
 ---
 
@@ -12,7 +12,7 @@
 
 Este manual será a referência de uso do sistema para porteiros, vigilantes, Setor de Transporte e demais perfis que forem validados. Ele existe desde o início para que instruções operacionais acompanhem a implementação e sejam verificadas com usuários reais.
 
-O documento não representa uma aplicação pronta. Em 26 de agosto de 2026, o repositório possui a fundação técnica, a interface inicial, a API, o banco e a integração contínua, mas ainda não possui telas nem endpoints de negócio para executar os fluxos da portaria.
+O documento não representa uma aplicação pronta. A API já possui login, provisionamento de contas e o primeiro fluxo de entrada/saída, mas o frontend ainda não oferece telas operacionais e as regras precisam de validação com a portaria.
 
 Para instalação, configuração, migrations, containers e diagnóstico técnico, consulte o [Guia de Execução, Configuração, Deploy e Operação](Guia-de-Execucao-Configuracao-Deploy-e-Operacao).
 
@@ -41,18 +41,31 @@ O frontend React possui estrutura de navegação, layout e página inicial para 
 
 ### 3.2. Disponibilidade da API
 
-Desenvolvedores e responsáveis por QA podem verificar a disponibilidade técnica da API pelos endpoints iniciais:
+Desenvolvedores e responsáveis por QA podem verificar a disponibilidade técnica da API pelos endpoints:
 
 ```text
 GET /health
-GET /weatherforecast
+GET /health/live
+GET /health/ready
 ```
 
-`/health` informa que o processo da API está respondendo. Ele não comprova, sozinho, que todos os fluxos de negócio ou dependências externas estão saudáveis. `/weatherforecast` é um endpoint de exemplo do template e não faz parte do produto final.
+`/health` e `/health/live` verificam o processo HTTP. `/health/ready` também verifica o PostgreSQL. O endpoint `/weatherforecast` permanece apenas como verificação técnica temporária e não faz parte do produto.
 
-### 3.3. Persistência
+### 3.3. API funcional para desenvolvimento e QA
 
-O esquema PostgreSQL é criado por migrations do Entity Framework Core. A existência das tabelas não significa que o sistema já oferece cadastro ou operação ao usuário; esses fluxos dependem das camadas de aplicação, API e interface.
+Após autenticar uma conta autorizada em `POST /auth/login`, é possível testar:
+
+```text
+POST /access-records/entries
+GET  /access-records/open
+POST /access-records/{id}/exit
+```
+
+O servidor define os horários, associa o usuário autenticado e impede dois acessos abertos para o mesmo veículo. Os perfis e categorias ainda são preliminares. Os exemplos executáveis estão no arquivo `ControleAcessoVeiculos.API.http` do repositório.
+
+### 3.4. Persistência
+
+O esquema PostgreSQL é criado por migrations do Entity Framework Core. Quatro migrations estão versionadas. A API já executa o primeiro fluxo, mas a operação completa ainda depende das demais funcionalidades e da interface.
 
 ---
 

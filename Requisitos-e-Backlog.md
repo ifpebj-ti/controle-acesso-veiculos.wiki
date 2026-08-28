@@ -1,5 +1,12 @@
 # Requisitos e Backlog
 
+> **Baseline de implementação — 28/08/2026:** autenticação, provisionamento de
+> contas e o primeiro fluxo de entrada, consulta de acessos abertos e saída estão
+> na `main`. Os requisitos continuam preliminares até validação com o cliente.
+> Documento pessoal e detalhes do veículo permanecem opcionais. Auditoria,
+> correções, consultas históricas, fluxo institucional e telas estão pendentes.
+> Rastreabilidade: Issues #29 e #47; PRs #45, #46 e #48.
+
 ## 1. Objetivo
 
 Este documento reúne os requisitos, histórias de usuário, critérios de aceite, prioridades, pendências e itens do backlog relacionados ao sistema de Controle de Acesso de Veículos do IFPE Campus Belo Jardim.

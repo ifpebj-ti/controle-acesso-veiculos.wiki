@@ -1,13 +1,13 @@
 # Status do Projeto
 
-> **Atualização de implementação — 26 de agosto de 2026:** o monorepo, as
-> pipelines iniciais, os containers, o backend .NET 10 e a persistência com EF
-> Core/PostgreSQL já foram implementados. O modelo inicial do MVP e 12 testes de
-> domínio foram integrados pelo PR #27. A fundação de testes de Application,
-> API e PostgreSQL está em revisão no
-> [PR #28](https://github.com/ifpebj-ti/controle-acesso-veiculos/pull/28), com
-> CI aprovada. As seções históricas abaixo serão revisadas pontualmente pela
-> Issue #8; seu levantamento funcional e acadêmico permanece válido.
+> **Baseline de implementação — 28 de agosto de 2026:** a `main` contém a
+> fundação técnica, PostgreSQL/EF Core, quatro migrations, containers e CI
+> endurecidos, 40 testes, autenticação JWT, provisionamento de contas e o
+> primeiro fluxo operacional de entrada, consulta de acessos abertos e saída.
+> As telas operacionais, auditoria transversal, correções rastreáveis, fluxo de
+> veículos institucionais, backup, homologação e produção permanecem pendentes.
+> Esta baseline prevalece sobre estados históricos mantidos abaixo para preservar
+> a evolução acadêmica. Rastreabilidade: PRs #28, #32, #45, #46 e #48.
 
 ## 1. Identificação
 
@@ -20,9 +20,9 @@
 - Raíssa Beatriz Marinho dos Santos.
 
 **Cliente inicial:** Eurico Lopes — Setor de Transporte  
-**Data de referência:** 26 de agosto de 2026<br>
-**Versão do documento:** 0.4<br>
-**Status geral:** Fundação técnica e persistência implementadas; funcionalidades do MVP, segurança operacional e implantação pendentes<br>
+**Data de referência:** 28 de agosto de 2026<br>
+**Versão do documento:** 0.5<br>
+**Status geral:** Primeiro fluxo operacional implementado; produto ainda não validado nem pronto para operação real<br>
 
 ---
 
@@ -48,9 +48,9 @@ Já existem documentos estruturados sobre:
 - Organização da Wiki.
 - Acompanhamento das atividades no GitHub.
 
-Já estão implementados o monorepo, o frontend inicial, o backend .NET 10, o domínio e a persistência do modelo inicial, o PostgreSQL 16 no Compose, as migrations, os Dockerfiles, os workflows iniciais e 12 testes de domínio. A PR #28 amplia a suíte para Application, API e PostgreSQL e aguarda revisão obrigatória.
+Já estão implementados o monorepo, o frontend inicial, o backend .NET 10, o domínio e a persistência, o PostgreSQL 16 no Compose, quatro migrations, Docker/CI endurecidos, autenticação JWT, provisionamento de contas individuais e o primeiro fluxo vertical de acesso. A suíte possui 40 testes entre Domain, Application, API e PostgreSQL via Testcontainers.
 
-Ainda não estão implementados os casos de uso, endpoints de negócio, autenticação/autorização, telas operacionais, ambiente de homologação, deploy, backup e monitoramento. Por isso, o sistema não está pronto para uso real na portaria.
+Ainda não estão implementados as telas operacionais, o fluxo de veículos institucionais, correções rastreáveis, auditoria transversal, recuperação/revogação de contas, ambiente de homologação, deploy, backup e monitoramento. Por isso, o sistema não está pronto para uso real na portaria.
 
 As decisões documentadas continuam preliminares até serem validadas pela equipe, pelos professores, pelo cliente e pelos responsáveis envolvidos no processo.
 
@@ -572,7 +572,7 @@ Ainda precisam ser confirmados:
 | Guia de Desenvolvimento Seguro | 0.1 | Publicado e relacionado ao repositório |
 | Manual de Uso | 0.1 | Estrutura honesta para produto ainda em construção |
 | Análise de Concorrência | 0.2 | Fontes e matriz de decisão revisadas; revisão da equipe pendente |
-| Status do Projeto | 0.4 | Atualizado continuamente |
+| Status do Projeto | 0.5 | Atualizado continuamente |
 
 ---
 
@@ -595,12 +595,13 @@ O estado das issues deve ser confirmado diretamente no GitHub antes de encerrar 
 | #20 | Persistência PostgreSQL | Concluída e integrada à `main` |
 | #22 | Análise de concorrência | Versão 0.2 publicada; revisão da equipe pendente |
 | #23 | Alinhar modelo do MVP | Concluída pelo PR #27 |
-| #24 | Fundação de testes | Implementada na PR #28; revisão obrigatória pendente |
-| #25 | CI/CD e containers | Pendente; depende da integração da PR #28 |
-| #26 | Modelo de ameaças e guia seguro | Implementada na PR #32; revisão obrigatória pendente |
-| #29 | Autenticação e autorização | Backlog aberto |
+| #24 | Fundação de testes | Concluída e integrada pelo PR #28 |
+| #25 | CI/CD e containers | Concluída; hardening e scans integrados |
+| #26 | Modelo de ameaças e guia seguro | Concluída e integrada pelo PR #32 |
+| #29 | Autenticação e autorização | Fundação e provisionamento implementados; ciclo completo e matriz final pendentes |
 | #30 | Retenção, backup e contingência | Backlog aberto |
 | #31 | Controles da API e auditoria | Backlog aberto |
+| #47 | Fluxo geral de acesso | Concluída e integrada pelo PR #48 |
 
 ---
 
@@ -612,12 +613,11 @@ O estado das issues deve ser confirmado diretamente no GitHub antes de encerrar 
 - Validação do Modelo de Dados.
 - Organização dos links da Wiki.
 - Organização das issues.
-- Revisão das PRs #28 e #32 conforme a proteção da branch.
 - Revisão da Wiki completa pela equipe.
-- Endurecimento de containers e CI/CD na Issue #25.
 - Planejamento de infraestrutura futura na OCI.
-- Definição de perfis e permissões.
+- Validação da matriz preliminar de perfis e das categorias de acesso.
 - Consolidação de segurança, privacidade, backup e contingência.
+- Integração do frontend com o primeiro fluxo operacional.
 
 ---
 
@@ -691,8 +691,8 @@ O estado das issues deve ser confirmado diretamente no GitHub antes de encerrar 
 
 - Definir ferramentas de testes frontend.
 - Definir lint/format do backend.
-- Integrar cobertura e testes PostgreSQL após revisão da PR #28.
-- Endurecer pipeline na Issue #25.
+- Ampliar cobertura e testes PostgreSQL junto de cada novo fluxo.
+- Acompanhar e manter os scans da pipeline.
 - Definir ambiente de homologação.
 - Definir teste de carga.
 - Definir scanner de dependências.
@@ -847,9 +847,11 @@ Os seguintes indicadores podem ser utilizados para acompanhar o projeto:
 - Pendências classificadas.
 - Stack principal definida pela equipe.
 - Backend em .NET 10 e frontend React estruturados.
-- PostgreSQL 16, EF Core e duas migrations implementados.
-- 12 testes de domínio integrados e 18 testes aprovados na PR #28.
-- Workflows iniciais de backend e frontend implementados.
+- PostgreSQL 16, EF Core e quatro migrations implementados.
+- 40 testes de Domain, Application, API e PostgreSQL aprovados.
+- Workflows, build e scans de backend/frontend implementados.
+- Autenticação JWT, contas individuais e política operacional implementadas.
+- Primeiro fluxo vertical de entrada, acessos abertos e saída implementado.
 - Deploy ainda não realizado.
 - Validação formal ainda não concluída.
 
@@ -859,14 +861,12 @@ Os seguintes indicadores podem ser utilizados para acompanhar o projeto:
 
 Este documento deverá ser atualizado após:
 
-- Revisão das PRs #28 e #32.
 - Definição de testes automatizados do frontend e lint/format do backend.
 - Validação do MVP com o cliente.
 - Validação das regras de negócio.
 - Validação do Modelo de Dados.
 - Definição de perfis e permissões.
-- Implementação dos casos de uso, endpoints e telas do MVP.
-- Endurecimento do Docker Compose e dos workflows.
+- Implementação dos próximos casos de uso e das telas do MVP.
 - Definição de homologação.
 - Criação da infraestrutura na OCI.
 - Início da implementação.
@@ -878,7 +878,7 @@ Este documento deverá ser atualizado após:
 
 **Status geral:** Fundação técnica e persistência implementadas; produto operacional ainda em construção.
 
-**Versão do documento:** 0.4.
+**Versão do documento:** 0.5.
 
 **Formulários analisados:** 7 de 7.
 
@@ -894,7 +894,7 @@ Este documento deverá ser atualizado após:
 
 **Segurança e Privacidade:** Documento v0.1 criado e publicado na Wiki.
 
-**Estratégia de Testes:** Documento v0.4 registra testes na `main` e suíte ampliada em revisão.
+**Estratégia de Testes:** Documento v0.5 registra 40 testes na `main` e os fluxos já cobertos.
 
 **Guia de Execução, Configuração, Deploy e Operação:** Documento v0.3 separa execução atual de produção planejada.
 
@@ -920,13 +920,13 @@ Este documento deverá ser atualizado após:
 
 **Validação pelos professores:** Pendente.
 
-**Implementação:** Fundação frontend/backend, domínio e persistência iniciados; fluxos funcionais pendentes.
+**Implementação:** Fundação frontend/backend, segurança inicial e primeiro fluxo operacional implementados; produto completo pendente.
 
-**Pipeline:** Workflows iniciais implementados; endurecimento pendente na Issue #25.
+**Pipeline:** Workflows, build e scans de imagens implementados.
 
 **Deploy:** Ainda não realizado.
 
-**Próximo passo:** Revisar as PRs abertas, endurecer a entrega e implementar o primeiro fluxo vertical seguro do MVP.
+**Próximo passo:** Validar o primeiro fluxo com o cliente, integrar o frontend e implementar auditoria/correções rastreáveis.
 
 **Responsáveis pela documentação:**
 

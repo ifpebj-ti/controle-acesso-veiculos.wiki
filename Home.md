@@ -13,12 +13,13 @@ na organização dos registros e na segurança do campus.
 
 Esta wiki centraliza toda a documentação do projeto integrador: visão, requisitos, arquitetura, segurança, operação, testes e status das sprints.
 
-> **Estado em 26/08/2026:** a base técnica do monorepo, frontend, backend,
-> PostgreSQL, containers e integração contínua está criada. O modelo de dados do
-> MVP está implementado; os casos de uso, endpoints de negócio e telas
-> operacionais ainda estão em desenvolvimento. Consulte o
+> **Estado em 28/08/2026:** a base técnica, PostgreSQL, containers, CI, testes,
+> autenticação, provisionamento de contas e o primeiro fluxo operacional de
+> entrada/saída de veículos estão implementados. A interface operacional,
+> auditoria transversal, fluxo institucional, homologação e produção continuam
+> em desenvolvimento. O sistema ainda não está pronto para uso real. Consulte o
 > [Status do Projeto](Status-do-Projeto) para distinguir entregas concluídas,
-> mudanças em revisão e itens planejados.
+> hipóteses que precisam de validação e itens planejados.
 
 ---
 
