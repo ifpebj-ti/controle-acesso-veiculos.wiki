@@ -4,7 +4,7 @@
 
 **Escopo:** produto, frontend, backend, banco, CI/CD, containers e operação
 
-**Status:** versão 1.0 em revisão no [PR #32](https://github.com/ifpebj-ti/controle-acesso-veiculos/pull/32)
+**Status:** versão 1.1 integrada e sincronizada com o primeiro fluxo operacional
 
 **Issue:** [#26](https://github.com/ifpebj-ti/controle-acesso-veiculos/issues/26)
 
@@ -79,7 +79,7 @@ flowchart LR
 | Fronteira | Estado |
 |---|---|
 | B1 — dispositivo/rede para frontend | Local implementado; produção pendente |
-| B2 — navegador para API | Autenticação e autorização pendentes |
+| B2 — navegador para API | JWT e primeiro contrato operacional implementados; matriz final e frontend pendentes |
 | B3 — API para PostgreSQL | Implementado localmente |
 | B4 — aplicação para auditoria | Modelo criado; automação pendente |
 | B5 — banco para backup | Não implementado |
@@ -111,17 +111,21 @@ residuais e responsáveis na fonte versionada.
 - separação arquitetural entre camadas;
 - migrations versionadas e revisadas;
 - falha explícita diante de migração semanticamente insegura;
+- autenticação JWT, hash de senha, bloqueio temporário e contas individuais;
+- autorização deny-by-default e política operacional preliminar;
+- horários definidos pelo servidor e ator persistido no fluxo de entrada/saída;
+- transação e índice único parcial contra acessos abertos duplicados;
 - dados de testes fictícios;
 - `.env` ignorado e exemplos sem credenciais reais;
 - branch protegida, PRs e CI;
-- testes com PostgreSQL real no PR #28;
+- 40 testes de Domain, Application, API e PostgreSQL real;
 - auditoria de dependências NuGet nas Issues #23 e #24.
 
 ## Risco residual
 
-O risco atual continua alto para identidade, autorização, auditoria e
-continuidade. A aplicação não deve ser apresentada como pronta para exposição
-pública ou produção.
+O risco atual continua alto para ciclo completo de identidade, autorização
+definitiva, auditoria, privacidade e continuidade. A aplicação não deve ser
+apresentada como pronta para exposição pública ou produção.
 
 ## Mitigações abertas
 

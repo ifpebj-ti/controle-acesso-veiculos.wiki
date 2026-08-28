@@ -1,6 +1,6 @@
 # Guia de Boas Práticas de Desenvolvimento Seguro
 
-**Status:** versão 1.0 em revisão no [PR #32](https://github.com/ifpebj-ti/controle-acesso-veiculos/pull/32)
+**Status:** versão 1.0 integrada pelo [PR #32](https://github.com/ifpebj-ti/controle-acesso-veiculos/pull/32)
 
 **Issue:** [#26](https://github.com/ifpebj-ti/controle-acesso-veiculos/issues/26)
 

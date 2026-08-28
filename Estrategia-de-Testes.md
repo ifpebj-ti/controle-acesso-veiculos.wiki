@@ -5,15 +5,15 @@
 **Disciplina:** Projeto Integrador — Práticas Reais de Software e Segurança  
 **Equipe:** José Ernandes Gonçalves Costa; Raíssa Beatriz Marinho dos Santos  
 **Cliente inicial:** Eurico Lopes — Setor de Transporte  
-**Versão:** 0.4<br>
-**Status:** Fundação de testes de domínio implementada e suíte ampliada em revisão; estratégia funcional pendente de evolução<br>
-**Data de referência:** 26 de agosto de 2026<br>
+**Versão:** 0.5<br>
+**Status:** Suíte automatizada de Domain, Application, API e PostgreSQL implementada; frontend, carga e homologação pendentes<br>
+**Data de referência:** 28 de agosto de 2026<br>
 **Documentos relacionados:** MVP e Fluxo Digital v0.1; Requisitos e Backlog v0.3; Regras de Negócio v0.1; Modelo de Dados v0.3; Arquitetura de Software — arc42 v0.2; Segurança e Privacidade v0.1; Decisão de Stack Tecnológica v0.2; Guia de Execução, Configuração, Deploy e Operação v0.2  
 **Issue relacionada:** #12 — Criar estratégia de testes  
 
 ---
 
-## Atualização de implementação — 26 de agosto de 2026
+## Baseline de testes — 28 de agosto de 2026
 
 Esta atualização complementa o planejamento detalhado abaixo e deve prevalecer
 quando houver divergência de status. O conteúdo acadêmico e a estratégia completa
@@ -21,16 +21,13 @@ foram preservados para revisão da equipe.
 
 Estado atual:
 
-- 12 testes unitários do Domain foram integrados pelo PR #27;
-- o PR [#28](https://github.com/ifpebj-ti/controle-acesso-veiculos/pull/28)
-  adiciona 1 teste arquitetural da Application e 5 testes de integração;
+- 40 testes estão integrados à `main`: 18 de Domain, 5 de Application e 17 de integração;
 - os testes de integração utilizam PostgreSQL 16 real e descartável por
   Testcontainers, sem provider InMemory;
 - todas as migrations são aplicadas no setup dos testes;
-- schema, constraint única, relacionamento pessoa-veículo, `/health` e
-  `/weatherforecast` são validados;
-- a CI do PR #28 aprovou os 18 testes e publicou resultados TRX e cobertura
-  Cobertura como artefato;
+- schema, constraints, autenticação, autorização, provisionamento de contas,
+  `/health` e o fluxo de entrada/saída são validados;
+- a CI publica resultados TRX e cobertura Cobertura como artefato;
 - dados e credenciais de testes são exclusivamente fictícios.
 
 Ferramentas confirmadas: .NET 10, xUnit, `WebApplicationFactory`, EF Core 10,
@@ -40,7 +37,7 @@ Metas de cobertura, testes dos futuros casos de uso, testes end-to-end, carga,
 segurança e homologação continuam como evolução. O percentual de cobertura não
 deve ser usado isoladamente como medida de qualidade.
 
-**Rastreabilidade:** Issues #23 e #24; PRs #27 e #28.
+**Rastreabilidade:** Issues #23, #24, #29 e #47; PRs #27, #28, #45, #46 e #48.
 
 ---
 
@@ -175,11 +172,11 @@ Não fazem parte dos testes obrigatórios do primeiro incremento:
 | Área | Direcionamento | Situação |
 |---|---|---|
 | Testes backend | xUnit | Implementado |
-| Testes de integração | xUnit, Testcontainers.PostgreSql e PostgreSQL 16 | Em revisão na PR #28 |
-| Testes de API | `WebApplicationFactory` | Em revisão na PR #28 |
+| Testes de integração | xUnit, Testcontainers.PostgreSql e PostgreSQL 16 | Implementado |
+| Testes de API | `WebApplicationFactory` | Implementado |
 | Testes frontend | Ferramenta a definir | Pendente |
 | Testes de interface ou ponta a ponta | Ferramenta a definir | Pendente |
-| Cobertura backend | coverlet.collector e artefato Cobertura | Em revisão na PR #28 |
+| Cobertura backend | coverlet.collector e artefato Cobertura | Implementado |
 | Testes de carga | Ferramenta a definir | Futuro |
 | Lint backend | Ferramenta a definir | Pendente |
 | Lint frontend | ESLint | Implementado no workflow inicial |
@@ -934,7 +931,7 @@ Pull Requests devem incluir:
 
 ### 19.3. Pipeline
 
-A pipeline existente executa restore, build e testes do backend e lint/build do frontend. A PR #28 acrescenta publicação de TRX e cobertura. A evolução deve considerar progressivamente:
+A pipeline existente executa restore, build e testes do backend, publica TRX/cobertura e executa lint/build do frontend. A evolução deve considerar progressivamente:
 
 ```text
 Configuração do .NET e frontend
@@ -1007,7 +1004,7 @@ As evidências esperadas durante a implementação incluem:
 | Risco ou limitação | Impacto | Tratamento preliminar | Classificação |
 |---|---|---|---|
 | Casos de uso ainda não implementados | A cobertura atual não verifica fluxos funcionais completos | Adicionar testes junto de cada caso de uso | Pendente |
-| Fundação ampliada ainda em revisão | Os testes de Application, API e PostgreSQL ainda não estão na `main` | Revisar e integrar a PR #28 sem contornar a proteção da branch | Em revisão |
+| Primeiro fluxo ainda sem interface | A API é coberta, mas o uso completo pelo frontend ainda não é testado | Adicionar testes frontend e ponta a ponta quando as telas existirem | Pendente |
 | Infraestrutura não confirmada | Testes de implantação e carga ficam adiados | Validar ambiente antes da implantação | Pendente |
 | Regras institucionais pendentes | Casos de teste podem mudar | Manter cenários condicionais e não implementar como regra definitiva | Pendente |
 | Volume de acessos não medido | Metas de desempenho não podem ser definidas | Levantar horários de pico e volume | Pendente |
@@ -1033,7 +1030,7 @@ As evidências esperadas durante a implementação incluem:
 - Definir padrão de DTOs.
 - Definir padrão de respostas.
 - Confirmar o Modelo de Dados v0.3.
-- Integrar os testes de PostgreSQL e API após revisão da PR #28.
+- Ampliar os testes de PostgreSQL e API junto de cada novo fluxo.
 - Definir critérios de cobertura por risco.
 - Definir ferramenta de análise de qualidade backend.
 
@@ -1049,7 +1046,7 @@ As evidências esperadas durante a implementação incluem:
 ### 22.3. Qualidade e automação
 
 - Definir lint/format do backend e ferramentas de teste do frontend.
-- Integrar publicação de cobertura da PR #28.
+- Manter a publicação de cobertura e interpretar o resultado por risco.
 - Definir scanner de dependências.
 - Definir scanner de imagem Docker.
 - Endurecer e ampliar os workflows na Issue #25.
@@ -1101,10 +1098,9 @@ As evidências esperadas durante a implementação incluem:
 ### Estado atual
 
 - Ferramentas de teste backend: xUnit implementado; Testcontainers e `WebApplicationFactory` em revisão.
-- Testes na `main`: 12 testes de domínio.
-- Suíte da PR #28: 18 testes aprovados pela CI.
+- Testes na `main`: 40 testes — 18 de Domain, 5 de Application e 17 de integração.
 - Pipeline: Workflows de backend e frontend implementados; artefatos de teste/cobertura em revisão.
-- Cobertura: Coletada como Cobertura na PR #28, sem meta percentual aprovada.
+- Cobertura: coletada como Cobertura pela CI, sem meta percentual aprovada.
 - Ambiente de homologação: Ainda não existe ou não foi confirmado.
 - Testes de carga: Futuros.
 - Código: Domínio e persistência implementados; casos de uso pendentes.
@@ -1128,15 +1124,15 @@ As evidências esperadas durante a implementação incluem:
 
 ### Principais alterações da versão 0.4
 
-- Registrados os 12 testes de domínio integrados à `main`.
-- Documentados os testes arquiteturais, de API e PostgreSQL em revisão na PR #28.
+- Registrados os 40 testes integrados à `main`.
+- Documentados os testes arquiteturais, de API e PostgreSQL já implementados.
 - Registrados Testcontainers, `WebApplicationFactory`, coverlet e artefatos da CI.
 - Separadas as lacunas reais de frontend, segurança, carga e homologação.
 
 ### Próximas etapas
 
 1. Validar o documento com os professores.
-2. Revisar e integrar a PR #28.
+2. Adicionar testes frontend quando as telas operacionais forem implementadas.
 3. Adicionar testes a cada caso de uso e endpoint novo.
 4. Definir e implementar testes do frontend com a responsável pela área.
 5. Endurecer os workflows na Issue #25.

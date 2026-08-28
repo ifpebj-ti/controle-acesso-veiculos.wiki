@@ -5,18 +5,20 @@
 **Disciplina:** Projeto Integrador — Práticas Reais de Software e Segurança  
 **Equipe:** José Ernandes Gonçalves Costa; Raíssa Beatriz Marinho dos Santos  
 **Cliente inicial:** Eurico Lopes — Setor de Transporte  
-**Versão:** 0.1  
+**Versão:** 0.2<br>
 **Status:** Preliminar — pendente de validação pela equipe, pelos professores, pelo Setor de Transporte e pelos responsáveis institucionais                         
 **Data de referência:** Agosto de 2026  
 **Documentos relacionados:** MVP e Fluxo Digital v0.1; Arquitetura de Software — arc42 v0.1; Modelo de Dados v0.3; Regras de Negócio v0.1; Requisitos e Backlog v0.3  
 
 ---
 
-> **Atualização — Issue #26:** a modelagem STRIDE e o guia seguro foram criados
+> **Baseline de segurança — 28/08/2026:** a modelagem STRIDE e o guia seguro foram
 > como documentos complementares. Consulte [Modelagem de Ameaças](Modelagem-de-Ameacas)
 > e [Guia de Boas Práticas de Desenvolvimento Seguro](Guia-de-Boas-Praticas-de-Desenvolvimento-Seguro).
-> A fonte versionada está em revisão no
-> [PR #32](https://github.com/ifpebj-ti/controle-acesso-veiculos/pull/32).
+> A fonte versionada foi integrada pelo PR #32. JWT, contas individuais,
+> bloqueio de login, autorização preliminar e identificação do ator no primeiro
+> fluxo operacional estão implementados. Recuperação/revogação, matriz final,
+> auditoria transversal, retenção, backup e produção permanecem pendentes.
 
 ---
 
