@@ -80,8 +80,8 @@ A implementação pertence à Issue #29.
 Estado atual: a Issue #49 implementou correlation ID, respostas seguras em
 `ProblemDetails`, limite global de 1 MiB e logs HTTP com método, template de
 rota, status e duração, sem query string, corpo, credencial ou valores da URL.
-As Issues #51 e #53 adicionaram auditoria transacional aos fluxos geral e
-institucional, com falha fechada, atribuição ao operador e minimização de dados.
+As Issues #51, #53 e #55 adicionaram auditoria transacional aos fluxos geral e
+institucional e ao cadastro da frota, com falha fechada, atribuição ao operador e minimização de dados.
 Auditoria dos demais casos de uso, privilégios separados e observabilidade
 externa permanecem pendentes.
 

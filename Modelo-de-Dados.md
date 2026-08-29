@@ -6,7 +6,7 @@
 **Equipe:** José Ernandes Gonçalves Costa; Raíssa Beatriz Marinho dos Santos  
 **Cliente inicial:** Eurico Lopes — Setor de Transporte  
 **Versão do documento:** 0.6<br>
-**Status:** Modelo físico e fluxos geral e institucional implementados; regras de negócio e evolução do MVP ainda pendentes de validação<br>
+**Status:** Modelo físico, fluxos geral e institucional e catálogo inicial de frota implementados; regras de negócio e evolução do MVP ainda pendentes de validação<br>
 **Data de referência:** 29 de agosto de 2026<br>
 **Issue relacionada:** #10 — Modelar entidades de dados  
 **Documentos relacionados:** MVP e Fluxo Digital; Requisitos e Backlog; Regras de Negócio; Arquitetura de Software — arc42; Segurança e Privacidade; Estratégia de Testes; Guia de Execução, Configuração, Deploy e Operação; Decisão de Stack Tecnológica<br>
@@ -17,14 +17,16 @@
 > não são o contrato físico atual nem devem ser executadas. O estado físico
 > autoritativo está na seção 3.2 e nas migrations versionadas no repositório.
 
-> **Baseline física atual:** cinco migrations estão na `main`. As migrations
+> **Baseline física atual:** seis migrations estão na `main`. As migrations
 > `PreventDuplicateOpenVehicleAccess` e
 > `PreventDuplicateOpenInstitutionalVehicleUsage` adicionam índices únicos
 > parciais que permitem somente um registro aberto por veículo em cada fluxo.
 > O fluxo geral cria ou reutiliza pessoa, veículo, vínculo e categoria dentro
 > de uma transação. Sem documento, uma nova pessoa é criada para evitar
 > associação indevida por nome. O fluxo institucional persiste motorista,
-> itinerário e quilometragens sem duplicar esses dados na auditoria.
+> itinerário e quilometragens sem duplicar esses dados na auditoria. A migration
+> `AddInstitutionalVehicleCatalog` normaliza identificações institucionais, falha
+> diante de colisões e garante sua unicidade por índice filtrado.
 
 ---
 
@@ -1025,6 +1027,6 @@ O feedback recebido provocou as seguintes decisões de modelagem:
 
 - Separado o modelo físico implementado da baseline conceitual v0.4.
 - Registrados .NET 10, EF Core 10, PostgreSQL 16 e schema `dbo`.
-- Documentadas as nove entidades e as cinco migrations versionadas.
+- Documentadas as nove entidades e as seis migrations versionadas.
 - Marcados UUIDs e SQL conceitual como registro histórico não executável.
 - Preservadas as pendências funcionais e institucionais que a implementação técnica não pode decidir.

@@ -4,7 +4,7 @@
 
 **Escopo:** produto, frontend, backend, banco, CI/CD, containers e operação
 
-**Status:** versão 1.2 integrada e sincronizada com os fluxos geral e institucional
+**Status:** versão 1.3 integrada e sincronizada com os fluxos geral e institucional e o catálogo inicial de frota
 
 **Issue:** [#26](https://github.com/ifpebj-ti/controle-acesso-veiculos/issues/26)
 
@@ -79,9 +79,9 @@ flowchart LR
 | Fronteira | Estado |
 |---|---|
 | B1 — dispositivo/rede para frontend | Local implementado; produção pendente |
-| B2 — navegador para API | JWT e contratos operacionais implementados; matriz final e frontend pendentes |
+| B2 — navegador para API | JWT, contratos operacionais e catálogo inicial de frota implementados; matriz final e frontend pendentes |
 | B3 — API para PostgreSQL | Implementado localmente |
-| B4 — aplicação para auditoria | Fluxos geral e institucional auditados na mesma transação; demais operações pendentes |
+| B4 — aplicação para auditoria | Fluxos geral e institucional e cadastro da frota auditados na mesma transação; demais operações pendentes |
 | B5 — banco para backup | Não implementado |
 | B6 — repositório para CI/artefatos | CI inicial implementada |
 | B7 — registry para OCI | Não implementado |
@@ -101,7 +101,7 @@ flowchart LR
 | TM-15 | Disclosure | Backup desprotegido expõe histórico | Alto | Issue #30 |
 | TM-16 | Disclosure | Retenção mantém dado sem finalidade | Alto | Issue #30 |
 | TM-17 | Tampering | Migration causa perda ou transformação inválida | Alto | Issues #23 e #30 |
-| TM-18 | Repudiation | Operação persiste sem trilha de auditoria | Alto | Mitigado para os fluxos geral e institucional nas Issues #31, #51 e #53; demais operações pendentes |
+| TM-18 | Repudiation | Operação persiste sem trilha de auditoria | Alto | Mitigado para os fluxos geral e institucional e cadastro da frota nas Issues #31, #51, #53 e #55; demais operações pendentes |
 
 A matriz completa contém probabilidade, impacto, controles atuais, riscos
 residuais e responsáveis na fonte versionada.
@@ -113,14 +113,16 @@ residuais e responsáveis na fonte versionada.
 - falha explícita diante de migração semanticamente insegura;
 - autenticação JWT, hash de senha, bloqueio temporário e contas individuais;
 - autorização deny-by-default e política operacional preliminar;
+- políticas separadas para leitura e gestão da frota institucional;
 - horários definidos pelo servidor e ator persistido nos fluxos geral e institucional;
 - transações e índices únicos parciais contra registros abertos duplicados;
 - correlation ID, erros seguros, limite global de 1 MiB e logging HTTP mínimo;
-- auditoria atômica dos fluxos geral e institucional, atribuída ao operador e sem duplicar dados pessoais ou itinerários;
+- auditoria atômica dos fluxos geral e institucional e cadastro da frota, atribuída ao operador e sem duplicar dados pessoais, placa, identificação patrimonial ou itinerários;
+- placa e identificação institucional normalizadas, com unicidade garantida no PostgreSQL;
 - dados de testes fictícios;
 - `.env` ignorado e exemplos sem credenciais reais;
 - branch protegida, PRs e CI;
-- 60 testes de Domain, Application, API e PostgreSQL real;
+- 68 testes de Domain, Application, API e PostgreSQL real;
 - auditoria de dependências NuGet nas Issues #23 e #24.
 
 ## Risco residual

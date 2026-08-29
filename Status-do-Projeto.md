@@ -1,13 +1,13 @@
 # Status do Projeto
 
 > **Baseline de implementação — 29 de agosto de 2026:** a `main` contém a
-> fundação técnica, PostgreSQL/EF Core, cinco migrations, containers e CI
-> endurecidos, 60 testes, autenticação JWT, provisionamento de contas, controles
-> transversais de requisição e os fluxos geral e institucional.
+> fundação técnica, PostgreSQL/EF Core, seis migrations, containers e CI
+> endurecidos, 68 testes, autenticação JWT, provisionamento de contas, controles
+> transversais de requisição, os fluxos geral e institucional e o catálogo inicial de frota.
 > As telas operacionais, auditoria dos demais fluxos, correções rastreáveis, fluxo de
-> catálogos, consultas históricas, backup, homologação e produção permanecem pendentes.
+> catálogo de motoristas, manutenção da frota, consultas históricas, backup, homologação e produção permanecem pendentes.
 > Esta baseline prevalece sobre estados históricos mantidos abaixo para preservar
-> a evolução acadêmica. Rastreabilidade: PRs #28, #32, #45, #46, #48, #50, #52 e #54.
+> a evolução acadêmica. Rastreabilidade: PRs #28, #32, #45, #46, #48, #50, #52, #54 e #56.
 
 ## 1. Identificação
 
@@ -21,8 +21,8 @@
 
 **Cliente inicial:** Eurico Lopes — Setor de Transporte  
 **Data de referência:** 29 de agosto de 2026<br>
-**Versão do documento:** 0.5<br>
-**Status geral:** Primeiro fluxo operacional implementado; produto ainda não validado nem pronto para operação real<br>
+**Versão do documento:** 0.6<br>
+**Status geral:** Fluxos geral e institucional e catálogo inicial de frota implementados; produto ainda não validado nem pronto para operação real<br>
 
 ---
 
@@ -48,9 +48,9 @@ Já existem documentos estruturados sobre:
 - Organização da Wiki.
 - Acompanhamento das atividades no GitHub.
 
-Já estão implementados o monorepo, o frontend inicial, o backend .NET 10, o domínio e a persistência, o PostgreSQL 16 no Compose, cinco migrations, Docker/CI endurecidos, autenticação JWT, provisionamento de contas individuais, controles transversais das requisições e os fluxos geral e institucional com auditoria transacional. A suíte possui 60 testes entre Domain, Application, API e PostgreSQL via Testcontainers.
+Já estão implementados o monorepo, o frontend inicial, o backend .NET 10, o domínio e a persistência, o PostgreSQL 16 no Compose, seis migrations, Docker/CI endurecidos, autenticação JWT, provisionamento de contas individuais, controles transversais das requisições, os fluxos geral e institucional e o catálogo inicial de frota com auditoria transacional. A suíte possui 68 testes entre Domain, Application, API e PostgreSQL via Testcontainers.
 
-Ainda não estão implementados as telas operacionais, os catálogos de frota e motoristas, consultas históricas, correções rastreáveis, auditoria dos demais casos de uso, recuperação/revogação de contas, ambiente de homologação, deploy, backup e monitoramento. Por isso, o sistema não está pronto para uso real na portaria.
+Ainda não estão implementados as telas operacionais, o catálogo de motoristas, atualização e inativação da frota, consultas históricas, correções rastreáveis, auditoria dos demais casos de uso, recuperação/revogação de contas, ambiente de homologação, deploy, backup e monitoramento. Por isso, o sistema não está pronto para uso real na portaria.
 
 As decisões documentadas continuam preliminares até serem validadas pela equipe, pelos professores, pelo cliente e pelos responsáveis envolvidos no processo.
 
@@ -605,6 +605,7 @@ O estado das issues deve ser confirmado diretamente no GitHub antes de encerrar 
 | #49 | Segurança transversal das requisições | Concluída e integrada pelo PR #50 |
 | #51 | Auditoria transacional do fluxo de acesso | Concluída e integrada pelo PR #52 |
 | #53 | Fluxo de veículos institucionais | Concluída e integrada pelo PR #54 |
+| #55 | Catálogo inicial de veículos institucionais | Concluída e integrada pelo PR #56 |
 
 ---
 
@@ -850,8 +851,8 @@ Os seguintes indicadores podem ser utilizados para acompanhar o projeto:
 - Pendências classificadas.
 - Stack principal definida pela equipe.
 - Backend em .NET 10 e frontend React estruturados.
-- PostgreSQL 16, EF Core e cinco migrations implementados.
-- 60 testes de Domain, Application, API e PostgreSQL aprovados.
+- PostgreSQL 16, EF Core e seis migrations implementados.
+- 68 testes de Domain, Application, API e PostgreSQL aprovados.
 - Workflows, build e scans de backend/frontend implementados.
 - Autenticação JWT, contas individuais e política operacional implementadas.
 - Primeiro fluxo vertical de entrada, acessos abertos e saída implementado.
@@ -897,7 +898,7 @@ Este documento deverá ser atualizado após:
 
 **Segurança e Privacidade:** Documento v0.1 criado e publicado na Wiki.
 
-**Estratégia de Testes:** Documento v0.8 registra 60 testes na `main` e os fluxos já cobertos.
+**Estratégia de Testes:** Documento v0.9 registra 68 testes na `main` e os fluxos e catálogo já cobertos.
 
 **Guia de Execução, Configuração, Deploy e Operação:** Documento v0.3 separa execução atual de produção planejada.
 
@@ -923,13 +924,13 @@ Este documento deverá ser atualizado após:
 
 **Validação pelos professores:** Pendente.
 
-**Implementação:** Fundação frontend/backend, segurança inicial e fluxos geral e institucional implementados; produto completo pendente.
+**Implementação:** Fundação frontend/backend, segurança inicial, fluxos geral e institucional e catálogo inicial de frota implementados; produto completo pendente.
 
 **Pipeline:** Workflows, build e scans de imagens implementados.
 
 **Deploy:** Ainda não realizado.
 
-**Próximo passo:** Validar os fluxos com o cliente, integrar o frontend e implementar catálogos, consultas históricas e correções rastreáveis.
+**Próximo passo:** Validar os fluxos com o cliente, integrar o frontend e implementar autorização explícita de motoristas, manutenção da frota, consultas históricas e correções rastreáveis.
 
 **Responsáveis pela documentação:**
 

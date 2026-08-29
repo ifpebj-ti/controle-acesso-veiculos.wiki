@@ -14,10 +14,10 @@
 > **Baseline de implementação — 29/08/2026:** os primeiros recortes dos
 > Formulários nº 01 e nº 02 estão implementados na API: autenticação, entrada,
 > consulta e saída do fluxo geral, além de saída, consulta e retorno do fluxo
-> institucional. Nome do condutor, placa, objetivo e categoria são obrigatórios
+> institucional, além do catálogo inicial de frota. Nome do condutor, placa, objetivo e categoria são obrigatórios
 > no fluxo geral; documento e detalhes do veículo permanecem opcionais.
-> Categorias, perfis e campos continuam hipóteses sujeitas à validação. Catálogos,
-> consultas históricas e telas operacionais ainda não foram implementados.
+> Categorias, perfis e campos continuam hipóteses sujeitas à validação. Catálogo
+> de motoristas, manutenção da frota, consultas históricas e telas operacionais ainda não foram implementados.
 
 ## 2. Objetivo
 

@@ -118,7 +118,7 @@ Este guia aborda preliminarmente:
 
 ### 4.1. Situação atual
 
-O projeto encontra-se na fase de implementação incremental, com fundação técnica, segurança inicial e fluxos geral e institucional implementados.
+O projeto encontra-se na fase de implementação incremental, com fundação técnica, segurança inicial, fluxos geral e institucional e catálogo inicial de frota implementados.
 
 Já foram produzidos documentos relacionados a:
 
@@ -133,7 +133,7 @@ Já foram produzidos documentos relacionados a:
 - Estratégia de Testes.
 - Decisão de Stack Tecnológica.
 
-A implementação inclui o monorepo, frontend inicial, backend .NET 10, modelo de domínio, persistência PostgreSQL, containers, CI, 60 testes, autenticação, controles HTTP e os fluxos geral e institucional com auditoria transacional. O produto ainda não está disponível para operação real.
+A implementação inclui o monorepo, frontend inicial, backend .NET 10, modelo de domínio, persistência PostgreSQL, containers, CI, 68 testes, autenticação, controles HTTP, os fluxos geral e institucional e o catálogo inicial de frota com auditoria transacional. O produto ainda não está disponível para operação real.
 
 ### 4.2. Decisões técnicas registradas
 
@@ -161,7 +161,7 @@ A implementação inclui o monorepo, frontend inicial, backend .NET 10, modelo d
 | SDK requerido pelo projeto | .NET 10 |
 | Runtime ASP.NET Core | 10.x |
 | Target framework do backend | `net10.0` |
-| Código-fonte da aplicação | Fundação e fluxos geral e institucional implementados |
+| Código-fonte da aplicação | Fundação, fluxos geral e institucional e catálogo inicial de frota implementados |
 | Backend | Domínio, Application, API, segurança inicial e persistência implementados |
 | Frontend | Estrutura React criada; telas funcionais pendentes |
 | Banco de dados PostgreSQL | PostgreSQL 16 configurado |
@@ -173,7 +173,7 @@ A implementação inclui o monorepo, frontend inicial, backend .NET 10, modelo d
 | Pipeline | Workflows iniciais de backend e frontend implementados |
 | Lint | ESLint configurado no frontend |
 | Build | Backend e frontend configurados na CI |
-| Testes automatizados | 60 testes na `main`, incluindo 32 com PostgreSQL via Testcontainers |
+| Testes automatizados | 68 testes na `main`, incluindo 36 com PostgreSQL via Testcontainers |
 | Cobertura de testes | Coleta e artefato implementados; meta não definida |
 | Monitoramento | Não implementado |
 | Backup | Não configurado |
@@ -1571,7 +1571,7 @@ O MVP não deve depender da catraca para operar o controle de veículos.
 - Pipeline: Workflows iniciais implementados.
 - Lint: ESLint configurado no frontend; lint/format do backend pendente.
 - Build: Backend e frontend configurados na CI.
-- Testes automatizados: 60 testes na `main`.
+- Testes automatizados: 68 testes na `main`.
 - Cobertura real: Artefato publicado pela CI; meta não definida.
 - Monitoramento: Ainda não implementado.
 - Backup: Ainda não configurado.

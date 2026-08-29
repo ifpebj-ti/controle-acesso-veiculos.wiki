@@ -1,11 +1,11 @@
 # Requisitos e Backlog
 
 > **Baseline de implementação — 29/08/2026:** autenticação, provisionamento de
-> contas e os fluxos geral e institucional estão na `main`. Os requisitos
+> contas, os fluxos geral e institucional e o catálogo inicial de frota estão na `main`. Os requisitos
 > continuam preliminares até validação com o cliente. Documento pessoal e
-> detalhes do veículo permanecem opcionais. Catálogos, correções, consultas
+> detalhes do veículo permanecem opcionais. Catálogo de motoristas, manutenção da frota, correções, consultas
 > históricas, auditoria dos demais casos de uso e telas estão pendentes.
-> Rastreabilidade: Issues #29, #47, #51 e #53; PRs #45, #46, #48, #52 e #54.
+> Rastreabilidade: Issues #29, #47, #51, #53 e #55; PRs #45, #46, #48, #52, #54 e #56.
 
 ## 1. Objetivo
 
