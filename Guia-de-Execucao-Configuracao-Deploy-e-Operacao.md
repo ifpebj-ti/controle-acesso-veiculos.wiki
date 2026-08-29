@@ -133,7 +133,7 @@ Já foram produzidos documentos relacionados a:
 - Estratégia de Testes.
 - Decisão de Stack Tecnológica.
 
-A implementação inclui o monorepo, frontend inicial, backend .NET 10, modelo de domínio, persistência PostgreSQL, containers, CI, 40 testes, autenticação e o fluxo geral de entrada/saída. O produto ainda não está disponível para operação real.
+A implementação inclui o monorepo, frontend inicial, backend .NET 10, modelo de domínio, persistência PostgreSQL, containers, CI, 47 testes, autenticação, controles HTTP e o fluxo geral de entrada/saída. O produto ainda não está disponível para operação real.
 
 ### 4.2. Decisões técnicas registradas
 
@@ -173,7 +173,7 @@ A implementação inclui o monorepo, frontend inicial, backend .NET 10, modelo d
 | Pipeline | Workflows iniciais de backend e frontend implementados |
 | Lint | ESLint configurado no frontend |
 | Build | Backend e frontend configurados na CI |
-| Testes automatizados | 40 testes na `main`, incluindo 17 com PostgreSQL via Testcontainers |
+| Testes automatizados | 47 testes na `main`, incluindo 24 com PostgreSQL via Testcontainers |
 | Cobertura de testes | Coleta e artefato implementados; meta não definida |
 | Monitoramento | Não implementado |
 | Backup | Não configurado |
@@ -1571,7 +1571,7 @@ O MVP não deve depender da catraca para operar o controle de veículos.
 - Pipeline: Workflows iniciais implementados.
 - Lint: ESLint configurado no frontend; lint/format do backend pendente.
 - Build: Backend e frontend configurados na CI.
-- Testes automatizados: 40 testes na `main`.
+- Testes automatizados: 47 testes na `main`.
 - Cobertura real: Artefato publicado pela CI; meta não definida.
 - Monitoramento: Ainda não implementado.
 - Backup: Ainda não configurado.
@@ -1601,7 +1601,7 @@ O MVP não deve depender da catraca para operar o controle de veículos.
 1. Validar o documento com os professores.
 2. Integrar o frontend com o primeiro fluxo operacional.
 3. Validar perfis, categorias e campos com o cliente.
-4. Implementar controles transversais e auditoria na Issue #31.
+4. Concluir auditoria e os controles transversais restantes na Issue #31.
 5. Definir retenção, backup, recuperação e contingência na Issue #30.
 6. Planejar homologação antes de qualquer produção.
 7. Definir homologação e produção antes de qualquer deploy.

@@ -77,6 +77,12 @@ A implementação pertence à Issue #29.
 
 ## Logs e auditoria
 
+Estado atual: a Issue #49 implementou correlation ID, respostas seguras em
+`ProblemDetails`, limite global de 1 MiB e logs HTTP com método, template de
+rota, status e duração, sem query string, corpo, credencial ou valores da URL.
+Auditoria de negócio e integração com observabilidade externa permanecem
+pendentes.
+
 - diferenciar log técnico de auditoria de negócio;
 - usar horário UTC e correlation ID;
 - não registrar segredo, token, connection string ou documento completo;

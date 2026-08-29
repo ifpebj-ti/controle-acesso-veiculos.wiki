@@ -624,7 +624,7 @@ Build
 - Checks de backend aprovados.
 - Checks de frontend aprovados.
 - Cobertura ainda não medida.
-- 40 testes de Domain, Application, API e PostgreSQL integrados à `main`.
+- 47 testes de Domain, Application, API e PostgreSQL integrados à `main`.
 - Build de imagens ainda não automatizado no CI.
 - Deploy ainda não configurado.
 
@@ -773,7 +773,7 @@ A implementação inicial exige manter sincronizados:
 |---|---|
 | Arquitetura de Software — arc42 | Registrar monorepo, camadas backend, estrutura frontend, CI e Docker Compose |
 | Matriz de Ferramentas Técnicas | Registrar ferramentas implementadas, validadas e pendentes |
-| Estratégia de Testes | Registrar os 40 testes integrados e a evolução por risco |
+| Estratégia de Testes | Registrar os 47 testes integrados e a evolução por risco |
 | Guia de Execução, Configuração, Deploy e Operação | Registrar comandos reais para .NET 10, Vite e Tailwind CSS 4 |
 | Segurança e Privacidade | Registrar `.gitignore`, Apache 2.0, proteção de segredos e CI inicial |
 | README do repositório | Registrar estrutura real e instruções locais atualizadas |
@@ -799,10 +799,10 @@ A implementação inicial exige manter sincronizados:
 | Tailwind CSS 4 | Configurado e validado |
 | PostgreSQL 16 | Configurado no Compose e integrado ao backend |
 | Entity Framework Core 10 | DbContext, Fluent API e migrations implementados |
-| Dockerfiles | Frontend e backend criados; endurecimento adicional pendente (#25) |
+| Dockerfiles | Frontend e backend criados; endurecimento e scans implementados (#25) |
 | Docker Compose | Frontend, backend e PostgreSQL configurados |
 | GitHub Actions | Criado e validado |
 | Testes de domínio | 18 testes integrados à `main` |
-| Testes ampliados | 5 de Application e 17 de integração com API/PostgreSQL na `main` |
+| Testes ampliados | 5 de Application e 24 de integração com API/PostgreSQL na `main` |
 | Deploy | Ainda não realizado |
 | OCI | Ainda não configurada |

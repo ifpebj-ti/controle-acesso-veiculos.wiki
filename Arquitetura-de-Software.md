@@ -1389,7 +1389,7 @@ A estruturação do monorepo (#16), a persistência inicial (#20) e o alinhament
 
 1. Validar o fluxo geral, as categorias e a matriz de perfis com o cliente.
 2. Integrar o frontend com a API operacional.
-3. Implementar controles transversais e auditoria na Issue #31.
+3. Concluir auditoria e os controles transversais restantes na Issue #31.
 4. Implementar o fluxo de veículos institucionais.
 5. Definir retenção, backup e contingência na Issue #30.
 6. Criar casos de uso e endpoints do primeiro incremento em issues próprias.

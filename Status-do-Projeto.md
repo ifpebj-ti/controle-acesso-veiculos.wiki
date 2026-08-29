@@ -2,12 +2,13 @@
 
 > **Baseline de implementação — 28 de agosto de 2026:** a `main` contém a
 > fundação técnica, PostgreSQL/EF Core, quatro migrations, containers e CI
-> endurecidos, 40 testes, autenticação JWT, provisionamento de contas e o
+> endurecidos, 47 testes, autenticação JWT, provisionamento de contas, controles
+> transversais de requisição e o
 > primeiro fluxo operacional de entrada, consulta de acessos abertos e saída.
 > As telas operacionais, auditoria transversal, correções rastreáveis, fluxo de
 > veículos institucionais, backup, homologação e produção permanecem pendentes.
 > Esta baseline prevalece sobre estados históricos mantidos abaixo para preservar
-> a evolução acadêmica. Rastreabilidade: PRs #28, #32, #45, #46 e #48.
+> a evolução acadêmica. Rastreabilidade: PRs #28, #32, #45, #46, #48 e #50.
 
 ## 1. Identificação
 
@@ -48,7 +49,7 @@ Já existem documentos estruturados sobre:
 - Organização da Wiki.
 - Acompanhamento das atividades no GitHub.
 
-Já estão implementados o monorepo, o frontend inicial, o backend .NET 10, o domínio e a persistência, o PostgreSQL 16 no Compose, quatro migrations, Docker/CI endurecidos, autenticação JWT, provisionamento de contas individuais e o primeiro fluxo vertical de acesso. A suíte possui 40 testes entre Domain, Application, API e PostgreSQL via Testcontainers.
+Já estão implementados o monorepo, o frontend inicial, o backend .NET 10, o domínio e a persistência, o PostgreSQL 16 no Compose, quatro migrations, Docker/CI endurecidos, autenticação JWT, provisionamento de contas individuais, controles transversais das requisições e o primeiro fluxo vertical de acesso. A suíte possui 47 testes entre Domain, Application, API e PostgreSQL via Testcontainers.
 
 Ainda não estão implementados as telas operacionais, o fluxo de veículos institucionais, correções rastreáveis, auditoria transversal, recuperação/revogação de contas, ambiente de homologação, deploy, backup e monitoramento. Por isso, o sistema não está pronto para uso real na portaria.
 
@@ -600,8 +601,9 @@ O estado das issues deve ser confirmado diretamente no GitHub antes de encerrar 
 | #26 | Modelo de ameaças e guia seguro | Concluída e integrada pelo PR #32 |
 | #29 | Autenticação e autorização | Fundação e provisionamento implementados; ciclo completo e matriz final pendentes |
 | #30 | Retenção, backup e contingência | Backlog aberto |
-| #31 | Controles da API e auditoria | Backlog aberto |
+| #31 | Controles da API e auditoria | Parcial: controles HTTP na #49; auditoria e resiliência pendentes |
 | #47 | Fluxo geral de acesso | Concluída e integrada pelo PR #48 |
+| #49 | Segurança transversal das requisições | Concluída e integrada pelo PR #50 |
 
 ---
 
@@ -848,7 +850,7 @@ Os seguintes indicadores podem ser utilizados para acompanhar o projeto:
 - Stack principal definida pela equipe.
 - Backend em .NET 10 e frontend React estruturados.
 - PostgreSQL 16, EF Core e quatro migrations implementados.
-- 40 testes de Domain, Application, API e PostgreSQL aprovados.
+- 47 testes de Domain, Application, API e PostgreSQL aprovados.
 - Workflows, build e scans de backend/frontend implementados.
 - Autenticação JWT, contas individuais e política operacional implementadas.
 - Primeiro fluxo vertical de entrada, acessos abertos e saída implementado.
@@ -894,7 +896,7 @@ Este documento deverá ser atualizado após:
 
 **Segurança e Privacidade:** Documento v0.1 criado e publicado na Wiki.
 
-**Estratégia de Testes:** Documento v0.5 registra 40 testes na `main` e os fluxos já cobertos.
+**Estratégia de Testes:** Documento v0.6 registra 47 testes na `main` e os fluxos já cobertos.
 
 **Guia de Execução, Configuração, Deploy e Operação:** Documento v0.3 separa execução atual de produção planejada.
 

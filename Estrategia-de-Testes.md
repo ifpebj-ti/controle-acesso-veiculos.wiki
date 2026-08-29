@@ -5,7 +5,7 @@
 **Disciplina:** Projeto Integrador — Práticas Reais de Software e Segurança  
 **Equipe:** José Ernandes Gonçalves Costa; Raíssa Beatriz Marinho dos Santos  
 **Cliente inicial:** Eurico Lopes — Setor de Transporte  
-**Versão:** 0.5<br>
+**Versão:** 0.6<br>
 **Status:** Suíte automatizada de Domain, Application, API e PostgreSQL implementada; frontend, carga e homologação pendentes<br>
 **Data de referência:** 28 de agosto de 2026<br>
 **Documentos relacionados:** MVP e Fluxo Digital v0.1; Requisitos e Backlog v0.3; Regras de Negócio v0.1; Modelo de Dados v0.3; Arquitetura de Software — arc42 v0.2; Segurança e Privacidade v0.1; Decisão de Stack Tecnológica v0.2; Guia de Execução, Configuração, Deploy e Operação v0.2  
@@ -21,12 +21,12 @@ foram preservados para revisão da equipe.
 
 Estado atual:
 
-- 40 testes estão integrados à `main`: 18 de Domain, 5 de Application e 17 de integração;
+- 47 testes estão integrados à `main`: 18 de Domain, 5 de Application e 24 de integração;
 - os testes de integração utilizam PostgreSQL 16 real e descartável por
   Testcontainers, sem provider InMemory;
 - todas as migrations são aplicadas no setup dos testes;
 - schema, constraints, autenticação, autorização, provisionamento de contas,
-  `/health` e o fluxo de entrada/saída são validados;
+  `/health`, o fluxo de entrada/saída e os controles transversais das requisições são validados;
 - a CI publica resultados TRX e cobertura Cobertura como artefato;
 - dados e credenciais de testes são exclusivamente fictícios.
 
@@ -37,7 +37,7 @@ Metas de cobertura, testes dos futuros casos de uso, testes end-to-end, carga,
 segurança e homologação continuam como evolução. O percentual de cobertura não
 deve ser usado isoladamente como medida de qualidade.
 
-**Rastreabilidade:** Issues #23, #24, #29 e #47; PRs #27, #28, #45, #46 e #48.
+**Rastreabilidade:** Issues #23, #24, #29, #47 e #49; PRs #27, #28, #45, #46, #48 e #50.
 
 ---
 
@@ -1098,7 +1098,7 @@ As evidências esperadas durante a implementação incluem:
 ### Estado atual
 
 - Ferramentas de teste backend: xUnit implementado; Testcontainers e `WebApplicationFactory` em revisão.
-- Testes na `main`: 40 testes — 18 de Domain, 5 de Application e 17 de integração.
+- Testes na `main`: 47 testes — 18 de Domain, 5 de Application e 24 de integração.
 - Pipeline: Workflows de backend e frontend implementados; artefatos de teste/cobertura em revisão.
 - Cobertura: coletada como Cobertura pela CI, sem meta percentual aprovada.
 - Ambiente de homologação: Ainda não existe ou não foi confirmado.
@@ -1124,10 +1124,16 @@ As evidências esperadas durante a implementação incluem:
 
 ### Principais alterações da versão 0.4
 
-- Registrados os 40 testes integrados à `main`.
+- Registrados os 40 testes integrados à `main` naquele marco.
 - Documentados os testes arquiteturais, de API e PostgreSQL já implementados.
 - Registrados Testcontainers, `WebApplicationFactory`, coverlet e artefatos da CI.
 - Separadas as lacunas reais de frontend, segurança, carga e homologação.
+
+### Principais alterações da versão 0.6
+
+- Atualizada a baseline para 47 testes integrados à `main`.
+- Registrada a cobertura de correlation ID, limite de payload, erros seguros e logs mínimos.
+- Mantidos auditoria de negócio, carga, frontend e homologação como evoluções específicas.
 
 ### Próximas etapas
 
@@ -1136,5 +1142,5 @@ As evidências esperadas durante a implementação incluem:
 3. Adicionar testes a cada caso de uso e endpoint novo.
 4. Definir e implementar testes do frontend com a responsável pela área.
 5. Endurecer os workflows na Issue #25.
-6. Definir testes de autenticação, autorização e auditoria nas Issues #29 e #31.
+6. Concluir os testes de auditoria e dos demais controles pendentes na Issue #31.
 7. Planejar homologação, carga e contingência quando houver ambiente e volume conhecidos.

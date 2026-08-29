@@ -94,7 +94,7 @@ flowchart LR
 | TM-03 | Tampering | Alteração de IDs, status, horário ou quilometragem | Alto | Issues #29 e #31 |
 | TM-05 | Tampering | Workflow, dependência ou imagem comprometida | Alto | Issue #25 |
 | TM-06 | Repudiation | Operador nega inclusão ou correção | Alto | Issues #29 e #31 |
-| TM-07 | Disclosure | Erro ou log expõe dado, token ou configuração | Alto | Issue #31 |
+| TM-07 | Disclosure | Erro ou log expõe dado, token ou configuração | Alto | Issues #31 e #49 |
 | TM-09 | Disclosure | Segredo entra no Git, imagem, artefato ou Wiki | Alto | Issue #25 |
 | TM-12 | DoS | Falha de rede, API ou banco interrompe a portaria | Alto | Issues #25 e #30 |
 | TM-13 | Elevation | Usuário executa operação acima do perfil | Alto | Issue #29 |
@@ -115,10 +115,11 @@ residuais e responsáveis na fonte versionada.
 - autorização deny-by-default e política operacional preliminar;
 - horários definidos pelo servidor e ator persistido no fluxo de entrada/saída;
 - transação e índice único parcial contra acessos abertos duplicados;
+- correlation ID, erros seguros, limite global de 1 MiB e logging HTTP mínimo;
 - dados de testes fictícios;
 - `.env` ignorado e exemplos sem credenciais reais;
 - branch protegida, PRs e CI;
-- 40 testes de Domain, Application, API e PostgreSQL real;
+- 47 testes de Domain, Application, API e PostgreSQL real;
 - auditoria de dependências NuGet nas Issues #23 e #24.
 
 ## Risco residual
