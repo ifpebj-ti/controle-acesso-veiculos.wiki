@@ -20,7 +20,7 @@
 > autenticação JWT, provisionamento de contas e o primeiro fluxo de acesso estão
 > na `main`. O fluxo segue `API → Application → Domain`, com persistência em
 > Infrastructure, transação e restrição concorrente no PostgreSQL. Telas,
-> auditoria transversal, fluxo institucional e produção ainda não estão prontos.
+> auditoria dos demais fluxos, fluxo institucional e produção ainda não estão prontos.
 > As fronteiras de confiança e riscos
 > da arquitetura agora estão detalhados em [Modelagem de Ameaças](Modelagem-de-Ameacas).
 > O arc42 completo abaixo permanece como documento arquitetural principal.
@@ -1349,7 +1349,7 @@ O procedimento operacional oficial ainda precisa ser validado com a portaria e o
 **CI/CD:** Workflows iniciais criados e validados; pipeline ainda será ampliada  
 **OCI:** Direcionamento definido; VM, rede e deploy ainda não configurados  
 **Autenticação:** Não implementada  
-**Auditoria:** Entidade e persistência implementadas; captura automática das operações ainda pendente<br>
+**Auditoria:** Entidade e persistência implementadas; entrada e saída auditadas de forma transacional; demais operações ainda pendentes<br>
 **Implementação de negócio:** Modelo de domínio iniciado; casos de uso ainda não iniciados<br>
 
 ### 13.1. Principais decisões documentadas

@@ -16,7 +16,7 @@ Esta wiki centraliza toda a documentação do projeto integrador: visão, requis
 > **Estado em 28/08/2026:** a base técnica, PostgreSQL, containers, CI, testes,
 > autenticação, provisionamento de contas e o primeiro fluxo operacional de
 > entrada/saída de veículos estão implementados. A interface operacional,
-> auditoria transversal, fluxo institucional, homologação e produção continuam
+> auditoria dos demais fluxos, fluxo institucional, homologação e produção continuam
 > em desenvolvimento. O sistema ainda não está pronto para uso real. Consulte o
 > [Status do Projeto](Status-do-Projeto) para distinguir entregas concluídas,
 > hipóteses que precisam de validação e itens planejados.

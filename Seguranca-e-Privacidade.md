@@ -18,7 +18,7 @@
 > A fonte versionada foi integrada pelo PR #32. JWT, contas individuais,
 > bloqueio de login, autorização preliminar e identificação do ator no primeiro
 > fluxo operacional estão implementados. Recuperação/revogação, matriz final,
-> auditoria transversal, retenção, backup e produção permanecem pendentes.
+> auditoria dos demais fluxos, retenção, backup e produção permanecem pendentes.
 
 ---
 
