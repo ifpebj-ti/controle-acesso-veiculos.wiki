@@ -15,8 +15,8 @@ Esta wiki centraliza toda a documentação do projeto integrador: visão, requis
 
 > **Estado em 29/08/2026:** a base técnica, PostgreSQL, containers, CI, testes,
 > autenticação, provisionamento de contas, os fluxos operacionais geral e
-> institucional e o catálogo inicial de frota estão implementados. A interface
-> operacional, o catálogo de motoristas, auditoria dos demais casos de uso,
+> institucional e os catálogos iniciais de frota e motoristas estão implementados. A interface
+> operacional, auditoria dos demais casos de uso,
 > homologação e produção continuam
 > em desenvolvimento. O sistema ainda não está pronto para uso real. Consulte o
 > [Status do Projeto](Status-do-Projeto) para distinguir entregas concluídas,

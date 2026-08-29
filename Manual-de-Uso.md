@@ -2,9 +2,9 @@
 
 **Projeto:** Controle de Acesso de Veículos  
 **Instituição:** Instituto Federal de Pernambuco — Campus Belo Jardim  
-**Versão:** 0.2<br>
-**Status:** Primeiro fluxo disponível apenas para desenvolvimento e QA; produto ainda não liberado para operação real<br>
-**Data de referência:** 28 de agosto de 2026<br>
+**Versão:** 0.3<br>
+**Status:** Fluxos geral e institucional disponíveis apenas para desenvolvimento e QA; produto ainda não liberado para operação real<br>
+**Data de referência:** 29 de agosto de 2026<br>
 
 ---
 
@@ -12,7 +12,7 @@
 
 Este manual será a referência de uso do sistema para porteiros, vigilantes, Setor de Transporte e demais perfis que forem validados. Ele existe desde o início para que instruções operacionais acompanhem a implementação e sejam verificadas com usuários reais.
 
-O documento não representa uma aplicação pronta. A API já possui login, provisionamento de contas e o primeiro fluxo de entrada/saída, mas o frontend ainda não oferece telas operacionais e as regras precisam de validação com a portaria.
+O documento não representa uma aplicação pronta. A API já possui login, provisionamento de contas, entrada/saída geral, uso de veículos institucionais e catálogos iniciais de frota e motoristas, mas o frontend ainda não oferece telas operacionais e as regras precisam de validação com a portaria.
 
 Para instalação, configuração, migrations, containers e diagnóstico técnico, consulte o [Guia de Execução, Configuração, Deploy e Operação](Guia-de-Execucao-Configuracao-Deploy-e-Operacao).
 
@@ -26,7 +26,7 @@ Os perfis abaixo são preliminares e dependem de validação institucional:
 |---|---|
 | Porteiro | Registrar e consultar entradas e saídas durante o atendimento |
 | Vigilante | Dar continuidade aos registros e à conferência na troca de turno |
-| Setor de Transporte | Consultar histórico e conferir o uso de veículos institucionais |
+| Setor de Transporte | Cadastrar frota, autorizar motoristas e conferir o uso de veículos institucionais |
 | Administrador autorizado | Gerenciar usuários e configurações permitidas |
 
 Permissões definitivas não devem ser inferidas deste manual. Elas serão documentadas após a validação dos papéis e da política de acesso.
@@ -63,9 +63,24 @@ POST /access-records/{id}/exit
 
 O servidor define os horários, associa o usuário autenticado e impede dois acessos abertos para o mesmo veículo. Os perfis e categorias ainda são preliminares. Os exemplos executáveis estão no arquivo `ControleAcessoVeiculos.API.http` do repositório.
 
+Também é possível verificar o fluxo institucional:
+
+```text
+POST   /institutional-vehicles
+GET    /institutional-vehicles
+POST   /institutional-drivers
+GET    /institutional-drivers
+DELETE /institutional-drivers/{id}
+POST   /institutional-vehicle-usages/departures
+GET    /institutional-vehicle-usages/open
+POST   /institutional-vehicle-usages/{id}/returns
+```
+
+Somente `SetorTransporte` e `Administrador` gerenciam os catálogos. Perfis operacionais podem consultá-los. Uma nova saída exige veículo institucional ativo e pessoa com autorização ativa como motorista; revogar a autorização bloqueia novas saídas, sem impedir o retorno de uma viagem já aberta. Na saída, `driverId` corresponde ao `personId` retornado pelo catálogo de motoristas.
+
 ### 3.4. Persistência
 
-O esquema PostgreSQL é criado por migrations do Entity Framework Core. Quatro migrations estão versionadas. A API já executa o primeiro fluxo, mas a operação completa ainda depende das demais funcionalidades e da interface.
+O esquema PostgreSQL é criado por migrations do Entity Framework Core. Sete migrations estão versionadas. A API já executa os dois fluxos verticais, mas a operação completa ainda depende das demais funcionalidades, validação institucional e interface.
 
 ---
 
@@ -118,7 +133,7 @@ Cada fluxo somente deverá ser marcado como disponível quando:
 ## 7. Pendências
 
 - Validar os perfis e permissões com os responsáveis.
-- Implementar autenticação, casos de uso, endpoints e telas do MVP.
+- Implementar consultas históricas, manutenção autorizada e telas operacionais do MVP.
 - Definir o procedimento de contingência da portaria.
 - Realizar teste de usabilidade com representantes dos perfis operacionais.
 - Substituir esta estrutura por instruções verificadas e imagens seguras à medida que cada fluxo for entregue.
@@ -130,3 +145,5 @@ Cada fluxo somente deverá ser marcado como disponível quando:
 | Versão | Data | Alteração |
 |---|---|---|
 | 0.1 | 26/08/2026 | Estrutura inicial criada, com distinção explícita entre base técnica e funcionalidades disponíveis |
+| 0.2 | 28/08/2026 | Registrado o primeiro fluxo operacional da API |
+| 0.3 | 29/08/2026 | Registrados o fluxo institucional e os catálogos de frota e motoristas |

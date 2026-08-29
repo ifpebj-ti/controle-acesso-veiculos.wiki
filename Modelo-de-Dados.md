@@ -6,7 +6,7 @@
 **Equipe:** José Ernandes Gonçalves Costa; Raíssa Beatriz Marinho dos Santos  
 **Cliente inicial:** Eurico Lopes — Setor de Transporte  
 **Versão do documento:** 0.6<br>
-**Status:** Modelo físico, fluxos geral e institucional e catálogo inicial de frota implementados; regras de negócio e evolução do MVP ainda pendentes de validação<br>
+**Status:** Modelo físico, fluxos geral e institucional e catálogos iniciais de frota e motoristas implementados; regras de negócio e evolução do MVP ainda pendentes de validação<br>
 **Data de referência:** 29 de agosto de 2026<br>
 **Issue relacionada:** #10 — Modelar entidades de dados  
 **Documentos relacionados:** MVP e Fluxo Digital; Requisitos e Backlog; Regras de Negócio; Arquitetura de Software — arc42; Segurança e Privacidade; Estratégia de Testes; Guia de Execução, Configuração, Deploy e Operação; Decisão de Stack Tecnológica<br>
@@ -17,7 +17,7 @@
 > não são o contrato físico atual nem devem ser executadas. O estado físico
 > autoritativo está na seção 3.2 e nas migrations versionadas no repositório.
 
-> **Baseline física atual:** seis migrations estão na `main`. As migrations
+> **Baseline física atual:** sete migrations estão na `main`. As migrations
 > `PreventDuplicateOpenVehicleAccess` e
 > `PreventDuplicateOpenInstitutionalVehicleUsage` adicionam índices únicos
 > parciais que permitem somente um registro aberto por veículo em cada fluxo.
@@ -26,7 +26,9 @@
 > associação indevida por nome. O fluxo institucional persiste motorista,
 > itinerário e quilometragens sem duplicar esses dados na auditoria. A migration
 > `AddInstitutionalVehicleCatalog` normaliza identificações institucionais, falha
-> diante de colisões e garante sua unicidade por índice filtrado.
+> diante de colisões e garante sua unicidade por índice filtrado. A migration
+> `AddInstitutionalDriverAuthorization` separa a autorização para dirigir do
+> cadastro de pessoa, registra ator e datas e não autoriza pessoas históricas automaticamente.
 
 ---
 
@@ -986,7 +988,7 @@ O feedback recebido provocou as seguintes decisões de modelagem:
 ## 21. Status, validação e próximas etapas
 
 **Documento:** Modelo de Dados — Controle de Acesso de Veículos  
-**Versão:** 0.5<br>
+**Versão:** 0.6<br>
 **Status:** Modelo físico inicial implementado; validação funcional e institucional pendente<br>
 **Formulários considerados:** 7 de 7  
 **Núcleo do MVP:** Formulários nº 01 e nº 02  
@@ -1002,7 +1004,7 @@ O feedback recebido provocou as seguintes decisões de modelagem:
 **Validação dos perfis:** Pendente  
 **Aprovação do modelo lógico:** Pendente  
 **Implementação do banco:** DbContext, configurações Fluent API e modelo PostgreSQL implementados<br>
-**Migrations:** `InitialCreate` e `AlignMvpDataModel` versionadas<br>
+**Migrations:** Sete migrations versionadas, incluindo alinhamento do MVP, segurança, integridade dos fluxos e catálogos institucionais<br>
 **Responsáveis pela documentação:**
 
 - José Ernandes Gonçalves Costa.
@@ -1030,3 +1032,10 @@ O feedback recebido provocou as seguintes decisões de modelagem:
 - Documentadas as nove entidades e as seis migrations versionadas.
 - Marcados UUIDs e SQL conceitual como registro histórico não executável.
 - Preservadas as pendências funcionais e institucionais que a implementação técnica não pode decidir.
+
+### Principais alterações da versão 0.6
+
+- Incluída a entidade `MotoristaInstitucional` como autorização separada do cadastro de pessoa.
+- Registrada a migration `AddInstitutionalDriverAuthorization`, sem autorização retroativa de pessoas históricas.
+- Atualizada a baseline para dez entidades, sete migrations e 79 testes na `main`.
+- Mantidos fora do MVP os campos das planilhas sem finalidade institucional validada.

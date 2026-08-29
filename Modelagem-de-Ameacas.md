@@ -4,7 +4,7 @@
 
 **Escopo:** produto, frontend, backend, banco, CI/CD, containers e operação
 
-**Status:** versão 1.3 integrada e sincronizada com os fluxos geral e institucional e o catálogo inicial de frota
+**Status:** versão 1.4 integrada e sincronizada com os fluxos geral e institucional e os catálogos iniciais de frota e motoristas
 
 **Issue:** [#26](https://github.com/ifpebj-ti/controle-acesso-veiculos/issues/26)
 
@@ -79,7 +79,7 @@ flowchart LR
 | Fronteira | Estado |
 |---|---|
 | B1 — dispositivo/rede para frontend | Local implementado; produção pendente |
-| B2 — navegador para API | JWT, contratos operacionais e catálogo inicial de frota implementados; matriz final e frontend pendentes |
+| B2 — navegador para API | JWT, contratos operacionais e catálogos iniciais de frota e motoristas implementados; matriz final e frontend pendentes |
 | B3 — API para PostgreSQL | Implementado localmente |
 | B4 — aplicação para auditoria | Fluxos geral e institucional e cadastro da frota auditados na mesma transação; demais operações pendentes |
 | B5 — banco para backup | Não implementado |
@@ -101,7 +101,7 @@ flowchart LR
 | TM-15 | Disclosure | Backup desprotegido expõe histórico | Alto | Issue #30 |
 | TM-16 | Disclosure | Retenção mantém dado sem finalidade | Alto | Issue #30 |
 | TM-17 | Tampering | Migration causa perda ou transformação inválida | Alto | Issues #23 e #30 |
-| TM-18 | Repudiation | Operação persiste sem trilha de auditoria | Alto | Mitigado para os fluxos geral e institucional e cadastro da frota nas Issues #31, #51, #53 e #55; demais operações pendentes |
+| TM-18 | Repudiation | Operação persiste sem trilha de auditoria | Alto | Mitigado para os fluxos geral e institucional e cadastros da frota e de motoristas nas Issues #31, #51, #53, #55 e #57; demais operações pendentes |
 
 A matriz completa contém probabilidade, impacto, controles atuais, riscos
 residuais e responsáveis na fonte versionada.
@@ -122,7 +122,7 @@ residuais e responsáveis na fonte versionada.
 - dados de testes fictícios;
 - `.env` ignorado e exemplos sem credenciais reais;
 - branch protegida, PRs e CI;
-- 68 testes de Domain, Application, API e PostgreSQL real;
+- 79 testes de Domain, Application, API e PostgreSQL real;
 - auditoria de dependências NuGet nas Issues #23 e #24.
 
 ## Risco residual

@@ -21,12 +21,12 @@ foram preservados para revisão da equipe.
 
 Estado atual:
 
-- 68 testes estão integrados à `main`: 22 de Domain, 10 de Application e 36 de integração;
+- 79 testes estão integrados à `main`: 26 de Domain, 13 de Application e 40 de integração;
 - os testes de integração utilizam PostgreSQL 16 real e descartável por
   Testcontainers, sem provider InMemory;
 - todas as migrations são aplicadas no setup dos testes;
 - schema, constraints, autenticação, autorização, provisionamento de contas,
-  `/health`, os fluxos geral e institucional, o catálogo inicial de frota, suas auditorias transacionais e os controles transversais das requisições são validados;
+  `/health`, os fluxos geral e institucional, os catálogos iniciais de frota e motoristas, suas auditorias transacionais e os controles transversais das requisições são validados;
 - a CI publica resultados TRX e cobertura Cobertura como artefato;
 - dados e credenciais de testes são exclusivamente fictícios.
 
@@ -37,7 +37,7 @@ Metas de cobertura, testes dos futuros casos de uso, testes end-to-end, carga,
 segurança e homologação continuam como evolução. O percentual de cobertura não
 deve ser usado isoladamente como medida de qualidade.
 
-**Rastreabilidade:** Issues #23, #24, #29, #47, #49, #51, #53 e #55; PRs #27, #28, #45, #46, #48, #50, #52, #54 e #56.
+**Rastreabilidade:** Issues #23, #24, #29, #47, #49, #51, #53, #55 e #57; PRs #27, #28, #45, #46, #48, #50, #52, #54, #56 e #58.
 
 ---
 
@@ -1098,7 +1098,7 @@ As evidências esperadas durante a implementação incluem:
 ### Estado atual
 
 - Ferramentas de teste backend: xUnit implementado; Testcontainers e `WebApplicationFactory` em revisão.
-- Testes na `main`: 68 testes — 22 de Domain, 10 de Application e 36 de integração.
+- Testes na `main`: 79 testes — 26 de Domain, 13 de Application e 40 de integração.
 - Pipeline: Workflows de backend e frontend implementados; artefatos de teste/cobertura em revisão.
 - Cobertura: coletada como Cobertura pela CI, sem meta percentual aprovada.
 - Ambiente de homologação: Ainda não existe ou não foi confirmado.
@@ -1149,9 +1149,9 @@ As evidências esperadas durante a implementação incluem:
 
 ### Principais alterações da versão 0.9
 
-- Atualizada a baseline para 68 testes integrados à `main`.
-- Registradas validações de autorização, normalização, concorrência, auditoria e rollback do catálogo inicial de frota.
-- Mantidos catálogo de motoristas, manutenção da frota, pesquisa histórica, frontend, carga e homologação como evoluções específicas.
+- Atualizada a baseline para 79 testes integrados à `main`.
+- Registradas validações de autorização, normalização, concorrência, auditoria e rollback dos catálogos iniciais de frota e motoristas.
+- Mantidos manutenção da frota, pesquisa histórica, frontend, carga e homologação como evoluções específicas.
 
 ### Próximas etapas
 
