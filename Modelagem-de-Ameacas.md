@@ -122,7 +122,7 @@ residuais e responsáveis na fonte versionada.
 - dados de testes fictícios;
 - `.env` ignorado e exemplos sem credenciais reais;
 - branch protegida, PRs e CI;
-- 79 testes de Domain, Application, API e PostgreSQL real;
+- 84 testes de Domain, Application, API e PostgreSQL real;
 - auditoria de dependências NuGet nas Issues #23 e #24.
 
 ## Risco residual

@@ -17,7 +17,7 @@
 > não são o contrato físico atual nem devem ser executadas. O estado físico
 > autoritativo está na seção 3.2 e nas migrations versionadas no repositório.
 
-> **Baseline física atual:** sete migrations estão na `main`. As migrations
+> **Baseline física atual:** oito migrations estão na `main`. As migrations
 > `PreventDuplicateOpenVehicleAccess` e
 > `PreventDuplicateOpenInstitutionalVehicleUsage` adicionam índices únicos
 > parciais que permitem somente um registro aberto por veículo em cada fluxo.
@@ -1037,5 +1037,6 @@ O feedback recebido provocou as seguintes decisões de modelagem:
 
 - Incluída a entidade `MotoristaInstitucional` como autorização separada do cadastro de pessoa.
 - Registrada a migration `AddInstitutionalDriverAuthorization`, sem autorização retroativa de pessoas históricas.
-- Atualizada a baseline para dez entidades, sete migrations e 79 testes na `main`.
+- Atualizada a baseline para dez entidades, oito migrations e 84 testes na `main`.
 - Mantidos fora do MVP os campos das planilhas sem finalidade institucional validada.
+- Adicionados índices de saída e motorista/saída para a consulta histórica institucional na Issue #59.

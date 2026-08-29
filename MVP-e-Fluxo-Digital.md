@@ -18,7 +18,7 @@
 > no fluxo geral; documento e detalhes do veículo permanecem opcionais.
 > Categorias, perfis e campos continuam hipóteses sujeitas à validação. Catálogo
 > A autorização explícita de motoristas reduz o cadastro ao necessário para o MVP. Manutenção da frota,
-> consultas históricas e telas operacionais ainda não foram implementadas.
+> O histórico institucional já pode ser consultado por período, veículo ou motorista; histórico do fluxo geral e telas operacionais ainda não foram implementados.
 
 ## 2. Objetivo
 

@@ -16,11 +16,11 @@
 ---
 
 > **Baseline arquitetural — 29/08/2026:** as quatro camadas do backend, o
-> frontend inicial, PostgreSQL via EF Core, sete migrations, containers, CI,
+> frontend inicial, PostgreSQL via EF Core, oito migrations, containers, CI,
 > autenticação JWT, provisionamento de contas, os fluxos geral e institucional e os catálogos iniciais de frota e motoristas estão
 > na `main`. O fluxo segue `API → Application → Domain`, com persistência em
 > Infrastructure, transação e restrição concorrente no PostgreSQL. Telas,
-> manutenção da frota, consultas históricas, auditoria dos demais casos de uso e produção ainda não estão prontos.
+> manutenção da frota, histórico do fluxo geral, auditoria dos demais casos de uso e produção ainda não estão prontos.
 > As fronteiras de confiança e riscos
 > da arquitetura agora estão detalhados em [Modelagem de Ameaças](Modelagem-de-Ameacas).
 > O arc42 completo abaixo permanece como documento arquitetural principal.
@@ -1344,7 +1344,7 @@ O procedimento operacional oficial ainda precisa ser validado com a portaria e o
 **Backend:** Domínio, persistência, segurança inicial, fluxos geral e institucional e catálogos iniciais de frota e motoristas implementados; demais casos de uso pendentes<br>
 **Frontend:** Estrutura inicial criada; telas e fluxos ainda não implementados  
 **PostgreSQL:** Serviço local configurado e modelo inicial versionado<br>
-**EF Core:** DbContext, configurações Fluent API e sete migrations implementados<br>
+**EF Core:** DbContext, configurações Fluent API e oito migrations implementados<br>
 **Docker:** Dockerfiles e Compose configurados; endurecimento adicional rastreado na Issue #25<br>
 **CI/CD:** Workflows iniciais criados e validados; pipeline ainda será ampliada  
 **OCI:** Direcionamento definido; VM, rede e deploy ainda não configurados  
@@ -1390,7 +1390,7 @@ A estruturação do monorepo (#16), a persistência inicial (#20) e o alinhament
 1. Validar o fluxo geral, as categorias e a matriz de perfis com o cliente.
 2. Integrar o frontend com a API operacional.
 3. Concluir auditoria e os controles transversais restantes na Issue #31.
-4. Implementar consultas históricas do fluxo institucional; a autorização explícita de motoristas foi concluída na Issue #57.
+4. Implementar manutenção controlada da frota; autorização de motoristas e consulta histórica institucional foram concluídas nas Issues #57 e #59.
 5. Definir retenção, backup e contingência na Issue #30.
 6. Criar casos de uso e endpoints do primeiro incremento em issues próprias.
 7. Integrar as telas do frontend somente após definir contratos e critérios de aceite.

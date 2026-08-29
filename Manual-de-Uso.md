@@ -76,11 +76,11 @@ GET    /institutional-vehicle-usages/open
 POST   /institutional-vehicle-usages/{id}/returns
 ```
 
-Somente `SetorTransporte` e `Administrador` gerenciam os catálogos. Perfis operacionais podem consultá-los. Uma nova saída exige veículo institucional ativo e pessoa com autorização ativa como motorista; revogar a autorização bloqueia novas saídas, sem impedir o retorno de uma viagem já aberta. Na saída, `driverId` corresponde ao `personId` retornado pelo catálogo de motoristas.
+Somente `SetorTransporte` e `Administrador` gerenciam os catálogos. Perfis operacionais podem consultá-los. Uma nova saída exige veículo institucional ativo e pessoa com autorização ativa como motorista; revogar a autorização bloqueia novas saídas, sem impedir o retorno de uma viagem já aberta. Na saída, `driverId` corresponde ao `personId` retornado pelo catálogo de motoristas. Transporte e Administrador também podem pesquisar o histórico por período, veículo, placa, identificação da frota ou motorista em `GET /institutional-vehicle-usages/history`.
 
 ### 3.4. Persistência
 
-O esquema PostgreSQL é criado por migrations do Entity Framework Core. Sete migrations estão versionadas. A API já executa os dois fluxos verticais, mas a operação completa ainda depende das demais funcionalidades, validação institucional e interface.
+O esquema PostgreSQL é criado por migrations do Entity Framework Core. Oito migrations estão versionadas. A API já executa os dois fluxos verticais e a consulta histórica institucional, mas a operação completa ainda depende das demais funcionalidades, validação institucional e interface.
 
 ---
 
@@ -133,7 +133,7 @@ Cada fluxo somente deverá ser marcado como disponível quando:
 ## 7. Pendências
 
 - Validar os perfis e permissões com os responsáveis.
-- Implementar consultas históricas, manutenção autorizada e telas operacionais do MVP.
+- Implementar manutenção autorizada, histórico do fluxo geral e telas operacionais do MVP.
 - Definir o procedimento de contingência da portaria.
 - Realizar teste de usabilidade com representantes dos perfis operacionais.
 - Substituir esta estrutura por instruções verificadas e imagens seguras à medida que cada fluxo for entregue.

@@ -1,13 +1,13 @@
 # Status do Projeto
 
 > **Baseline de implementação — 29 de agosto de 2026:** a `main` contém a
-> fundação técnica, PostgreSQL/EF Core, sete migrations, containers e CI
-> endurecidos, 79 testes, autenticação JWT, provisionamento de contas, controles
+> fundação técnica, PostgreSQL/EF Core, oito migrations, containers e CI
+> endurecidos, 84 testes, autenticação JWT, provisionamento de contas, controles
 > transversais de requisição, os fluxos geral e institucional e os catálogos iniciais de frota e motoristas.
 > As telas operacionais, auditoria dos demais fluxos, correções rastreáveis,
-> manutenção da frota, consultas históricas, backup, homologação e produção permanecem pendentes.
+> manutenção da frota, histórico do fluxo geral, backup, homologação e produção permanecem pendentes.
 > Esta baseline prevalece sobre estados históricos mantidos abaixo para preservar
-> a evolução acadêmica. Rastreabilidade: PRs #28, #32, #45, #46, #48, #50, #52, #54, #56 e #58.
+> a evolução acadêmica. Rastreabilidade: PRs #28, #32, #45, #46, #48, #50, #52, #54, #56, #58 e #60.
 
 ## 1. Identificação
 
@@ -48,9 +48,9 @@ Já existem documentos estruturados sobre:
 - Organização da Wiki.
 - Acompanhamento das atividades no GitHub.
 
-Já estão implementados o monorepo, o frontend inicial, o backend .NET 10, o domínio e a persistência, o PostgreSQL 16 no Compose, sete migrations, Docker/CI endurecidos, autenticação JWT, provisionamento de contas individuais, controles transversais das requisições, os fluxos geral e institucional e os catálogos iniciais de frota e motoristas com auditoria transacional. A suíte possui 79 testes entre Domain, Application, API e PostgreSQL via Testcontainers.
+Já estão implementados o monorepo, o frontend inicial, o backend .NET 10, o domínio e a persistência, o PostgreSQL 16 no Compose, oito migrations, Docker/CI endurecidos, autenticação JWT, provisionamento de contas individuais, controles transversais das requisições, os fluxos geral e institucional, os catálogos iniciais e a consulta histórica institucional. A suíte possui 84 testes entre Domain, Application, API e PostgreSQL via Testcontainers.
 
-Ainda não estão implementados as telas operacionais, atualização e inativação da frota, consultas históricas, correções rastreáveis, auditoria dos demais casos de uso, recuperação/revogação de contas, ambiente de homologação, deploy, backup e monitoramento. Por isso, o sistema não está pronto para uso real na portaria.
+Ainda não estão implementados as telas operacionais, atualização e inativação da frota, histórico do fluxo geral, correções rastreáveis, auditoria dos demais casos de uso, recuperação/revogação de contas, ambiente de homologação, deploy, backup e monitoramento. Por isso, o sistema não está pronto para uso real na portaria.
 
 As decisões documentadas continuam preliminares até serem validadas pela equipe, pelos professores, pelo cliente e pelos responsáveis envolvidos no processo.
 
@@ -607,6 +607,7 @@ O estado das issues deve ser confirmado diretamente no GitHub antes de encerrar 
 | #53 | Fluxo de veículos institucionais | Concluída e integrada pelo PR #54 |
 | #55 | Catálogo inicial de veículos institucionais | Concluída e integrada pelo PR #56 |
 | #57 | Autorização de motoristas institucionais | Concluída e integrada pelo PR #58 |
+| #59 | Consulta histórica de veículos institucionais | Concluída e integrada pelo PR #60 |
 
 ---
 
@@ -852,8 +853,8 @@ Os seguintes indicadores podem ser utilizados para acompanhar o projeto:
 - Pendências classificadas.
 - Stack principal definida pela equipe.
 - Backend em .NET 10 e frontend React estruturados.
-- PostgreSQL 16, EF Core e sete migrations implementados.
-- 79 testes de Domain, Application, API e PostgreSQL aprovados.
+- PostgreSQL 16, EF Core e oito migrations implementados.
+- 84 testes de Domain, Application, API e PostgreSQL aprovados.
 - Workflows, build e scans de backend/frontend implementados.
 - Autenticação JWT, contas individuais e política operacional implementadas.
 - Primeiro fluxo vertical de entrada, acessos abertos e saída implementado.
@@ -899,7 +900,7 @@ Este documento deverá ser atualizado após:
 
 **Segurança e Privacidade:** Documento v0.1 criado e publicado na Wiki.
 
-**Estratégia de Testes:** Documento v0.10 registra 79 testes na `main` e os fluxos e catálogos já cobertos.
+**Estratégia de Testes:** Documento v0.11 registra 84 testes na `main`, incluindo a consulta histórica institucional.
 
 **Guia de Execução, Configuração, Deploy e Operação:** Documento v0.3 separa execução atual de produção planejada.
 
@@ -931,7 +932,7 @@ Este documento deverá ser atualizado após:
 
 **Deploy:** Ainda não realizado.
 
-**Próximo passo:** Validar os fluxos com o cliente, integrar o frontend e implementar consultas históricas antes de ampliar campos ou regras ainda não confirmados.
+**Próximo passo:** Validar os fluxos com o cliente, integrar o frontend e implementar manutenção controlada da frota antes de ampliar campos ou regras ainda não confirmados.
 
 **Responsáveis pela documentação:**
 
