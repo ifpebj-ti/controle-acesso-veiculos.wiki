@@ -988,7 +988,7 @@ O feedback recebido provocou as seguintes decisões de modelagem:
 ## 21. Status, validação e próximas etapas
 
 **Documento:** Modelo de Dados — Controle de Acesso de Veículos  
-**Versão:** 0.6<br>
+**Versão:** 0.7<br>
 **Status:** Modelo físico inicial implementado; validação funcional e institucional pendente<br>
 **Formulários considerados:** 7 de 7  
 **Núcleo do MVP:** Formulários nº 01 e nº 02  
@@ -1004,7 +1004,7 @@ O feedback recebido provocou as seguintes decisões de modelagem:
 **Validação dos perfis:** Pendente  
 **Aprovação do modelo lógico:** Pendente  
 **Implementação do banco:** DbContext, configurações Fluent API e modelo PostgreSQL implementados<br>
-**Migrations:** Sete migrations versionadas, incluindo alinhamento do MVP, segurança, integridade dos fluxos e catálogos institucionais<br>
+**Migrations:** Oito migrations versionadas, incluindo alinhamento do MVP, segurança, integridade dos fluxos e catálogos institucionais<br>
 **Responsáveis pela documentação:**
 
 - José Ernandes Gonçalves Costa.
@@ -1040,3 +1040,9 @@ O feedback recebido provocou as seguintes decisões de modelagem:
 - Atualizada a baseline para dez entidades, oito migrations e 84 testes na `main`.
 - Mantidos fora do MVP os campos das planilhas sem finalidade institucional validada.
 - Adicionados índices de saída e motorista/saída para a consulta histórica institucional na Issue #59.
+
+### Principais alterações da versão 0.7
+
+- Atualizada a baseline para 94 testes na `main`.
+- Registrada a manutenção controlada da frota da Issue #61 sem nova migration, pois reutiliza `Ativo` e `DataAlteracao`.
+- Mantida a exclusão lógica para preservar vínculos, usos institucionais e auditoria.

@@ -2,7 +2,7 @@
 
 **Projeto:** Controle de Acesso de Veículos  
 **Instituição:** Instituto Federal de Pernambuco — Campus Belo Jardim  
-**Versão:** 0.3<br>
+**Versão:** 0.4<br>
 **Status:** Fluxos geral e institucional disponíveis apenas para desenvolvimento e QA; produto ainda não liberado para operação real<br>
 **Data de referência:** 29 de agosto de 2026<br>
 
@@ -12,7 +12,7 @@
 
 Este manual será a referência de uso do sistema para porteiros, vigilantes, Setor de Transporte e demais perfis que forem validados. Ele existe desde o início para que instruções operacionais acompanhem a implementação e sejam verificadas com usuários reais.
 
-O documento não representa uma aplicação pronta. A API já possui login, provisionamento de contas, entrada/saída geral, uso de veículos institucionais e catálogos iniciais de frota e motoristas, mas o frontend ainda não oferece telas operacionais e as regras precisam de validação com a portaria.
+O documento não representa uma aplicação pronta. A API já possui login, provisionamento de contas, entrada/saída geral, uso de veículos institucionais e manutenção controlada dos catálogos de frota e motoristas, mas o frontend ainda não oferece telas operacionais e as regras precisam de validação com a portaria.
 
 Para instalação, configuração, migrations, containers e diagnóstico técnico, consulte o [Guia de Execução, Configuração, Deploy e Operação](Guia-de-Execucao-Configuracao-Deploy-e-Operacao).
 
@@ -68,6 +68,9 @@ Também é possível verificar o fluxo institucional:
 ```text
 POST   /institutional-vehicles
 GET    /institutional-vehicles
+PUT    /institutional-vehicles/{id}
+DELETE /institutional-vehicles/{id}
+POST   /institutional-vehicles/{id}/reactivation
 POST   /institutional-drivers
 GET    /institutional-drivers
 DELETE /institutional-drivers/{id}
@@ -76,7 +79,7 @@ GET    /institutional-vehicle-usages/open
 POST   /institutional-vehicle-usages/{id}/returns
 ```
 
-Somente `SetorTransporte` e `Administrador` gerenciam os catálogos. Perfis operacionais podem consultá-los. Uma nova saída exige veículo institucional ativo e pessoa com autorização ativa como motorista; revogar a autorização bloqueia novas saídas, sem impedir o retorno de uma viagem já aberta. Na saída, `driverId` corresponde ao `personId` retornado pelo catálogo de motoristas. Transporte e Administrador também podem pesquisar o histórico por período, veículo, placa, identificação da frota ou motorista em `GET /institutional-vehicle-usages/history`.
+Somente `SetorTransporte` e `Administrador` gerenciam os catálogos. Perfis operacionais podem consultá-los. A atualização preserva o identificador do veículo; a desativação é lógica e pode ser revertida, sem apagar o histórico. Veículo inativo não inicia nova saída, mas ainda pode retornar de uma viagem aberta. Uma nova saída exige veículo institucional ativo e pessoa com autorização ativa como motorista; revogar a autorização bloqueia novas saídas, sem impedir o retorno de uma viagem já aberta. Na saída, `driverId` corresponde ao `personId` retornado pelo catálogo de motoristas. Transporte e Administrador também podem pesquisar o histórico por período, veículo, placa, identificação da frota ou motorista em `GET /institutional-vehicle-usages/history`.
 
 ### 3.4. Persistência
 
@@ -133,7 +136,7 @@ Cada fluxo somente deverá ser marcado como disponível quando:
 ## 7. Pendências
 
 - Validar os perfis e permissões com os responsáveis.
-- Implementar manutenção autorizada, histórico do fluxo geral e telas operacionais do MVP.
+- Implementar histórico do fluxo geral e telas operacionais do MVP.
 - Definir o procedimento de contingência da portaria.
 - Realizar teste de usabilidade com representantes dos perfis operacionais.
 - Substituir esta estrutura por instruções verificadas e imagens seguras à medida que cada fluxo for entregue.
@@ -147,3 +150,4 @@ Cada fluxo somente deverá ser marcado como disponível quando:
 | 0.1 | 26/08/2026 | Estrutura inicial criada, com distinção explícita entre base técnica e funcionalidades disponíveis |
 | 0.2 | 28/08/2026 | Registrado o primeiro fluxo operacional da API |
 | 0.3 | 29/08/2026 | Registrados o fluxo institucional e os catálogos de frota e motoristas |
+| 0.4 | 29/08/2026 | Registradas a consulta histórica institucional e a manutenção controlada da frota |

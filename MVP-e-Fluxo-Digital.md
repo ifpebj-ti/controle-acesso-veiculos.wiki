@@ -14,11 +14,13 @@
 > **Baseline de implementação — 29/08/2026:** os primeiros recortes dos
 > Formulários nº 01 e nº 02 estão implementados na API: autenticação, entrada,
 > consulta e saída do fluxo geral, além de saída, consulta e retorno do fluxo
-> institucional, além dos catálogos iniciais de frota e motoristas. Nome do condutor, placa, objetivo e categoria são obrigatórios
+> institucional, além dos catálogos de frota e motoristas. Nome do condutor, placa, objetivo e categoria são obrigatórios
 > no fluxo geral; documento e detalhes do veículo permanecem opcionais.
-> Categorias, perfis e campos continuam hipóteses sujeitas à validação. Catálogo
-> A autorização explícita de motoristas reduz o cadastro ao necessário para o MVP. Manutenção da frota,
-> O histórico institucional já pode ser consultado por período, veículo ou motorista; histórico do fluxo geral e telas operacionais ainda não foram implementados.
+> Categorias, perfis e campos continuam hipóteses sujeitas à validação. A
+> autorização explícita de motoristas reduz o cadastro ao necessário para o MVP.
+> Transporte e Administração podem atualizar, desativar e reativar veículos sem
+> exclusão física. O histórico institucional já pode ser consultado por período,
+> veículo ou motorista; histórico do fluxo geral e telas operacionais ainda não foram implementados.
 
 ## 2. Objetivo
 

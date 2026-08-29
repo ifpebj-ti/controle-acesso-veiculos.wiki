@@ -6,7 +6,7 @@
 **Equipe:** José Ernandes Gonçalves Costa; Raíssa Beatriz Marinho dos Santos  
 **Cliente inicial:** Eurico Lopes — Setor de Transporte  
 **Versão:** 0.6<br>
-**Status:** Arquitetura base, segurança inicial, fluxos geral e institucional e catálogos iniciais de frota e motoristas implementados; produto e implantação permanecem em evolução<br>
+**Status:** Arquitetura base, segurança inicial, fluxos geral e institucional e manutenção controlada dos catálogos de frota e motoristas implementados; produto e implantação permanecem em evolução<br>
 **Data de referência:** 29 de agosto de 2026<br>
 **Estrutura documental:** arc42 adaptado ao escopo do projeto  
 **Issue relacionada:** #9 — Definir arquitetura inicial  
@@ -17,10 +17,10 @@
 
 > **Baseline arquitetural — 29/08/2026:** as quatro camadas do backend, o
 > frontend inicial, PostgreSQL via EF Core, oito migrations, containers, CI,
-> autenticação JWT, provisionamento de contas, os fluxos geral e institucional e os catálogos iniciais de frota e motoristas estão
+> autenticação JWT, provisionamento de contas, os fluxos geral e institucional e a manutenção controlada dos catálogos de frota e motoristas estão
 > na `main`. O fluxo segue `API → Application → Domain`, com persistência em
 > Infrastructure, transação e restrição concorrente no PostgreSQL. Telas,
-> manutenção da frota, histórico do fluxo geral, auditoria dos demais casos de uso e produção ainda não estão prontos.
+> histórico do fluxo geral, auditoria dos demais casos de uso e produção ainda não estão prontos.
 > As fronteiras de confiança e riscos
 > da arquitetura agora estão detalhados em [Modelagem de Ameaças](Modelagem-de-Ameacas).
 > O arc42 completo abaixo permanece como documento arquitetural principal.
@@ -1341,7 +1341,7 @@ O procedimento operacional oficial ainda precisa ser validado com a portaria e o
 **MVP:** Preliminar  
 **Stack:** React, TypeScript, Vite, Tailwind CSS 4, ASP.NET Core Web API, C#, .NET 10, PostgreSQL, Entity Framework Core, Docker, Docker Compose, GitHub Actions e OCI futura  
 **Monorepo:** Estrutura inicial criada  
-**Backend:** Domínio, persistência, segurança inicial, fluxos geral e institucional e catálogos iniciais de frota e motoristas implementados; demais casos de uso pendentes<br>
+**Backend:** Domínio, persistência, segurança inicial, fluxos geral e institucional e manutenção controlada dos catálogos de frota e motoristas implementados; demais casos de uso pendentes<br>
 **Frontend:** Estrutura inicial criada; telas e fluxos ainda não implementados  
 **PostgreSQL:** Serviço local configurado e modelo inicial versionado<br>
 **EF Core:** DbContext, configurações Fluent API e oito migrations implementados<br>
@@ -1350,7 +1350,7 @@ O procedimento operacional oficial ainda precisa ser validado com a portaria e o
 **OCI:** Direcionamento definido; VM, rede e deploy ainda não configurados  
 **Autenticação:** JWT, contas individuais e autorização preliminar implementados<br>
 **Auditoria:** Fluxos geral e institucional auditados de forma transacional; demais operações ainda pendentes<br>
-**Implementação de negócio:** Fluxos geral e institucional e catálogos iniciais de frota e motoristas implementados; manutenção, histórico e correções pendentes<br>
+**Implementação de negócio:** Fluxos geral e institucional e manutenção controlada dos catálogos de frota e motoristas implementados; histórico geral e correções operacionais pendentes<br>
 
 ### 13.1. Principais decisões documentadas
 
@@ -1390,7 +1390,7 @@ A estruturação do monorepo (#16), a persistência inicial (#20) e o alinhament
 1. Validar o fluxo geral, as categorias e a matriz de perfis com o cliente.
 2. Integrar o frontend com a API operacional.
 3. Concluir auditoria e os controles transversais restantes na Issue #31.
-4. Implementar manutenção controlada da frota; autorização de motoristas e consulta histórica institucional foram concluídas nas Issues #57 e #59.
+4. Implementar a consulta histórica do fluxo geral; autorização de motoristas, consulta histórica institucional e manutenção controlada da frota foram concluídas nas Issues #57, #59 e #61.
 5. Definir retenção, backup e contingência na Issue #30.
 6. Criar casos de uso e endpoints do primeiro incremento em issues próprias.
 7. Integrar as telas do frontend somente após definir contratos e critérios de aceite.
