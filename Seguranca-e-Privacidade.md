@@ -12,13 +12,13 @@
 
 ---
 
-> **Baseline de segurança — 28/08/2026:** a modelagem STRIDE e o guia seguro foram
+> **Baseline de segurança — 29/08/2026:** a modelagem STRIDE e o guia seguro foram
 > como documentos complementares. Consulte [Modelagem de Ameaças](Modelagem-de-Ameacas)
 > e [Guia de Boas Práticas de Desenvolvimento Seguro](Guia-de-Boas-Praticas-de-Desenvolvimento-Seguro).
 > A fonte versionada foi integrada pelo PR #32. JWT, contas individuais,
-> bloqueio de login, autorização preliminar e identificação do ator no primeiro
-> fluxo operacional estão implementados. Recuperação/revogação, matriz final,
-> auditoria dos demais fluxos, retenção, backup e produção permanecem pendentes.
+> bloqueio de login, autorização preliminar e identificação do ator nos fluxos
+> geral e institucional estão implementados. Recuperação/revogação, matriz final,
+> auditoria dos demais casos de uso, retenção, backup e produção permanecem pendentes.
 
 ---
 

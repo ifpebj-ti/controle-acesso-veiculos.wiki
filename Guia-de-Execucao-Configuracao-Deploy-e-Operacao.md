@@ -7,17 +7,17 @@
 **Cliente inicial:** Eurico Lopes — Setor de Transporte  
 **Versão:** 0.4<br>
 **Status:** Execução local, segurança inicial e containers documentados; deploy e operação de produção pendentes<br>
-**Data de referência:** 28 de agosto de 2026<br>
+**Data de referência:** 29 de agosto de 2026<br>
 **Issue relacionada:** #13 — Criar guia de execução, configuração, deploy e operação  
 **Documentos relacionados:** MVP e Fluxo Digital v0.1; Requisitos e Backlog v0.3; Modelo de Dados v0.3; Arquitetura de Software — arc42 v0.2; Segurança e Privacidade v0.1; Estratégia de Testes v0.2; Decisão de Stack Tecnológica v0.2  
 
 ---
 
-## Baseline operacional — 28 de agosto de 2026
+## Baseline operacional — 29 de agosto de 2026
 
 O guia foi criado antes da fundação técnica. Atualmente já existem monorepo,
 backend .NET 10, frontend React, PostgreSQL 16, Docker Compose, pipelines de CI,
-autenticação e o primeiro fluxo operacional.
+autenticação e os fluxos operacionais geral e institucional.
 Quando houver divergência de status nas seções históricas, esta atualização e o
 README versionado representam a execução disponível.
 
@@ -118,7 +118,7 @@ Este guia aborda preliminarmente:
 
 ### 4.1. Situação atual
 
-O projeto encontra-se na fase de implementação incremental, com fundação técnica, segurança inicial e primeiro fluxo operacional implementados.
+O projeto encontra-se na fase de implementação incremental, com fundação técnica, segurança inicial e fluxos geral e institucional implementados.
 
 Já foram produzidos documentos relacionados a:
 
@@ -133,7 +133,7 @@ Já foram produzidos documentos relacionados a:
 - Estratégia de Testes.
 - Decisão de Stack Tecnológica.
 
-A implementação inclui o monorepo, frontend inicial, backend .NET 10, modelo de domínio, persistência PostgreSQL, containers, CI, 50 testes, autenticação, controles HTTP e o fluxo geral de entrada/saída com auditoria transacional. O produto ainda não está disponível para operação real.
+A implementação inclui o monorepo, frontend inicial, backend .NET 10, modelo de domínio, persistência PostgreSQL, containers, CI, 60 testes, autenticação, controles HTTP e os fluxos geral e institucional com auditoria transacional. O produto ainda não está disponível para operação real.
 
 ### 4.2. Decisões técnicas registradas
 
@@ -161,7 +161,7 @@ A implementação inclui o monorepo, frontend inicial, backend .NET 10, modelo d
 | SDK requerido pelo projeto | .NET 10 |
 | Runtime ASP.NET Core | 10.x |
 | Target framework do backend | `net10.0` |
-| Código-fonte da aplicação | Fundação e primeiro fluxo vertical implementados |
+| Código-fonte da aplicação | Fundação e fluxos geral e institucional implementados |
 | Backend | Domínio, Application, API, segurança inicial e persistência implementados |
 | Frontend | Estrutura React criada; telas funcionais pendentes |
 | Banco de dados PostgreSQL | PostgreSQL 16 configurado |
@@ -173,7 +173,7 @@ A implementação inclui o monorepo, frontend inicial, backend .NET 10, modelo d
 | Pipeline | Workflows iniciais de backend e frontend implementados |
 | Lint | ESLint configurado no frontend |
 | Build | Backend e frontend configurados na CI |
-| Testes automatizados | 50 testes na `main`, incluindo 27 com PostgreSQL via Testcontainers |
+| Testes automatizados | 60 testes na `main`, incluindo 32 com PostgreSQL via Testcontainers |
 | Cobertura de testes | Coleta e artefato implementados; meta não definida |
 | Monitoramento | Não implementado |
 | Backup | Não configurado |
@@ -1571,7 +1571,7 @@ O MVP não deve depender da catraca para operar o controle de veículos.
 - Pipeline: Workflows iniciais implementados.
 - Lint: ESLint configurado no frontend; lint/format do backend pendente.
 - Build: Backend e frontend configurados na CI.
-- Testes automatizados: 50 testes na `main`.
+- Testes automatizados: 60 testes na `main`.
 - Cobertura real: Artefato publicado pela CI; meta não definida.
 - Monitoramento: Ainda não implementado.
 - Backup: Ainda não configurado.
@@ -1599,7 +1599,7 @@ O MVP não deve depender da catraca para operar o controle de veículos.
 ### Próximas etapas
 
 1. Validar o documento com os professores.
-2. Integrar o frontend com o primeiro fluxo operacional.
+2. Integrar o frontend com os fluxos operacionais já implementados.
 3. Validar perfis, categorias e campos com o cliente.
 4. Concluir auditoria e os controles transversais restantes na Issue #31.
 5. Definir retenção, backup, recuperação e contingência na Issue #30.

@@ -4,7 +4,7 @@
 
 **Escopo:** produto, frontend, backend, banco, CI/CD, containers e operação
 
-**Status:** versão 1.1 integrada e sincronizada com o primeiro fluxo operacional
+**Status:** versão 1.2 integrada e sincronizada com os fluxos geral e institucional
 
 **Issue:** [#26](https://github.com/ifpebj-ti/controle-acesso-veiculos/issues/26)
 
@@ -79,9 +79,9 @@ flowchart LR
 | Fronteira | Estado |
 |---|---|
 | B1 — dispositivo/rede para frontend | Local implementado; produção pendente |
-| B2 — navegador para API | JWT e primeiro contrato operacional implementados; matriz final e frontend pendentes |
+| B2 — navegador para API | JWT e contratos operacionais implementados; matriz final e frontend pendentes |
 | B3 — API para PostgreSQL | Implementado localmente |
-| B4 — aplicação para auditoria | Entrada e saída auditadas na mesma transação; demais operações pendentes |
+| B4 — aplicação para auditoria | Fluxos geral e institucional auditados na mesma transação; demais operações pendentes |
 | B5 — banco para backup | Não implementado |
 | B6 — repositório para CI/artefatos | CI inicial implementada |
 | B7 — registry para OCI | Não implementado |
@@ -101,7 +101,7 @@ flowchart LR
 | TM-15 | Disclosure | Backup desprotegido expõe histórico | Alto | Issue #30 |
 | TM-16 | Disclosure | Retenção mantém dado sem finalidade | Alto | Issue #30 |
 | TM-17 | Tampering | Migration causa perda ou transformação inválida | Alto | Issues #23 e #30 |
-| TM-18 | Repudiation | Operação persiste sem trilha de auditoria | Alto | Mitigado para entrada/saída nas Issues #31 e #51; demais operações pendentes |
+| TM-18 | Repudiation | Operação persiste sem trilha de auditoria | Alto | Mitigado para os fluxos geral e institucional nas Issues #31, #51 e #53; demais operações pendentes |
 
 A matriz completa contém probabilidade, impacto, controles atuais, riscos
 residuais e responsáveis na fonte versionada.
@@ -113,14 +113,14 @@ residuais e responsáveis na fonte versionada.
 - falha explícita diante de migração semanticamente insegura;
 - autenticação JWT, hash de senha, bloqueio temporário e contas individuais;
 - autorização deny-by-default e política operacional preliminar;
-- horários definidos pelo servidor e ator persistido no fluxo de entrada/saída;
-- transação e índice único parcial contra acessos abertos duplicados;
+- horários definidos pelo servidor e ator persistido nos fluxos geral e institucional;
+- transações e índices únicos parciais contra registros abertos duplicados;
 - correlation ID, erros seguros, limite global de 1 MiB e logging HTTP mínimo;
-- auditoria de entrada e saída atômica, atribuída ao operador e sem duplicar dados pessoais;
+- auditoria atômica dos fluxos geral e institucional, atribuída ao operador e sem duplicar dados pessoais ou itinerários;
 - dados de testes fictícios;
 - `.env` ignorado e exemplos sem credenciais reais;
 - branch protegida, PRs e CI;
-- 50 testes de Domain, Application, API e PostgreSQL real;
+- 60 testes de Domain, Application, API e PostgreSQL real;
 - auditoria de dependências NuGet nas Issues #23 e #24.
 
 ## Risco residual

@@ -6,8 +6,8 @@
 **Equipe:** José Ernandes Gonçalves Costa; Raíssa Beatriz Marinho dos Santos  
 **Cliente inicial:** Eurico Lopes — Setor de Transporte  
 **Versão:** 0.5<br>
-**Status:** Stack, persistência, segurança inicial e primeiro fluxo vertical implementados; entrega e operação em evolução<br>
-**Data de referência:** 28 de agosto de 2026<br>
+**Status:** Stack, persistência, segurança inicial e fluxos geral e institucional implementados; entrega e operação em evolução<br>
+**Data de referência:** 29 de agosto de 2026<br>
 **Issue relacionada:** #14 — Documentar decisão de stack tecnológica  
 **Issues relacionadas à implementação:** #16 — Estruturar monorepo inicial  
 
@@ -624,7 +624,7 @@ Build
 - Checks de backend aprovados.
 - Checks de frontend aprovados.
 - Cobertura ainda não medida.
-- 50 testes de Domain, Application, API e PostgreSQL integrados à `main`.
+- 60 testes de Domain, Application, API e PostgreSQL integrados à `main`.
 - Build de imagens ainda não automatizado no CI.
 - Deploy ainda não configurado.
 
@@ -773,7 +773,7 @@ A implementação inicial exige manter sincronizados:
 |---|---|
 | Arquitetura de Software — arc42 | Registrar monorepo, camadas backend, estrutura frontend, CI e Docker Compose |
 | Matriz de Ferramentas Técnicas | Registrar ferramentas implementadas, validadas e pendentes |
-| Estratégia de Testes | Registrar os 50 testes integrados e a evolução por risco |
+| Estratégia de Testes | Registrar os 60 testes integrados e a evolução por risco |
 | Guia de Execução, Configuração, Deploy e Operação | Registrar comandos reais para .NET 10, Vite e Tailwind CSS 4 |
 | Segurança e Privacidade | Registrar `.gitignore`, Apache 2.0, proteção de segredos e CI inicial |
 | README do repositório | Registrar estrutura real e instruções locais atualizadas |
@@ -802,7 +802,7 @@ A implementação inicial exige manter sincronizados:
 | Dockerfiles | Frontend e backend criados; endurecimento e scans implementados (#25) |
 | Docker Compose | Frontend, backend e PostgreSQL configurados |
 | GitHub Actions | Criado e validado |
-| Testes de domínio | 18 testes integrados à `main` |
-| Testes ampliados | 5 de Application e 27 de integração com API/PostgreSQL na `main` |
+| Testes de domínio | 20 testes integrados à `main` |
+| Testes ampliados | 8 de Application e 32 de integração com API/PostgreSQL na `main` |
 | Deploy | Ainda não realizado |
 | OCI | Ainda não configurada |

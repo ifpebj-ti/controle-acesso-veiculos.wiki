@@ -11,12 +11,13 @@
 **Status:** Preliminar — pendente de validação  
 **Data de referência:** Agosto de 2026  
 
-> **Baseline de implementação — 28/08/2026:** o primeiro recorte do Formulário
-> nº 02 está implementado na API: autenticação, entrada, consulta de acessos
-> abertos e saída. Nome do condutor, placa, objetivo e categoria são obrigatórios;
-> documento e detalhes do veículo permanecem opcionais. Categorias, perfis e
-> campos continuam hipóteses sujeitas à validação. O fluxo institucional do
-> Formulário nº 01 e as telas operacionais ainda não foram implementados.
+> **Baseline de implementação — 29/08/2026:** os primeiros recortes dos
+> Formulários nº 01 e nº 02 estão implementados na API: autenticação, entrada,
+> consulta e saída do fluxo geral, além de saída, consulta e retorno do fluxo
+> institucional. Nome do condutor, placa, objetivo e categoria são obrigatórios
+> no fluxo geral; documento e detalhes do veículo permanecem opcionais.
+> Categorias, perfis e campos continuam hipóteses sujeitas à validação. Catálogos,
+> consultas históricas e telas operacionais ainda não foram implementados.
 
 ## 2. Objetivo
 

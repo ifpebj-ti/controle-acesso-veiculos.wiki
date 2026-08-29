@@ -1,10 +1,10 @@
 # Regras de Negócio
 
-> **Baseline de implementação — 28/08/2026:** o primeiro fluxo operacional
-> aplica horário do servidor, usuário autenticado, normalização de placa e a
-> restrição de um único acesso aberto por veículo. Essas decisões técnicas
-> protegem integridade e rastreabilidade, mas categorias, campos e permissões
-> continuam preliminares até validação formal com os responsáveis.
+> **Baseline de implementação — 29/08/2026:** os fluxos geral e institucional
+> aplicam horário do servidor, usuário autenticado, normalização de placa,
+> transações e restrição de um único registro aberto por veículo em cada fluxo.
+> Essas decisões técnicas protegem integridade e rastreabilidade, mas categorias,
+> campos e permissões continuam preliminares até validação formal com os responsáveis.
 
 ## 1. Objetivo
 

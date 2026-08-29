@@ -1,11 +1,11 @@
 # Requisitos e Backlog
 
-> **Baseline de implementação — 28/08/2026:** autenticação, provisionamento de
-> contas e o primeiro fluxo de entrada, consulta de acessos abertos e saída estão
-> na `main`. Os requisitos continuam preliminares até validação com o cliente.
-> Documento pessoal e detalhes do veículo permanecem opcionais. Auditoria,
-> correções, consultas históricas, fluxo institucional e telas estão pendentes.
-> Rastreabilidade: Issues #29 e #47; PRs #45, #46 e #48.
+> **Baseline de implementação — 29/08/2026:** autenticação, provisionamento de
+> contas e os fluxos geral e institucional estão na `main`. Os requisitos
+> continuam preliminares até validação com o cliente. Documento pessoal e
+> detalhes do veículo permanecem opcionais. Catálogos, correções, consultas
+> históricas, auditoria dos demais casos de uso e telas estão pendentes.
+> Rastreabilidade: Issues #29, #47, #51 e #53; PRs #45, #46, #48, #52 e #54.
 
 ## 1. Objetivo
 

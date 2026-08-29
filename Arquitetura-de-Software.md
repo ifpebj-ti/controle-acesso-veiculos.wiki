@@ -6,8 +6,8 @@
 **Equipe:** José Ernandes Gonçalves Costa; Raíssa Beatriz Marinho dos Santos  
 **Cliente inicial:** Eurico Lopes — Setor de Transporte  
 **Versão:** 0.6<br>
-**Status:** Arquitetura base, segurança inicial e primeiro fluxo vertical implementados; produto e implantação permanecem em evolução<br>
-**Data de referência:** 28 de agosto de 2026<br>
+**Status:** Arquitetura base, segurança inicial e fluxos geral e institucional implementados; produto e implantação permanecem em evolução<br>
+**Data de referência:** 29 de agosto de 2026<br>
 **Estrutura documental:** arc42 adaptado ao escopo do projeto  
 **Issue relacionada:** #9 — Definir arquitetura inicial  
 **Issue de implementação:** #16 — Estruturar monorepo inicial  
@@ -15,12 +15,12 @@
 
 ---
 
-> **Baseline arquitetural — 28/08/2026:** as quatro camadas do backend, o
-> frontend inicial, PostgreSQL via EF Core, quatro migrations, containers, CI,
-> autenticação JWT, provisionamento de contas e o primeiro fluxo de acesso estão
+> **Baseline arquitetural — 29/08/2026:** as quatro camadas do backend, o
+> frontend inicial, PostgreSQL via EF Core, cinco migrations, containers, CI,
+> autenticação JWT, provisionamento de contas e os fluxos geral e institucional estão
 > na `main`. O fluxo segue `API → Application → Domain`, com persistência em
 > Infrastructure, transação e restrição concorrente no PostgreSQL. Telas,
-> auditoria dos demais fluxos, fluxo institucional e produção ainda não estão prontos.
+> catálogos, consultas históricas, auditoria dos demais fluxos e produção ainda não estão prontos.
 > As fronteiras de confiança e riscos
 > da arquitetura agora estão detalhados em [Modelagem de Ameaças](Modelagem-de-Ameacas).
 > O arc42 completo abaixo permanece como documento arquitetural principal.
@@ -658,7 +658,7 @@ sequenceDiagram
 - O registro permanece aberto até a saída, salvo fluxo excepcional validado.
 - O sistema aplica somente os campos obrigatórios aprovados para a categoria.
 
-**Situação:** Fluxo documentado; implementação pendente.
+**Situação:** Backend implementado na Issue #47; frontend e validação com o cliente pendentes.
 
 ### 6.2. Registro de saída geral
 
@@ -701,7 +701,7 @@ sequenceDiagram
 - Uma saída duplicada deve ser impedida ou sinalizada.
 - Caso não exista entrada correspondente, o comportamento deve seguir procedimento ainda pendente de validação.
 
-**Situação:** Fluxo documentado; implementação pendente.
+**Situação:** Backend implementado na Issue #47; frontend e validação com o cliente pendentes.
 
 ### 6.3. Saída e retorno de veículo institucional
 
@@ -742,7 +742,7 @@ sequenceDiagram
 - Quilometragem de entrada inferior à de saída deve ser sinalizada e somente tratada por correção autorizada.
 - O vínculo com `RegistroAcesso` pode existir, mas é opcional no modelo atual.
 
-**Situação:** Fluxo documentado; implementação pendente.
+**Situação:** Backend implementado na Issue #53; frontend e validação com o cliente pendentes.
 
 ### 6.4. Consulta e conferência
 
@@ -1341,16 +1341,16 @@ O procedimento operacional oficial ainda precisa ser validado com a portaria e o
 **MVP:** Preliminar  
 **Stack:** React, TypeScript, Vite, Tailwind CSS 4, ASP.NET Core Web API, C#, .NET 10, PostgreSQL, Entity Framework Core, Docker, Docker Compose, GitHub Actions e OCI futura  
 **Monorepo:** Estrutura inicial criada  
-**Backend:** Domínio, persistência, segurança inicial e primeiro caso de uso vertical implementados; demais fluxos pendentes<br>
+**Backend:** Domínio, persistência, segurança inicial e fluxos geral e institucional implementados; catálogos e demais casos de uso pendentes<br>
 **Frontend:** Estrutura inicial criada; telas e fluxos ainda não implementados  
 **PostgreSQL:** Serviço local configurado e modelo inicial versionado<br>
-**EF Core:** DbContext, configurações Fluent API e quatro migrations implementados<br>
+**EF Core:** DbContext, configurações Fluent API e cinco migrations implementados<br>
 **Docker:** Dockerfiles e Compose configurados; endurecimento adicional rastreado na Issue #25<br>
 **CI/CD:** Workflows iniciais criados e validados; pipeline ainda será ampliada  
 **OCI:** Direcionamento definido; VM, rede e deploy ainda não configurados  
-**Autenticação:** Não implementada  
-**Auditoria:** Entidade e persistência implementadas; entrada e saída auditadas de forma transacional; demais operações ainda pendentes<br>
-**Implementação de negócio:** Modelo de domínio iniciado; casos de uso ainda não iniciados<br>
+**Autenticação:** JWT, contas individuais e autorização preliminar implementados<br>
+**Auditoria:** Fluxos geral e institucional auditados de forma transacional; demais operações ainda pendentes<br>
+**Implementação de negócio:** Fluxos geral e institucional implementados; catálogos, histórico e correções pendentes<br>
 
 ### 13.1. Principais decisões documentadas
 
@@ -1390,7 +1390,7 @@ A estruturação do monorepo (#16), a persistência inicial (#20) e o alinhament
 1. Validar o fluxo geral, as categorias e a matriz de perfis com o cliente.
 2. Integrar o frontend com a API operacional.
 3. Concluir auditoria e os controles transversais restantes na Issue #31.
-4. Implementar o fluxo de veículos institucionais.
+4. Implementar catálogos e consultas históricas para o fluxo institucional.
 5. Definir retenção, backup e contingência na Issue #30.
 6. Criar casos de uso e endpoints do primeiro incremento em issues próprias.
 7. Integrar as telas do frontend somente após definir contratos e critérios de aceite.
