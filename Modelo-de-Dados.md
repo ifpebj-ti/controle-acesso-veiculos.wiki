@@ -5,8 +5,8 @@
 **Disciplina:** Projeto Integrador — Práticas Reais de Software e Segurança  
 **Equipe:** José Ernandes Gonçalves Costa; Raíssa Beatriz Marinho dos Santos  
 **Cliente inicial:** Eurico Lopes — Setor de Transporte  
-**Versão do documento:** 0.9<br>
-**Status:** Modelo físico, fluxos geral e institucional, consultas históricas e catálogos de frota e motoristas implementados; regras de negócio e evolução do MVP ainda pendentes de validação<br>
+**Versão do documento:** 1.0<br>
+**Status:** Modelo físico, fluxos geral e institucional, consultas históricas e catálogos de frota, motoristas e eventos implementados; vínculo operacional de eventos e validação do MVP ainda pendentes<br>
 **Data de referência:** 30 de agosto de 2026<br>
 **Issue relacionada:** #10 — Modelar entidades de dados  
 **Documentos relacionados:** MVP e Fluxo Digital; Requisitos e Backlog; Regras de Negócio; Arquitetura de Software — arc42; Segurança e Privacidade; Estratégia de Testes; Guia de Execução, Configuração, Deploy e Operação; Decisão de Stack Tecnológica<br>
@@ -17,7 +17,7 @@
 > não são o contrato físico atual nem devem ser executadas. O estado físico
 > autoritativo está na seção 3.2 e nas migrations versionadas no repositório.
 
-> **Baseline física atual:** dez migrations estão na `main`. As migrations
+> **Baseline física atual:** onze migrations estão na `main`. As migrations
 > `PreventDuplicateOpenVehicleAccess` e
 > `PreventDuplicateOpenInstitutionalVehicleUsage` adicionam índices únicos
 > parciais que permitem somente um registro aberto por veículo em cada fluxo.
@@ -33,6 +33,9 @@
 > consulta histórica geral sem transformar registros existentes. A migration
 > `AllowSystemAuditActors` permite ator nulo somente para eventos originados
 > pelo sistema, preservando a distinção entre bootstrap e ação autenticada.
+> A migration `AddEventAuthorizationCatalog` adiciona `EventoAcesso` e
+> `AutorizacaoVeiculoEvento`, com janela temporal, cancelamento lógico, pernoite,
+> cotas por tipo, placas opcionais normalizadas, autoria, constraints e índices.
 
 ---
 
@@ -166,6 +169,8 @@ O backend utiliza .NET 10, Entity Framework Core 10 e Npgsql. O `ControleAcessoV
 | Usuario | FKs inteiras para Pessoa e Perfil | e-mail único, hash da senha, ativo e datas |
 | RegistroAcesso | FKs para Veiculo, Pessoa, CategoriaAcesso e usuários responsáveis | entrada/saída, objetivo, status, observação e datas |
 | UsoVeiculoInstitucional | FKs para Veiculo, motorista, RegistroAcesso opcional e usuários responsáveis | saída/retorno, quilometragem, itinerário, status e datas |
+| EventoAcesso | FKs para usuários criador e atualizador | nome, responsável, início/fim UTC, área, pernoite, observação, estado e datas |
+| AutorizacaoVeiculoEvento | FK para EventoAcesso | tipo normalizado, quantidade e placa normalizada opcional |
 | Auditoria | FK para Usuario e identificador inteiro do registro afetado | entidade, ação, estados anterior/posterior em `jsonb`, detalhes e data/hora |
 
 As migrations versionadas são:

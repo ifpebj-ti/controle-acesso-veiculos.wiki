@@ -5,8 +5,8 @@
 **Disciplina:** Projeto Integrador — Práticas Reais de Software e Segurança  
 **Equipe:** José Ernandes Gonçalves Costa; Raíssa Beatriz Marinho dos Santos  
 **Cliente inicial:** Eurico Lopes — Setor de Transporte  
-**Versão:** 1.3<br>
-**Status:** Arquitetura base, segurança inicial, fluxos geral e institucional e manutenção controlada dos catálogos de frota e motoristas implementados; produto e implantação permanecem em evolução<br>
+**Versão:** 1.4<br>
+**Status:** Arquitetura base, segurança inicial, fluxos geral e institucional e manutenção controlada dos catálogos de frota, motoristas e eventos implementados; produto e implantação permanecem em evolução<br>
 **Data de referência:** 30 de agosto de 2026<br>
 **Estrutura documental:** arc42 adaptado ao escopo do projeto  
 **Issue relacionada:** #9 — Definir arquitetura inicial  
@@ -16,8 +16,8 @@
 ---
 
 > **Baseline arquitetural — 30/08/2026:** as quatro camadas do backend, o
-> frontend inicial, PostgreSQL via EF Core, dez migrations, containers, CI,
-> autenticação JWT, provisionamento de contas, os fluxos geral e institucional e a manutenção controlada dos catálogos de frota e motoristas estão
+> frontend inicial, PostgreSQL via EF Core, onze migrations, containers, CI,
+> autenticação JWT, provisionamento de contas, os fluxos geral e institucional e a manutenção controlada dos catálogos de frota, motoristas e eventos estão
 > na `main`. O fluxo segue `API → Application → Domain`, com persistência em
 > Infrastructure, transação e restrição concorrente no PostgreSQL. Telas,
 > correções de identidade/tempo, auditoria dos demais casos de uso e produção ainda não estão prontos.

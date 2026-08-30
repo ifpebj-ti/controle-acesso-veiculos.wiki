@@ -1,9 +1,9 @@
 # Status do Projeto
 
 > **Baseline de implementação — 29 de agosto de 2026:** a `main` contém a
-> fundação técnica, PostgreSQL/EF Core, dez migrations, containers e CI
-> endurecidos, 137 testes, autenticação JWT, ciclo administrativo de contas, consulta administrativa da auditoria, controles
-> transversais de requisição, os fluxos geral e institucional e os catálogos de frota e motoristas, incluindo manutenção controlada da frota.
+> fundação técnica, PostgreSQL/EF Core, onze migrations, containers e CI
+> endurecidos, 150 testes, autenticação JWT, ciclo administrativo de contas, consulta administrativa da auditoria, controles
+> transversais de requisição, os fluxos geral e institucional e os catálogos de frota, motoristas e autorizações de eventos.
 > As telas operacionais, auditoria dos demais fluxos, correções de identidade ou horários,
 > backup protegido de produção, homologação e produção permanecem pendentes; o
 > backup lógico e a restauração isolada já são verificáveis no ambiente local.
@@ -22,8 +22,8 @@
 
 **Cliente inicial:** Eurico Lopes — Setor de Transporte  
 **Data de referência:** 30 de agosto de 2026<br>
-**Versão do documento:** 0.15<br>
-**Status geral:** Fluxos geral e institucional e manutenção controlada dos catálogos de frota e motoristas implementados; produto ainda não validado nem pronto para operação real<br>
+**Versão do documento:** 0.16<br>
+**Status geral:** Fluxos geral e institucional e manutenção controlada dos catálogos de frota, motoristas e eventos implementados; produto ainda não validado nem pronto para operação real<br>
 
 ---
 
@@ -49,7 +49,7 @@ Já existem documentos estruturados sobre:
 - Organização da Wiki.
 - Acompanhamento das atividades no GitHub.
 
-Já estão implementados o monorepo, o frontend inicial, o backend .NET 10, o domínio e a persistência, o PostgreSQL 16 no Compose, dez migrations, Docker/CI endurecidos, autenticação JWT, provisionamento e ciclo administrativo de contas individuais, consulta administrativa da auditoria, controles transversais, os fluxos geral e institucional e os catálogos. A matriz do MVP permite ao Transporte supervisionar e consultar o histórico geral sem operar ou corrigir registros. A suíte possui 137 testes: 36 de Domain, 32 de Application e 69 de integração com PostgreSQL via Testcontainers.
+Já estão implementados o monorepo, o frontend inicial, o backend .NET 10, o domínio e a persistência, o PostgreSQL 16 no Compose, onze migrations, Docker/CI endurecidos, autenticação JWT, provisionamento e ciclo administrativo de contas individuais, consulta administrativa da auditoria, controles transversais, os fluxos geral e institucional e os catálogos, incluindo autorizações de eventos. A matriz do MVP permite ao Transporte supervisionar e consultar o histórico geral sem operar ou corrigir registros. A suíte possui 150 testes: 41 de Domain, 37 de Application e 72 de integração com PostgreSQL via Testcontainers.
 
 Ainda não estão implementados as telas operacionais, correções de placa, condutor ou horários, correções institucionais, auditoria dos demais casos de uso, recuperação de senha e encerramento explícito de sessões, ambiente de homologação, deploy, backup protegido de produção e monitoramento. O ambiente local já possui dump lógico, restauração completa em banco isolado e verificação contínua no GitHub Actions. Isso não substitui as decisões institucionais da Issue #30; por isso, o sistema não está pronto para uso real na portaria.
 
@@ -857,8 +857,8 @@ Os seguintes indicadores podem ser utilizados para acompanhar o projeto:
 - Pendências classificadas.
 - Stack principal definida pela equipe.
 - Backend em .NET 10 e frontend React estruturados.
-- PostgreSQL 16, EF Core e dez migrations implementados.
-- 137 testes de Domain, Application, API e PostgreSQL aprovados.
+- PostgreSQL 16, EF Core e onze migrations implementados.
+- 150 testes de Domain, Application, API e PostgreSQL aprovados.
 - Rate limiting global por usuário/IP e política específica de login implementados, com health checks isentos.
 - Login bem-sucedido e bloqueio temporário auditados na mesma transação da alteração da conta, sem senha, token ou e-mail nos detalhes.
 - Workflows, build e scans de backend/frontend implementados.
@@ -909,7 +909,7 @@ Este documento deverá ser atualizado após:
 
 **Segurança e Privacidade:** Documento v0.6 registra a autenticação, o rate limiting e a auditoria transacional com atores humanos e de sistema, mantendo validações institucionais pendentes.
 
-**Estratégia de Testes:** Documento v0.21 registra 137 testes na `main`, incluindo a fronteira de supervisão do Transporte, consulta administrativa da auditoria e controles anteriores.
+**Estratégia de Testes:** Documento v0.22 registra 150 testes na `main`, incluindo catálogo de eventos, fronteira de supervisão do Transporte, consulta administrativa da auditoria e controles anteriores.
 
 **Guia de Execução, Configuração, Deploy e Operação:** Documento v0.9 separa execução atual, ensaio local de recuperação e produção planejada.
 
@@ -935,7 +935,7 @@ Este documento deverá ser atualizado após:
 
 **Validação pelos professores:** Pendente.
 
-**Implementação:** Fundação frontend/backend, segurança inicial, fluxos geral e institucional e manutenção controlada dos catálogos de frota e motoristas implementados; produto completo pendente.
+**Implementação:** Fundação frontend/backend, segurança inicial, fluxos geral e institucional e manutenção controlada dos catálogos de frota, motoristas e eventos implementados; vínculo operacional das entradas aos eventos e produto completo pendentes.
 
 **Pipeline:** Workflows, build, scans de imagens e ensaio de recuperação do PostgreSQL implementados.
 

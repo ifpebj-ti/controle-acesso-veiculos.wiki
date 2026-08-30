@@ -2,7 +2,7 @@
 
 **Projeto:** Controle de Acesso de Veículos  
 **Instituição:** Instituto Federal de Pernambuco — Campus Belo Jardim  
-**Versão:** 0.8<br>
+**Versão:** 0.9<br>
 **Status:** Fluxos geral e institucional disponíveis apenas para desenvolvimento e QA; produto ainda não liberado para operação real<br>
 **Data de referência:** 30 de agosto de 2026<br>
 
@@ -12,7 +12,7 @@
 
 Este manual será a referência de uso do sistema para porteiros, vigilantes, Setor de Transporte e demais perfis que forem validados. Ele existe desde o início para que instruções operacionais acompanhem a implementação e sejam verificadas com usuários reais.
 
-O documento não representa uma aplicação pronta. A API já possui login, provisionamento de contas, entrada/saída geral, uso de veículos institucionais e manutenção controlada dos catálogos de frota e motoristas, mas o frontend ainda não oferece telas operacionais e as regras precisam de validação com a portaria.
+O documento não representa uma aplicação pronta. A API já possui login, provisionamento de contas, entrada/saída geral, uso de veículos institucionais e manutenção controlada dos catálogos de frota, motoristas e autorizações de eventos, mas o frontend ainda não oferece telas operacionais e as regras precisam de validação com a portaria.
 
 Para instalação, configuração, migrations, containers e diagnóstico técnico, consulte o [Guia de Execução, Configuração, Deploy e Operação](Guia-de-Execucao-Configuracao-Deploy-e-Operacao).
 
@@ -96,9 +96,25 @@ POST   /institutional-vehicle-usages/{id}/returns
 
 Somente `SetorTransporte` e `Administrador` gerenciam os catálogos. Perfis operacionais podem consultá-los. A atualização preserva o identificador do veículo; a desativação é lógica e pode ser revertida, sem apagar o histórico. Veículo inativo não inicia nova saída, mas ainda pode retornar de uma viagem aberta. Uma nova saída exige veículo institucional ativo e pessoa com autorização ativa como motorista; revogar a autorização bloqueia novas saídas, sem impedir o retorno de uma viagem já aberta. Na saída, `driverId` corresponde ao `personId` retornado pelo catálogo de motoristas. Transporte e Administrador também podem pesquisar o histórico por período, veículo, placa, identificação da frota ou motorista em `GET /institutional-vehicle-usages/history`.
 
+O catálogo inicial de eventos também pode ser verificado:
+
+```text
+GET    /event-authorizations
+POST   /event-authorizations
+PUT    /event-authorizations/{id}
+DELETE /event-authorizations/{id}
+```
+
+Porteiro e Vigilante consultam autorizações vigentes; Setor de Transporte e
+Administrador criam, atualizam e cancelam. Cada evento informa período,
+responsável, área, pernoite e regras por cota de tipo ou placa específica. O
+cancelamento é lógico. O vínculo da entrada real e o consumo concorrente das cotas
+continuam em implementação na Issue #82; o catálogo isolado não abre portão nem
+autoriza automaticamente um veículo.
+
 ### 3.4. Persistência
 
-O esquema PostgreSQL é criado por migrations do Entity Framework Core. Nove migrations estão versionadas. A API já executa os dois fluxos verticais e suas consultas históricas, mas a operação completa ainda depende das demais funcionalidades, validação institucional e interface.
+O esquema PostgreSQL é criado por migrations do Entity Framework Core. Onze migrations estão versionadas. A API já executa os dois fluxos verticais, suas consultas históricas e o catálogo de eventos, mas a operação completa ainda depende das demais funcionalidades, validação institucional e interface.
 
 ---
 
