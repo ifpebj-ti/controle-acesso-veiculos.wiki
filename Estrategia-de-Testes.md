@@ -5,7 +5,7 @@
 **Disciplina:** Projeto Integrador — Práticas Reais de Software e Segurança  
 **Equipe:** José Ernandes Gonçalves Costa; Raíssa Beatriz Marinho dos Santos  
 **Cliente inicial:** Eurico Lopes — Setor de Transporte  
-**Versão:** 0.15<br>
+**Versão:** 0.16<br>
 **Status:** Suíte automatizada de Domain, Application, API e PostgreSQL implementada; frontend, carga e homologação pendentes<br>
 **Data de referência:** 29 de agosto de 2026<br>
 **Documentos relacionados:** MVP e Fluxo Digital v0.1; Requisitos e Backlog v0.3; Regras de Negócio v0.1; Modelo de Dados v0.3; Arquitetura de Software — arc42 v0.2; Segurança e Privacidade v0.1; Decisão de Stack Tecnológica v0.2; Guia de Execução, Configuração, Deploy e Operação v0.2  
@@ -21,7 +21,7 @@ foram preservados para revisão da equipe.
 
 Estado atual:
 
-- 108 testes estão integrados à `main`: 33 de Domain, 24 de Application e 51 de integração;
+- 112 testes estão integrados à `main`: 33 de Domain, 24 de Application e 55 de integração;
 - os testes de integração utilizam PostgreSQL 16 real e descartável por
   Testcontainers, sem provider InMemory;
 - todas as migrations são aplicadas no setup dos testes;
@@ -1077,7 +1077,7 @@ As evidências esperadas durante a implementação incluem:
 ## 23. Status, validação e próximas etapas
 
 **Documento:** Estratégia de Testes  
-**Versão:** 0.15<br>
+**Versão:** 0.16<br>
 **Status:** Fundação de domínio implementada; testes de Application, API e PostgreSQL em revisão<br>
 **Núcleo considerado:** Formulários nº 01 e nº 02  
 **MVP:** Preliminar  
@@ -1098,7 +1098,7 @@ As evidências esperadas durante a implementação incluem:
 ### Estado atual
 
 - Ferramentas de teste backend: xUnit implementado; Testcontainers e `WebApplicationFactory` em revisão.
-- Testes na `main`: 108 testes — 33 de Domain, 24 de Application e 51 de integração.
+- Testes na `main`: 112 testes — 33 de Domain, 24 de Application e 55 de integração.
 - Pipeline: Workflows de backend e frontend implementados; artefatos de teste/cobertura em revisão.
 - Cobertura: coletada como Cobertura pela CI, sem meta percentual aprovada.
 - Ambiente de homologação: Ainda não existe ou não foi confirmado.
@@ -1176,6 +1176,12 @@ As evidências esperadas durante a implementação incluem:
 - Registrado o workflow `CI - Database recovery` da Issue #67.
 - Confirmada a criação do dump, a restauração completa e a limpeza do banco temporário em Linux.
 - Mantidos como pendentes o backup protegido de produção e os testes de contingência institucional.
+
+### Principais alterações da versão 0.16
+
+- Registrados quatro testes específicos de rate limiting da Issue #69.
+- Cobertos HTTP 429 correlacionado, `Retry-After`, partições independentes, health checks isentos e falha de configuração no startup.
+- Elevada a baseline para 112 testes na `main`.
 
 ### Próximas etapas
 

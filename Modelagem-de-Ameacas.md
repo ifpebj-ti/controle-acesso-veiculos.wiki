@@ -4,7 +4,7 @@
 
 **Escopo:** produto, frontend, backend, banco, CI/CD, containers e operação
 
-**Status:** versão 1.7 integrada e sincronizada com os fluxos operacionais, correção descritiva e ensaio local de recuperação
+**Status:** versão 1.8 integrada e sincronizada com os fluxos operacionais, correção descritiva, recuperação local e rate limiting
 
 **Issue:** [#26](https://github.com/ifpebj-ti/controle-acesso-veiculos/issues/26)
 
@@ -96,6 +96,7 @@ flowchart LR
 | TM-06 | Repudiation | Operador nega inclusão ou correção | Alto | Issues #29 e #31 |
 | TM-07 | Disclosure | Erro ou log expõe dado, token ou configuração | Alto | Issues #31 e #49 |
 | TM-09 | Disclosure | Segredo entra no Git, imagem, artefato ou Wiki | Alto | Issue #25 |
+| TM-11 | DoS | Payload ou volume de requisições esgota API ou banco | Médio | Payload de 1 MiB, paginação e rate limiting por usuário/IP nas Issues #49, #59, #63 e #69; carga e controle distribuído pendentes |
 | TM-12 | DoS | Falha de rede, API ou banco interrompe a portaria | Alto | Issues #25 e #30 |
 | TM-13 | Elevation | Usuário executa operação acima do perfil, corrige registro ou consulta histórico indevido | Alto | Issues #29, #59, #63 e #65 |
 | TM-15 | Disclosure | Backup desprotegido expõe histórico | Alto | Diretório fora do Git na Issue #67; criptografia, acesso e retenção de produção na Issue #30 |
@@ -120,13 +121,14 @@ residuais e responsáveis na fonte versionada.
 - horários definidos pelo servidor e ator persistido nos fluxos geral e institucional;
 - transações e índices únicos parciais contra registros abertos duplicados;
 - correlation ID, erros seguros, limite global de 1 MiB e logging HTTP mínimo;
+- rate limiting sem fila, particionado por usuário autenticado ou endereço da conexão, com política específica para login e health checks isentos;
 - auditoria atômica dos fluxos geral e institucional e cadastro da frota, atribuída ao operador e sem duplicar dados pessoais, placa, identificação patrimonial ou itinerários;
 - placa e identificação institucional normalizadas, com unicidade garantida no PostgreSQL;
 - dados de testes fictícios;
 - `.env` ignorado e exemplos sem credenciais reais;
 - dump lógico local fora do Git e restauração completa em banco temporário isolado, verificados também pela CI;
 - branch protegida, PRs e CI;
-- 108 testes de Domain, Application, API e PostgreSQL real;
+- 112 testes de Domain, Application, API e PostgreSQL real;
 - auditoria de dependências NuGet nas Issues #23 e #24.
 
 ## Risco residual
