@@ -5,7 +5,7 @@
 **Disciplina:** Projeto Integrador — Práticas Reais de Software e Segurança  
 **Equipe:** José Ernandes Gonçalves Costa; Raíssa Beatriz Marinho dos Santos  
 **Cliente inicial:** Eurico Lopes — Setor de Transporte  
-**Versão:** 0.9<br>
+**Versão:** 0.10<br>
 **Status:** Execução local, segurança inicial e containers documentados; deploy e operação de produção pendentes<br>
 **Data de referência:** 30 de agosto de 2026<br>
 **Issue relacionada:** #13 — Criar guia de execução, configuração, deploy e operação  
@@ -133,7 +133,7 @@ Já foram produzidos documentos relacionados a:
 - Estratégia de Testes.
 - Decisão de Stack Tecnológica.
 
-A implementação inclui o monorepo, frontend inicial, backend .NET 10, modelo de domínio, persistência PostgreSQL, containers, CI, 129 testes, autenticação e ciclo administrativo de contas com auditoria transacional e origem de sistema explícita, controles HTTP, rate limiting, os fluxos geral e institucional, os catálogos, as consultas históricas, a manutenção controlada da frota e a correção descritiva rastreável. O produto ainda não está disponível para operação real.
+A implementação inclui o monorepo, frontend inicial, backend .NET 10, modelo de domínio, persistência PostgreSQL, containers, CI, 136 testes, autenticação, ciclo administrativo de contas e consulta restrita da auditoria, controles HTTP, rate limiting e os fluxos geral e institucional. O produto ainda não está disponível para operação real.
 
 ### 4.2. Decisões técnicas registradas
 
@@ -174,7 +174,7 @@ A implementação inclui o monorepo, frontend inicial, backend .NET 10, modelo d
 | Pipeline | Workflows de aplicação, containers, dependências e recuperação do PostgreSQL implementados |
 | Lint | ESLint configurado no frontend |
 | Build | Backend e frontend configurados na CI |
-| Testes automatizados | 129 testes na `main`, incluindo 64 com PostgreSQL via Testcontainers |
+| Testes automatizados | 136 testes na `main`, incluindo 68 com PostgreSQL via Testcontainers |
 | Cobertura de testes | Coleta e artefato implementados; meta não definida |
 | Monitoramento | Não implementado |
 | Backup | Dump/restauração local verificáveis; armazenamento protegido de produção pendente |
@@ -1541,7 +1541,7 @@ O MVP não deve depender da catraca para operar o controle de veículos.
 ## 22. Status, validação e próximas etapas
 
 **Documento:** Guia de Execução, Configuração, Deploy e Operação  
-**Versão:** 0.9<br>
+**Versão:** 0.10<br>
 **Status:** Execução local e containers documentados; deploy e operação de produção pendentes<br>
 **Issue relacionada:** #13 — Criar guia de execução, configuração, deploy e operação  
 
@@ -1582,7 +1582,7 @@ O MVP não deve depender da catraca para operar o controle de veículos.
 - Pipeline: Workflows de código, containers, dependências e recuperação do PostgreSQL implementados.
 - Lint e formatação: ESLint configurado no frontend e `dotnet format --verify-no-changes` aplicado ao backend na validação local.
 - Build: Backend e frontend configurados na CI.
-- Testes automatizados: 129 testes na `main`.
+- Testes automatizados: 136 testes na `main`.
 - Cobertura real: Artefato publicado pela CI; meta não definida.
 - Monitoramento: Ainda não implementado.
 - Backup: Dump lógico e restauração isolada configurados para desenvolvimento; backup protegido de produção pendente.
@@ -1636,6 +1636,12 @@ O MVP não deve depender da catraca para operar o controle de veículos.
 - Registrada a migration que permite ator nulo somente para auditorias de sistema.
 - Documentadas auditoria atômica da criação de contas e proteção do downgrade.
 - Atualizada a baseline para 129 testes, sendo 64 de integração com PostgreSQL.
+
+### Principais alterações da versão 0.10
+
+- Documentada a consulta `GET /audits`, restrita a Administrador.
+- Registrados limites de período, paginação, filtros e distinção de ator de sistema.
+- Atualizada a baseline para 136 testes, sendo 68 de integração com PostgreSQL.
 
 ### Próximas etapas
 

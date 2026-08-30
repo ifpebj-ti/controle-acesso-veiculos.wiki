@@ -5,7 +5,7 @@
 **Disciplina:** Projeto Integrador — Práticas Reais de Software e Segurança  
 **Equipe:** José Ernandes Gonçalves Costa; Raíssa Beatriz Marinho dos Santos  
 **Cliente inicial:** Eurico Lopes — Setor de Transporte  
-**Versão:** 1.1<br>
+**Versão:** 1.2<br>
 **Status:** Arquitetura base, segurança inicial, fluxos geral e institucional e manutenção controlada dos catálogos de frota e motoristas implementados; produto e implantação permanecem em evolução<br>
 **Data de referência:** 30 de agosto de 2026<br>
 **Estrutura documental:** arc42 adaptado ao escopo do projeto  
@@ -1107,7 +1107,7 @@ O procedimento operacional oficial ainda precisa ser validado com a portaria e o
 
 **Decisão:** Registrar o usuário autenticado nas operações relevantes e manter auditoria para criação, alteração, correção e encerramento.
 
-**Situação:** Login bem-sucedido e bloqueio temporário, fluxos geral e institucional e catálogos da frota e de motoristas possuem auditoria transacional. Ciclo administrativo de contas e demais operações relevantes permanecem pendentes.
+**Situação:** Login, ciclo de contas, fluxos geral e institucional e catálogos possuem auditoria transacional. A trilha é consultável por Administrador com política, filtros e limites próprios.
 
 ### ADR-006 — Utilizar React, TypeScript, Vite e Tailwind CSS 4
 
@@ -1339,7 +1339,7 @@ O procedimento operacional oficial ainda precisa ser validado com a portaria e o
 ## 13. Status, validação e próximas etapas
 
 **Documento:** Arquitetura de Software — arc42  
-**Versão:** 1.1<br>
+**Versão:** 1.2<br>
 **Status:** Arquitetura base e persistência implementadas; validação acadêmica e evolução funcional pendentes<br>
 **Núcleo considerado:** Formulários nº 01 e nº 02  
 **MVP:** Preliminar  

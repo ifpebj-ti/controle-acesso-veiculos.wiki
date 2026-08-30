@@ -4,7 +4,7 @@
 
 **Escopo:** produto, frontend, backend, banco, CI/CD, containers e operação
 
-**Status:** versão 2.1 integrada e sincronizada com os fluxos operacionais, atores humanos e de sistema, ciclo administrativo de contas, recuperação local, rate limiting e auditoria da autenticação
+**Status:** versão 2.2 integrada e sincronizada com os fluxos operacionais, consulta restrita da auditoria, atores humanos e de sistema, ciclo administrativo de contas, recuperação local e rate limiting
 
 **Issue:** [#26](https://github.com/ifpebj-ti/controle-acesso-veiculos/issues/26)
 
@@ -81,7 +81,7 @@ flowchart LR
 | B1 — dispositivo/rede para frontend | Local implementado; produção pendente |
 | B2 — navegador para API | JWT, contratos operacionais, consultas históricas e manutenção controlada dos catálogos de frota e motoristas implementados; matriz final e frontend pendentes |
 | B3 — API para PostgreSQL | Implementado localmente |
-| B4 — aplicação para auditoria | Fluxos geral, correção descritiva, institucional e manutenção da frota auditados na mesma transação; demais operações pendentes |
+| B4 — aplicação para auditoria | Eventos relevantes são gravados transacionalmente; consulta paginada da trilha restrita a Administrador |
 | B5 — banco para backup | Dump e restauração isolada implementados no desenvolvimento; proteção externa pendente |
 | B6 — repositório para CI/artefatos | CI inicial implementada |
 | B7 — registry para OCI | Não implementado |
@@ -131,7 +131,7 @@ residuais e responsáveis na fonte versionada.
 - `.env` ignorado e exemplos sem credenciais reais;
 - dump lógico local fora do Git e restauração completa em banco temporário isolado, verificados também pela CI;
 - branch protegida, PRs e CI;
-- 129 testes de Domain, Application, API e PostgreSQL real;
+- 136 testes de Domain, Application, API e PostgreSQL real;
 - auditoria de dependências NuGet nas Issues #23 e #24.
 
 ## Risco residual

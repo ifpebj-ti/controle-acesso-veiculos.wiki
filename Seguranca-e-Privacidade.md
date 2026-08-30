@@ -5,7 +5,7 @@
 **Disciplina:** Projeto Integrador — Práticas Reais de Software e Segurança  
 **Equipe:** José Ernandes Gonçalves Costa; Raíssa Beatriz Marinho dos Santos  
 **Cliente inicial:** Eurico Lopes — Setor de Transporte  
-**Versão:** 0.6<br>
+**Versão:** 0.7<br>
 **Status:** Preliminar — pendente de validação pela equipe, pelos professores, pelo Setor de Transporte e pelos responsáveis institucionais                         
 **Data de referência:** Agosto de 2026  
 **Documentos relacionados:** MVP e Fluxo Digital v0.1; Arquitetura de Software — arc42 v0.1; Modelo de Dados v0.3; Regras de Negócio v0.1; Requisitos e Backlog v0.3  
@@ -454,7 +454,10 @@ A correção deve:
 
 A consulta do histórico de auditoria deve ser restrita a perfis autorizados.
 
-A definição definitiva de quais perfis poderão consultar detalhes de auditoria ainda é pendente.
+No MVP, a política dedicada `audits:read` restringe `GET /audits` a Administrador.
+A consulta usa período padrão de 30 dias, máximo de 90 dias, páginas de até 100
+eventos e filtros que distinguem ator humano de origem de sistema. Ela não faz
+junções com pessoas, contas ou veículos. A matriz permanece revisável na homologação.
 
 **Classificação:** Pendente.
 
@@ -919,7 +922,7 @@ Este documento poderá ser considerado validado quando:
 ## 22. Status, validação e próximas etapas
 
 **Documento:** Segurança e Privacidade  
-**Versão:** 0.6<br>
+**Versão:** 0.7<br>
 **Status:** Preliminar — pendente de validação pela equipe, pelos professores e pelos responsáveis pelo processo  
 **Núcleo considerado:** Formulários nº 01 e nº 02  
 **MVP:** Preliminar  

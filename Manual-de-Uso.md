@@ -2,7 +2,7 @@
 
 **Projeto:** Controle de Acesso de Veículos  
 **Instituição:** Instituto Federal de Pernambuco — Campus Belo Jardim  
-**Versão:** 0.6<br>
+**Versão:** 0.7<br>
 **Status:** Fluxos geral e institucional disponíveis apenas para desenvolvimento e QA; produto ainda não liberado para operação real<br>
 **Data de referência:** 29 de agosto de 2026<br>
 
@@ -64,6 +64,10 @@ PUT  /access-records/{id}/correction
 ```
 
 O servidor define os horários, associa o usuário autenticado e impede dois acessos abertos para o mesmo veículo. Porteiro, Vigilante e Administrador podem pesquisar o histórico geral por período, placa, trecho do nome do condutor, categoria ou status. Vigilante e Administrador podem corrigir objetivo, categoria e observação mediante justificativa, sem alterar placa, condutor, horários, status ou autoria original. O Setor de Transporte permanece restrito ao histórico institucional. Os perfis e categorias ainda são preliminares. Os exemplos executáveis estão no arquivo `ControleAcessoVeiculos.API.http` do repositório.
+
+Administrador pode consultar `GET /audits` para revisar a trilha por período,
+ação, entidade, registro e ator. Sem período, são usados os últimos 30 dias; o
+intervalo máximo é de 90 dias. `systemOnly=true` mostra somente eventos de sistema.
 
 Também é possível verificar o fluxo institucional:
 

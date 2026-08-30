@@ -5,7 +5,7 @@
 **Disciplina:** Projeto Integrador — Práticas Reais de Software e Segurança  
 **Equipe:** José Ernandes Gonçalves Costa; Raíssa Beatriz Marinho dos Santos  
 **Cliente inicial:** Eurico Lopes — Setor de Transporte  
-**Versão:** 0.19<br>
+**Versão:** 0.20<br>
 **Status:** Suíte automatizada de Domain, Application, API e PostgreSQL implementada; frontend, carga e homologação pendentes<br>
 **Data de referência:** 30 de agosto de 2026<br>
 **Documentos relacionados:** MVP e Fluxo Digital v0.1; Requisitos e Backlog v0.3; Regras de Negócio v0.1; Modelo de Dados v0.3; Arquitetura de Software — arc42 v0.2; Segurança e Privacidade v0.1; Decisão de Stack Tecnológica v0.2; Guia de Execução, Configuração, Deploy e Operação v0.2  
@@ -21,7 +21,7 @@ foram preservados para revisão da equipe.
 
 Estado atual:
 
-- 129 testes estão integrados à `main`: 36 de Domain, 29 de Application e 64 de integração;
+- 136 testes estão integrados à `main`: 36 de Domain, 32 de Application e 68 de integração;
 - os testes de integração utilizam PostgreSQL 16 real e descartável por
   Testcontainers, sem provider InMemory;
 - todas as migrations são aplicadas no setup dos testes;
@@ -587,7 +587,7 @@ A estratégia recomendada é priorizar testes unitários e de integração, mant
 | CT-PER-03 | Setor de Transporte consulta histórico | Operação permitida conforme perfil aprovado | Integração |
 | CT-PER-04 | Usuário sem permissão tenta corrigir registro | Operação bloqueada | Segurança |
 | CT-PER-05 | Usuário sem permissão tenta exportar dados | Operação bloqueada | Segurança |
-| CT-PER-06 | Usuário autorizado consulta auditoria | Dados exibidos conforme política aprovada | Pendente |
+| CT-PER-06 | Administrador consulta auditoria | Filtros, paginação, ator humano/sistema e não exposição validados | Implementado na #78 |
 | CT-PER-07 | Usuário tenta acessar dados pessoais restritos | Sistema limita visualização conforme política | Pendente |
 
 ---
@@ -1086,7 +1086,7 @@ As evidências esperadas durante a implementação incluem:
 ## 23. Status, validação e próximas etapas
 
 **Documento:** Estratégia de Testes  
-**Versão:** 0.19<br>
+**Versão:** 0.20<br>
 **Status:** Fundação de domínio implementada; testes de Application, API e PostgreSQL em revisão<br>
 **Núcleo considerado:** Formulários nº 01 e nº 02  
 **MVP:** Preliminar  
@@ -1107,7 +1107,7 @@ As evidências esperadas durante a implementação incluem:
 ### Estado atual
 
 - Ferramentas de teste backend: xUnit, Testcontainers e `WebApplicationFactory` implementados.
-- Testes na `main`: 129 testes — 36 de Domain, 29 de Application e 64 de integração.
+- Testes na `main`: 136 testes — 36 de Domain, 32 de Application e 68 de integração.
 - Pipeline: Workflows de backend e frontend implementados; artefatos de teste/cobertura em revisão.
 - Cobertura: coletada como Cobertura pela CI, sem meta percentual aprovada.
 - Ambiente de homologação: Ainda não existe ou não foi confirmado.
@@ -1209,6 +1209,12 @@ As evidências esperadas durante a implementação incluem:
 - Registrada a auditoria atômica de criação administrativa e bootstrap da Issue #76.
 - Cobertos ator de sistema nulo, minimização, rollback e upgrade/downgrade seguro da migration.
 - Elevada a baseline para 129 testes na `main`.
+
+### Principais alterações da versão 0.20
+
+- Registrada a consulta administrativa da trilha de auditoria da Issue #78.
+- Cobertos autorização, período, filtros, paginação, JSON estruturado e não exposição.
+- Elevada a baseline para 136 testes na `main`.
 
 ### Próximas etapas
 
