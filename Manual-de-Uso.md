@@ -2,9 +2,9 @@
 
 **Projeto:** Controle de Acesso de Veículos  
 **Instituição:** Instituto Federal de Pernambuco — Campus Belo Jardim  
-**Versão:** 0.7<br>
+**Versão:** 0.8<br>
 **Status:** Fluxos geral e institucional disponíveis apenas para desenvolvimento e QA; produto ainda não liberado para operação real<br>
-**Data de referência:** 29 de agosto de 2026<br>
+**Data de referência:** 30 de agosto de 2026<br>
 
 ---
 
@@ -25,8 +25,8 @@ Os perfis abaixo são preliminares e dependem de validação institucional:
 | Perfil | Uso esperado |
 |---|---|
 | Porteiro | Registrar e consultar entradas e saídas durante o atendimento |
-| Vigilante | Dar continuidade aos registros e à conferência na troca de turno |
-| Setor de Transporte | Cadastrar frota, autorizar motoristas e conferir o uso de veículos institucionais |
+| Vigilante | Assumir integralmente a operação da portaria durante a ausência do Porteiro |
+| Setor de Transporte | Supervisionar a portaria, consultar históricos e gerenciar frota e motoristas |
 | Administrador autorizado | Gerenciar usuários e configurações permitidas |
 
 Permissões definitivas não devem ser inferidas deste manual. Elas serão documentadas após a validação dos papéis e da política de acesso.
@@ -63,7 +63,16 @@ POST /access-records/{id}/exit
 PUT  /access-records/{id}/correction
 ```
 
-O servidor define os horários, associa o usuário autenticado e impede dois acessos abertos para o mesmo veículo. Porteiro, Vigilante e Administrador podem pesquisar o histórico geral por período, placa, trecho do nome do condutor, categoria ou status. Vigilante e Administrador podem corrigir objetivo, categoria e observação mediante justificativa, sem alterar placa, condutor, horários, status ou autoria original. O Setor de Transporte permanece restrito ao histórico institucional. Os perfis e categorias ainda são preliminares. Os exemplos executáveis estão no arquivo `ControleAcessoVeiculos.API.http` do repositório.
+O servidor define os horários, associa o usuário autenticado e impede dois acessos abertos para o mesmo veículo. Porteiro, Vigilante, Setor de Transporte e Administrador podem pesquisar o histórico geral por período, placa, trecho do nome do condutor, categoria ou status. Vigilante e Administrador podem corrigir objetivo, categoria e observação mediante justificativa, sem alterar placa, condutor, horários, status ou autoria original. Transporte possui somente leitura desse histórico e não registra, encerra ou corrige acessos gerais. Os exemplos executáveis estão no arquivo `ControleAcessoVeiculos.API.http` do repositório.
+
+Os dois Porteiros se revezam em jornadas informadas de 12 horas. Quando não há
+Porteiro, o Vigilante utiliza sua própria conta e executa integralmente o fluxo da
+portaria. O fechamento por volta das 23h não é bloqueado automaticamente, pois
+residentes e acessos previamente autorizados podem constituir exceções.
+
+Depois da homologação, o sistema deve ser a fonte principal. Papel fica disponível
+somente para contingência e deve ser reconciliado posteriormente; dupla digitação
+permanente não faz parte do processo recomendado.
 
 Administrador pode consultar `GET /audits` para revisar a trilha por período,
 ação, entidade, registro e ator. Sem período, são usados os últimos 30 dias; o

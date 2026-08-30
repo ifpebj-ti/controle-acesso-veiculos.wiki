@@ -5,7 +5,7 @@
 **Disciplina:** Projeto Integrador — Práticas Reais de Software e Segurança  
 **Equipe:** José Ernandes Gonçalves Costa; Raíssa Beatriz Marinho dos Santos  
 **Cliente inicial:** Eurico Lopes — Setor de Transporte  
-**Versão:** 0.7<br>
+**Versão:** 0.8<br>
 **Status:** Preliminar — pendente de validação pela equipe, pelos professores, pelo Setor de Transporte e pelos responsáveis institucionais                         
 **Data de referência:** Agosto de 2026  
 **Documentos relacionados:** MVP e Fluxo Digital v0.1; Arquitetura de Software — arc42 v0.1; Modelo de Dados v0.3; Regras de Negócio v0.1; Requisitos e Backlog v0.3  
@@ -293,9 +293,9 @@ Ainda precisa ser definido:
 
 | Perfil | Operações preliminares | Classificação |
 |---|---|---|
-| Porteiro | Registrar entrada, registrar saída e consultar dados operacionais necessários | Preliminar |
-| Vigilante | Dar continuidade aos registros, registrar saída e consultar acessos em aberto conforme permissão | Preliminar |
-| Setor de Transporte | Consultar, conferir, pesquisar históricos e corrigir registros conforme permissão | Preliminar |
+| Porteiro | Registrar entrada, registrar saída e consultar dados operacionais necessários | Confirmado para o MVP |
+| Vigilante | Operar integralmente a portaria durante a cobertura e realizar correção descritiva | Confirmado para o MVP |
+| Setor de Transporte | Supervisionar e consultar históricos geral e institucional; gerir frota e motoristas | Confirmado para o MVP |
 | Setor de Segurança | Consultar informações relacionadas a atividades, restrições e ocorrências, se aprovadas | Preliminar |
 | SEGAI | Consultar ou gerenciar dados de veículos de residentes, se esse fluxo for aprovado | Preliminar |
 | Administrador | Gerenciar contas, perfis, parâmetros e configurações técnicas | Proposta |
@@ -304,12 +304,12 @@ Ainda precisa ser definido:
 
 | Operação | Porteiro | Vigilante | Setor de Transporte | Setor de Segurança | SEGAI | Administrador |
 |---|---:|---:|---:|---:|---:|---:|
-| Registrar entrada | Sim | Conforme validação | Não obrigatório | Não definido | Não definido | Sim |
-| Registrar saída | Sim | Conforme validação | Não obrigatório | Não definido | Não definido | Sim |
+| Registrar entrada | Sim | Sim | Não | Não definido | Não definido | Sim |
+| Registrar saída | Sim | Sim | Não | Não definido | Não definido | Sim |
 | Registrar veículo institucional | Conforme validação | Conforme validação | Sim, conforme validação | Não definido | Não definido | Sim |
 | Consultar registros operacionais | Sim | Sim | Sim | Conforme necessidade | Conforme necessidade | Sim |
 | Consultar histórico | Conforme necessidade | Conforme necessidade | Sim | Conforme necessidade | Conforme necessidade | Sim |
-| Corrigir registros | Não definido | Não definido | Conforme validação | Não definido | Não definido | Sim, conforme política |
+| Corrigir registros | Não | Sim, campos descritivos | Não | Não definido | Não definido | Sim, conforme política |
 | Conferir registros | Não | Não | Sim | Não definido | Não definido | Sim |
 | Gerenciar pessoas e veículos | Conforme necessidade | Conforme necessidade | Conforme validação | Não definido | Conforme fluxo | Sim |
 | Gerenciar usuários e perfis | Não | Não | Não definido | Não | Não | Sim |
@@ -922,7 +922,7 @@ Este documento poderá ser considerado validado quando:
 ## 22. Status, validação e próximas etapas
 
 **Documento:** Segurança e Privacidade  
-**Versão:** 0.7<br>
+**Versão:** 0.8<br>
 **Status:** Preliminar — pendente de validação pela equipe, pelos professores e pelos responsáveis pelo processo  
 **Núcleo considerado:** Formulários nº 01 e nº 02  
 **MVP:** Preliminar  

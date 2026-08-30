@@ -25,7 +25,7 @@ As regras classificadas como preliminares, informadas ou pendentes não devem se
 
 **Status:** Regras de negócio preliminares.
 
-**Versão:** 0.1.
+**Versão:** 0.2.
 
 **Data:** Agosto de 2026.
 
@@ -637,9 +637,10 @@ O sistema deve permitir consultar os veículos que possuem entrada registrada e 
 
 ### RN-060 — Responsabilidade pelo registro
 
-**Classificação:** Pendente.
+**Classificação:** Confirmado para o MVP.
 
-Ainda precisa ser formalmente definido se o vigilante terá as mesmas permissões do porteiro e quais operações poderá realizar.
+Durante a cobertura da portaria, o Vigilante possui as mesmas operações gerais do
+Porteiro e usa sua própria conta para preservar a autoria.
 
 ## 17. Regras de conferência e arquivamento
 
@@ -677,9 +678,9 @@ O prazo de retenção digital deve ser definido formalmente antes da implantaç�
 
 ### RN-066 — Consulta histórica
 
-**Classificação:** Preliminar.
+**Classificação:** Confirmado para o MVP.
 
-O sistema deve permitir consultar registros históricos conforme o perfil e a finalidade do usuário.
+O sistema deve permitir consultar registros históricos conforme o perfil e a finalidade do usuário. O Setor de Transporte consulta os históricos geral e institucional em modo somente leitura.
 
 ## 18. Regras de correção e auditoria
 
@@ -717,7 +718,7 @@ O sistema não deve apagar silenciosamente o valor original de um campo sujeito 
 
 ### RN-071 — Conferência posterior
 
-**Classificação:** Preliminar.
+**Classificação:** Confirmado para o MVP.
 
 Registros corrigidos devem permanecer identificáveis para conferência posterior pelo Setor de Transporte, quando aplicável.
 
@@ -746,24 +747,24 @@ O porteiro poderá, conforme validação:
 
 **Classificação:** Preliminar.
 
-O vigilante poderá, conforme validação:
+O Vigilante pode, durante a cobertura da portaria:
 
+- Registrar entradas e saídas como o Porteiro.
 - Continuar registros durante a troca de turno.
-- Registrar saídas.
 - Registrar veículos presentes.
 - Registrar ocorrências.
 - Consultar informações necessárias à segurança.
 
 ### RN-075 — Setor de Transporte
 
-**Classificação:** Preliminar.
+**Classificação:** Confirmado para o MVP.
 
 O Setor de Transporte poderá, conforme validação:
 
 - Consultar registros.
 - Conferir registros.
 - Consultar históricos.
-- Corrigir registros.
+- Consultar o histórico geral em modo somente leitura.
 - Gerenciar autorizações.
 - Consultar motoristas e viagens.
 
@@ -964,7 +965,7 @@ Após a revisão deste documento, a equipe deverá:
 
 **Documento:** Regras de Negócio.
 
-**Versão:** 0.1.
+**Versão:** 0.2.
 
 **Status:** Preliminar.
 

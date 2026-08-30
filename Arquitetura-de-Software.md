@@ -5,7 +5,7 @@
 **Disciplina:** Projeto Integrador — Práticas Reais de Software e Segurança  
 **Equipe:** José Ernandes Gonçalves Costa; Raíssa Beatriz Marinho dos Santos  
 **Cliente inicial:** Eurico Lopes — Setor de Transporte  
-**Versão:** 1.2<br>
+**Versão:** 1.3<br>
 **Status:** Arquitetura base, segurança inicial, fluxos geral e institucional e manutenção controlada dos catálogos de frota e motoristas implementados; produto e implantação permanecem em evolução<br>
 **Data de referência:** 30 de agosto de 2026<br>
 **Estrutura documental:** arc42 adaptado ao escopo do projeto  
@@ -103,8 +103,8 @@ O sistema não deve simplesmente transformar todos os formulários em telas. Cad
 | Stakeholder | Interesse ou responsabilidade | Situação |
 |---|---|---|
 | Porteiro | Registrar entradas e saídas e consultar dados necessários ao atendimento | Confirmado em reunião |
-| Vigilante | Dar continuidade ao processo durante a troca de turno e apoiar registros operacionais | Informado |
-| Setor de Transporte | Conferir registros, consultar histórico e apoiar autorizações | Confirmado em reunião |
+| Vigilante | Assumir integralmente a operação durante a ausência do Porteiro | Confirmado para o MVP |
+| Setor de Transporte | Supervisionar a portaria, consultar históricos e gerir frota/motoristas | Confirmado para o MVP |
 | Eurico Lopes | Cliente inicial e contato do Setor de Transporte | Confirmado em reunião |
 | Setor de Segurança | Comunicar orientações, eventos, áreas autorizadas e restrições | Informado |
 | SEGAI | Relacionamento futuro com veículos de discentes residentes | Informado |
@@ -238,7 +238,7 @@ flowchart LR
 | Motorista institucional | É associado à viagem institucional | Confirmado |
 | Porteiro | Cria e encerra registros operacionais conforme permissão | Preliminar |
 | Vigilante | Dá continuidade a registros e consulta veículos presentes conforme permissão | Preliminar |
-| Setor de Transporte | Consulta, confere e corrige registros conforme permissão | Preliminar |
+| Setor de Transporte | Consulta os históricos geral e institucional sem operar ou corrigir acessos gerais | Confirmado para o MVP |
 | Setor de Segurança | Pode fornecer informações externas sobre eventos e restrições | Informado |
 | SEGAI | Pode participar de fluxo futuro relacionado a residentes | Informado |
 | Administrador | Gerencia contas, perfis e parâmetros técnicos | Proposta |
@@ -1339,7 +1339,7 @@ O procedimento operacional oficial ainda precisa ser validado com a portaria e o
 ## 13. Status, validação e próximas etapas
 
 **Documento:** Arquitetura de Software — arc42  
-**Versão:** 1.2<br>
+**Versão:** 1.3<br>
 **Status:** Arquitetura base e persistência implementadas; validação acadêmica e evolução funcional pendentes<br>
 **Núcleo considerado:** Formulários nº 01 e nº 02  
 **MVP:** Preliminar  

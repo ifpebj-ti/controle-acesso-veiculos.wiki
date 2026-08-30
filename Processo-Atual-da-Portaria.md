@@ -12,7 +12,7 @@ O documento representa o levantamento atual da equipe e deverá continuar sendo 
 
 **Status:** Levantamento preliminar complementado por entrevistas, reunião com o Setor de Transporte e análise dos sete formulários.
 
-**Versão:** 0.4.
+**Versão:** 0.5.
 
 **Fontes principais:**
 
@@ -66,7 +66,10 @@ Essas situações podem ser consideradas quando houver relação direta com um v
 
 O controle de acesso é realizado principalmente por meio de formulários impressos, preenchidos manualmente na portaria.
 
-O porteiro realiza o preenchimento inicial das informações. Durante a troca de turno, o vigilante assume a continuidade do processo.
+Dois Porteiros se revezam em jornadas informadas de 12 horas. Quando não há
+Porteiro, o Vigilante assume integralmente a portaria e dá continuidade ao mesmo
+processo. A portaria normalmente fecha por volta das 23h, permanecendo possíveis
+acessos excepcionais autorizados e a entrada de discentes residentes.
 
 Posteriormente, os formulários são encaminhados ao Setor de Transporte, que realiza a conferência e o arquivamento dos documentos.
 
@@ -117,7 +120,8 @@ Entre as atividades identificadas estão:
 
 ### 6.2. Vigilante
 
-Durante a troca de turno, o vigilante assume a continuidade do processo realizado na portaria.
+Durante a troca de turno ou ausência do Porteiro, o Vigilante assume integralmente
+o processo realizado na portaria.
 
 O vigilante pode:
 
@@ -127,7 +131,8 @@ O vigilante pode:
 - Apoiar o controle de eventos, treinos e jogos.
 - Abrir e fechar a quadra quando aplicável.
 
-Foi relatado que o preenchimento realizado pelo vigilante ocorre como apoio operacional. As responsabilidades formais de cada função ainda deverão ser confirmadas.
+O Vigilante executa as mesmas operações de registro do Porteiro durante essa
+cobertura, mantendo sua própria identificação como responsável pelas ações.
 
 ### 6.3. Setor de Transporte
 
@@ -879,7 +884,7 @@ A equipe deve evitar transformar hipóteses em requisitos definitivos antes da c
 
 **Status:** Levantamento preliminar complementado por análise documental.
 
-**Versão:** 0.4.
+**Versão:** 0.5.
 
 **Fontes:**
 
