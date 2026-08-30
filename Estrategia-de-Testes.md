@@ -5,7 +5,7 @@
 **Disciplina:** Projeto Integrador — Práticas Reais de Software e Segurança  
 **Equipe:** José Ernandes Gonçalves Costa; Raíssa Beatriz Marinho dos Santos  
 **Cliente inicial:** Eurico Lopes — Setor de Transporte  
-**Versão:** 0.17<br>
+**Versão:** 0.18<br>
 **Status:** Suíte automatizada de Domain, Application, API e PostgreSQL implementada; frontend, carga e homologação pendentes<br>
 **Data de referência:** 29 de agosto de 2026<br>
 **Documentos relacionados:** MVP e Fluxo Digital v0.1; Requisitos e Backlog v0.3; Regras de Negócio v0.1; Modelo de Dados v0.3; Arquitetura de Software — arc42 v0.2; Segurança e Privacidade v0.1; Decisão de Stack Tecnológica v0.2; Guia de Execução, Configuração, Deploy e Operação v0.2  
@@ -21,7 +21,7 @@ foram preservados para revisão da equipe.
 
 Estado atual:
 
-- 113 testes estão integrados à `main`: 33 de Domain, 24 de Application e 56 de integração;
+- 124 testes estão integrados à `main`: 34 de Domain, 28 de Application e 62 de integração;
 - os testes de integração utilizam PostgreSQL 16 real e descartável por
   Testcontainers, sem provider InMemory;
 - todas as migrations são aplicadas no setup dos testes;
@@ -572,6 +572,11 @@ A estratégia recomendada é priorizar testes unitários e de integração, mant
 | CT-AUT-08 | Conta atinge o limite de tentativas | Bloqueio e auditoria são persistidos atomicamente | Integração |
 | CT-AUT-09 | Persistência da auditoria falha | Estado da conta sofre rollback e nenhum token é emitido | Integração |
 | CT-AUT-10 | Login para e-mail inexistente | Resposta permanece genérica e nenhuma auditoria identificável é criada | Segurança e integração |
+| CT-AUT-11 | Administrador pesquisa contas | Resultado é paginado e não expõe hash | Integração |
+| CT-AUT-12 | Conta é desativada com JWT emitido | Token deixa de autorizar na requisição seguinte | Integração |
+| CT-AUT-13 | Administrador tenta desativar a própria conta | Operação é rejeitada | Aplicação e integração |
+| CT-AUT-14 | Dois administradores tentam se desativar concorrentemente | Pelo menos um Administrador permanece ativo | Integração com PostgreSQL |
+| CT-AUT-15 | Auditoria da desativação falha | Estado da conta sofre rollback | Integração |
 
 ### 10.2. Autorização
 
@@ -1081,7 +1086,7 @@ As evidências esperadas durante a implementação incluem:
 ## 23. Status, validação e próximas etapas
 
 **Documento:** Estratégia de Testes  
-**Versão:** 0.17<br>
+**Versão:** 0.18<br>
 **Status:** Fundação de domínio implementada; testes de Application, API e PostgreSQL em revisão<br>
 **Núcleo considerado:** Formulários nº 01 e nº 02  
 **MVP:** Preliminar  
@@ -1102,7 +1107,7 @@ As evidências esperadas durante a implementação incluem:
 ### Estado atual
 
 - Ferramentas de teste backend: xUnit, Testcontainers e `WebApplicationFactory` implementados.
-- Testes na `main`: 113 testes — 33 de Domain, 24 de Application e 56 de integração.
+- Testes na `main`: 124 testes — 34 de Domain, 28 de Application e 62 de integração.
 - Pipeline: Workflows de backend e frontend implementados; artefatos de teste/cobertura em revisão.
 - Cobertura: coletada como Cobertura pela CI, sem meta percentual aprovada.
 - Ambiente de homologação: Ainda não existe ou não foi confirmado.
@@ -1192,6 +1197,12 @@ As evidências esperadas durante a implementação incluem:
 - Registrada a auditoria transacional de login bem-sucedido e bloqueio temporário da Issue #71.
 - Cobertos minimização dos detalhes, ausência de auditoria identificável para conta inexistente e rollback quando a auditoria falha.
 - Elevada a baseline para 113 testes na `main`.
+
+### Principais alterações da versão 0.18
+
+- Registrado o ciclo administrativo seguro de contas da Issue #73.
+- Cobertos paginação sem hash, desativação imediata, reativação, concorrência entre administradores e rollback da auditoria.
+- Elevada a baseline para 124 testes na `main`.
 
 ### Próximas etapas
 

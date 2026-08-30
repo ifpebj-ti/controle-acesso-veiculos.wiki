@@ -5,7 +5,7 @@
 **Disciplina:** Projeto Integrador — Práticas Reais de Software e Segurança  
 **Equipe:** José Ernandes Gonçalves Costa; Raíssa Beatriz Marinho dos Santos  
 **Cliente inicial:** Eurico Lopes — Setor de Transporte  
-**Versão:** 0.9<br>
+**Versão:** 1.0<br>
 **Status:** Arquitetura base, segurança inicial, fluxos geral e institucional e manutenção controlada dos catálogos de frota e motoristas implementados; produto e implantação permanecem em evolução<br>
 **Data de referência:** 29 de agosto de 2026<br>
 **Estrutura documental:** arc42 adaptado ao escopo do projeto  
@@ -1339,7 +1339,7 @@ O procedimento operacional oficial ainda precisa ser validado com a portaria e o
 ## 13. Status, validação e próximas etapas
 
 **Documento:** Arquitetura de Software — arc42  
-**Versão:** 0.9<br>
+**Versão:** 1.0<br>
 **Status:** Arquitetura base e persistência implementadas; validação acadêmica e evolução funcional pendentes<br>
 **Núcleo considerado:** Formulários nº 01 e nº 02  
 **MVP:** Preliminar  
@@ -1353,8 +1353,8 @@ O procedimento operacional oficial ainda precisa ser validado com a portaria e o
 **CI/CD:** Workflows de aplicação, containers, dependências e recuperação local do PostgreSQL criados e validados; pipeline ainda será ampliada<br>
 **Rate limiting:** Janela fixa por usuário/IP e política de login implementadas; proxy confiável e controle distribuído pendentes<br>
 **OCI:** Direcionamento definido; VM, rede e deploy ainda não configurados  
-**Autenticação:** JWT, contas individuais e autorização preliminar implementados<br>
-**Auditoria:** Autenticação, fluxos geral e institucional e catálogos auditados de forma transacional; demais operações ainda pendentes<br>
+**Autenticação:** JWT, contas individuais, ciclo administrativo, validação imediata de conta/perfil e autorização preliminar implementados<br>
+**Auditoria:** Autenticação, estado de contas, fluxos geral e institucional e catálogos auditados de forma transacional; demais operações ainda pendentes<br>
 **Implementação de negócio:** Fluxos geral e institucional, consultas históricas, manutenção controlada dos catálogos de frota e motoristas e correção descritiva do acesso geral implementados; demais correções operacionais pendentes<br>
 
 ### 13.1. Principais decisões documentadas

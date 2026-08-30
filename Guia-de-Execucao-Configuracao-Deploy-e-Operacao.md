@@ -5,7 +5,7 @@
 **Disciplina:** Projeto Integrador — Práticas Reais de Software e Segurança  
 **Equipe:** José Ernandes Gonçalves Costa; Raíssa Beatriz Marinho dos Santos  
 **Cliente inicial:** Eurico Lopes — Setor de Transporte  
-**Versão:** 0.7<br>
+**Versão:** 0.8<br>
 **Status:** Execução local, segurança inicial e containers documentados; deploy e operação de produção pendentes<br>
 **Data de referência:** 29 de agosto de 2026<br>
 **Issue relacionada:** #13 — Criar guia de execução, configuração, deploy e operação  
@@ -133,7 +133,7 @@ Já foram produzidos documentos relacionados a:
 - Estratégia de Testes.
 - Decisão de Stack Tecnológica.
 
-A implementação inclui o monorepo, frontend inicial, backend .NET 10, modelo de domínio, persistência PostgreSQL, containers, CI, 113 testes, autenticação com auditoria transacional, controles HTTP, rate limiting, os fluxos geral e institucional, os catálogos, as consultas históricas, a manutenção controlada da frota e a correção descritiva rastreável. O produto ainda não está disponível para operação real.
+A implementação inclui o monorepo, frontend inicial, backend .NET 10, modelo de domínio, persistência PostgreSQL, containers, CI, 124 testes, autenticação e ciclo administrativo de contas com auditoria transacional, controles HTTP, rate limiting, os fluxos geral e institucional, os catálogos, as consultas históricas, a manutenção controlada da frota e a correção descritiva rastreável. O produto ainda não está disponível para operação real.
 
 ### 4.2. Decisões técnicas registradas
 
@@ -174,7 +174,7 @@ A implementação inclui o monorepo, frontend inicial, backend .NET 10, modelo d
 | Pipeline | Workflows de aplicação, containers, dependências e recuperação do PostgreSQL implementados |
 | Lint | ESLint configurado no frontend |
 | Build | Backend e frontend configurados na CI |
-| Testes automatizados | 113 testes na `main`, incluindo 56 com PostgreSQL via Testcontainers |
+| Testes automatizados | 124 testes na `main`, incluindo 62 com PostgreSQL via Testcontainers |
 | Cobertura de testes | Coleta e artefato implementados; meta não definida |
 | Monitoramento | Não implementado |
 | Backup | Dump/restauração local verificáveis; armazenamento protegido de produção pendente |
@@ -1541,7 +1541,7 @@ O MVP não deve depender da catraca para operar o controle de veículos.
 ## 22. Status, validação e próximas etapas
 
 **Documento:** Guia de Execução, Configuração, Deploy e Operação  
-**Versão:** 0.7<br>
+**Versão:** 0.8<br>
 **Status:** Execução local e containers documentados; deploy e operação de produção pendentes<br>
 **Issue relacionada:** #13 — Criar guia de execução, configuração, deploy e operação  
 
@@ -1582,7 +1582,7 @@ O MVP não deve depender da catraca para operar o controle de veículos.
 - Pipeline: Workflows de código, containers, dependências e recuperação do PostgreSQL implementados.
 - Lint e formatação: ESLint configurado no frontend e `dotnet format --verify-no-changes` aplicado ao backend na validação local.
 - Build: Backend e frontend configurados na CI.
-- Testes automatizados: 113 testes na `main`.
+- Testes automatizados: 124 testes na `main`.
 - Cobertura real: Artefato publicado pela CI; meta não definida.
 - Monitoramento: Ainda não implementado.
 - Backup: Dump lógico e restauração isolada configurados para desenvolvimento; backup protegido de produção pendente.
@@ -1623,7 +1623,13 @@ O MVP não deve depender da catraca para operar o controle de veículos.
 
 - Registrada a auditoria transacional de login bem-sucedido e bloqueio temporário da Issue #71.
 - Atualizada a baseline para 113 testes, sendo 56 de integração com PostgreSQL.
-- Mantidos recuperação de acesso, ciclo administrativo de contas e revogação de tokens como pendências.
+- Mantidos recuperação de acesso e encerramento explícito de sessões como pendências.
+
+### Principais alterações da versão 0.8
+
+- Registrado o ciclo administrativo seguro de contas da Issue #73.
+- Documentadas desativação com efeito imediato, proteção do último Administrador e auditoria atômica.
+- Atualizada a baseline para 124 testes, sendo 62 de integração com PostgreSQL.
 
 ### Próximas etapas
 

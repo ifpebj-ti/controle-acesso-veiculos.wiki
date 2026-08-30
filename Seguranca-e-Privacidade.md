@@ -5,7 +5,7 @@
 **Disciplina:** Projeto Integrador — Práticas Reais de Software e Segurança  
 **Equipe:** José Ernandes Gonçalves Costa; Raíssa Beatriz Marinho dos Santos  
 **Cliente inicial:** Eurico Lopes — Setor de Transporte  
-**Versão:** 0.4<br>
+**Versão:** 0.5<br>
 **Status:** Preliminar — pendente de validação pela equipe, pelos professores, pelo Setor de Transporte e pelos responsáveis institucionais                         
 **Data de referência:** Agosto de 2026  
 **Documentos relacionados:** MVP e Fluxo Digital v0.1; Arquitetura de Software — arc42 v0.1; Modelo de Dados v0.3; Regras de Negócio v0.1; Requisitos e Backlog v0.3  
@@ -17,7 +17,7 @@
 > e [Guia de Boas Práticas de Desenvolvimento Seguro](Guia-de-Boas-Praticas-de-Desenvolvimento-Seguro).
 > A fonte versionada foi integrada pelo PR #32. JWT, contas individuais,
 > bloqueio de login, rate limiting, autorização preliminar e identificação do ator nos fluxos
-> geral e institucional estão implementados. Recuperação/revogação, matriz final,
+> geral e institucional estão implementados. Recuperação de senha, encerramento explícito de sessão, matriz final,
 > auditoria dos demais casos de uso, retenção, backup protegido de produção e produção permanecem pendentes.
 
 ---
@@ -265,16 +265,20 @@ com senha inválida. Login bem-sucedido e transição para bloqueio geram audito
 na mesma transação da conta. Os detalhes registram apenas o resultado e, quando
 aplicável, o fim do bloqueio; senha, token e e-mail não são duplicados na auditoria.
 
+Administradores podem pesquisar, desativar e reativar contas. A API impede
+auto-desativação, serializa mudanças concorrentes para preservar ao menos um
+Administrador ativo e audita somente a transição do estado. Conta ou perfil
+inativo rejeita inclusive um JWT emitido anteriormente na requisição seguinte.
+
 Ainda precisa ser definido:
 
-- Quem pode criar usuários.
 - Quem pode redefinir senhas.
 - Como será feita a recuperação de acesso.
-- Como um administrador deve desbloquear ou reativar uma conta.
+- Como encerrar uma sessão específica sem desativar a conta.
 - Se tentativas inválidas adicionais podem ser registradas com segurança sem permitir enumeração de contas.
 - Se haverá autenticação institucional integrada no futuro.
 
-**Classificação:** Parcialmente implementada; recuperação e administração do ciclo da conta permanecem pendentes.
+**Classificação:** Parcialmente implementada; recuperação de senha e encerramento explícito de sessão permanecem pendentes.
 
 ---
 
@@ -910,13 +914,13 @@ Este documento poderá ser considerado validado quando:
 ## 22. Status, validação e próximas etapas
 
 **Documento:** Segurança e Privacidade  
-**Versão:** 0.4<br>
+**Versão:** 0.5<br>
 **Status:** Preliminar — pendente de validação pela equipe, pelos professores e pelos responsáveis pelo processo  
 **Núcleo considerado:** Formulários nº 01 e nº 02  
 **MVP:** Preliminar  
 **Stack tecnológica:** React, ASP.NET Core/.NET 10, EF Core e PostgreSQL
 **Infraestrutura:** Pendente de confirmação  
-**Implementação:** Fundação técnica, autenticação com auditoria transacional, autorização preliminar, controles HTTP e rate limiting implementados; ciclo administrativo de contas, validações institucionais e produção pendentes
+**Implementação:** Fundação técnica, autenticação e ciclo administrativo de contas com auditoria transacional, autorização preliminar, controles HTTP e rate limiting implementados; validações institucionais e produção pendentes
 **Issue relacionada:** #11 — Criar documento de segurança e privacidade  
 
 ### Principais decisões documentadas
