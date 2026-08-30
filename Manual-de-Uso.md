@@ -2,7 +2,7 @@
 
 **Projeto:** Controle de Acesso de Veículos  
 **Instituição:** Instituto Federal de Pernambuco — Campus Belo Jardim  
-**Versão:** 0.5<br>
+**Versão:** 0.6<br>
 **Status:** Fluxos geral e institucional disponíveis apenas para desenvolvimento e QA; produto ainda não liberado para operação real<br>
 **Data de referência:** 29 de agosto de 2026<br>
 
@@ -60,9 +60,10 @@ POST /access-records/entries
 GET  /access-records/open
 GET  /access-records/history
 POST /access-records/{id}/exit
+PUT  /access-records/{id}/correction
 ```
 
-O servidor define os horários, associa o usuário autenticado e impede dois acessos abertos para o mesmo veículo. Porteiro, Vigilante e Administrador podem pesquisar o histórico geral por período, placa, trecho do nome do condutor, categoria ou status. O Setor de Transporte permanece restrito ao histórico institucional. Os perfis e categorias ainda são preliminares. Os exemplos executáveis estão no arquivo `ControleAcessoVeiculos.API.http` do repositório.
+O servidor define os horários, associa o usuário autenticado e impede dois acessos abertos para o mesmo veículo. Porteiro, Vigilante e Administrador podem pesquisar o histórico geral por período, placa, trecho do nome do condutor, categoria ou status. Vigilante e Administrador podem corrigir objetivo, categoria e observação mediante justificativa, sem alterar placa, condutor, horários, status ou autoria original. O Setor de Transporte permanece restrito ao histórico institucional. Os perfis e categorias ainda são preliminares. Os exemplos executáveis estão no arquivo `ControleAcessoVeiculos.API.http` do repositório.
 
 Também é possível verificar o fluxo institucional:
 
@@ -137,7 +138,7 @@ Cada fluxo somente deverá ser marcado como disponível quando:
 ## 7. Pendências
 
 - Validar os perfis e permissões com os responsáveis.
-- Implementar correções rastreáveis e telas operacionais do MVP.
+- Validar a política de correção e implementar as telas operacionais do MVP.
 - Definir o procedimento de contingência da portaria.
 - Realizar teste de usabilidade com representantes dos perfis operacionais.
 - Substituir esta estrutura por instruções verificadas e imagens seguras à medida que cada fluxo for entregue.
@@ -153,3 +154,4 @@ Cada fluxo somente deverá ser marcado como disponível quando:
 | 0.3 | 29/08/2026 | Registrados o fluxo institucional e os catálogos de frota e motoristas |
 | 0.4 | 29/08/2026 | Registradas a consulta histórica institucional e a manutenção controlada da frota |
 | 0.5 | 29/08/2026 | Registrada a consulta histórica paginada do fluxo geral |
+| 0.6 | 29/08/2026 | Registrada a correção descritiva rastreável dos acessos gerais |

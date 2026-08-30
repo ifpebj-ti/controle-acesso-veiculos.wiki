@@ -1054,3 +1054,4 @@ O feedback recebido provocou as seguintes decisões de modelagem:
 - Atualizada a baseline para nove migrations e 99 testes na `main`.
 - Registrado o índice `ix_registros_acesso_data_entrada` da Issue #63 para a consulta histórica geral.
 - Mantidos documento, objetivo e observação fora dos filtros de busca por minimização de dados.
+- Registrada a correção descritiva da Issue #65 sem nova migration, reutilizando campos e auditoria existentes.

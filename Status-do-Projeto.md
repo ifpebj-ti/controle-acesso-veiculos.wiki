@@ -2,9 +2,9 @@
 
 > **Baseline de implementação — 29 de agosto de 2026:** a `main` contém a
 > fundação técnica, PostgreSQL/EF Core, nove migrations, containers e CI
-> endurecidos, 99 testes, autenticação JWT, provisionamento de contas, controles
+> endurecidos, 108 testes, autenticação JWT, provisionamento de contas, controles
 > transversais de requisição, os fluxos geral e institucional e os catálogos de frota e motoristas, incluindo manutenção controlada da frota.
-> As telas operacionais, auditoria dos demais fluxos, correções rastreáveis,
+> As telas operacionais, auditoria dos demais fluxos, correções de identidade ou horários,
 > backup, homologação e produção permanecem pendentes.
 > Esta baseline prevalece sobre estados históricos mantidos abaixo para preservar
 > a evolução acadêmica. Rastreabilidade: PRs #28, #32, #45, #46, #48, #50, #52, #54, #56, #58, #60, #62 e #64.
@@ -48,9 +48,9 @@ Já existem documentos estruturados sobre:
 - Organização da Wiki.
 - Acompanhamento das atividades no GitHub.
 
-Já estão implementados o monorepo, o frontend inicial, o backend .NET 10, o domínio e a persistência, o PostgreSQL 16 no Compose, nove migrations, Docker/CI endurecidos, autenticação JWT, provisionamento de contas individuais, controles transversais das requisições, os fluxos geral e institucional, os catálogos de frota e motoristas, as consultas históricas geral e institucional e a manutenção controlada da frota. A suíte possui 99 testes: 30 de Domain, 22 de Application e 47 de integração com PostgreSQL via Testcontainers.
+Já estão implementados o monorepo, o frontend inicial, o backend .NET 10, o domínio e a persistência, o PostgreSQL 16 no Compose, nove migrations, Docker/CI endurecidos, autenticação JWT, provisionamento de contas individuais, controles transversais das requisições, os fluxos geral e institucional, os catálogos de frota e motoristas, as consultas históricas, a manutenção controlada da frota e a correção descritiva rastreável dos acessos gerais. A suíte possui 108 testes: 33 de Domain, 24 de Application e 51 de integração com PostgreSQL via Testcontainers.
 
-Ainda não estão implementados as telas operacionais, correções rastreáveis de registros operacionais, auditoria dos demais casos de uso, recuperação/revogação de contas, ambiente de homologação, deploy, backup e monitoramento. Por isso, o sistema não está pronto para uso real na portaria.
+Ainda não estão implementados as telas operacionais, correções de placa, condutor ou horários, correções institucionais, auditoria dos demais casos de uso, recuperação/revogação de contas, ambiente de homologação, deploy, backup e monitoramento. Por isso, o sistema não está pronto para uso real na portaria.
 
 As decisões documentadas continuam preliminares até serem validadas pela equipe, pelos professores, pelo cliente e pelos responsáveis envolvidos no processo.
 
@@ -610,6 +610,7 @@ O estado das issues deve ser confirmado diretamente no GitHub antes de encerrar 
 | #59 | Consulta histórica de veículos institucionais | Concluída e integrada pelo PR #60 |
 | #61 | Manutenção controlada da frota institucional | Concluída e integrada pelo PR #62 |
 | #63 | Consulta histórica dos acessos gerais | Concluída e integrada pelo PR #64 |
+| #65 | Correção descritiva rastreável dos acessos gerais | Concluída e integrada pelo PR #66 |
 
 ---
 
@@ -856,7 +857,7 @@ Os seguintes indicadores podem ser utilizados para acompanhar o projeto:
 - Stack principal definida pela equipe.
 - Backend em .NET 10 e frontend React estruturados.
 - PostgreSQL 16, EF Core e nove migrations implementados.
-- 99 testes de Domain, Application, API e PostgreSQL aprovados.
+- 108 testes de Domain, Application, API e PostgreSQL aprovados.
 - Workflows, build e scans de backend/frontend implementados.
 - Autenticação JWT, contas individuais e política operacional implementadas.
 - Primeiro fluxo vertical de entrada, acessos abertos e saída implementado.
@@ -902,7 +903,7 @@ Este documento deverá ser atualizado após:
 
 **Segurança e Privacidade:** Documento v0.1 criado e publicado na Wiki.
 
-**Estratégia de Testes:** Documento v0.13 registra 99 testes na `main`, incluindo as consultas históricas geral e institucional e a manutenção controlada da frota.
+**Estratégia de Testes:** Documento v0.14 registra 108 testes na `main`, incluindo consultas históricas, manutenção da frota e correção descritiva rastreável.
 
 **Guia de Execução, Configuração, Deploy e Operação:** Documento v0.3 separa execução atual de produção planejada.
 
@@ -934,7 +935,7 @@ Este documento deverá ser atualizado após:
 
 **Deploy:** Ainda não realizado.
 
-**Próximo passo:** Validar os fluxos com o cliente, integrar o frontend e definir a correção rastreável dos registros operacionais antes de ampliar campos ou regras ainda não confirmados.
+**Próximo passo:** Validar os fluxos e a política de correção com o cliente, integrar o frontend e implementar backup e restauração testáveis antes de qualquer homologação.
 
 **Responsáveis pela documentação:**
 

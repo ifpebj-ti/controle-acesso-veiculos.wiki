@@ -3,9 +3,9 @@
 > **Baseline de implementação — 29/08/2026:** autenticação, provisionamento de
 > contas, os fluxos geral e institucional e os catálogos de frota e motoristas, com manutenção controlada, estão na `main`. Os requisitos
 > continuam preliminares até validação com o cliente. Documento pessoal e
-> detalhes do veículo permanecem opcionais. Correções de registros operacionais,
+> detalhes do veículo permanecem opcionais. Correções descritivas dos acessos gerais estão implementadas; correções de identidade, horários ou usos institucionais,
 > auditoria dos demais casos de uso e telas estão pendentes.
-> Rastreabilidade: Issues #29, #47, #51, #53, #55, #57, #59, #61 e #63; PRs #45, #46, #48, #52, #54, #56, #58, #60, #62 e #64.
+> Rastreabilidade: Issues #29, #47, #51, #53, #55, #57, #59, #61, #63 e #65; PRs #45, #46, #48, #52, #54, #56, #58, #60, #62, #64 e #66.
 
 ## 1. Objetivo
 

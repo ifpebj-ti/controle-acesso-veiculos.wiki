@@ -20,7 +20,7 @@
 > autenticação JWT, provisionamento de contas, os fluxos geral e institucional e a manutenção controlada dos catálogos de frota e motoristas estão
 > na `main`. O fluxo segue `API → Application → Domain`, com persistência em
 > Infrastructure, transação e restrição concorrente no PostgreSQL. Telas,
-> correções rastreáveis, auditoria dos demais casos de uso e produção ainda não estão prontos.
+> correções de identidade/tempo, auditoria dos demais casos de uso e produção ainda não estão prontos.
 > As fronteiras de confiança e riscos
 > da arquitetura agora estão detalhados em [Modelagem de Ameaças](Modelagem-de-Ameacas).
 > O arc42 completo abaixo permanece como documento arquitetural principal.
@@ -1390,7 +1390,7 @@ A estruturação do monorepo (#16), a persistência inicial (#20) e o alinhament
 1. Validar o fluxo geral, as categorias e a matriz de perfis com o cliente.
 2. Integrar o frontend com a API operacional.
 3. Concluir auditoria e os controles transversais restantes na Issue #31.
-4. Definir a correção rastreável dos registros operacionais; autorização de motoristas, consultas históricas e manutenção controlada da frota foram concluídas nas Issues #57, #59, #61 e #63.
+4. Implementar backup e restauração testáveis; autorização de motoristas, consultas históricas, manutenção da frota e correção descritiva foram concluídas nas Issues #57, #59, #61, #63 e #65.
 5. Definir retenção, backup e contingência na Issue #30.
 6. Criar casos de uso e endpoints do primeiro incremento em issues próprias.
 7. Integrar as telas do frontend somente após definir contratos e critérios de aceite.
