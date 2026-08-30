@@ -5,7 +5,7 @@
 **Disciplina:** Projeto Integrador — Práticas Reais de Software e Segurança  
 **Equipe:** José Ernandes Gonçalves Costa; Raíssa Beatriz Marinho dos Santos  
 **Cliente inicial:** Eurico Lopes — Setor de Transporte  
-**Versão:** 0.16<br>
+**Versão:** 0.17<br>
 **Status:** Suíte automatizada de Domain, Application, API e PostgreSQL implementada; frontend, carga e homologação pendentes<br>
 **Data de referência:** 29 de agosto de 2026<br>
 **Documentos relacionados:** MVP e Fluxo Digital v0.1; Requisitos e Backlog v0.3; Regras de Negócio v0.1; Modelo de Dados v0.3; Arquitetura de Software — arc42 v0.2; Segurança e Privacidade v0.1; Decisão de Stack Tecnológica v0.2; Guia de Execução, Configuração, Deploy e Operação v0.2  
@@ -21,7 +21,7 @@ foram preservados para revisão da equipe.
 
 Estado atual:
 
-- 112 testes estão integrados à `main`: 33 de Domain, 24 de Application e 55 de integração;
+- 113 testes estão integrados à `main`: 33 de Domain, 24 de Application e 56 de integração;
 - os testes de integração utilizam PostgreSQL 16 real e descartável por
   Testcontainers, sem provider InMemory;
 - todas as migrations são aplicadas no setup dos testes;
@@ -37,7 +37,7 @@ Metas de cobertura, testes dos futuros casos de uso, testes end-to-end, carga,
 segurança e homologação continuam como evolução. O percentual de cobertura não
 deve ser usado isoladamente como medida de qualidade.
 
-**Rastreabilidade:** Issues #23, #24, #29, #47, #49, #51, #53, #55, #57, #59, #61, #63 e #65; PRs #27, #28, #45, #46, #48, #50, #52, #54, #56, #58, #60, #62, #64 e #66.
+**Rastreabilidade:** Issues #23, #24, #29, #47, #49, #51, #53, #55, #57, #59, #61, #63, #65, #69 e #71; PRs #27, #28, #45, #46, #48, #50, #52, #54, #56, #58, #60, #62, #64, #66, #70 e #72.
 
 ---
 
@@ -567,7 +567,11 @@ A estratégia recomendada é priorizar testes unitários e de integração, mant
 | CT-AUT-03 | Login com usuário inativo | Sistema nega acesso | Segurança |
 | CT-AUT-04 | Acesso a rota protegida sem autenticação | Sistema bloqueia acesso | Segurança |
 | CT-AUT-05 | Senha persistida | Banco contém somente hash, nunca texto puro | Segurança |
-| CT-AUT-06 | Tentativas repetidas de login inválido | Sistema aplica proteção conforme política futura | Pendente |
+| CT-AUT-06 | Cinco tentativas consecutivas de login inválido | Conta é bloqueada por 15 minutos | Domínio e integração |
+| CT-AUT-07 | Login bem-sucedido | Auditoria mínima é persistida sem senha, token ou e-mail | Integração |
+| CT-AUT-08 | Conta atinge o limite de tentativas | Bloqueio e auditoria são persistidos atomicamente | Integração |
+| CT-AUT-09 | Persistência da auditoria falha | Estado da conta sofre rollback e nenhum token é emitido | Integração |
+| CT-AUT-10 | Login para e-mail inexistente | Resposta permanece genérica e nenhuma auditoria identificável é criada | Segurança e integração |
 
 ### 10.2. Autorização
 
@@ -1077,7 +1081,7 @@ As evidências esperadas durante a implementação incluem:
 ## 23. Status, validação e próximas etapas
 
 **Documento:** Estratégia de Testes  
-**Versão:** 0.16<br>
+**Versão:** 0.17<br>
 **Status:** Fundação de domínio implementada; testes de Application, API e PostgreSQL em revisão<br>
 **Núcleo considerado:** Formulários nº 01 e nº 02  
 **MVP:** Preliminar  
@@ -1097,8 +1101,8 @@ As evidências esperadas durante a implementação incluem:
 
 ### Estado atual
 
-- Ferramentas de teste backend: xUnit implementado; Testcontainers e `WebApplicationFactory` em revisão.
-- Testes na `main`: 112 testes — 33 de Domain, 24 de Application e 55 de integração.
+- Ferramentas de teste backend: xUnit, Testcontainers e `WebApplicationFactory` implementados.
+- Testes na `main`: 113 testes — 33 de Domain, 24 de Application e 56 de integração.
 - Pipeline: Workflows de backend e frontend implementados; artefatos de teste/cobertura em revisão.
 - Cobertura: coletada como Cobertura pela CI, sem meta percentual aprovada.
 - Ambiente de homologação: Ainda não existe ou não foi confirmado.
@@ -1182,6 +1186,12 @@ As evidências esperadas durante a implementação incluem:
 - Registrados quatro testes específicos de rate limiting da Issue #69.
 - Cobertos HTTP 429 correlacionado, `Retry-After`, partições independentes, health checks isentos e falha de configuração no startup.
 - Elevada a baseline para 112 testes na `main`.
+
+### Principais alterações da versão 0.17
+
+- Registrada a auditoria transacional de login bem-sucedido e bloqueio temporário da Issue #71.
+- Cobertos minimização dos detalhes, ausência de auditoria identificável para conta inexistente e rollback quando a auditoria falha.
+- Elevada a baseline para 113 testes na `main`.
 
 ### Próximas etapas
 

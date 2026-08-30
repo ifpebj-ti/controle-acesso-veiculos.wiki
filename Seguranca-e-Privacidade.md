@@ -5,7 +5,7 @@
 **Disciplina:** Projeto Integrador — Práticas Reais de Software e Segurança  
 **Equipe:** José Ernandes Gonçalves Costa; Raíssa Beatriz Marinho dos Santos  
 **Cliente inicial:** Eurico Lopes — Setor de Transporte  
-**Versão:** 0.3<br>
+**Versão:** 0.4<br>
 **Status:** Preliminar — pendente de validação pela equipe, pelos professores, pelo Setor de Transporte e pelos responsáveis institucionais                         
 **Data de referência:** Agosto de 2026  
 **Documentos relacionados:** MVP e Fluxo Digital v0.1; Arquitetura de Software — arc42 v0.1; Modelo de Dados v0.3; Regras de Negócio v0.1; Requisitos e Backlog v0.3  
@@ -231,7 +231,7 @@ Cada operação relevante deve ser realizada por um usuário autenticado individ
 
 Não deve haver compartilhamento de credenciais entre porteiros, vigilantes, Setor de Transporte ou administradores.
 
-**Classificação:** Proposta.
+**Classificação:** Implementada no backend; uso individual ainda depende de validação operacional.
 
 ### 7.2. Armazenamento de senha
 
@@ -239,9 +239,9 @@ As senhas nunca devem ser armazenadas em texto puro.
 
 O sistema deve armazenar somente um hash de senha produzido por mecanismo adequado de derivação de senha.
 
-A escolha do algoritmo e da biblioteca dependerá da stack tecnológica futura.
+A implementação atual utiliza o `PasswordHasher<TUser>` do ASP.NET Core Identity e persiste somente o hash.
 
-**Classificação:** Proposta.
+**Classificação:** Implementada.
 
 ### 7.3. Política de senha
 
@@ -260,16 +260,21 @@ A proposta inicial é exigir:
 
 ### 7.4. Bloqueio e recuperação de acesso
 
+A implementação bloqueia a conta por 15 minutos após cinco tentativas consecutivas
+com senha inválida. Login bem-sucedido e transição para bloqueio geram auditoria
+na mesma transação da conta. Os detalhes registram apenas o resultado e, quando
+aplicável, o fim do bloqueio; senha, token e e-mail não são duplicados na auditoria.
+
 Ainda precisa ser definido:
 
 - Quem pode criar usuários.
 - Quem pode redefinir senhas.
 - Como será feita a recuperação de acesso.
-- Quando um usuário deve ser bloqueado.
-- Como registrar tentativas de acesso inválidas.
+- Como um administrador deve desbloquear ou reativar uma conta.
+- Se tentativas inválidas adicionais podem ser registradas com segurança sem permitir enumeração de contas.
 - Se haverá autenticação institucional integrada no futuro.
 
-**Classificação:** Pendente.
+**Classificação:** Parcialmente implementada; recuperação e administração do ciclo da conta permanecem pendentes.
 
 ---
 
@@ -905,13 +910,13 @@ Este documento poderá ser considerado validado quando:
 ## 22. Status, validação e próximas etapas
 
 **Documento:** Segurança e Privacidade  
-**Versão:** 0.3<br>
+**Versão:** 0.4<br>
 **Status:** Preliminar — pendente de validação pela equipe, pelos professores e pelos responsáveis pelo processo  
 **Núcleo considerado:** Formulários nº 01 e nº 02  
 **MVP:** Preliminar  
 **Stack tecnológica:** React, ASP.NET Core/.NET 10, EF Core e PostgreSQL
 **Infraestrutura:** Pendente de confirmação  
-**Implementação:** Fundação técnica, autenticação, autorização preliminar, controles HTTP e rate limiting implementados; validações institucionais e produção pendentes
+**Implementação:** Fundação técnica, autenticação com auditoria transacional, autorização preliminar, controles HTTP e rate limiting implementados; ciclo administrativo de contas, validações institucionais e produção pendentes
 **Issue relacionada:** #11 — Criar documento de segurança e privacidade  
 
 ### Principais decisões documentadas

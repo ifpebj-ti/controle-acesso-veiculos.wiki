@@ -4,7 +4,7 @@
 
 **Escopo:** produto, frontend, backend, banco, CI/CD, containers e operação
 
-**Status:** versão 1.8 integrada e sincronizada com os fluxos operacionais, correção descritiva, recuperação local e rate limiting
+**Status:** versão 1.9 integrada e sincronizada com os fluxos operacionais, correção descritiva, recuperação local, rate limiting e auditoria da autenticação
 
 **Issue:** [#26](https://github.com/ifpebj-ti/controle-acesso-veiculos/issues/26)
 
@@ -102,7 +102,7 @@ flowchart LR
 | TM-15 | Disclosure | Backup desprotegido expõe histórico | Alto | Diretório fora do Git na Issue #67; criptografia, acesso e retenção de produção na Issue #30 |
 | TM-16 | Disclosure | Retenção mantém dado sem finalidade | Alto | Issue #30 |
 | TM-17 | Tampering | Migration causa perda ou transformação inválida | Alto | Testes de migration e restauração local nas Issues #23 e #67; processo de produção na #30 |
-| TM-18 | Repudiation | Operação persiste sem trilha de auditoria | Alto | Mitigado para os fluxos geral e institucional e catálogos da frota e de motoristas nas Issues #31, #51, #53, #55, #57 e #61; demais operações pendentes |
+| TM-18 | Repudiation | Operação persiste sem trilha de auditoria | Alto | Mitigado para autenticação, fluxos geral e institucional e catálogos da frota e de motoristas nas Issues #31, #51, #53, #55, #57, #61 e #71; demais operações pendentes |
 
 A matriz completa contém probabilidade, impacto, controles atuais, riscos
 residuais e responsáveis na fonte versionada.
@@ -122,13 +122,14 @@ residuais e responsáveis na fonte versionada.
 - transações e índices únicos parciais contra registros abertos duplicados;
 - correlation ID, erros seguros, limite global de 1 MiB e logging HTTP mínimo;
 - rate limiting sem fila, particionado por usuário autenticado ou endereço da conexão, com política específica para login e health checks isentos;
+- auditoria atômica de login bem-sucedido e bloqueio de conta, sem duplicar e-mail, senha ou token;
 - auditoria atômica dos fluxos geral e institucional e cadastro da frota, atribuída ao operador e sem duplicar dados pessoais, placa, identificação patrimonial ou itinerários;
 - placa e identificação institucional normalizadas, com unicidade garantida no PostgreSQL;
 - dados de testes fictícios;
 - `.env` ignorado e exemplos sem credenciais reais;
 - dump lógico local fora do Git e restauração completa em banco temporário isolado, verificados também pela CI;
 - branch protegida, PRs e CI;
-- 112 testes de Domain, Application, API e PostgreSQL real;
+- 113 testes de Domain, Application, API e PostgreSQL real;
 - auditoria de dependências NuGet nas Issues #23 e #24.
 
 ## Risco residual
