@@ -4,7 +4,7 @@
 
 **Escopo:** produto, frontend, backend, banco, CI/CD, containers e operação
 
-**Status:** versão 1.5 integrada e sincronizada com os fluxos geral e institucional e a manutenção controlada dos catálogos de frota e motoristas
+**Status:** versão 1.5 integrada e sincronizada com os fluxos geral e institucional, suas consultas históricas e a manutenção controlada dos catálogos de frota e motoristas
 
 **Issue:** [#26](https://github.com/ifpebj-ti/controle-acesso-veiculos/issues/26)
 
@@ -79,7 +79,7 @@ flowchart LR
 | Fronteira | Estado |
 |---|---|
 | B1 — dispositivo/rede para frontend | Local implementado; produção pendente |
-| B2 — navegador para API | JWT, contratos operacionais e manutenção controlada dos catálogos de frota e motoristas implementados; matriz final e frontend pendentes |
+| B2 — navegador para API | JWT, contratos operacionais, consultas históricas e manutenção controlada dos catálogos de frota e motoristas implementados; matriz final e frontend pendentes |
 | B3 — API para PostgreSQL | Implementado localmente |
 | B4 — aplicação para auditoria | Fluxos geral e institucional e manutenção da frota auditados na mesma transação; demais operações pendentes |
 | B5 — banco para backup | Não implementado |
@@ -97,7 +97,7 @@ flowchart LR
 | TM-07 | Disclosure | Erro ou log expõe dado, token ou configuração | Alto | Issues #31 e #49 |
 | TM-09 | Disclosure | Segredo entra no Git, imagem, artefato ou Wiki | Alto | Issue #25 |
 | TM-12 | DoS | Falha de rede, API ou banco interrompe a portaria | Alto | Issues #25 e #30 |
-| TM-13 | Elevation | Usuário executa operação acima do perfil | Alto | Issue #29 |
+| TM-13 | Elevation | Usuário executa operação acima do perfil ou consulta histórico indevido | Alto | Issues #29, #59 e #63 |
 | TM-15 | Disclosure | Backup desprotegido expõe histórico | Alto | Issue #30 |
 | TM-16 | Disclosure | Retenção mantém dado sem finalidade | Alto | Issue #30 |
 | TM-17 | Tampering | Migration causa perda ou transformação inválida | Alto | Issues #23 e #30 |
@@ -114,6 +114,8 @@ residuais e responsáveis na fonte versionada.
 - autenticação JWT, hash de senha, bloqueio temporário e contas individuais;
 - autorização deny-by-default e política operacional preliminar;
 - políticas separadas para leitura e gestão da frota institucional;
+- políticas separadas para histórico geral e histórico institucional;
+- consultas históricas com período máximo de 366 dias, paginação limitada e índices temporais;
 - horários definidos pelo servidor e ator persistido nos fluxos geral e institucional;
 - transações e índices únicos parciais contra registros abertos duplicados;
 - correlation ID, erros seguros, limite global de 1 MiB e logging HTTP mínimo;
@@ -122,7 +124,7 @@ residuais e responsáveis na fonte versionada.
 - dados de testes fictícios;
 - `.env` ignorado e exemplos sem credenciais reais;
 - branch protegida, PRs e CI;
-- 94 testes de Domain, Application, API e PostgreSQL real;
+- 99 testes de Domain, Application, API e PostgreSQL real;
 - auditoria de dependências NuGet nas Issues #23 e #24.
 
 ## Risco residual

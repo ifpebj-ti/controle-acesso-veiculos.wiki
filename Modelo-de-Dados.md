@@ -5,8 +5,8 @@
 **Disciplina:** Projeto Integrador — Práticas Reais de Software e Segurança  
 **Equipe:** José Ernandes Gonçalves Costa; Raíssa Beatriz Marinho dos Santos  
 **Cliente inicial:** Eurico Lopes — Setor de Transporte  
-**Versão do documento:** 0.6<br>
-**Status:** Modelo físico, fluxos geral e institucional e catálogos iniciais de frota e motoristas implementados; regras de negócio e evolução do MVP ainda pendentes de validação<br>
+**Versão do documento:** 0.8<br>
+**Status:** Modelo físico, fluxos geral e institucional, consultas históricas e catálogos de frota e motoristas implementados; regras de negócio e evolução do MVP ainda pendentes de validação<br>
 **Data de referência:** 29 de agosto de 2026<br>
 **Issue relacionada:** #10 — Modelar entidades de dados  
 **Documentos relacionados:** MVP e Fluxo Digital; Requisitos e Backlog; Regras de Negócio; Arquitetura de Software — arc42; Segurança e Privacidade; Estratégia de Testes; Guia de Execução, Configuração, Deploy e Operação; Decisão de Stack Tecnológica<br>
@@ -17,7 +17,7 @@
 > não são o contrato físico atual nem devem ser executadas. O estado físico
 > autoritativo está na seção 3.2 e nas migrations versionadas no repositório.
 
-> **Baseline física atual:** oito migrations estão na `main`. As migrations
+> **Baseline física atual:** nove migrations estão na `main`. As migrations
 > `PreventDuplicateOpenVehicleAccess` e
 > `PreventDuplicateOpenInstitutionalVehicleUsage` adicionam índices únicos
 > parciais que permitem somente um registro aberto por veículo em cada fluxo.
@@ -29,6 +29,8 @@
 > diante de colisões e garante sua unicidade por índice filtrado. A migration
 > `AddInstitutionalDriverAuthorization` separa a autorização para dirigir do
 > cadastro de pessoa, registra ator e datas e não autoriza pessoas históricas automaticamente.
+> A migration `AddGeneralAccessHistoryIndex` adiciona o índice temporal da
+> consulta histórica geral sem transformar registros existentes.
 
 ---
 
@@ -988,7 +990,7 @@ O feedback recebido provocou as seguintes decisões de modelagem:
 ## 21. Status, validação e próximas etapas
 
 **Documento:** Modelo de Dados — Controle de Acesso de Veículos  
-**Versão:** 0.7<br>
+**Versão:** 0.8<br>
 **Status:** Modelo físico inicial implementado; validação funcional e institucional pendente<br>
 **Formulários considerados:** 7 de 7  
 **Núcleo do MVP:** Formulários nº 01 e nº 02  
@@ -1004,7 +1006,7 @@ O feedback recebido provocou as seguintes decisões de modelagem:
 **Validação dos perfis:** Pendente  
 **Aprovação do modelo lógico:** Pendente  
 **Implementação do banco:** DbContext, configurações Fluent API e modelo PostgreSQL implementados<br>
-**Migrations:** Oito migrations versionadas, incluindo alinhamento do MVP, segurança, integridade dos fluxos e catálogos institucionais<br>
+**Migrations:** Nove migrations versionadas, incluindo alinhamento do MVP, segurança, integridade dos fluxos, consultas e catálogos institucionais<br>
 **Responsáveis pela documentação:**
 
 - José Ernandes Gonçalves Costa.
@@ -1046,3 +1048,9 @@ O feedback recebido provocou as seguintes decisões de modelagem:
 - Atualizada a baseline para 94 testes na `main`.
 - Registrada a manutenção controlada da frota da Issue #61 sem nova migration, pois reutiliza `Ativo` e `DataAlteracao`.
 - Mantida a exclusão lógica para preservar vínculos, usos institucionais e auditoria.
+
+### Principais alterações da versão 0.8
+
+- Atualizada a baseline para nove migrations e 99 testes na `main`.
+- Registrado o índice `ix_registros_acesso_data_entrada` da Issue #63 para a consulta histórica geral.
+- Mantidos documento, objetivo e observação fora dos filtros de busca por minimização de dados.

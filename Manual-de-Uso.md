@@ -2,7 +2,7 @@
 
 **Projeto:** Controle de Acesso de Veículos  
 **Instituição:** Instituto Federal de Pernambuco — Campus Belo Jardim  
-**Versão:** 0.4<br>
+**Versão:** 0.5<br>
 **Status:** Fluxos geral e institucional disponíveis apenas para desenvolvimento e QA; produto ainda não liberado para operação real<br>
 **Data de referência:** 29 de agosto de 2026<br>
 
@@ -58,10 +58,11 @@ Após autenticar uma conta autorizada em `POST /auth/login`, é possível testar
 ```text
 POST /access-records/entries
 GET  /access-records/open
+GET  /access-records/history
 POST /access-records/{id}/exit
 ```
 
-O servidor define os horários, associa o usuário autenticado e impede dois acessos abertos para o mesmo veículo. Os perfis e categorias ainda são preliminares. Os exemplos executáveis estão no arquivo `ControleAcessoVeiculos.API.http` do repositório.
+O servidor define os horários, associa o usuário autenticado e impede dois acessos abertos para o mesmo veículo. Porteiro, Vigilante e Administrador podem pesquisar o histórico geral por período, placa, trecho do nome do condutor, categoria ou status. O Setor de Transporte permanece restrito ao histórico institucional. Os perfis e categorias ainda são preliminares. Os exemplos executáveis estão no arquivo `ControleAcessoVeiculos.API.http` do repositório.
 
 Também é possível verificar o fluxo institucional:
 
@@ -83,7 +84,7 @@ Somente `SetorTransporte` e `Administrador` gerenciam os catálogos. Perfis oper
 
 ### 3.4. Persistência
 
-O esquema PostgreSQL é criado por migrations do Entity Framework Core. Oito migrations estão versionadas. A API já executa os dois fluxos verticais e a consulta histórica institucional, mas a operação completa ainda depende das demais funcionalidades, validação institucional e interface.
+O esquema PostgreSQL é criado por migrations do Entity Framework Core. Nove migrations estão versionadas. A API já executa os dois fluxos verticais e suas consultas históricas, mas a operação completa ainda depende das demais funcionalidades, validação institucional e interface.
 
 ---
 
@@ -136,7 +137,7 @@ Cada fluxo somente deverá ser marcado como disponível quando:
 ## 7. Pendências
 
 - Validar os perfis e permissões com os responsáveis.
-- Implementar histórico do fluxo geral e telas operacionais do MVP.
+- Implementar correções rastreáveis e telas operacionais do MVP.
 - Definir o procedimento de contingência da portaria.
 - Realizar teste de usabilidade com representantes dos perfis operacionais.
 - Substituir esta estrutura por instruções verificadas e imagens seguras à medida que cada fluxo for entregue.
@@ -151,3 +152,4 @@ Cada fluxo somente deverá ser marcado como disponível quando:
 | 0.2 | 28/08/2026 | Registrado o primeiro fluxo operacional da API |
 | 0.3 | 29/08/2026 | Registrados o fluxo institucional e os catálogos de frota e motoristas |
 | 0.4 | 29/08/2026 | Registradas a consulta histórica institucional e a manutenção controlada da frota |
+| 0.5 | 29/08/2026 | Registrada a consulta histórica paginada do fluxo geral |

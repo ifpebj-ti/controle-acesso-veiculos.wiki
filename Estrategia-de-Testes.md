@@ -5,7 +5,7 @@
 **Disciplina:** Projeto Integrador — Práticas Reais de Software e Segurança  
 **Equipe:** José Ernandes Gonçalves Costa; Raíssa Beatriz Marinho dos Santos  
 **Cliente inicial:** Eurico Lopes — Setor de Transporte  
-**Versão:** 0.12<br>
+**Versão:** 0.13<br>
 **Status:** Suíte automatizada de Domain, Application, API e PostgreSQL implementada; frontend, carga e homologação pendentes<br>
 **Data de referência:** 29 de agosto de 2026<br>
 **Documentos relacionados:** MVP e Fluxo Digital v0.1; Requisitos e Backlog v0.3; Regras de Negócio v0.1; Modelo de Dados v0.3; Arquitetura de Software — arc42 v0.2; Segurança e Privacidade v0.1; Decisão de Stack Tecnológica v0.2; Guia de Execução, Configuração, Deploy e Operação v0.2  
@@ -21,7 +21,7 @@ foram preservados para revisão da equipe.
 
 Estado atual:
 
-- 94 testes estão integrados à `main`: 30 de Domain, 19 de Application e 45 de integração;
+- 99 testes estão integrados à `main`: 30 de Domain, 22 de Application e 47 de integração;
 - os testes de integração utilizam PostgreSQL 16 real e descartável por
   Testcontainers, sem provider InMemory;
 - todas as migrations são aplicadas no setup dos testes;
@@ -37,7 +37,7 @@ Metas de cobertura, testes dos futuros casos de uso, testes end-to-end, carga,
 segurança e homologação continuam como evolução. O percentual de cobertura não
 deve ser usado isoladamente como medida de qualidade.
 
-**Rastreabilidade:** Issues #23, #24, #29, #47, #49, #51, #53, #55, #57, #59 e #61; PRs #27, #28, #45, #46, #48, #50, #52, #54, #56, #58, #60 e #62.
+**Rastreabilidade:** Issues #23, #24, #29, #47, #49, #51, #53, #55, #57, #59, #61 e #63; PRs #27, #28, #45, #46, #48, #50, #52, #54, #56, #58, #60, #62 e #64.
 
 ---
 
@@ -1098,7 +1098,7 @@ As evidências esperadas durante a implementação incluem:
 ### Estado atual
 
 - Ferramentas de teste backend: xUnit implementado; Testcontainers e `WebApplicationFactory` em revisão.
-- Testes na `main`: 94 testes — 30 de Domain, 19 de Application e 45 de integração.
+- Testes na `main`: 99 testes — 30 de Domain, 22 de Application e 47 de integração.
 - Pipeline: Workflows de backend e frontend implementados; artefatos de teste/cobertura em revisão.
 - Cobertura: coletada como Cobertura pela CI, sem meta percentual aprovada.
 - Ambiente de homologação: Ainda não existe ou não foi confirmado.
@@ -1158,6 +1158,12 @@ As evidências esperadas durante a implementação incluem:
 - Atualizada a baseline para 94 testes integrados à `main`.
 - Registrados testes de domínio, autorização, normalização, idempotência, concorrência, auditoria e rollback da manutenção controlada da frota.
 - Mantidos histórico do fluxo geral, frontend, carga e homologação como evoluções específicas.
+
+### Principais alterações da versão 0.13
+
+- Atualizada a baseline para 99 testes integrados à `main`.
+- Registrados testes de validação, autorização, filtros, ordenação e paginação da consulta histórica geral.
+- Mantidos correções rastreáveis, frontend, carga e homologação como evoluções específicas.
 
 ### Próximas etapas
 

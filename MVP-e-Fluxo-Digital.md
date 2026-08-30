@@ -19,8 +19,8 @@
 > Categorias, perfis e campos continuam hipóteses sujeitas à validação. A
 > autorização explícita de motoristas reduz o cadastro ao necessário para o MVP.
 > Transporte e Administração podem atualizar, desativar e reativar veículos sem
-> exclusão física. O histórico institucional já pode ser consultado por período,
-> veículo ou motorista; histórico do fluxo geral e telas operacionais ainda não foram implementados.
+> exclusão física. Os históricos geral e institucional já podem ser consultados
+> com período e filtros adequados a cada finalidade; telas operacionais ainda não foram implementadas.
 
 ## 2. Objetivo
 
