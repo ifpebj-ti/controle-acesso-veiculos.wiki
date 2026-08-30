@@ -4,7 +4,7 @@
 
 **Escopo:** produto, frontend, backend, banco, CI/CD, containers e operação
 
-**Status:** versão 1.6 integrada e sincronizada com os fluxos geral e institucional, consultas históricas, correção descritiva e manutenção dos catálogos
+**Status:** versão 1.7 integrada e sincronizada com os fluxos operacionais, correção descritiva e ensaio local de recuperação
 
 **Issue:** [#26](https://github.com/ifpebj-ti/controle-acesso-veiculos/issues/26)
 
@@ -61,7 +61,7 @@ flowchart LR
     Api[ASP.NET Core API]
     Db[(PostgreSQL)]
     Audit[Logs e auditoria]
-    Backup[(Backup futuro)]
+    Backup[(Backup local verificável)]
     GitHub[GitHub Actions]
     Registry[Registry futuro]
     Oci[OCI futura]
@@ -82,7 +82,7 @@ flowchart LR
 | B2 — navegador para API | JWT, contratos operacionais, consultas históricas e manutenção controlada dos catálogos de frota e motoristas implementados; matriz final e frontend pendentes |
 | B3 — API para PostgreSQL | Implementado localmente |
 | B4 — aplicação para auditoria | Fluxos geral, correção descritiva, institucional e manutenção da frota auditados na mesma transação; demais operações pendentes |
-| B5 — banco para backup | Não implementado |
+| B5 — banco para backup | Dump e restauração isolada implementados no desenvolvimento; proteção externa pendente |
 | B6 — repositório para CI/artefatos | CI inicial implementada |
 | B7 — registry para OCI | Não implementado |
 
@@ -98,9 +98,9 @@ flowchart LR
 | TM-09 | Disclosure | Segredo entra no Git, imagem, artefato ou Wiki | Alto | Issue #25 |
 | TM-12 | DoS | Falha de rede, API ou banco interrompe a portaria | Alto | Issues #25 e #30 |
 | TM-13 | Elevation | Usuário executa operação acima do perfil, corrige registro ou consulta histórico indevido | Alto | Issues #29, #59, #63 e #65 |
-| TM-15 | Disclosure | Backup desprotegido expõe histórico | Alto | Issue #30 |
+| TM-15 | Disclosure | Backup desprotegido expõe histórico | Alto | Diretório fora do Git na Issue #67; criptografia, acesso e retenção de produção na Issue #30 |
 | TM-16 | Disclosure | Retenção mantém dado sem finalidade | Alto | Issue #30 |
-| TM-17 | Tampering | Migration causa perda ou transformação inválida | Alto | Issues #23 e #30 |
+| TM-17 | Tampering | Migration causa perda ou transformação inválida | Alto | Testes de migration e restauração local nas Issues #23 e #67; processo de produção na #30 |
 | TM-18 | Repudiation | Operação persiste sem trilha de auditoria | Alto | Mitigado para os fluxos geral e institucional e catálogos da frota e de motoristas nas Issues #31, #51, #53, #55, #57 e #61; demais operações pendentes |
 
 A matriz completa contém probabilidade, impacto, controles atuais, riscos
@@ -124,6 +124,7 @@ residuais e responsáveis na fonte versionada.
 - placa e identificação institucional normalizadas, com unicidade garantida no PostgreSQL;
 - dados de testes fictícios;
 - `.env` ignorado e exemplos sem credenciais reais;
+- dump lógico local fora do Git e restauração completa em banco temporário isolado, verificados também pela CI;
 - branch protegida, PRs e CI;
 - 108 testes de Domain, Application, API e PostgreSQL real;
 - auditoria de dependências NuGet nas Issues #23 e #24.
@@ -131,7 +132,9 @@ residuais e responsáveis na fonte versionada.
 ## Risco residual
 
 O risco atual continua alto para ciclo completo de identidade, autorização
-definitiva, auditoria, privacidade e continuidade. A aplicação não deve ser
+definitiva, auditoria, privacidade e continuidade de produção. O ensaio local
+reduz o risco de manter um dump irrecuperável, mas não substitui armazenamento
+externo protegido, retenção, RPO, RTO ou contingência. A aplicação não deve ser
 apresentada como pronta para exposição pública ou produção.
 
 ## Mitigações abertas

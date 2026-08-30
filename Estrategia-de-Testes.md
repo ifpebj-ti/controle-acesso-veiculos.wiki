@@ -5,7 +5,7 @@
 **Disciplina:** Projeto Integrador — Práticas Reais de Software e Segurança  
 **Equipe:** José Ernandes Gonçalves Costa; Raíssa Beatriz Marinho dos Santos  
 **Cliente inicial:** Eurico Lopes — Setor de Transporte  
-**Versão:** 0.14<br>
+**Versão:** 0.15<br>
 **Status:** Suíte automatizada de Domain, Application, API e PostgreSQL implementada; frontend, carga e homologação pendentes<br>
 **Data de referência:** 29 de agosto de 2026<br>
 **Documentos relacionados:** MVP e Fluxo Digital v0.1; Requisitos e Backlog v0.3; Regras de Negócio v0.1; Modelo de Dados v0.3; Arquitetura de Software — arc42 v0.2; Segurança e Privacidade v0.1; Decisão de Stack Tecnológica v0.2; Guia de Execução, Configuração, Deploy e Operação v0.2  
@@ -165,7 +165,7 @@ Não fazem parte dos testes obrigatórios do primeiro incremento:
 | Proxy reverso | Pendente |
 | HTTPS | Pendente |
 | Logs, métricas e traces | Pendentes |
-| Backup e recuperação | Pendentes |
+| Backup e recuperação | Dump e restauração isolada verificados localmente e na CI; produção pendente |
 
 ### 4.4. Ferramentas de teste
 
@@ -931,7 +931,7 @@ Pull Requests devem incluir:
 
 ### 19.3. Pipeline
 
-A pipeline existente executa restore, build e testes do backend, publica TRX/cobertura e executa lint/build do frontend. A evolução deve considerar progressivamente:
+A pipeline existente executa restore, build e testes do backend, publica TRX/cobertura, executa lint/build do frontend, constrói e analisa imagens e comprova backup/restauração do PostgreSQL em banco isolado. A evolução deve considerar progressivamente:
 
 ```text
 Configuração do .NET e frontend
@@ -1077,7 +1077,7 @@ As evidências esperadas durante a implementação incluem:
 ## 23. Status, validação e próximas etapas
 
 **Documento:** Estratégia de Testes  
-**Versão:** 0.4<br>
+**Versão:** 0.15<br>
 **Status:** Fundação de domínio implementada; testes de Application, API e PostgreSQL em revisão<br>
 **Núcleo considerado:** Formulários nº 01 e nº 02  
 **MVP:** Preliminar  
@@ -1170,6 +1170,12 @@ As evidências esperadas durante a implementação incluem:
 - Atualizada a baseline para 108 testes integrados à `main`.
 - Registradas validações de domínio, permissões, imutabilidade, minimização da auditoria e rollback da correção descritiva.
 - Mantidos backup/restauração, frontend, carga e homologação como evoluções específicas.
+
+### Principais alterações da versão 0.15
+
+- Registrado o workflow `CI - Database recovery` da Issue #67.
+- Confirmada a criação do dump, a restauração completa e a limpeza do banco temporário em Linux.
+- Mantidos como pendentes o backup protegido de produção e os testes de contingência institucional.
 
 ### Próximas etapas
 

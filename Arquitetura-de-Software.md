@@ -5,7 +5,7 @@
 **Disciplina:** Projeto Integrador — Práticas Reais de Software e Segurança  
 **Equipe:** José Ernandes Gonçalves Costa; Raíssa Beatriz Marinho dos Santos  
 **Cliente inicial:** Eurico Lopes — Setor de Transporte  
-**Versão:** 0.6<br>
+**Versão:** 0.7<br>
 **Status:** Arquitetura base, segurança inicial, fluxos geral e institucional e manutenção controlada dos catálogos de frota e motoristas implementados; produto e implantação permanecem em evolução<br>
 **Data de referência:** 29 de agosto de 2026<br>
 **Estrutura documental:** arc42 adaptado ao escopo do projeto  
@@ -252,7 +252,7 @@ flowchart LR
     Frontend[Frontend React + TypeScript + Vite + Tailwind CSS]
     Backend[Backend ASP.NET Core Web API + .NET 10]
     Banco[(PostgreSQL)]
-    Backup[Rotina de backup futura]
+    Backup[Backup local verificável]
     OCI[VM Linux na OCI]
 
     Usuario --> Navegador
@@ -851,7 +851,7 @@ flowchart TB
     Frontend[Container frontend futuro]
     Backend[Container backend futuro]
     Banco[(PostgreSQL futuro)]
-    Backup[Backup futuro]
+    Backup[Backup local verificável]
     Observabilidade[Logs, métricas e traces futuros]
 
     Portaria --> Rede
@@ -878,7 +878,7 @@ flowchart TB
 | Container frontend | Executar aplicação React | Dockerfile inicial criado; validação pendente |
 | Container backend | Executar aplicação ASP.NET Core | Dockerfile inicial criado; validação pendente |
 | PostgreSQL | Persistir dados | Direcionamento confirmado; não integrado |
-| Backup | Preservar dados e apoiar recuperação | Proposta |
+| Backup | Preservar dados e apoiar recuperação | Ensaio local implementado; produção pendente |
 | Observabilidade | Coletar logs, métricas e traces | Futuro |
 
 ### 7.3. Estrutura criada no monorepo
@@ -1033,9 +1033,12 @@ Métricas, traces, centralização de logs e alertas técnicos são necessários
 
 ### 8.9. Backup e recuperação
 
-O sistema deverá possuir estratégia de backup e recuperação proporcional à infraestrutura escolhida.
+O sistema possui um ensaio local reproduzível de backup lógico e restauração em
+banco isolado, validado também pela CI na Issue #67. Ele não permite restaurar
+sobre o banco operacional por padrão.
 
-Periodicidade, retenção, armazenamento e testes de recuperação ainda precisam ser definidos.
+Periodicidade, retenção, armazenamento externo protegido, RPO, RTO e recuperação
+operacional ainda precisam ser definidos com a instituição na Issue #30.
 
 ### 8.10. Retenção de dados
 
@@ -1335,7 +1338,7 @@ O procedimento operacional oficial ainda precisa ser validado com a portaria e o
 ## 13. Status, validação e próximas etapas
 
 **Documento:** Arquitetura de Software — arc42  
-**Versão:** 0.5<br>
+**Versão:** 0.7<br>
 **Status:** Arquitetura base e persistência implementadas; validação acadêmica e evolução funcional pendentes<br>
 **Núcleo considerado:** Formulários nº 01 e nº 02  
 **MVP:** Preliminar  
@@ -1346,7 +1349,7 @@ O procedimento operacional oficial ainda precisa ser validado com a portaria e o
 **PostgreSQL:** Serviço local configurado e modelo inicial versionado<br>
 **EF Core:** DbContext, configurações Fluent API e nove migrations implementados<br>
 **Docker:** Dockerfiles e Compose configurados; endurecimento adicional rastreado na Issue #25<br>
-**CI/CD:** Workflows iniciais criados e validados; pipeline ainda será ampliada  
+**CI/CD:** Workflows de aplicação, containers, dependências e recuperação local do PostgreSQL criados e validados; pipeline ainda será ampliada<br>
 **OCI:** Direcionamento definido; VM, rede e deploy ainda não configurados  
 **Autenticação:** JWT, contas individuais e autorização preliminar implementados<br>
 **Auditoria:** Fluxos geral e institucional auditados de forma transacional; demais operações ainda pendentes<br>
@@ -1381,7 +1384,7 @@ O procedimento operacional oficial ainda precisa ser validado com a portaria e o
 - Ampliar os testes automatizados junto de cada novo fluxo.
 - Definir contingência.
 - Definir infraestrutura OCI.
-- Definir backup e recuperação.
+- Definir backup protegido e recuperação operacional de produção.
 
 ### 13.3. Próxima etapa recomendada
 
@@ -1390,7 +1393,7 @@ A estruturação do monorepo (#16), a persistência inicial (#20) e o alinhament
 1. Validar o fluxo geral, as categorias e a matriz de perfis com o cliente.
 2. Integrar o frontend com a API operacional.
 3. Concluir auditoria e os controles transversais restantes na Issue #31.
-4. Implementar backup e restauração testáveis; autorização de motoristas, consultas históricas, manutenção da frota e correção descritiva foram concluídas nas Issues #57, #59, #61, #63 e #65.
+4. Evoluir o ensaio de backup/restauração concluído na Issue #67 somente após definir a infraestrutura real; autorização de motoristas, consultas históricas, manutenção da frota e correção descritiva foram concluídas nas Issues #57, #59, #61, #63 e #65.
 5. Definir retenção, backup e contingência na Issue #30.
 6. Criar casos de uso e endpoints do primeiro incremento em issues próprias.
 7. Integrar as telas do frontend somente após definir contratos e critérios de aceite.

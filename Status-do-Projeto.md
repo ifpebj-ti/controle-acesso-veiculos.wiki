@@ -5,9 +5,10 @@
 > endurecidos, 108 testes, autenticação JWT, provisionamento de contas, controles
 > transversais de requisição, os fluxos geral e institucional e os catálogos de frota e motoristas, incluindo manutenção controlada da frota.
 > As telas operacionais, auditoria dos demais fluxos, correções de identidade ou horários,
-> backup, homologação e produção permanecem pendentes.
+> backup protegido de produção, homologação e produção permanecem pendentes; o
+> backup lógico e a restauração isolada já são verificáveis no ambiente local.
 > Esta baseline prevalece sobre estados históricos mantidos abaixo para preservar
-> a evolução acadêmica. Rastreabilidade: PRs #28, #32, #45, #46, #48, #50, #52, #54, #56, #58, #60, #62 e #64.
+> a evolução acadêmica. Rastreabilidade: PRs #28, #32, #45, #46, #48, #50, #52, #54, #56, #58, #60, #62, #64, #66 e #68.
 
 ## 1. Identificação
 
@@ -21,7 +22,7 @@
 
 **Cliente inicial:** Eurico Lopes — Setor de Transporte  
 **Data de referência:** 29 de agosto de 2026<br>
-**Versão do documento:** 0.8<br>
+**Versão do documento:** 0.9<br>
 **Status geral:** Fluxos geral e institucional e manutenção controlada dos catálogos de frota e motoristas implementados; produto ainda não validado nem pronto para operação real<br>
 
 ---
@@ -50,7 +51,7 @@ Já existem documentos estruturados sobre:
 
 Já estão implementados o monorepo, o frontend inicial, o backend .NET 10, o domínio e a persistência, o PostgreSQL 16 no Compose, nove migrations, Docker/CI endurecidos, autenticação JWT, provisionamento de contas individuais, controles transversais das requisições, os fluxos geral e institucional, os catálogos de frota e motoristas, as consultas históricas, a manutenção controlada da frota e a correção descritiva rastreável dos acessos gerais. A suíte possui 108 testes: 33 de Domain, 24 de Application e 51 de integração com PostgreSQL via Testcontainers.
 
-Ainda não estão implementados as telas operacionais, correções de placa, condutor ou horários, correções institucionais, auditoria dos demais casos de uso, recuperação/revogação de contas, ambiente de homologação, deploy, backup e monitoramento. Por isso, o sistema não está pronto para uso real na portaria.
+Ainda não estão implementados as telas operacionais, correções de placa, condutor ou horários, correções institucionais, auditoria dos demais casos de uso, recuperação/revogação de contas, ambiente de homologação, deploy, backup protegido de produção e monitoramento. O ambiente local já possui dump lógico, restauração completa em banco isolado e verificação contínua no GitHub Actions. Isso não substitui as decisões institucionais da Issue #30; por isso, o sistema não está pronto para uso real na portaria.
 
 As decisões documentadas continuam preliminares até serem validadas pela equipe, pelos professores, pelo cliente e pelos responsáveis envolvidos no processo.
 
@@ -785,7 +786,7 @@ A equipe deve deixar claro que:
 - A validação com o cliente ainda é necessária.
 - O Modelo de Dados físico inicial está implementado e as regras institucionais continuam preliminares.
 - .NET 10, PostgreSQL, containers e CI inicial estão implementados.
-- Homologação, produção, backup, monitoramento e deploy ainda não foram implementados.
+- Homologação, produção, backup externo protegido, monitoramento e deploy ainda não foram implementados; backup/restauração local já possuem ensaio automatizado.
 - A próxima fase é integrar a base de testes e entregar um fluxo de negócio seguro e revisado.
 
 ---
@@ -831,7 +832,7 @@ Esses itens não devem ser tratados como requisitos obrigatórios do primeiro in
 - Workflows ainda não incluem imagens, scanners ou deploy.
 - Ambiente de homologação ainda não confirmado.
 - Infraestrutura de deploy na OCI ainda não configurada.
-- Estratégia de backup e recuperação ainda não definida.
+- Estratégia institucional de backup e recuperação ainda não definida; o procedimento técnico local foi validado na Issue #67.
 - Risco de expor segredos em repositório, Wiki, issues ou pipeline.
 - Necessidade de manter coerência entre Wiki, issues, branches e documentação técnica.
 
@@ -859,6 +860,7 @@ Os seguintes indicadores podem ser utilizados para acompanhar o projeto:
 - PostgreSQL 16, EF Core e nove migrations implementados.
 - 108 testes de Domain, Application, API e PostgreSQL aprovados.
 - Workflows, build e scans de backend/frontend implementados.
+- Workflow de recuperação cria um dump e comprova a restauração isolada do PostgreSQL em Linux.
 - Autenticação JWT, contas individuais e política operacional implementadas.
 - Primeiro fluxo vertical de entrada, acessos abertos e saída implementado.
 - Deploy ainda não realizado.
@@ -887,7 +889,7 @@ Este documento deverá ser atualizado após:
 
 **Status geral:** Fundação técnica e persistência implementadas; produto operacional ainda em construção.
 
-**Versão do documento:** 0.5.
+**Versão do documento:** 0.9.
 
 **Formulários analisados:** 7 de 7.
 
@@ -905,7 +907,7 @@ Este documento deverá ser atualizado após:
 
 **Estratégia de Testes:** Documento v0.14 registra 108 testes na `main`, incluindo consultas históricas, manutenção da frota e correção descritiva rastreável.
 
-**Guia de Execução, Configuração, Deploy e Operação:** Documento v0.3 separa execução atual de produção planejada.
+**Guia de Execução, Configuração, Deploy e Operação:** Documento v0.4 separa execução atual, ensaio local de recuperação e produção planejada.
 
 **Decisão de Stack Tecnológica:** Documento v0.4 sincronizado com a implementação.
 
@@ -931,11 +933,11 @@ Este documento deverá ser atualizado após:
 
 **Implementação:** Fundação frontend/backend, segurança inicial, fluxos geral e institucional e manutenção controlada dos catálogos de frota e motoristas implementados; produto completo pendente.
 
-**Pipeline:** Workflows, build e scans de imagens implementados.
+**Pipeline:** Workflows, build, scans de imagens e ensaio de recuperação do PostgreSQL implementados.
 
 **Deploy:** Ainda não realizado.
 
-**Próximo passo:** Validar os fluxos e a política de correção com o cliente, integrar o frontend e implementar backup e restauração testáveis antes de qualquer homologação.
+**Próximo passo:** Validar os fluxos e a política de correção com o cliente, integrar o frontend e concluir os controles transversais que não dependem de decisão institucional antes de qualquer homologação.
 
 **Responsáveis pela documentação:**
 

@@ -5,7 +5,7 @@
 **Disciplina:** Projeto Integrador — Práticas Reais de Software e Segurança  
 **Equipe:** José Ernandes Gonçalves Costa; Raíssa Beatriz Marinho dos Santos  
 **Cliente inicial:** Eurico Lopes — Setor de Transporte  
-**Versão:** 0.4<br>
+**Versão:** 0.5<br>
 **Status:** Execução local, segurança inicial e containers documentados; deploy e operação de produção pendentes<br>
 **Data de referência:** 29 de agosto de 2026<br>
 **Issue relacionada:** #13 — Criar guia de execução, configuração, deploy e operação  
@@ -29,14 +29,14 @@ dotnet build src/backend/ControleAcessoVeiculos.slnx --no-restore
 dotnet test src/backend/ControleAcessoVeiculos.slnx --no-build --no-restore
 ```
 
-Os 17 testes de integração exigem Docker disponível, criam PostgreSQL 16
+Os 51 testes de integração exigem Docker disponível, criam PostgreSQL 16
 isolado e removem o container automaticamente. A CI publica TRX e Cobertura.
 Instruções operacionais atuais e comandos de migration também estão no README.
 
-Produção, OCI, HTTPS, backup, observabilidade e resposta a incidentes continuam
+Produção, OCI, HTTPS, backup protegido externo, observabilidade e resposta a incidentes continuam
 planejados e não devem ser apresentados como implementados.
 
-**Rastreabilidade:** Issues #20, #23, #24, #29 e #47; PRs #21, #27, #28, #45, #46 e #48.
+**Rastreabilidade:** Issues #20, #23, #24, #29, #47 e #67; PRs #21, #27, #28, #45, #46, #48 e #68.
 
 ---
 
@@ -46,7 +46,7 @@ Este documento apresenta as instruções disponíveis e o planejamento de execu�
 
 O objetivo é orientar a equipe sobre como o ambiente de desenvolvimento deverá ser organizado, como a aplicação deverá ser configurada, como o código deverá ser versionado, como as alterações deverão passar por revisão, como a conteinerização e a pipeline deverão ser planejadas e como a solução poderá ser operada após a implementação.
 
-O desenvolvimento local, o banco, os containers e os workflows iniciais já possuem configuração no repositório. Homologação, produção, deploy, monitoramento e backup ainda não existem; instruções dessas áreas permanecem como planejamento e usam placeholders explícitos.
+O desenvolvimento local, o banco, os containers e os workflows iniciais já possuem configuração no repositório. O PostgreSQL possui backup lógico e restauração isolada verificáveis localmente e na CI. Homologação, produção, deploy, monitoramento e backup externo protegido ainda não existem; instruções dessas áreas permanecem como planejamento e usam placeholders explícitos.
 
 O documento separa explicitamente:
 
@@ -152,7 +152,7 @@ A implementação inclui o monorepo, frontend inicial, backend .NET 10, modelo d
 | Segurança | Autenticação e contas individuais | Fundação implementada; ciclo completo pendente |
 | Infraestrutura | Proxy reverso e HTTPS | Pendentes |
 | Operação | Logs, métricas e traces | Pendentes |
-| Operação | Backup e recuperação | Pendentes |
+| Operação | Backup e recuperação | Ensaio local implementado; política e infraestrutura de produção pendentes |
 
 ### 4.3. Estado técnico atual
 
@@ -170,13 +170,13 @@ A implementação inclui o monorepo, frontend inicial, backend .NET 10, modelo d
 | Ambiente de homologação | Não existe ou não foi confirmado |
 | Ambiente de produção | Não definido |
 | Containerização | Dockerfiles e Compose configurados |
-| Pipeline | Workflows iniciais de backend e frontend implementados |
+| Pipeline | Workflows de aplicação, containers, dependências e recuperação do PostgreSQL implementados |
 | Lint | ESLint configurado no frontend |
 | Build | Backend e frontend configurados na CI |
 | Testes automatizados | 108 testes na `main`, incluindo 51 com PostgreSQL via Testcontainers |
 | Cobertura de testes | Coleta e artefato implementados; meta não definida |
 | Monitoramento | Não implementado |
-| Backup | Não configurado |
+| Backup | Dump/restauração local verificáveis; armazenamento protegido de produção pendente |
 | Deploy | Não realizado |
 
 ### 4.4. Princípio de continuidade
@@ -1286,7 +1286,12 @@ Esses recursos não estão implementados.
 
 ### 18.1. Backup
 
-A aplicação deverá possuir estratégia de backup após a definição final da infraestrutura e da configuração do PostgreSQL.
+O ambiente local possui `Backup-PostgreSql.ps1`, que cria dump lógico no formato
+custom do PostgreSQL sem incluir credenciais no comando ou no artefato. Os dumps
+ficam em `infrastructure/database/backups/`, diretório ignorado pelo Git.
+
+Esse procedimento é um ensaio técnico da Issue #67. A aplicação ainda deverá
+possuir estratégia institucional após a definição final da infraestrutura.
 
 A estratégia deverá definir:
 
@@ -1298,19 +1303,21 @@ A estratégia deverá definir:
 - Monitoramento de execução.
 - Testes de restauração.
 
-**Classificação:** Proposta.
+**Classificação:** Parcialmente implementado; produção pendente.
 
 ### 18.2. Recuperação
 
-Em caso de falha de banco, exclusão indevida ou incidente, deverá existir procedimento de recuperação.
+`Test-PostgreSqlRestore.ps1` restaura o dump em banco temporário isolado, confirma
+as tabelas essenciais e remove os recursos ao terminar. Ele não aceita um banco
+operacional como destino.
 
-O procedimento dependerá da infraestrutura escolhida, da estratégia de PostgreSQL e da política de backup.
+O procedimento destrutivo de recuperação real dependerá da infraestrutura escolhida, da estratégia de PostgreSQL e da política de backup aprovada.
 
-**Classificação:** Pendente.
+**Classificação:** Ensaio local implementado; recuperação operacional pendente.
 
 ### 18.3. Testes de recuperação
 
-Quando o ambiente existir, a equipe deverá testar:
+O workflow `CI - Database recovery` já testa com dados fictícios:
 
 - Criação do backup.
 - Validação da cópia.
@@ -1319,7 +1326,10 @@ Quando o ambiente existir, a equipe deverá testar:
 - Tempo necessário para recuperação.
 - Restrição de acesso aos arquivos de backup.
 
-**Classificação:** Futuro.
+Frequência, retenção, criptografia, controle de acesso, RPO, RTO e ensaios na
+infraestrutura real continuam na Issue #30.
+
+**Classificação:** Implementado localmente e na CI; produção pendente.
 
 ---
 
@@ -1530,7 +1540,7 @@ O MVP não deve depender da catraca para operar o controle de veículos.
 ## 22. Status, validação e próximas etapas
 
 **Documento:** Guia de Execução, Configuração, Deploy e Operação  
-**Versão:** 0.3<br>
+**Versão:** 0.5<br>
 **Status:** Execução local e containers documentados; deploy e operação de produção pendentes<br>
 **Issue relacionada:** #13 — Criar guia de execução, configuração, deploy e operação  
 
@@ -1557,7 +1567,7 @@ O MVP não deve depender da catraca para operar o controle de veículos.
 - Proxy reverso: pendente.
 - HTTPS: pendente.
 - Logs, métricas e traces: pendentes.
-- Backup e recuperação: pendentes.
+- Backup e recuperação: ensaio local automatizado; política e infraestrutura de produção pendentes.
 
 ### Estado de implementação
 
@@ -1568,13 +1578,13 @@ O MVP não deve depender da catraca para operar o controle de veículos.
 - Homologação: Ainda não existe ou não foi confirmada.
 - Produção: Ainda não definida.
 - Containerização: Dockerfiles e Compose configurados.
-- Pipeline: Workflows iniciais implementados.
+- Pipeline: Workflows de código, containers, dependências e recuperação do PostgreSQL implementados.
 - Lint: ESLint configurado no frontend; lint/format do backend pendente.
 - Build: Backend e frontend configurados na CI.
 - Testes automatizados: 108 testes na `main`.
 - Cobertura real: Artefato publicado pela CI; meta não definida.
 - Monitoramento: Ainda não implementado.
-- Backup: Ainda não configurado.
+- Backup: Dump lógico e restauração isolada configurados para desenvolvimento; backup protegido de produção pendente.
 - Deploy: Ainda não realizado.
 
 ### Principais alterações da versão 0.2
@@ -1596,12 +1606,18 @@ O MVP não deve depender da catraca para operar o controle de veículos.
 - Registrados Dockerfiles, Compose, workflows e testes atuais.
 - Mantidos como planejamento apenas os ambientes e controles ainda inexistentes.
 
+### Principais alterações da versão 0.5
+
+- Documentados os scripts de backup lógico e restauração isolada da Issue #67.
+- Registrado o workflow `CI - Database recovery`, validado em Linux.
+- Separado o ensaio local das decisões institucionais de retenção, RPO, RTO e contingência da Issue #30.
+
 ### Próximas etapas
 
 1. Validar o documento com os professores.
 2. Integrar o frontend com os fluxos operacionais já implementados.
 3. Validar perfis, categorias e campos com o cliente.
 4. Concluir auditoria e os controles transversais restantes na Issue #31.
-5. Definir retenção, backup, recuperação e contingência na Issue #30.
+5. Definir retenção, backup protegido de produção, recuperação operacional e contingência na Issue #30.
 6. Planejar homologação antes de qualquer produção.
 7. Definir homologação e produção antes de qualquer deploy.
