@@ -4,7 +4,7 @@
 
 **Escopo:** produto, frontend, backend, banco, CI/CD, containers e operação
 
-**Status:** versão 2.0 integrada e sincronizada com os fluxos operacionais, ciclo administrativo de contas, recuperação local, rate limiting e auditoria da autenticação
+**Status:** versão 2.1 integrada e sincronizada com os fluxos operacionais, atores humanos e de sistema, ciclo administrativo de contas, recuperação local, rate limiting e auditoria da autenticação
 
 **Issue:** [#26](https://github.com/ifpebj-ti/controle-acesso-veiculos/issues/26)
 
@@ -114,6 +114,7 @@ residuais e responsáveis na fonte versionada.
 - falha explícita diante de migração semanticamente insegura;
 - autenticação JWT, hash de senha, bloqueio temporário, contas individuais e validação do estado da conta/perfil em cada requisição autenticada;
 - ciclo administrativo restrito, auditado e serializado para preservar um Administrador ativo;
+- criação administrativa e bootstrap auditados atomicamente, distinguindo ator autenticado de origem de sistema sem duplicar dados da conta;
 - autorização deny-by-default e política operacional preliminar;
 - políticas separadas para leitura e gestão da frota institucional;
 - políticas separadas para histórico geral e histórico institucional;
@@ -130,7 +131,7 @@ residuais e responsáveis na fonte versionada.
 - `.env` ignorado e exemplos sem credenciais reais;
 - dump lógico local fora do Git e restauração completa em banco temporário isolado, verificados também pela CI;
 - branch protegida, PRs e CI;
-- 124 testes de Domain, Application, API e PostgreSQL real;
+- 129 testes de Domain, Application, API e PostgreSQL real;
 - auditoria de dependências NuGet nas Issues #23 e #24.
 
 ## Risco residual

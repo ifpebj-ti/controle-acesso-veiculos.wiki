@@ -5,9 +5,9 @@
 **Disciplina:** Projeto Integrador — Práticas Reais de Software e Segurança  
 **Equipe:** José Ernandes Gonçalves Costa; Raíssa Beatriz Marinho dos Santos  
 **Cliente inicial:** Eurico Lopes — Setor de Transporte  
-**Versão:** 0.18<br>
+**Versão:** 0.19<br>
 **Status:** Suíte automatizada de Domain, Application, API e PostgreSQL implementada; frontend, carga e homologação pendentes<br>
-**Data de referência:** 29 de agosto de 2026<br>
+**Data de referência:** 30 de agosto de 2026<br>
 **Documentos relacionados:** MVP e Fluxo Digital v0.1; Requisitos e Backlog v0.3; Regras de Negócio v0.1; Modelo de Dados v0.3; Arquitetura de Software — arc42 v0.2; Segurança e Privacidade v0.1; Decisão de Stack Tecnológica v0.2; Guia de Execução, Configuração, Deploy e Operação v0.2  
 **Issue relacionada:** #12 — Criar estratégia de testes  
 
@@ -21,7 +21,7 @@ foram preservados para revisão da equipe.
 
 Estado atual:
 
-- 124 testes estão integrados à `main`: 34 de Domain, 28 de Application e 62 de integração;
+- 129 testes estão integrados à `main`: 36 de Domain, 29 de Application e 64 de integração;
 - os testes de integração utilizam PostgreSQL 16 real e descartável por
   Testcontainers, sem provider InMemory;
 - todas as migrations são aplicadas no setup dos testes;
@@ -1086,7 +1086,7 @@ As evidências esperadas durante a implementação incluem:
 ## 23. Status, validação e próximas etapas
 
 **Documento:** Estratégia de Testes  
-**Versão:** 0.18<br>
+**Versão:** 0.19<br>
 **Status:** Fundação de domínio implementada; testes de Application, API e PostgreSQL em revisão<br>
 **Núcleo considerado:** Formulários nº 01 e nº 02  
 **MVP:** Preliminar  
@@ -1107,7 +1107,7 @@ As evidências esperadas durante a implementação incluem:
 ### Estado atual
 
 - Ferramentas de teste backend: xUnit, Testcontainers e `WebApplicationFactory` implementados.
-- Testes na `main`: 124 testes — 34 de Domain, 28 de Application e 62 de integração.
+- Testes na `main`: 129 testes — 36 de Domain, 29 de Application e 64 de integração.
 - Pipeline: Workflows de backend e frontend implementados; artefatos de teste/cobertura em revisão.
 - Cobertura: coletada como Cobertura pela CI, sem meta percentual aprovada.
 - Ambiente de homologação: Ainda não existe ou não foi confirmado.
@@ -1203,6 +1203,12 @@ As evidências esperadas durante a implementação incluem:
 - Registrado o ciclo administrativo seguro de contas da Issue #73.
 - Cobertos paginação sem hash, desativação imediata, reativação, concorrência entre administradores e rollback da auditoria.
 - Elevada a baseline para 124 testes na `main`.
+
+### Principais alterações da versão 0.19
+
+- Registrada a auditoria atômica de criação administrativa e bootstrap da Issue #76.
+- Cobertos ator de sistema nulo, minimização, rollback e upgrade/downgrade seguro da migration.
+- Elevada a baseline para 129 testes na `main`.
 
 ### Próximas etapas
 

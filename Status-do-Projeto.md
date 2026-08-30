@@ -1,8 +1,8 @@
 # Status do Projeto
 
 > **Baseline de implementação — 29 de agosto de 2026:** a `main` contém a
-> fundação técnica, PostgreSQL/EF Core, nove migrations, containers e CI
-> endurecidos, 124 testes, autenticação JWT, ciclo administrativo de contas, controles
+> fundação técnica, PostgreSQL/EF Core, dez migrations, containers e CI
+> endurecidos, 129 testes, autenticação JWT, ciclo administrativo de contas, controles
 > transversais de requisição, os fluxos geral e institucional e os catálogos de frota e motoristas, incluindo manutenção controlada da frota.
 > As telas operacionais, auditoria dos demais fluxos, correções de identidade ou horários,
 > backup protegido de produção, homologação e produção permanecem pendentes; o
@@ -21,8 +21,8 @@
 - Raíssa Beatriz Marinho dos Santos.
 
 **Cliente inicial:** Eurico Lopes — Setor de Transporte  
-**Data de referência:** 29 de agosto de 2026<br>
-**Versão do documento:** 0.12<br>
+**Data de referência:** 30 de agosto de 2026<br>
+**Versão do documento:** 0.13<br>
 **Status geral:** Fluxos geral e institucional e manutenção controlada dos catálogos de frota e motoristas implementados; produto ainda não validado nem pronto para operação real<br>
 
 ---
@@ -49,7 +49,7 @@ Já existem documentos estruturados sobre:
 - Organização da Wiki.
 - Acompanhamento das atividades no GitHub.
 
-Já estão implementados o monorepo, o frontend inicial, o backend .NET 10, o domínio e a persistência, o PostgreSQL 16 no Compose, nove migrations, Docker/CI endurecidos, autenticação JWT, provisionamento e ciclo administrativo de contas individuais, auditoria transacional de autenticação e mudança de estado da conta, controles transversais das requisições, rate limiting correlacionado, os fluxos geral e institucional, os catálogos de frota e motoristas, as consultas históricas, a manutenção controlada da frota e a correção descritiva rastreável dos acessos gerais. A suíte possui 124 testes: 34 de Domain, 28 de Application e 62 de integração com PostgreSQL via Testcontainers.
+Já estão implementados o monorepo, o frontend inicial, o backend .NET 10, o domínio e a persistência, o PostgreSQL 16 no Compose, dez migrations, Docker/CI endurecidos, autenticação JWT, provisionamento e ciclo administrativo de contas individuais, auditoria transacional de autenticação, criação e mudança de estado da conta, controles transversais das requisições, rate limiting correlacionado, os fluxos geral e institucional, os catálogos de frota e motoristas, as consultas históricas, a manutenção controlada da frota e a correção descritiva rastreável dos acessos gerais. A suíte possui 129 testes: 36 de Domain, 29 de Application e 64 de integração com PostgreSQL via Testcontainers.
 
 Ainda não estão implementados as telas operacionais, correções de placa, condutor ou horários, correções institucionais, auditoria dos demais casos de uso, recuperação de senha e encerramento explícito de sessões, ambiente de homologação, deploy, backup protegido de produção e monitoramento. O ambiente local já possui dump lógico, restauração completa em banco isolado e verificação contínua no GitHub Actions. Isso não substitui as decisões institucionais da Issue #30; por isso, o sistema não está pronto para uso real na portaria.
 
@@ -857,14 +857,15 @@ Os seguintes indicadores podem ser utilizados para acompanhar o projeto:
 - Pendências classificadas.
 - Stack principal definida pela equipe.
 - Backend em .NET 10 e frontend React estruturados.
-- PostgreSQL 16, EF Core e nove migrations implementados.
-- 124 testes de Domain, Application, API e PostgreSQL aprovados.
+- PostgreSQL 16, EF Core e dez migrations implementados.
+- 129 testes de Domain, Application, API e PostgreSQL aprovados.
 - Rate limiting global por usuário/IP e política específica de login implementados, com health checks isentos.
 - Login bem-sucedido e bloqueio temporário auditados na mesma transação da alteração da conta, sem senha, token ou e-mail nos detalhes.
 - Workflows, build e scans de backend/frontend implementados.
 - Workflow de recuperação cria um dump e comprova a restauração isolada do PostgreSQL em Linux.
 - Autenticação JWT, contas individuais e política operacional implementadas.
 - Consulta, desativação e reativação administrativas implementadas; conta ou perfil inativo invalida o JWT na próxima requisição.
+- Criação administrativa e bootstrap auditados atomicamente, distinguindo ator humano de origem de sistema.
 - Primeiro fluxo vertical de entrada, acessos abertos e saída implementado.
 - Deploy ainda não realizado.
 - Validação formal ainda não concluída.
@@ -892,7 +893,7 @@ Este documento deverá ser atualizado após:
 
 **Status geral:** Fundação técnica e persistência implementadas; produto operacional ainda em construção.
 
-**Versão do documento:** 0.12.
+**Versão do documento:** 0.13.
 
 **Formulários analisados:** 7 de 7.
 
@@ -906,11 +907,11 @@ Este documento deverá ser atualizado após:
 
 **Arquitetura de Software:** Documento arc42 v0.5 atualizado sem remover o contexto acadêmico.
 
-**Segurança e Privacidade:** Documento v0.4 registra a autenticação, o rate limiting e a auditoria transacional implementados, mantendo validações institucionais pendentes.
+**Segurança e Privacidade:** Documento v0.6 registra a autenticação, o rate limiting e a auditoria transacional com atores humanos e de sistema, mantendo validações institucionais pendentes.
 
-**Estratégia de Testes:** Documento v0.18 registra 124 testes na `main`, incluindo ciclo administrativo de contas, auditoria transacional da autenticação, limites correlacionados, consultas históricas, manutenção da frota e correção descritiva rastreável.
+**Estratégia de Testes:** Documento v0.19 registra 129 testes na `main`, incluindo ator de sistema, migration reversível, ciclo administrativo de contas, auditoria transacional da autenticação, limites correlacionados, consultas históricas, manutenção da frota e correção descritiva rastreável.
 
-**Guia de Execução, Configuração, Deploy e Operação:** Documento v0.7 separa execução atual, ensaio local de recuperação e produção planejada.
+**Guia de Execução, Configuração, Deploy e Operação:** Documento v0.9 separa execução atual, ensaio local de recuperação e produção planejada.
 
 **Decisão de Stack Tecnológica:** Documento v0.4 sincronizado com a implementação.
 

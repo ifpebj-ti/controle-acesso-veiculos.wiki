@@ -5,7 +5,7 @@
 **Disciplina:** Projeto Integrador — Práticas Reais de Software e Segurança  
 **Equipe:** José Ernandes Gonçalves Costa; Raíssa Beatriz Marinho dos Santos  
 **Cliente inicial:** Eurico Lopes — Setor de Transporte  
-**Versão:** 0.5<br>
+**Versão:** 0.6<br>
 **Status:** Preliminar — pendente de validação pela equipe, pelos professores, pelo Setor de Transporte e pelos responsáveis institucionais                         
 **Data de referência:** Agosto de 2026  
 **Documentos relacionados:** MVP e Fluxo Digital v0.1; Arquitetura de Software — arc42 v0.1; Modelo de Dados v0.3; Regras de Negócio v0.1; Requisitos e Backlog v0.3  
@@ -269,6 +269,11 @@ Administradores podem pesquisar, desativar e reativar contas. A API impede
 auto-desativação, serializa mudanças concorrentes para preservar ao menos um
 Administrador ativo e audita somente a transição do estado. Conta ou perfil
 inativo rejeita inclusive um JWT emitido anteriormente na requisição seguinte.
+
+Criação administrativa e bootstrap também geram auditoria na mesma transação
+de pessoa e conta. A criação HTTP exige Administrador autenticado; o bootstrap
+usa ator nulo e origem explícita de sistema, sem atribuição falsa e sem copiar
+nome, e-mail, senha ou hash.
 
 Ainda precisa ser definido:
 
@@ -914,7 +919,7 @@ Este documento poderá ser considerado validado quando:
 ## 22. Status, validação e próximas etapas
 
 **Documento:** Segurança e Privacidade  
-**Versão:** 0.5<br>
+**Versão:** 0.6<br>
 **Status:** Preliminar — pendente de validação pela equipe, pelos professores e pelos responsáveis pelo processo  
 **Núcleo considerado:** Formulários nº 01 e nº 02  
 **MVP:** Preliminar  
