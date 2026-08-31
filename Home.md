@@ -15,7 +15,7 @@ Esta wiki centraliza toda a documentação do projeto integrador: visão, requis
 
 > **Estado em 31/08/2026:** a base técnica, PostgreSQL, containers, CI, testes,
 > autenticação, provisionamento de contas, os fluxos operacionais geral e
-> institucional, suas consultas históricas, a manutenção controlada dos catálogos de frota e motoristas e a proposta de continuidade estão documentados. A interface
+> institucional, suas consultas históricas, a manutenção controlada dos catálogos de frota e motoristas, a proposta de continuidade e a base de observabilidade OTLP estão documentados. A interface
 > operacional, auditoria dos demais casos de uso,
 > homologação e produção continuam
 > em desenvolvimento. O sistema ainda não está pronto para uso real. Consulte o
@@ -68,6 +68,7 @@ Esta wiki centraliza toda a documentação do projeto integrador: visão, requis
 - [Guia de Execução, Configuração, Deploy e Operação](Guia-de-Execucao-Configuracao-Deploy-e-Operacao)
 - [Manual de Uso — produto em construção](Manual-de-Uso)
 - [Retenção, Backup e Continuidade](Retencao-Backup-e-Continuidade)
+- [Observabilidade](Observabilidade)
 
 ### Qualidade
 

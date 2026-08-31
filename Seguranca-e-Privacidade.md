@@ -5,7 +5,7 @@
 **Disciplina:** Projeto Integrador — Práticas Reais de Software e Segurança  
 **Equipe:** José Ernandes Gonçalves Costa; Raíssa Beatriz Marinho dos Santos  
 **Cliente inicial:** Eurico Lopes — Setor de Transporte  
-**Versão:** 1.2<br>
+**Versão:** 1.3<br>
 **Status:** Preliminar — pendente de validação pela equipe, pelos professores, pelo Setor de Transporte e pelos responsáveis institucionais                         
 **Data de referência:** 31 de agosto de 2026<br>
 **Documentos relacionados:** MVP e Fluxo Digital v0.1; Arquitetura de Software — arc42 v0.1; Modelo de Dados v0.3; Regras de Negócio v0.1; Requisitos e Backlog v0.3  
@@ -672,11 +672,12 @@ A aplicação deve registrar erros técnicos relevantes para facilitar diagnóst
 
 Os logs não devem registrar senhas, hashes de senha, tokens, documentos pessoais completos ou outros dados sensíveis sem necessidade.
 
-**Classificação:** Proposta.
+**Classificação:** Logging HTTP mínimo implementado; centralização pendente.
 
 ### 15.2. Monitoramento
 
-A implantação futura deve considerar monitoramento de:
+A API já oferece métricas HTTP/runtime e traces ASP.NET Core por OTLP quando
+explicitamente habilitada. A implantação deve considerar monitoramento de:
 
 - Disponibilidade da aplicação.
 - Erros técnicos.
@@ -685,9 +686,11 @@ A implantação futura deve considerar monitoramento de:
 - Falhas de backup.
 - Eventos de segurança relevantes.
 
-Ferramentas de métricas, logs centralizados e traces ainda não foram definidas.
+Collector, armazenamento, logs centralizados, painéis e alertas ainda não foram
+definidos. A integração não exporta logs, corpos, credenciais ou SQL; valores de
+query permanecem redigidos e health checks não geram traces.
 
-**Classificação:** Futuro.
+**Classificação:** Instrumentação implementada; plataforma externa pendente.
 
 ### 15.3. Alertas
 
@@ -947,7 +950,7 @@ Este documento poderá ser considerado validado quando:
 ## 22. Status, validação e próximas etapas
 
 **Documento:** Segurança e Privacidade  
-**Versão:** 1.2<br>
+**Versão:** 1.3<br>
 **Status:** Preliminar — pendente de validação pela equipe, pelos professores e pelos responsáveis pelo processo  
 **Núcleo considerado:** Formulários nº 01 e nº 02  
 **MVP:** Preliminar  

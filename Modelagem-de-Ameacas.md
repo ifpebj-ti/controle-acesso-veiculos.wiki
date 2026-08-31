@@ -4,9 +4,9 @@
 
 **Escopo:** produto, frontend, backend, banco, CI/CD, containers e operação
 
-**Status:** versão 2.4 integrada e sincronizada com os fluxos operacionais, consulta restrita da auditoria, atores humanos e de sistema, ciclo administrativo de contas, recuperação local, proposta de continuidade, rate limiting e publicação verificada no GHCR
+**Status:** versão 2.5 integrada e sincronizada com os fluxos operacionais, consulta restrita da auditoria, atores humanos e de sistema, ciclo administrativo de contas, recuperação local, proposta de continuidade, observabilidade OTLP, rate limiting e publicação verificada no GHCR
 
-**Issues:** [#26](https://github.com/ifpebj-ti/controle-acesso-veiculos/issues/26), [#30](https://github.com/ifpebj-ti/controle-acesso-veiculos/issues/30), [#90](https://github.com/ifpebj-ti/controle-acesso-veiculos/issues/90) e [#100](https://github.com/ifpebj-ti/controle-acesso-veiculos/issues/100)
+**Issues:** [#26](https://github.com/ifpebj-ti/controle-acesso-veiculos/issues/26), [#30](https://github.com/ifpebj-ti/controle-acesso-veiculos/issues/30), [#90](https://github.com/ifpebj-ti/controle-acesso-veiculos/issues/90), [#100](https://github.com/ifpebj-ti/controle-acesso-veiculos/issues/100) e [#102](https://github.com/ifpebj-ti/controle-acesso-veiculos/issues/102)
 
 ## Objetivo
 
@@ -94,15 +94,16 @@ flowchart LR
 | TM-03 | Tampering | Alteração de IDs, status, horário ou quilometragem | Alto | Issues #29 e #31 |
 | TM-05 | Tampering | Workflow, dependência ou imagem comprometida | Alto | Issues #25 e #90; actions fixadas, scan anterior ao push, tags por commit e permissão mínima; assinatura e proveniência pendentes |
 | TM-06 | Repudiation | Operador nega inclusão ou correção | Alto | Issues #29 e #31 |
-| TM-07 | Disclosure | Erro ou log expõe dado, token ou configuração | Alto | Issues #31 e #49 |
+| TM-07 | Disclosure | Erro, log ou telemetria expõe dado, token ou configuração | Alto | Issues #31, #49 e #102; OTLP limitado a métricas/traces, valores de query redigidos e revisão externa pendente |
 | TM-09 | Disclosure | Segredo entra no Git, imagem, artefato ou Wiki | Alto | Issue #25 |
 | TM-11 | DoS | Payload ou volume de requisições esgota API ou banco | Médio | Payload de 1 MiB, paginação e rate limiting por usuário/IP nas Issues #49, #59, #63 e #69; carga e controle distribuído pendentes |
-| TM-12 | DoS | Falha de rede, API ou banco interrompe a portaria | Alto | Issues #25, #30, #92 e #100; inicialização integrada verificada na CI e contingência documentada, mas homologação, monitoramento e reconciliação segura permanecem pendentes |
+| TM-12 | DoS | Falha de rede, API ou banco interrompe a portaria | Alto | Issues #25, #30, #92, #100 e #102; inicialização integrada e sinais OTLP configurados, mas collector, alertas, homologação e reconciliação segura permanecem pendentes |
 | TM-13 | Elevation | Usuário executa operação acima do perfil, corrige registro ou consulta histórico indevido | Alto | Issues #29, #59, #63 e #65 |
 | TM-15 | Disclosure | Backup desprotegido expõe histórico | Alto | Diretório fora do Git na Issue #67; cópia externa criptografada, acesso e retenção propostos na Issue #30, ainda sem infraestrutura aprovada |
 | TM-16 | Disclosure | Retenção mantém dado sem finalidade | Alto | Prazos iniciais documentados na Issue #30; finalidade e aprovação institucional pendentes |
 | TM-17 | Tampering | Migration causa perda ou transformação inválida | Alto | Testes de migration e restauração local nas Issues #23 e #67; processo de produção na #30 |
 | TM-18 | Repudiation | Operação persiste sem trilha de auditoria | Alto | Mitigado para autenticação, fluxos geral e institucional e catálogos da frota e de motoristas nas Issues #31, #51, #53, #55, #57, #61 e #71; demais operações pendentes |
+| TM-19 | Disclosure | Collector falso ou mal configurado recebe telemetria | Alto | Issue #102; exportação desabilitada por padrão, endpoint sem credenciais e TLS/autenticação da infraestrutura pendentes |
 
 A matriz completa contém probabilidade, impacto, controles atuais, riscos
 residuais e responsáveis na fonte versionada.
@@ -123,6 +124,7 @@ residuais e responsáveis na fonte versionada.
 - horários definidos pelo servidor e ator persistido nos fluxos geral e institucional;
 - transações e índices únicos parciais contra registros abertos duplicados;
 - correlation ID, erros seguros, limite global de 1 MiB e logging HTTP mínimo;
+- métricas HTTP/runtime e traces ASP.NET Core exportáveis por OTLP somente quando habilitados, com valores de query redigidos e health checks fora dos traces;
 - rate limiting sem fila, particionado por usuário autenticado ou endereço da conexão, com política específica para login e health checks isentos;
 - auditoria atômica de login bem-sucedido e bloqueio de conta, sem duplicar e-mail, senha ou token;
 - auditoria atômica dos fluxos geral e institucional e cadastro da frota, atribuída ao operador e sem duplicar dados pessoais, placa, identificação patrimonial ou itinerários;
@@ -133,7 +135,7 @@ residuais e responsáveis na fonte versionada.
 - branch protegida, PRs e CI;
 - imagens de backend e frontend reconstruídas e analisadas antes da publicação no GHCR após integração na `main`, com tag por commit e credencial efêmera de privilégio mínimo;
 - stack de PostgreSQL, API e frontend iniciada com credenciais, portas e volume descartáveis na CI, com readiness obrigatório antes da publicação;
-- 165 testes de Domain, Application, API e PostgreSQL real;
+- 175 testes de Domain, Application, API e PostgreSQL real;
 - auditoria de dependências NuGet nas Issues #23 e #24.
 
 ## Risco residual

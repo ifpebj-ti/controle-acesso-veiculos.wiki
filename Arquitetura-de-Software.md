@@ -5,7 +5,7 @@
 **Disciplina:** Projeto Integrador — Práticas Reais de Software e Segurança  
 **Equipe:** José Ernandes Gonçalves Costa; Raíssa Beatriz Marinho dos Santos  
 **Cliente inicial:** Eurico Lopes — Setor de Transporte  
-**Versão:** 1.7<br>
+**Versão:** 1.8<br>
 **Status:** Arquitetura base, segurança inicial, fluxos geral e institucional, autorização básica de eventos e resumo operacional implementados; produto e implantação permanecem em evolução<br>
 **Data de referência:** 31 de agosto de 2026<br>
 **Estrutura documental:** arc42 adaptado ao escopo do projeto  
@@ -1033,9 +1033,14 @@ Telefone, e-mail, marca, modelo, cor, identificação patrimonial e número de f
 
 ### 8.8. Logs e monitoramento
 
-A solução deverá prever registros técnicos de erro e operação.
+A API possui logging HTTP mínimo e exportação OpenTelemetry opcional de métricas
+HTTP/runtime e traces ASP.NET Core por OTLP. A exportação é vendor-neutral,
+desabilitada por padrão e não inclui logs, corpos, credenciais ou SQL. Valores de
+query são redigidos e health checks não geram traces.
 
-Métricas, traces, centralização de logs e alertas técnicos são necessários para implantação e monitoramento, mas a ferramenta específica ainda não foi definida.
+O collector, armazenamento, centralização de logs, painéis, alertas e resposta
+operacional ainda precisam ser definidos com a infraestrutura real. Consulte
+[Observabilidade](Observabilidade).
 
 ### 8.9. Backup e recuperação
 
@@ -1357,7 +1362,7 @@ Vigilância e Setor de Transporte. Consulte
 ## 13. Status, validação e próximas etapas
 
 **Documento:** Arquitetura de Software — arc42  
-**Versão:** 1.3<br>
+**Versão:** 1.8<br>
 **Status:** Arquitetura base e persistência implementadas; validação acadêmica e evolução funcional pendentes<br>
 **Núcleo considerado:** Formulários nº 01 e nº 02  
 **MVP:** Preliminar  

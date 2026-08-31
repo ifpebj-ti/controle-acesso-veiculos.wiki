@@ -5,7 +5,7 @@
 **Disciplina:** Projeto Integrador — Práticas Reais de Software e Segurança  
 **Equipe:** José Ernandes Gonçalves Costa; Raíssa Beatriz Marinho dos Santos  
 **Cliente inicial:** Eurico Lopes — Setor de Transporte  
-**Versão:** 0.13<br>
+**Versão:** 0.14<br>
 **Status:** Execução local, containers e publicação no GHCR documentados; deploy e operação de produção pendentes<br>
 **Data de referência:** 31 de agosto de 2026<br>
 **Issue relacionada:** #13 — Criar guia de execução, configuração, deploy e operação  
@@ -1302,11 +1302,12 @@ Logs não devem incluir:
 - Segredos.
 - Dados pessoais sem necessidade operacional.
 
-**Classificação:** Proposta.
+**Classificação:** Logging HTTP mínimo implementado; centralização pendente.
 
 ### 17.2. Monitoramento
 
-O monitoramento futuro poderá incluir:
+Os sinais exportáveis já incluem métricas HTTP e do runtime. O monitoramento de
+homologação e produção deverá incluir:
 
 - Disponibilidade da aplicação.
 - Disponibilidade do banco de dados.
@@ -1318,23 +1319,27 @@ O monitoramento futuro poderá incluir:
 - Tempo de resposta.
 - Uso de recursos dos containers.
 
-Ferramentas de métricas, logs e traces ainda não foram escolhidas.
+Collector, armazenamento, painéis, alertas e centralização de logs ainda não
+foram escolhidos.
 
-**Classificação:** Futuro.
+**Classificação:** Instrumentação implementada; plataforma externa pendente.
 
 ### 17.3. Observabilidade
 
-A arquitetura prevê a possibilidade futura de observabilidade com:
+A Issue #102 implementou OpenTelemetry opt-in com:
 
-- Logs centralizados.
 - Métricas.
 - Traces.
-- Alertas técnicos.
-- Painéis de acompanhamento.
+- Exportação OTLP.
+- Redação obrigatória dos valores de query.
+- Exclusão dos health checks dos traces.
 
-Esses recursos não estão implementados.
+Use `OTEL_ENABLED=true`, `OTEL_SERVICE_NAME` e
+`OTEL_EXPORTER_OTLP_ENDPOINT` somente quando houver collector acessível. Logs
+centralizados, alertas e painéis continuam pendentes. Consulte
+[Observabilidade](Observabilidade).
 
-**Classificação:** Futuro.
+**Classificação:** Base técnica implementada; operação externa pendente.
 
 ---
 
@@ -1572,7 +1577,7 @@ O MVP não deve depender da catraca para operar o controle de veículos.
 - Endurecer os workflows na Issue #25.
 - Definir ambiente de homologação.
 - Definir teste de carga.
-- Definir observabilidade.
+- Implantar collector, painéis e alertas sobre a base OpenTelemetry existente.
 
 ### 21.4. Infraestrutura
 
@@ -1606,7 +1611,7 @@ O MVP não deve depender da catraca para operar o controle de veículos.
 ## 22. Status, validação e próximas etapas
 
 **Documento:** Guia de Execução, Configuração, Deploy e Operação  
-**Versão:** 0.11<br>
+**Versão:** 0.14<br>
 **Status:** Execução local e containers documentados; deploy e operação de produção pendentes<br>
 **Issue relacionada:** #13 — Criar guia de execução, configuração, deploy e operação  
 
@@ -1719,6 +1724,12 @@ O MVP não deve depender da catraca para operar o controle de veículos.
 - Sincronizada a proposta de retenção, backup, RPO, RTO e contingência da Issue #30.
 - Registrado que os endpoints atuais não preservam com segurança o horário observado durante uma indisponibilidade.
 - Vinculada a reconciliação autenticada e auditável à Issue #100 e à homologação institucional.
+
+### Principais alterações da versão 0.14
+
+- Documentada a exportação OpenTelemetry opt-in de métricas e traces da Issue #102.
+- Registradas redação obrigatória de query, validação do endpoint OTLP e exclusão dos health checks dos traces.
+- Separada a instrumentação existente da plataforma externa, dos painéis e dos alertas ainda pendentes.
 
 ### Próximas etapas
 
