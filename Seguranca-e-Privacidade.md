@@ -5,7 +5,7 @@
 **Disciplina:** Projeto Integrador — Práticas Reais de Software e Segurança  
 **Equipe:** José Ernandes Gonçalves Costa; Raíssa Beatriz Marinho dos Santos  
 **Cliente inicial:** Eurico Lopes — Setor de Transporte  
-**Versão:** 0.9<br>
+**Versão:** 1.0<br>
 **Status:** Preliminar — pendente de validação pela equipe, pelos professores, pelo Setor de Transporte e pelos responsáveis institucionais                         
 **Data de referência:** Agosto de 2026  
 **Documentos relacionados:** MVP e Fluxo Digital v0.1; Arquitetura de Software — arc42 v0.1; Modelo de Dados v0.3; Regras de Negócio v0.1; Requisitos e Backlog v0.3  
@@ -17,9 +17,11 @@
 > e [Guia de Boas Práticas de Desenvolvimento Seguro](Guia-de-Boas-Praticas-de-Desenvolvimento-Seguro).
 > A fonte versionada foi integrada pelo PR #32. JWT, contas individuais,
 > bloqueio de login, rate limiting, autorização preliminar e identificação do ator nos fluxos
-> geral e institucional estão implementados. O catálogo de eventos separa leitura
-> operacional de gestão por Transporte/Administração e audita mudanças sem copiar
-> nome do evento, responsável, área, observação ou placa. Recuperação de senha, encerramento explícito de sessão, matriz final,
+> geral e institucional estão implementados. O fluxo de eventos separa leitura
+> operacional de gestão por Transporte/Administração, valida estado, período,
+> placa e cota dentro da transação e serializa o consumo concorrente. A auditoria
+> registra identificadores sem copiar nome do evento, responsável, área,
+> observação ou placa. Recuperação de senha, encerramento explícito de sessão, matriz final,
 > auditoria dos demais casos de uso, retenção, backup protegido de produção e produção permanecem pendentes.
 
 ---

@@ -5,7 +5,7 @@
 **Disciplina:** Projeto Integrador — Práticas Reais de Software e Segurança  
 **Equipe:** José Ernandes Gonçalves Costa; Raíssa Beatriz Marinho dos Santos  
 **Cliente inicial:** Eurico Lopes — Setor de Transporte  
-**Versão:** 0.22<br>
+**Versão:** 0.23<br>
 **Status:** Suíte automatizada de Domain, Application, API e PostgreSQL implementada; frontend, carga e homologação pendentes<br>
 **Data de referência:** 30 de agosto de 2026<br>
 **Documentos relacionados:** MVP e Fluxo Digital v0.1; Requisitos e Backlog v0.3; Regras de Negócio v0.1; Modelo de Dados v0.3; Arquitetura de Software — arc42 v0.2; Segurança e Privacidade v0.1; Decisão de Stack Tecnológica v0.2; Guia de Execução, Configuração, Deploy e Operação v0.2  
@@ -13,7 +13,7 @@
 
 ---
 
-## Baseline de testes — 29 de agosto de 2026
+## Baseline de testes — 30 de agosto de 2026
 
 Esta atualização complementa o planejamento detalhado abaixo e deve prevalecer
 quando houver divergência de status. O conteúdo acadêmico e a estratégia completa
@@ -21,12 +21,12 @@ foram preservados para revisão da equipe.
 
 Estado atual:
 
-- 150 testes estão integrados à `main`: 41 de Domain, 37 de Application e 72 de integração;
+- 155 testes estão integrados à `main`: 42 de Domain, 38 de Application e 75 de integração;
 - os testes de integração utilizam PostgreSQL 16 real e descartável por
   Testcontainers, sem provider InMemory;
 - todas as migrations são aplicadas no setup dos testes;
 - schema, constraints, autenticação, autorização, provisionamento de contas,
-  `/health`, os fluxos geral e institucional, os catálogos de frota, motoristas e autorizações de eventos, sua manutenção controlada, as consultas históricas, suas auditorias transacionais e os controles transversais das requisições são validados;
+  `/health`, os fluxos geral e institucional, os catálogos de frota, motoristas e autorizações de eventos, sua manutenção controlada, associação de entradas, validade, placa, cota e concorrência, as consultas históricas, suas auditorias transacionais e os controles transversais das requisições são validados;
 - a CI publica resultados TRX e cobertura Cobertura como artefato;
 - dados e credenciais de testes são exclusivamente fictícios.
 
@@ -1107,7 +1107,7 @@ As evidências esperadas durante a implementação incluem:
 ### Estado atual
 
 - Ferramentas de teste backend: xUnit, Testcontainers e `WebApplicationFactory` implementados.
-- Testes na `main`: 150 testes — 41 de Domain, 37 de Application e 72 de integração.
+- Testes na `main`: 155 testes — 42 de Domain, 38 de Application e 75 de integração.
 - Pipeline: Workflows de backend e frontend implementados; artefatos de teste/cobertura em revisão.
 - Cobertura: coletada como Cobertura pela CI, sem meta percentual aprovada.
 - Ambiente de homologação: Ainda não existe ou não foi confirmado.
@@ -1221,6 +1221,12 @@ As evidências esperadas durante a implementação incluem:
 - Registrada a matriz operacional confirmada na Issue #75 e aplicada na Issue #80.
 - Coberta a leitura do histórico geral por Transporte sem ampliar operação ou correção.
 - Elevada a baseline para 150 testes na `main`, incluindo catálogo, permissões e rollback transacional de autorizações de eventos.
+
+### Principais alterações da versão 0.23
+
+- Registrada a associação operacional de entradas às autorizações de eventos da Issue #82.
+- Cobertos validade, cancelamento, precedência de placa, cota por tipo, concorrência PostgreSQL e preservação no histórico.
+- Elevada a baseline para 155 testes na `main`.
 
 ### Próximas etapas
 

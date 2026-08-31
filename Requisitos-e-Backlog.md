@@ -1,7 +1,7 @@
 # Requisitos e Backlog
 
-> **Baseline de implementação — 29/08/2026:** autenticação, provisionamento de
-> contas, os fluxos geral e institucional e os catálogos de frota, motoristas e eventos, com manutenção controlada, estão na `main`. Os requisitos
+> **Baseline de implementação — 30/08/2026:** autenticação, provisionamento de
+> contas, os fluxos geral e institucional e as autorizações básicas de eventos, com manutenção controlada e consumo concorrente de cotas, estão na `main`. Os requisitos
 > continuam preliminares até validação com o cliente. Documento pessoal e
 > detalhes do veículo permanecem opcionais. Correções descritivas dos acessos gerais estão implementadas; correções de identidade, horários ou usos institucionais,
 > auditoria dos demais casos de uso e telas estão pendentes.
@@ -506,9 +506,10 @@ Permitir registrar veículos que permanecem no campus por motivo excepcional.
 **Prioridade:** Média ou futuro.
 
 O catálogo básico de autorização foi implementado na Issue #83, com período,
-responsável, área, pernoite, cota por tipo e placa opcional. A associação da
-entrada real e o consumo concorrente de cotas permanecem na Issue #82. Um sistema
-completo de participantes, credenciamento e programação continua fora do MVP.
+responsável, área, pernoite, cota por tipo e placa opcional. A Issue #82 vinculou
+a entrada real ao evento, aplicou precedência de placa, validade, cancelamento e
+consumo concorrente de cotas. Um sistema completo de participantes,
+credenciamento e programação continua fora do MVP.
 
 ### RF-FUT-03 — Registrar mototáxi
 

@@ -5,8 +5,8 @@
 **Disciplina:** Projeto Integrador — Práticas Reais de Software e Segurança  
 **Equipe:** José Ernandes Gonçalves Costa; Raíssa Beatriz Marinho dos Santos  
 **Cliente inicial:** Eurico Lopes — Setor de Transporte  
-**Versão do documento:** 1.0<br>
-**Status:** Modelo físico, fluxos geral e institucional, consultas históricas e catálogos de frota, motoristas e eventos implementados; vínculo operacional de eventos e validação do MVP ainda pendentes<br>
+**Versão do documento:** 1.1<br>
+**Status:** Modelo físico, fluxos geral e institucional, consultas históricas, catálogos e vínculo operacional de eventos implementados; validação do MVP ainda pendente<br>
 **Data de referência:** 30 de agosto de 2026<br>
 **Issue relacionada:** #10 — Modelar entidades de dados  
 **Documentos relacionados:** MVP e Fluxo Digital; Requisitos e Backlog; Regras de Negócio; Arquitetura de Software — arc42; Segurança e Privacidade; Estratégia de Testes; Guia de Execução, Configuração, Deploy e Operação; Decisão de Stack Tecnológica<br>
@@ -17,7 +17,7 @@
 > não são o contrato físico atual nem devem ser executadas. O estado físico
 > autoritativo está na seção 3.2 e nas migrations versionadas no repositório.
 
-> **Baseline física atual:** onze migrations estão na `main`. As migrations
+> **Baseline física atual:** doze migrations estão na `main`. As migrations
 > `PreventDuplicateOpenVehicleAccess` e
 > `PreventDuplicateOpenInstitutionalVehicleUsage` adicionam índices únicos
 > parciais que permitem somente um registro aberto por veículo em cada fluxo.
@@ -36,6 +36,9 @@
 > A migration `AddEventAuthorizationCatalog` adiciona `EventoAcesso` e
 > `AutorizacaoVeiculoEvento`, com janela temporal, cancelamento lógico, pernoite,
 > cotas por tipo, placas opcionais normalizadas, autoria, constraints e índices.
+> A migration `LinkEventAuthorizationsToAccessRecords` adiciona ao acesso geral
+> uma referência opcional à regra de veículo do evento, com índice e chave
+> estrangeira restritiva. Essa relação preserva a autorização realmente consumida.
 
 ---
 
@@ -167,7 +170,7 @@ O backend utiliza .NET 10, Entity Framework Core 10 e Npgsql. O `ControleAcessoV
 | CategoriaAcesso | `integer` gerado pelo banco | nome, descrição, validade opcional, ativo e datas |
 | Perfil | `integer` gerado pelo banco | nome único, descrição, ativo e datas |
 | Usuario | FKs inteiras para Pessoa e Perfil | e-mail único, hash da senha, ativo e datas |
-| RegistroAcesso | FKs para Veiculo, Pessoa, CategoriaAcesso e usuários responsáveis | entrada/saída, objetivo, status, observação e datas |
+| RegistroAcesso | FKs para Veiculo, Pessoa, CategoriaAcesso, regra opcional de evento e usuários responsáveis | entrada/saída, objetivo, status, observação e datas |
 | UsoVeiculoInstitucional | FKs para Veiculo, motorista, RegistroAcesso opcional e usuários responsáveis | saída/retorno, quilometragem, itinerário, status e datas |
 | EventoAcesso | FKs para usuários criador e atualizador | nome, responsável, início/fim UTC, área, pernoite, observação, estado e datas |
 | AutorizacaoVeiculoEvento | FK para EventoAcesso | tipo normalizado, quantidade e placa normalizada opcional |
@@ -378,6 +381,7 @@ Representa o registro geral de entrada e saída de veículos, principalmente rel
 | status | VARCHAR(50) | `varchar(50)` | Sim | Preliminar | Aberto, encerrado ou pendente |
 | criado_por_id | UUID | `uuid` | Sim | Preliminar | Usuário que criou |
 | atualizado_por_id | UUID | `uuid` | Não | Preliminar | Usuário da última alteração |
+| autorizacao_veiculo_evento_id | INTEGER | `integer` | Não | Implementado | Regra de placa ou cota efetivamente consumida no evento |
 | criado_em | TIMESTAMP | `timestamp with time zone` ou padrão definido pela equipe | Sim | Preliminar | Data de criação |
 | atualizado_em | TIMESTAMP | `timestamp with time zone` ou padrão definido pela equipe | Sim | Preliminar | Data de atualização |
 
@@ -489,6 +493,7 @@ Elas poderão ser adicionadas quando os respectivos fluxos forem validados e pri
 | Pessoa | RegistroAcesso | 1:N | Uma pessoa pode aparecer em vários acessos como condutor |
 | Veículo | RegistroAcesso | 1:N | Um veículo pode possuir vários acessos |
 | CategoriaAcesso | RegistroAcesso | 1:N | Uma categoria classifica vários acessos |
+| AutorizacaoVeiculoEvento | RegistroAcesso | 1:N | Uma regra de evento pode autorizar vários acessos até sua quantidade; o vínculo é opcional |
 | Veículo | UsoVeiculoInstitucional | 1:N | Um veículo pode ter várias viagens |
 | Pessoa | UsoVeiculoInstitucional | 1:N | Uma pessoa pode conduzir várias viagens |
 | RegistroAcesso | UsoVeiculoInstitucional | 0..1:0..1 | Associação opcional |

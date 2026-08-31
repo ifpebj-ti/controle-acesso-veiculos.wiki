@@ -2,7 +2,7 @@
 
 **Projeto:** Controle de Acesso de Veículos  
 **Instituição:** Instituto Federal de Pernambuco — Campus Belo Jardim  
-**Versão:** 0.9<br>
+**Versão:** 1.0<br>
 **Status:** Fluxos geral e institucional disponíveis apenas para desenvolvimento e QA; produto ainda não liberado para operação real<br>
 **Data de referência:** 30 de agosto de 2026<br>
 
@@ -12,7 +12,7 @@
 
 Este manual será a referência de uso do sistema para porteiros, vigilantes, Setor de Transporte e demais perfis que forem validados. Ele existe desde o início para que instruções operacionais acompanhem a implementação e sejam verificadas com usuários reais.
 
-O documento não representa uma aplicação pronta. A API já possui login, provisionamento de contas, entrada/saída geral, uso de veículos institucionais e manutenção controlada dos catálogos de frota, motoristas e autorizações de eventos, mas o frontend ainda não oferece telas operacionais e as regras precisam de validação com a portaria.
+O documento não representa uma aplicação pronta. A API já possui login, provisionamento de contas, entrada/saída geral, uso de veículos institucionais, manutenção controlada dos catálogos de frota e motoristas e autorização básica de eventos com veículos, mas o frontend ainda não oferece telas operacionais e as regras precisam de validação com a portaria.
 
 Para instalação, configuração, migrations, containers e diagnóstico técnico, consulte o [Guia de Execução, Configuração, Deploy e Operação](Guia-de-Execucao-Configuracao-Deploy-e-Operacao).
 
@@ -108,13 +108,17 @@ DELETE /event-authorizations/{id}
 Porteiro e Vigilante consultam autorizações vigentes; Setor de Transporte e
 Administrador criam, atualizam e cancelam. Cada evento informa período,
 responsável, área, pernoite e regras por cota de tipo ou placa específica. O
-cancelamento é lógico. O vínculo da entrada real e o consumo concorrente das cotas
-continuam em implementação na Issue #82; o catálogo isolado não abre portão nem
-autoriza automaticamente um veículo.
+cancelamento é lógico. Ao registrar uma entrada, `eventAuthorizationId` pode ser
+informado. Nesse caso, a API exige evento ativo e vigente, prioriza uma placa
+específica e, na ausência dela, consome a cota do tipo de veículo. O PostgreSQL
+serializa o consumo para impedir que entradas simultâneas ultrapassem a última
+vaga. A saída não devolve a cota, pois ela representa o total admitido no evento.
+O sistema apoia a conferência da portaria; não abre portão nem autoriza
+automaticamente um veículo.
 
 ### 3.4. Persistência
 
-O esquema PostgreSQL é criado por migrations do Entity Framework Core. Onze migrations estão versionadas. A API já executa os dois fluxos verticais, suas consultas históricas e o catálogo de eventos, mas a operação completa ainda depende das demais funcionalidades, validação institucional e interface.
+O esquema PostgreSQL é criado por migrations do Entity Framework Core. Doze migrations estão versionadas. A API já executa os dois fluxos verticais, suas consultas históricas e a autorização básica de eventos, mas a operação completa ainda depende das demais funcionalidades, validação institucional e interface.
 
 ---
 
