@@ -5,7 +5,7 @@
 **Disciplina:** Projeto Integrador — Práticas Reais de Software e Segurança  
 **Equipe:** José Ernandes Gonçalves Costa; Raíssa Beatriz Marinho dos Santos  
 **Cliente inicial:** Eurico Lopes — Setor de Transporte  
-**Versão:** 0.12<br>
+**Versão:** 0.13<br>
 **Status:** Execução local, containers e publicação no GHCR documentados; deploy e operação de produção pendentes<br>
 **Data de referência:** 31 de agosto de 2026<br>
 **Issue relacionada:** #13 — Criar guia de execução, configuração, deploy e operação  
@@ -1383,7 +1383,12 @@ O workflow `CI - Database recovery` já testa com dados fictícios:
 - Restrição de acesso aos arquivos de backup.
 
 Frequência, retenção, criptografia, controle de acesso, RPO, RTO e ensaios na
-infraestrutura real continuam na Issue #30.
+infraestrutura real continuam na Issue #30. Para homologação, a proposta inicial
+é backup diário, retenção de 30 dias, RPO de até 24 horas, RTO de até 4 horas e
+exercício trimestral. Esses valores ainda não constituem política institucional.
+
+Consulte [Retenção, Backup e Continuidade](Retencao-Backup-e-Continuidade) para a
+matriz de decisões e os critérios de encerramento.
 
 **Classificação:** Implementado localmente e na CI; produção pendente.
 
@@ -1393,27 +1398,32 @@ infraestrutura real continuam na Issue #30.
 
 ### 19.1. Falha de rede
 
-O processo definitivo ainda precisa ser validado com a portaria e o Setor de Transporte.
+O processo definitivo ainda precisa ser validado com a Portaria, Vigilância e o
+Setor de Transporte.
 
 Fluxo preliminar:
 
 ```text
 Falha de rede identificada
     ↓
-Porteiro ou vigilante utiliza procedimento temporário aprovado
+Porteiro ou Vigilante abre incidente e formulário numerado
     ↓
-Registro é realizado em meio definido pela instituição
+Registro temporário contém somente os dados mínimos
     ↓
 Ocorrência é comunicada quando necessário
     ↓
 Sistema retorna
     ↓
-Usuário autorizado registra os dados posteriormente
+Uma pessoa digita e outra confere os dados posteriormente
     ↓
-Sistema registra justificativa e auditoria
+Setor de Transporte fecha a reconciliação e o descarte do papel
 ```
 
-**Classificação:** Pendente.
+Os endpoints operacionais atuais não aceitam horário histórico com segurança.
+Até a implementação da Issue #100, eles não devem ser usados para lançar a
+contingência retroativamente.
+
+**Classificação:** Proposta documentada; homologação e suporte técnico à reconciliação pendentes.
 
 ### 19.2. Falha da aplicação
 
@@ -1704,12 +1714,18 @@ O MVP não deve depender da catraca para operar o controle de veículos.
 - Registrado o papel somente como contingência após homologação, com reconciliação posterior.
 - Atualizada a baseline para 137 testes, sendo 69 de integração com PostgreSQL.
 
+### Principais alterações da versão 0.13
+
+- Sincronizada a proposta de retenção, backup, RPO, RTO e contingência da Issue #30.
+- Registrado que os endpoints atuais não preservam com segurança o horário observado durante uma indisponibilidade.
+- Vinculada a reconciliação autenticada e auditável à Issue #100 e à homologação institucional.
+
 ### Próximas etapas
 
 1. Validar o documento com os professores.
 2. Integrar o frontend com os fluxos operacionais já implementados.
 3. Validar perfis, categorias e campos com o cliente.
 4. Concluir auditoria e os controles transversais restantes na Issue #31.
-5. Definir retenção, backup protegido de produção, recuperação operacional e contingência na Issue #30.
+5. Homologar retenção, backup protegido de produção, recuperação operacional e contingência na Issue #30.
 6. Planejar homologação antes de qualquer produção.
 7. Definir homologação e produção antes de qualquer deploy.

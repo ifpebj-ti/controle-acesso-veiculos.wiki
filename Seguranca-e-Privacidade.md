@@ -5,9 +5,9 @@
 **Disciplina:** Projeto Integrador — Práticas Reais de Software e Segurança  
 **Equipe:** José Ernandes Gonçalves Costa; Raíssa Beatriz Marinho dos Santos  
 **Cliente inicial:** Eurico Lopes — Setor de Transporte  
-**Versão:** 1.1<br>
+**Versão:** 1.2<br>
 **Status:** Preliminar — pendente de validação pela equipe, pelos professores, pelo Setor de Transporte e pelos responsáveis institucionais                         
-**Data de referência:** Agosto de 2026  
+**Data de referência:** 31 de agosto de 2026<br>
 **Documentos relacionados:** MVP e Fluxo Digital v0.1; Arquitetura de Software — arc42 v0.1; Modelo de Dados v0.3; Regras de Negócio v0.1; Requisitos e Backlog v0.3  
 
 ---
@@ -25,7 +25,9 @@
 > perfis do MVP e retorna somente totais agregados, limites UTC e o fuso aplicado;
 > não inclui nomes, documentos, placas, motoristas, itinerários ou observações.
 > Recuperação de senha, encerramento explícito de sessão, matriz final,
-> auditoria dos demais casos de uso, retenção, backup protegido de produção e produção permanecem pendentes.
+> auditoria dos demais casos de uso, aprovação da retenção, backup protegido de
+> produção e produção permanecem pendentes. A proposta de continuidade está em
+> [Retenção, Backup e Continuidade](Retencao-Backup-e-Continuidade).
 
 ---
 
@@ -569,7 +571,10 @@ necessários antes de uma implantação horizontal.
 
 ### 13.1. Backup
 
-O sistema deve possuir uma estratégia de backup para preservar cadastros, registros de acesso, viagens institucionais, usuários, perfis e auditoria.
+O sistema deve possuir uma estratégia de backup para preservar cadastros,
+registros de acesso, viagens institucionais, usuários, perfis e auditoria. O
+ambiente local já comprova dump lógico e restauração isolada, também exercitados
+na CI.
 
 A estratégia deve definir futuramente:
 
@@ -581,13 +586,19 @@ A estratégia deve definir futuramente:
 - Procedimento de restauração.
 - Testes periódicos de recuperação.
 
-**Classificação:** Proposta.
+Para homologação, propõe-se backup diário, criptografado e externo ao host do
+banco, com janela móvel de 30 dias e exercício trimestral. Destino, chaves,
+acessos, monitoramento e responsáveis continuam pendentes.
+
+**Classificação:** Ensaio local implementado; produção proposta e pendente.
 
 ### 13.2. Recuperação
 
 Em caso de falha de banco de dados, servidor, exclusão indevida ou incidente, a equipe deve possuir procedimento documentado para recuperar os dados a partir de cópia válida.
 
-O procedimento técnico depende da infraestrutura, que ainda não foi definida.
+O procedimento técnico de produção depende da infraestrutura, que ainda não foi
+definida. A proposta inicial usa RPO de até 24 horas e RTO de até 4 horas no
+período com suporte disponível; ambos precisam de aprovação institucional.
 
 **Classificação:** Proposta.
 
@@ -597,7 +608,10 @@ Foi informado que os formulários físicos permanecem arquivados por cinco anos.
 
 Ainda não foi confirmado se esse prazo decorre de norma institucional, obrigação administrativa ou prática interna.
 
-O prazo de retenção digital não deve ser definido automaticamente a partir do prazo físico. Ele precisa ser validado pela instituição.
+O prazo de retenção digital não deve ser definido automaticamente a partir do
+prazo físico. Como hipótese de trabalho, propõem-se 24 meses para acessos, usos,
+eventos e auditorias relacionados e 30 dias para logs técnicos e backups. A
+instituição precisa validar finalidade, prazo e responsáveis.
 
 **Classificação:** Informado e pendente.
 
@@ -707,12 +721,16 @@ Registro é realizado em meio definido pela instituição
     ↓
 Ocorrência é comunicada quando necessário
     ↓
-Registro é lançado posteriormente no sistema
+Uma pessoa digita e outra confere posteriormente
     ↓
-Lançamento posterior possui justificativa e auditoria
+Reconciliação registra horário observado, autoria, justificativa e auditoria
 ```
 
-**Classificação:** Pendente.
+Os endpoints atuais registram horário e ator do servidor; não devem ser usados
+para recriar fatos antigos. A Issue #100 deverá criar o fluxo idempotente e
+auditável depois da validação institucional da Issue #30.
+
+**Classificação:** Proposta documentada; homologação e implementação da reconciliação pendentes.
 
 ### 16.2. Indisponibilidade do sistema
 
@@ -845,8 +863,8 @@ A estratégia de testes futura deve incluir, quando aplicável:
 | Senha armazenada em texto puro | Comprometimento de contas | Armazenar apenas hash | Proposta |
 | Perfil com permissão excessiva | Alteração ou consulta indevida | Aplicar menor privilégio | Proposta |
 | Correções sem histórico | Perda de integridade e rastreabilidade | Auditoria com motivo e valores anterior/novo | Proposta |
-| Falha de rede | Interrupção dos registros digitais | Definir contingência | Pendente |
-| Falha de backup | Perda de dados históricos | Definir backup e testar recuperação | Proposta |
+| Falha de rede | Interrupção dos registros digitais | Homologar e exercitar a contingência proposta | Proposta documentada |
+| Falha de backup | Perda de dados históricos | Implantar backup externo e testar recuperação real | Ensaio local implementado; produção pendente |
 | Exportação sem controle | Exposição de informações | Restringir exportação e registrar operação | Proposta |
 | Dependência vulnerável | Risco técnico conhecido | Monitorar Dependabot e atualizar dependências | Confirmado em documento da disciplina |
 | Catraca quebrada | Dependência indevida de automação | MVP independente de equipamento físico | Informado |
@@ -929,7 +947,7 @@ Este documento poderá ser considerado validado quando:
 ## 22. Status, validação e próximas etapas
 
 **Documento:** Segurança e Privacidade  
-**Versão:** 0.8<br>
+**Versão:** 1.2<br>
 **Status:** Preliminar — pendente de validação pela equipe, pelos professores e pelos responsáveis pelo processo  
 **Núcleo considerado:** Formulários nº 01 e nº 02  
 **MVP:** Preliminar  
@@ -949,13 +967,13 @@ Este documento poderá ser considerado validado quando:
 - Não permitir alteração silenciosa de registros importantes.
 - Restringir exportações e consultas de dados pessoais.
 - Não depender de catraca, câmera, sensor ou reconhecimento de placas no MVP.
-- Prever backup, recuperação e contingência, ainda dependentes de infraestrutura e validação.
+- Prever backup, recuperação e contingência; proposta documentada, ainda dependente de infraestrutura e validação.
 
 ## Pendências antes do encerramento
 
 - Validar necessidade de RG ou CPF.
 - Definir matriz final de perfis e permissões.
-- Definir retenção digital, backup e recuperação.
-- Definir contingência operacional.
+- Homologar retenção digital, backup e recuperação.
+- Homologar a contingência operacional e então implementar a reconciliação da Issue #100.
 - Confirmar infraestrutura e ambiente de implantação.
 - Validar diretrizes com equipe, professores e responsáveis pelo processo.

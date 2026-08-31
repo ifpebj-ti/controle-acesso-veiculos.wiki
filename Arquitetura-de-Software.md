@@ -5,9 +5,9 @@
 **Disciplina:** Projeto Integrador — Práticas Reais de Software e Segurança  
 **Equipe:** José Ernandes Gonçalves Costa; Raíssa Beatriz Marinho dos Santos  
 **Cliente inicial:** Eurico Lopes — Setor de Transporte  
-**Versão:** 1.6<br>
+**Versão:** 1.7<br>
 **Status:** Arquitetura base, segurança inicial, fluxos geral e institucional, autorização básica de eventos e resumo operacional implementados; produto e implantação permanecem em evolução<br>
-**Data de referência:** 30 de agosto de 2026<br>
+**Data de referência:** 31 de agosto de 2026<br>
 **Estrutura documental:** arc42 adaptado ao escopo do projeto  
 **Issue relacionada:** #9 — Definir arquitetura inicial  
 **Issue de implementação:** #16 — Estruturar monorepo inicial  
@@ -1043,18 +1043,31 @@ O sistema possui um ensaio local reproduzível de backup lógico e restauração
 banco isolado, validado também pela CI na Issue #67. Ele não permite restaurar
 sobre o banco operacional por padrão.
 
-Periodicidade, retenção, armazenamento externo protegido, RPO, RTO e recuperação
-operacional ainda precisam ser definidos com a instituição na Issue #30.
+A proposta da Issue #30 adota inicialmente backup diário, janela móvel de 30
+dias, RPO de até 24 horas, RTO de até 4 horas e exercício trimestral de
+restauração. Esses valores orientam a homologação; armazenamento externo
+criptografado, responsáveis e recuperação na infraestrutura real ainda precisam
+ser aprovados e implementados.
 
 ### 8.10. Retenção de dados
 
-O prazo de retenção digital deverá ser definido formalmente pela instituição antes da implantação definitiva.
+A proposta inicial considera 24 meses para acessos, usos, eventos e auditorias
+relacionados, 30 dias para logs técnicos e 30 dias para backups. Esses prazos não
+herdam automaticamente os cinco anos do papel e deverão ser aprovados pela
+instituição antes da implantação definitiva.
 
 ### 8.11. Contingência
 
-O sistema deverá prever procedimentos para indisponibilidade de rede, dispositivo, aplicação ou banco.
+O sistema deverá prever procedimentos para indisponibilidade de rede,
+dispositivo, aplicação ou banco. A proposta usa formulário numerado com dados
+mínimos, comunicação do incidente, digitação e conferência por pessoas distintas
+e descarte controlado após a reconciliação.
 
-O procedimento operacional oficial ainda precisa ser validado com a portaria e o Setor de Transporte.
+Os endpoints atuais registram horário e ator do servidor e não devem ser usados
+para recriar ocorrências antigas. A Issue #100 rastreia um fluxo autenticado,
+idempotente e auditável, condicionado à validação da Issue #30 pela Portaria,
+Vigilância e Setor de Transporte. Consulte
+[Retenção, Backup e Continuidade](Retencao-Backup-e-Continuidade).
 
 ---
 
@@ -1265,7 +1278,7 @@ O procedimento operacional oficial ainda precisa ser validado com a portaria e o
 | Regras institucionais não formalizadas | Implementação de comportamento incorreto | Manter pendências e validar antes de implementar | Pendente |
 | MVP crescer com eventos, mototáxis e residentes | Atraso e complexidade excessiva | Manter fluxos condicionais | Preliminar |
 | Infraestrutura da portaria desconhecida | Dificuldade de implantação e uso | Levantar dispositivos, rede e disponibilidade | Pendente |
-| Dependência de rede | Interrupção do registro digital | Definir contingência | Pendente |
+| Dependência de rede | Interrupção do registro digital | Homologar e exercitar a contingência proposta | Proposta documentada |
 | Catraca quebrada | Expectativa incorreta de automação | Não depender de integração física no MVP | Informado |
 | Dados pessoais sem finalidade validada | Risco de privacidade | Não exigir RG/CPF até validação | Proposta |
 | Documentos físicos históricos | Migração incompleta ou esforço excessivo | Não assumir migração total no MVP | Preliminar |
@@ -1389,7 +1402,7 @@ O procedimento operacional oficial ainda precisa ser validado com a portaria e o
 - Criar endpoints do primeiro incremento.
 - Endurecer Dockerfiles, Compose e pipeline na Issue #25.
 - Ampliar os testes automatizados junto de cada novo fluxo.
-- Definir contingência.
+- Validar a proposta de contingência com os usuários reais.
 - Definir infraestrutura OCI.
 - Definir backup protegido e recuperação operacional de produção.
 
@@ -1401,6 +1414,6 @@ A estruturação do monorepo (#16), a persistência inicial (#20) e o alinhament
 2. Integrar o frontend com a API operacional.
 3. Concluir auditoria e os controles transversais restantes na Issue #31.
 4. Evoluir o ensaio de backup/restauração concluído na Issue #67 somente após definir a infraestrutura real; autorização de motoristas, consultas históricas, manutenção da frota e correção descritiva foram concluídas nas Issues #57, #59, #61, #63 e #65.
-5. Definir retenção, backup e contingência na Issue #30.
+5. Homologar retenção, backup e contingência na Issue #30 antes de implementar a reconciliação da Issue #100.
 6. Criar casos de uso e endpoints do primeiro incremento em issues próprias.
 7. Integrar as telas do frontend somente após definir contratos e critérios de aceite.

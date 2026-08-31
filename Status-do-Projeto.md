@@ -1,5 +1,14 @@
 # Status do Projeto
 
+> **Atualização de continuidade — 31 de agosto de 2026:** a Issue #30 recebeu,
+> pela PR #98, uma proposta versionada de retenção, backup, recuperação e
+> contingência, além de um formulário mínimo para indisponibilidade. O backup
+> lógico e a restauração isolada seguem comprovados localmente e na CI. A política
+> institucional, os responsáveis, a infraestrutura de produção, RPO/RTO e o
+> exercício com usuários reais continuam pendentes de homologação. A Issue #100
+> reserva a reconciliação segura e auditável, sem improvisar registros retroativos
+> com os endpoints atuais. Consulte [Retenção, Backup e Continuidade](Retencao-Backup-e-Continuidade).
+
 > **Atualização de QA/infraestrutura — 31 de agosto de 2026:** a Issue #92 e a
 > PR #93 adicionaram um smoke test integrado e descartável do Docker Compose. A
 > CI agora comprova que PostgreSQL, API e frontend iniciam juntos, exige readiness
@@ -16,7 +25,7 @@
 
 > **Baseline de implementação — 30 de agosto de 2026:** a `main` contém a
 > fundação técnica, PostgreSQL/EF Core, doze migrations, containers e CI
-> endurecidos, 164 testes, autenticação JWT, ciclo administrativo de contas, consulta administrativa da auditoria, controles
+> endurecidos, 165 testes, autenticação JWT, ciclo administrativo de contas, consulta administrativa da auditoria, controles
 > transversais de requisição, os fluxos geral e institucional, autorizações de eventos com consumo concorrente de cotas e resumo operacional diário.
 > As telas operacionais, auditoria dos demais fluxos, correções de identidade ou horários,
 > backup protegido de produção, homologação e produção permanecem pendentes; o
@@ -63,7 +72,7 @@ Já existem documentos estruturados sobre:
 - Organização da Wiki.
 - Acompanhamento das atividades no GitHub.
 
-Já estão implementados o monorepo, o frontend inicial, o backend .NET 10, o domínio e a persistência, o PostgreSQL 16 no Compose, doze migrations, Docker/CI endurecidos, autenticação JWT, provisionamento e ciclo administrativo de contas individuais, consulta administrativa da auditoria, controles transversais, os fluxos geral e institucional, as autorizações de eventos e o resumo operacional diário. Entradas podem consumir placa específica ou cota por tipo, com validação de vigência e concorrência no PostgreSQL. A matriz do MVP permite ao Transporte supervisionar e consultar o histórico geral sem operar ou corrigir registros. O resumo por data institucional agrega movimentos, registros herdados do dia anterior e acessos vinculados a eventos sem expor pessoas ou veículos. A suíte possui 164 testes: 42 de Domain, 40 de Application e 82 de integração com PostgreSQL via Testcontainers.
+Já estão implementados o monorepo, o frontend inicial, o backend .NET 10, o domínio e a persistência, o PostgreSQL 16 no Compose, doze migrations, Docker/CI endurecidos, autenticação JWT, provisionamento e ciclo administrativo de contas individuais, consulta administrativa da auditoria, controles transversais, os fluxos geral e institucional, as autorizações de eventos e o resumo operacional diário. Entradas podem consumir placa específica ou cota por tipo, com validação de vigência e concorrência no PostgreSQL. A matriz do MVP permite ao Transporte supervisionar e consultar o histórico geral sem operar ou corrigir registros. O resumo por data institucional agrega movimentos, registros herdados do dia anterior e acessos vinculados a eventos sem expor pessoas ou veículos. A suíte possui 165 testes: 42 de Domain, 40 de Application e 83 de integração com PostgreSQL via Testcontainers.
 
 Ainda não estão implementados as telas operacionais, correções de placa, condutor ou horários, correções institucionais, auditoria dos demais casos de uso, recuperação de senha e encerramento explícito de sessões, ambiente de homologação, deploy, backup protegido de produção e monitoramento. O ambiente local já possui dump lógico, restauração completa em banco isolado e verificação contínua no GitHub Actions. Isso não substitui as decisões institucionais da Issue #30; por isso, o sistema não está pronto para uso real na portaria.
 
@@ -614,7 +623,7 @@ O estado das issues deve ser confirmado diretamente no GitHub antes de encerrar 
 | #25 | CI/CD e containers | Concluída; hardening e scans integrados |
 | #26 | Modelo de ameaças e guia seguro | Concluída e integrada pelo PR #32 |
 | #29 | Autenticação e autorização | Fundação e provisionamento implementados; ciclo completo e matriz final pendentes |
-| #30 | Retenção, backup e contingência | Backlog aberto |
+| #30 | Retenção, backup e contingência | Proposta integrada pela PR #98; homologação institucional e exercício pendentes |
 | #31 | Controles da API e auditoria | Concluída; fundação transversal validada e encerrada |
 | #47 | Fluxo geral de acesso | Concluída e integrada pelo PR #48 |
 | #49 | Segurança transversal das requisições | Concluída e integrada pelo PR #50 |
@@ -626,6 +635,7 @@ O estado das issues deve ser confirmado diretamente no GitHub antes de encerrar 
 | #61 | Manutenção controlada da frota institucional | Concluída e integrada pelo PR #62 |
 | #63 | Consulta histórica dos acessos gerais | Concluída e integrada pelo PR #64 |
 | #65 | Correção descritiva rastreável dos acessos gerais | Concluída e integrada pelo PR #66 |
+| #100 | Reconciliação segura após contingência | Backlog condicionado à homologação da Issue #30 |
 
 ---
 
@@ -733,9 +743,9 @@ O estado das issues deve ser confirmado diretamente no GitHub antes de encerrar 
 - Definir proxy reverso.
 - Definir domínio e HTTPS.
 - Definir monitoramento.
-- Definir backup.
+- Homologar e implantar o backup protegido de produção.
 - Definir suporte técnico.
-- Definir contingência para indisponibilidade.
+- Homologar e exercitar a contingência proposta para indisponibilidade.
 
 ---
 
@@ -872,7 +882,7 @@ Os seguintes indicadores podem ser utilizados para acompanhar o projeto:
 - Stack principal definida pela equipe.
 - Backend em .NET 10 e frontend React estruturados.
 - PostgreSQL 16, EF Core e doze migrations implementados.
-- 164 testes de Domain, Application, API e PostgreSQL aprovados.
+- 165 testes de Domain, Application, API e PostgreSQL aprovados.
 - Rate limiting global por usuário/IP e política específica de login implementados, com health checks isentos.
 - Login bem-sucedido e bloqueio temporário auditados na mesma transação da alteração da conta, sem senha, token ou e-mail nos detalhes.
 - Workflows, build e scans de backend/frontend implementados.
@@ -921,11 +931,11 @@ Este documento deverá ser atualizado após:
 
 **Arquitetura de Software:** Documento arc42 v0.5 atualizado sem remover o contexto acadêmico.
 
-**Segurança e Privacidade:** Documento v0.6 registra a autenticação, o rate limiting e a auditoria transacional com atores humanos e de sistema, mantendo validações institucionais pendentes.
+**Segurança e Privacidade:** Documento v1.2 registra autenticação, rate limiting, auditoria transacional e a proposta de continuidade, mantendo validações institucionais pendentes.
 
-**Estratégia de Testes:** Documento v0.24 registra 164 testes na `main`, incluindo limites do dia institucional, registros atravessando dias, perfis e minimização de dados do resumo operacional.
+**Estratégia de Testes:** Documento v0.24 registra 165 testes na `main`, incluindo limites do dia institucional, registros atravessando dias, perfis e minimização de dados do resumo operacional.
 
-**Guia de Execução, Configuração, Deploy e Operação:** Documento v0.9 separa execução atual, ensaio local de recuperação e produção planejada.
+**Guia de Execução, Configuração, Deploy e Operação:** Documento v0.13 separa execução atual, ensaio local de recuperação, proposta de continuidade e produção planejada.
 
 **Decisão de Stack Tecnológica:** Documento v0.4 sincronizado com a implementação.
 

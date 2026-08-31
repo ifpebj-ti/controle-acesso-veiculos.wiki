@@ -4,9 +4,9 @@
 
 **Escopo:** produto, frontend, backend, banco, CI/CD, containers e operação
 
-**Status:** versão 2.3 integrada e sincronizada com os fluxos operacionais, consulta restrita da auditoria, atores humanos e de sistema, ciclo administrativo de contas, recuperação local, rate limiting e publicação verificada no GHCR
+**Status:** versão 2.4 integrada e sincronizada com os fluxos operacionais, consulta restrita da auditoria, atores humanos e de sistema, ciclo administrativo de contas, recuperação local, proposta de continuidade, rate limiting e publicação verificada no GHCR
 
-**Issues:** [#26](https://github.com/ifpebj-ti/controle-acesso-veiculos/issues/26) e [#90](https://github.com/ifpebj-ti/controle-acesso-veiculos/issues/90)
+**Issues:** [#26](https://github.com/ifpebj-ti/controle-acesso-veiculos/issues/26), [#30](https://github.com/ifpebj-ti/controle-acesso-veiculos/issues/30), [#90](https://github.com/ifpebj-ti/controle-acesso-veiculos/issues/90) e [#100](https://github.com/ifpebj-ti/controle-acesso-veiculos/issues/100)
 
 ## Objetivo
 
@@ -97,10 +97,10 @@ flowchart LR
 | TM-07 | Disclosure | Erro ou log expõe dado, token ou configuração | Alto | Issues #31 e #49 |
 | TM-09 | Disclosure | Segredo entra no Git, imagem, artefato ou Wiki | Alto | Issue #25 |
 | TM-11 | DoS | Payload ou volume de requisições esgota API ou banco | Médio | Payload de 1 MiB, paginação e rate limiting por usuário/IP nas Issues #49, #59, #63 e #69; carga e controle distribuído pendentes |
-| TM-12 | DoS | Falha de rede, API ou banco interrompe a portaria | Alto | Issues #25, #30 e #92; inicialização integrada verificada na CI, monitoramento e continuidade de produção pendentes |
+| TM-12 | DoS | Falha de rede, API ou banco interrompe a portaria | Alto | Issues #25, #30, #92 e #100; inicialização integrada verificada na CI e contingência documentada, mas homologação, monitoramento e reconciliação segura permanecem pendentes |
 | TM-13 | Elevation | Usuário executa operação acima do perfil, corrige registro ou consulta histórico indevido | Alto | Issues #29, #59, #63 e #65 |
-| TM-15 | Disclosure | Backup desprotegido expõe histórico | Alto | Diretório fora do Git na Issue #67; criptografia, acesso e retenção de produção na Issue #30 |
-| TM-16 | Disclosure | Retenção mantém dado sem finalidade | Alto | Issue #30 |
+| TM-15 | Disclosure | Backup desprotegido expõe histórico | Alto | Diretório fora do Git na Issue #67; cópia externa criptografada, acesso e retenção propostos na Issue #30, ainda sem infraestrutura aprovada |
+| TM-16 | Disclosure | Retenção mantém dado sem finalidade | Alto | Prazos iniciais documentados na Issue #30; finalidade e aprovação institucional pendentes |
 | TM-17 | Tampering | Migration causa perda ou transformação inválida | Alto | Testes de migration e restauração local nas Issues #23 e #67; processo de produção na #30 |
 | TM-18 | Repudiation | Operação persiste sem trilha de auditoria | Alto | Mitigado para autenticação, fluxos geral e institucional e catálogos da frota e de motoristas nas Issues #31, #51, #53, #55, #57, #61 e #71; demais operações pendentes |
 
@@ -133,15 +133,16 @@ residuais e responsáveis na fonte versionada.
 - branch protegida, PRs e CI;
 - imagens de backend e frontend reconstruídas e analisadas antes da publicação no GHCR após integração na `main`, com tag por commit e credencial efêmera de privilégio mínimo;
 - stack de PostgreSQL, API e frontend iniciada com credenciais, portas e volume descartáveis na CI, com readiness obrigatório antes da publicação;
-- 164 testes de Domain, Application, API e PostgreSQL real;
+- 165 testes de Domain, Application, API e PostgreSQL real;
 - auditoria de dependências NuGet nas Issues #23 e #24.
 
 ## Risco residual
 
 O risco atual continua alto para ciclo completo de identidade, autorização
 definitiva, auditoria, privacidade e continuidade de produção. O ensaio local
-reduz o risco de manter um dump irrecuperável, mas não substitui armazenamento
-externo protegido, retenção, RPO, RTO ou contingência. A aplicação não deve ser
+reduz o risco de manter um dump irrecuperável. A proposta da Issue #30 orienta
+armazenamento externo protegido, retenção, RPO, RTO e contingência, mas não
+substitui aprovação, infraestrutura real ou exercício com os usuários. A aplicação não deve ser
 apresentada como pronta para exposição pública ou produção.
 
 ## Mitigações abertas
@@ -150,6 +151,7 @@ apresentada como pronta para exposição pública ou produção.
 - [#90 — publicação verificada no GHCR](https://github.com/ifpebj-ti/controle-acesso-veiculos/issues/90)
 - [#29 — autenticação e autorização](https://github.com/ifpebj-ti/controle-acesso-veiculos/issues/29)
 - [#30 — retenção, backup e contingência](https://github.com/ifpebj-ti/controle-acesso-veiculos/issues/30)
+- [#100 — reconciliação segura após contingência](https://github.com/ifpebj-ti/controle-acesso-veiculos/issues/100)
 - [#31 — segurança transversal e auditoria](https://github.com/ifpebj-ti/controle-acesso-veiculos/issues/31)
 
 ## Gatilhos de revisão
