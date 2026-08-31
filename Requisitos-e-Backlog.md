@@ -1,11 +1,11 @@
 # Requisitos e Backlog
 
 > **Baseline de implementação — 30/08/2026:** autenticação, provisionamento de
-> contas, os fluxos geral e institucional e as autorizações básicas de eventos, com manutenção controlada e consumo concorrente de cotas, estão na `main`. Os requisitos
+> contas, os fluxos geral e institucional, as autorizações básicas de eventos, com manutenção controlada e consumo concorrente de cotas, e o resumo operacional diário estão na `main`. Os requisitos
 > continuam preliminares até validação com o cliente. Documento pessoal e
 > detalhes do veículo permanecem opcionais. Correções descritivas dos acessos gerais estão implementadas; correções de identidade, horários ou usos institucionais,
 > auditoria dos demais casos de uso e telas estão pendentes.
-> Rastreabilidade: Issues #29, #47, #51, #53, #55, #57, #59, #61, #63 e #65; PRs #45, #46, #48, #52, #54, #56, #58, #60, #62, #64 e #66.
+> Rastreabilidade: Issues #29, #47, #51, #53, #55, #57, #59, #61, #63, #65 e #86; PRs #45, #46, #48, #52, #54, #56, #58, #60, #62, #64, #66 e #87.
 
 ## 1. Objetivo
 
@@ -441,6 +441,14 @@ Esse requisito responde à dificuldade relatada na localização do motorista re
 **Prioridade:** Alta.
 
 O Setor de Transporte deve conseguir consultar e conferir registros realizados pela portaria.
+
+O primeiro incremento desse requisito oferece um resumo agregado por dia local
+institucional, com entradas, saídas, usos institucionais, acessos associados a
+eventos e registros já abertos no começo ou ainda abertos no fim do dia. A data
+é opcional, a consulta não expõe dados pessoais ou de veículos e não transforma
+jornada de 12 horas ou fechamento por volta das 23h em bloqueios automáticos.
+
+**Implementação:** Issue #86 e PR #87; validação com o cliente pendente.
 
 ### RF-MVP-15 — Controlar permissões
 

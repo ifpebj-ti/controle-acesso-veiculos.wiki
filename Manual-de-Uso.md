@@ -2,7 +2,7 @@
 
 **Projeto:** Controle de Acesso de Veículos  
 **Instituição:** Instituto Federal de Pernambuco — Campus Belo Jardim  
-**Versão:** 1.0<br>
+**Versão:** 1.1<br>
 **Status:** Fluxos geral e institucional disponíveis apenas para desenvolvimento e QA; produto ainda não liberado para operação real<br>
 **Data de referência:** 30 de agosto de 2026<br>
 
@@ -12,7 +12,7 @@
 
 Este manual será a referência de uso do sistema para porteiros, vigilantes, Setor de Transporte e demais perfis que forem validados. Ele existe desde o início para que instruções operacionais acompanhem a implementação e sejam verificadas com usuários reais.
 
-O documento não representa uma aplicação pronta. A API já possui login, provisionamento de contas, entrada/saída geral, uso de veículos institucionais, manutenção controlada dos catálogos de frota e motoristas e autorização básica de eventos com veículos, mas o frontend ainda não oferece telas operacionais e as regras precisam de validação com a portaria.
+O documento não representa uma aplicação pronta. A API já possui login, provisionamento de contas, entrada/saída geral, uso de veículos institucionais, manutenção controlada dos catálogos de frota e motoristas, autorização básica de eventos com veículos e resumo operacional diário, mas o frontend ainda não oferece telas operacionais e as regras precisam de validação com a portaria.
 
 Para instalação, configuração, migrations, containers e diagnóstico técnico, consulte o [Guia de Execução, Configuração, Deploy e Operação](Guia-de-Execucao-Configuracao-Deploy-e-Operacao).
 
@@ -116,9 +116,23 @@ vaga. A saída não devolve a cota, pois ela representa o total admitido no even
 O sistema apoia a conferência da portaria; não abre portão nem autoriza
 automaticamente um veículo.
 
+O resumo para troca de turno e conferência pode ser verificado por todos os
+quatro perfis do MVP:
+
+```text
+GET /operations/daily-summary?date=2026-08-30
+```
+
+Sem `date`, a API utiliza a data atual no fuso institucional, configurado por
+padrão como `America/Recife`. `openAtStart` representa registros recebidos do dia
+anterior e `openAtEnd` representa os que continuam abertos na virada do dia. A
+resposta contém somente totais agregados: não inclui nome, documento, placa,
+itinerário ou observação e não classifica automaticamente atrasos ou
+irregularidades.
+
 ### 3.4. Persistência
 
-O esquema PostgreSQL é criado por migrations do Entity Framework Core. Doze migrations estão versionadas. A API já executa os dois fluxos verticais, suas consultas históricas e a autorização básica de eventos, mas a operação completa ainda depende das demais funcionalidades, validação institucional e interface.
+O esquema PostgreSQL é criado por migrations do Entity Framework Core. Doze migrations estão versionadas. O resumo diário consulta as tabelas existentes e não exige migration ou tabela de fechamento. A API já executa os dois fluxos verticais, suas consultas históricas, a autorização básica de eventos e o resumo agregado, mas a operação completa ainda depende das demais funcionalidades, validação institucional e interface.
 
 ---
 

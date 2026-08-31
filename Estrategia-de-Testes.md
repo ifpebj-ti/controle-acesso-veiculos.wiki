@@ -5,7 +5,7 @@
 **Disciplina:** Projeto Integrador — Práticas Reais de Software e Segurança  
 **Equipe:** José Ernandes Gonçalves Costa; Raíssa Beatriz Marinho dos Santos  
 **Cliente inicial:** Eurico Lopes — Setor de Transporte  
-**Versão:** 0.23<br>
+**Versão:** 0.24<br>
 **Status:** Suíte automatizada de Domain, Application, API e PostgreSQL implementada; frontend, carga e homologação pendentes<br>
 **Data de referência:** 30 de agosto de 2026<br>
 **Documentos relacionados:** MVP e Fluxo Digital v0.1; Requisitos e Backlog v0.3; Regras de Negócio v0.1; Modelo de Dados v0.3; Arquitetura de Software — arc42 v0.2; Segurança e Privacidade v0.1; Decisão de Stack Tecnológica v0.2; Guia de Execução, Configuração, Deploy e Operação v0.2  
@@ -21,12 +21,13 @@ foram preservados para revisão da equipe.
 
 Estado atual:
 
-- 155 testes estão integrados à `main`: 42 de Domain, 38 de Application e 75 de integração;
+- 164 testes estão integrados à `main`: 42 de Domain, 40 de Application e 82 de integração;
 - os testes de integração utilizam PostgreSQL 16 real e descartável por
   Testcontainers, sem provider InMemory;
 - todas as migrations são aplicadas no setup dos testes;
 - schema, constraints, autenticação, autorização, provisionamento de contas,
-  `/health`, os fluxos geral e institucional, os catálogos de frota, motoristas e autorizações de eventos, sua manutenção controlada, associação de entradas, validade, placa, cota e concorrência, as consultas históricas, suas auditorias transacionais e os controles transversais das requisições são validados;
+  `/health`, os fluxos geral e institucional, os catálogos de frota, motoristas e autorizações de eventos, sua manutenção controlada, associação de entradas, validade, placa, cota e concorrência, as consultas históricas, o resumo operacional diário, suas auditorias transacionais e os controles transversais das requisições são validados;
+- o resumo diário possui testes de limites no fuso institucional, registros atravessando dias, autorização dos quatro perfis, rejeição de acesso indevido e ausência de dados pessoais na resposta;
 - a CI publica resultados TRX e cobertura Cobertura como artefato;
 - dados e credenciais de testes são exclusivamente fictícios.
 
@@ -37,7 +38,7 @@ Metas de cobertura, testes dos futuros casos de uso, testes end-to-end, carga,
 segurança e homologação continuam como evolução. O percentual de cobertura não
 deve ser usado isoladamente como medida de qualidade.
 
-**Rastreabilidade:** Issues #23, #24, #29, #47, #49, #51, #53, #55, #57, #59, #61, #63, #65, #69 e #71; PRs #27, #28, #45, #46, #48, #50, #52, #54, #56, #58, #60, #62, #64, #66, #70 e #72.
+**Rastreabilidade:** Issues #23, #24, #29, #47, #49, #51, #53, #55, #57, #59, #61, #63, #65, #69, #71 e #86; PRs #27, #28, #45, #46, #48, #50, #52, #54, #56, #58, #60, #62, #64, #66, #70, #72 e #87.
 
 ---
 

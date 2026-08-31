@@ -5,7 +5,7 @@
 **Disciplina:** Projeto Integrador — Práticas Reais de Software e Segurança  
 **Equipe:** José Ernandes Gonçalves Costa; Raíssa Beatriz Marinho dos Santos  
 **Cliente inicial:** Eurico Lopes — Setor de Transporte  
-**Versão:** 1.0<br>
+**Versão:** 1.1<br>
 **Status:** Preliminar — pendente de validação pela equipe, pelos professores, pelo Setor de Transporte e pelos responsáveis institucionais                         
 **Data de referência:** Agosto de 2026  
 **Documentos relacionados:** MVP e Fluxo Digital v0.1; Arquitetura de Software — arc42 v0.1; Modelo de Dados v0.3; Regras de Negócio v0.1; Requisitos e Backlog v0.3  
@@ -21,7 +21,10 @@
 > operacional de gestão por Transporte/Administração, valida estado, período,
 > placa e cota dentro da transação e serializa o consumo concorrente. A auditoria
 > registra identificadores sem copiar nome do evento, responsável, área,
-> observação ou placa. Recuperação de senha, encerramento explícito de sessão, matriz final,
+> observação ou placa. O resumo operacional diário é autorizado para os quatro
+> perfis do MVP e retorna somente totais agregados, limites UTC e o fuso aplicado;
+> não inclui nomes, documentos, placas, motoristas, itinerários ou observações.
+> Recuperação de senha, encerramento explícito de sessão, matriz final,
 > auditoria dos demais casos de uso, retenção, backup protegido de produção e produção permanecem pendentes.
 
 ---

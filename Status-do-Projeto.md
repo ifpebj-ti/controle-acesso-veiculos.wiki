@@ -2,13 +2,13 @@
 
 > **Baseline de implementação — 30 de agosto de 2026:** a `main` contém a
 > fundação técnica, PostgreSQL/EF Core, doze migrations, containers e CI
-> endurecidos, 155 testes, autenticação JWT, ciclo administrativo de contas, consulta administrativa da auditoria, controles
-> transversais de requisição, os fluxos geral e institucional e autorizações de eventos com consumo concorrente de cotas.
+> endurecidos, 164 testes, autenticação JWT, ciclo administrativo de contas, consulta administrativa da auditoria, controles
+> transversais de requisição, os fluxos geral e institucional, autorizações de eventos com consumo concorrente de cotas e resumo operacional diário.
 > As telas operacionais, auditoria dos demais fluxos, correções de identidade ou horários,
 > backup protegido de produção, homologação e produção permanecem pendentes; o
 > backup lógico e a restauração isolada já são verificáveis no ambiente local.
 > Esta baseline prevalece sobre estados históricos mantidos abaixo para preservar
-> a evolução acadêmica. Rastreabilidade: PRs #28, #32, #45, #46, #48, #50, #52, #54, #56, #58, #60, #62, #64, #66, #68 e #70.
+> a evolução acadêmica. Rastreabilidade recente: Issues #69, #71, #73, #75, #77, #79, #82 e #86; PRs #70, #72, #74, #76, #78, #80, #85 e #87.
 
 ## 1. Identificação
 
@@ -22,8 +22,8 @@
 
 **Cliente inicial:** Eurico Lopes — Setor de Transporte  
 **Data de referência:** 30 de agosto de 2026<br>
-**Versão do documento:** 0.17<br>
-**Status geral:** Fluxos geral e institucional, catálogos e autorização básica de eventos implementados; produto ainda não validado nem pronto para operação real<br>
+**Versão do documento:** 0.18<br>
+**Status geral:** Fluxos geral e institucional, catálogos, autorização básica de eventos e resumo operacional diário implementados; produto ainda não validado nem pronto para operação real<br>
 
 ---
 
@@ -49,7 +49,7 @@ Já existem documentos estruturados sobre:
 - Organização da Wiki.
 - Acompanhamento das atividades no GitHub.
 
-Já estão implementados o monorepo, o frontend inicial, o backend .NET 10, o domínio e a persistência, o PostgreSQL 16 no Compose, doze migrations, Docker/CI endurecidos, autenticação JWT, provisionamento e ciclo administrativo de contas individuais, consulta administrativa da auditoria, controles transversais, os fluxos geral e institucional e as autorizações de eventos. Entradas podem consumir placa específica ou cota por tipo, com validação de vigência e concorrência no PostgreSQL. A matriz do MVP permite ao Transporte supervisionar e consultar o histórico geral sem operar ou corrigir registros. A suíte possui 155 testes: 42 de Domain, 38 de Application e 75 de integração com PostgreSQL via Testcontainers.
+Já estão implementados o monorepo, o frontend inicial, o backend .NET 10, o domínio e a persistência, o PostgreSQL 16 no Compose, doze migrations, Docker/CI endurecidos, autenticação JWT, provisionamento e ciclo administrativo de contas individuais, consulta administrativa da auditoria, controles transversais, os fluxos geral e institucional, as autorizações de eventos e o resumo operacional diário. Entradas podem consumir placa específica ou cota por tipo, com validação de vigência e concorrência no PostgreSQL. A matriz do MVP permite ao Transporte supervisionar e consultar o histórico geral sem operar ou corrigir registros. O resumo por data institucional agrega movimentos, registros herdados do dia anterior e acessos vinculados a eventos sem expor pessoas ou veículos. A suíte possui 164 testes: 42 de Domain, 40 de Application e 82 de integração com PostgreSQL via Testcontainers.
 
 Ainda não estão implementados as telas operacionais, correções de placa, condutor ou horários, correções institucionais, auditoria dos demais casos de uso, recuperação de senha e encerramento explícito de sessões, ambiente de homologação, deploy, backup protegido de produção e monitoramento. O ambiente local já possui dump lógico, restauração completa em banco isolado e verificação contínua no GitHub Actions. Isso não substitui as decisões institucionais da Issue #30; por isso, o sistema não está pronto para uso real na portaria.
 
@@ -858,7 +858,7 @@ Os seguintes indicadores podem ser utilizados para acompanhar o projeto:
 - Stack principal definida pela equipe.
 - Backend em .NET 10 e frontend React estruturados.
 - PostgreSQL 16, EF Core e doze migrations implementados.
-- 155 testes de Domain, Application, API e PostgreSQL aprovados.
+- 164 testes de Domain, Application, API e PostgreSQL aprovados.
 - Rate limiting global por usuário/IP e política específica de login implementados, com health checks isentos.
 - Login bem-sucedido e bloqueio temporário auditados na mesma transação da alteração da conta, sem senha, token ou e-mail nos detalhes.
 - Workflows, build e scans de backend/frontend implementados.
@@ -893,7 +893,7 @@ Este documento deverá ser atualizado após:
 
 **Status geral:** Fundação técnica e persistência implementadas; produto operacional ainda em construção.
 
-**Versão do documento:** 0.17.
+**Versão do documento:** 0.18.
 
 **Formulários analisados:** 7 de 7.
 
@@ -909,7 +909,7 @@ Este documento deverá ser atualizado após:
 
 **Segurança e Privacidade:** Documento v0.6 registra a autenticação, o rate limiting e a auditoria transacional com atores humanos e de sistema, mantendo validações institucionais pendentes.
 
-**Estratégia de Testes:** Documento v0.23 registra 155 testes na `main`, incluindo catálogo e consumo concorrente de autorizações de eventos, fronteira de supervisão do Transporte, consulta administrativa da auditoria e controles anteriores.
+**Estratégia de Testes:** Documento v0.24 registra 164 testes na `main`, incluindo limites do dia institucional, registros atravessando dias, perfis e minimização de dados do resumo operacional.
 
 **Guia de Execução, Configuração, Deploy e Operação:** Documento v0.9 separa execução atual, ensaio local de recuperação e produção planejada.
 
@@ -935,13 +935,13 @@ Este documento deverá ser atualizado após:
 
 **Validação pelos professores:** Pendente.
 
-**Implementação:** Fundação frontend/backend, segurança inicial, fluxos geral e institucional, manutenção controlada dos catálogos e vínculo operacional das entradas aos eventos implementados; validação e produto completo pendentes.
+**Implementação:** Fundação frontend/backend, segurança inicial, fluxos geral e institucional, manutenção controlada dos catálogos, vínculo operacional das entradas aos eventos e resumo operacional diário implementados; validação e produto completo pendentes.
 
 **Pipeline:** Workflows, build, scans de imagens e ensaio de recuperação do PostgreSQL implementados.
 
 **Deploy:** Ainda não realizado.
 
-**Próximo passo:** Validar os fluxos e a política de correção com o cliente, integrar o frontend e concluir os controles transversais que não dependem de decisão institucional antes de qualquer homologação.
+**Próximo passo:** Validar os fluxos, o resumo diário e a política de correção com o cliente, integrar o frontend e preparar homologação sem antecipar decisões de produção.
 
 **Responsáveis pela documentação:**
 

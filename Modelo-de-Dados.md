@@ -5,8 +5,8 @@
 **Disciplina:** Projeto Integrador — Práticas Reais de Software e Segurança  
 **Equipe:** José Ernandes Gonçalves Costa; Raíssa Beatriz Marinho dos Santos  
 **Cliente inicial:** Eurico Lopes — Setor de Transporte  
-**Versão do documento:** 1.1<br>
-**Status:** Modelo físico, fluxos geral e institucional, consultas históricas, catálogos e vínculo operacional de eventos implementados; validação do MVP ainda pendente<br>
+**Versão do documento:** 1.2<br>
+**Status:** Modelo físico, fluxos geral e institucional, consultas históricas, catálogos, vínculo operacional de eventos e projeção agregada diária implementados; validação do MVP ainda pendente<br>
 **Data de referência:** 30 de agosto de 2026<br>
 **Issue relacionada:** #10 — Modelar entidades de dados  
 **Documentos relacionados:** MVP e Fluxo Digital; Requisitos e Backlog; Regras de Negócio; Arquitetura de Software — arc42; Segurança e Privacidade; Estratégia de Testes; Guia de Execução, Configuração, Deploy e Operação; Decisão de Stack Tecnológica<br>
@@ -39,6 +39,12 @@
 > A migration `LinkEventAuthorizationsToAccessRecords` adiciona ao acesso geral
 > uma referência opcional à regra de veículo do evento, com índice e chave
 > estrangeira restritiva. Essa relação preserva a autorização realmente consumida.
+> O resumo operacional da Issue #86 não altera o modelo físico: ele executa
+> agregações condicionais sobre `RegistroAcesso`, `UsoVeiculoInstitucional` e o
+> vínculo com `AutorizacaoVeiculoEvento`. O dia local é convertido para um
+> intervalo UTC semiaberto, evitando contagem dupla entre datas consecutivas.
+> Nenhuma entidade, tabela ou migration foi adicionada para representar
+> fechamento, turno ou conferência.
 
 ---
 
