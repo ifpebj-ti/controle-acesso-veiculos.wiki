@@ -5,7 +5,7 @@
 **Disciplina:** Projeto Integrador — Práticas Reais de Software e Segurança  
 **Equipe:** José Ernandes Gonçalves Costa; Raíssa Beatriz Marinho dos Santos  
 **Cliente inicial:** Eurico Lopes — Setor de Transporte  
-**Versão:** 0.15<br>
+**Versão:** 0.16<br>
 **Status:** Execução local, containers e publicação no GHCR documentados; deploy e operação de produção pendentes<br>
 **Data de referência:** 31 de agosto de 2026<br>
 **Issue relacionada:** #13 — Criar guia de execução, configuração, deploy e operação  
@@ -73,8 +73,34 @@ gh attestation verify \
 
 Na validação pós-merge do commit `4287e57`, backend e frontend apresentaram uma
 atestação válida cada, emitida para `refs/heads/main`. Isso comprova origem e
-integridade, mas não substitui scan, SBOM, política de admissão ou deploy. A
-Issue #106 acompanha o SBOM.
+integridade, mas não substitui scan, SBOM, política de admissão ou deploy.
+
+## SBOM atestado das imagens — 31 de agosto de 2026
+
+A Issue #106, concluída pela PR #107, faz o Trivy gerar e validar um documento
+SPDX 2.3 para backend e frontend durante Pull Requests. Na `main`, o documento é
+gerado novamente e `actions/attest` o vincula ao mesmo nome e digest imutável da
+imagem publicada. Arquivo vazio, versão inesperada, inventário sem pacotes ou
+tamanho superior a 16 MiB fazem o workflow falhar.
+
+Verificação e extração do SBOM:
+
+```bash
+gh attestation verify \
+  oci://ghcr.io/ifpebj-ti/controle-acesso-veiculos-backend:main \
+  --repo ifpebj-ti/controle-acesso-veiculos \
+  --signer-workflow ifpebj-ti/controle-acesso-veiculos/.github/workflows/ci-containers.yml \
+  --source-ref refs/heads/main \
+  --predicate-type https://spdx.dev/Document/v2.3 \
+  --format json \
+  --jq '.[].verificationResult.statement.predicate' \
+  > backend.spdx.json
+```
+
+Repita para a imagem do frontend. Na validação pós-merge do commit `83fdd5e`, o
+backend apresentou 128 pacotes e o frontend 72. O inventário auxilia resposta a
+incidentes e análise de componentes; ele não afirma, sozinho, que não existem
+vulnerabilidades.
 
 ## Smoke test integrado do Compose — 31 de agosto de 2026
 

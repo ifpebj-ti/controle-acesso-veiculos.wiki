@@ -4,7 +4,7 @@
 
 **Escopo:** produto, frontend, backend, banco, CI/CD, containers e operação
 
-**Status:** versão 2.6 integrada e sincronizada com os fluxos operacionais, consulta restrita da auditoria, atores humanos e de sistema, ciclo administrativo de contas, recuperação local, proposta de continuidade, observabilidade OTLP, rate limiting e publicação no GHCR com proveniência verificável
+**Status:** versão 2.7 integrada e sincronizada com os fluxos operacionais, consulta restrita da auditoria, atores humanos e de sistema, ciclo administrativo de contas, recuperação local, proposta de continuidade, observabilidade OTLP, rate limiting e publicação no GHCR com proveniência e SBOM verificáveis
 
 **Issues:** [#26](https://github.com/ifpebj-ti/controle-acesso-veiculos/issues/26), [#30](https://github.com/ifpebj-ti/controle-acesso-veiculos/issues/30), [#90](https://github.com/ifpebj-ti/controle-acesso-veiculos/issues/90), [#100](https://github.com/ifpebj-ti/controle-acesso-veiculos/issues/100), [#102](https://github.com/ifpebj-ti/controle-acesso-veiculos/issues/102), [#104](https://github.com/ifpebj-ti/controle-acesso-veiculos/issues/104) e [#106](https://github.com/ifpebj-ti/controle-acesso-veiculos/issues/106)
 
@@ -83,7 +83,7 @@ flowchart LR
 | B3 — API para PostgreSQL | Implementado localmente |
 | B4 — aplicação para auditoria | Eventos relevantes são gravados transacionalmente; consulta paginada da trilha restrita a Administrador |
 | B5 — banco para backup | Dump e restauração isolada implementados no desenvolvimento; proteção externa pendente |
-| B6 — repositório para CI/registry | CI valida PRs sem publicação, executa smoke test integrado descartável e, na `main`, reconstrói, analisa, publica no GHCR e atesta a proveniência por digest com permissão mínima |
+| B6 — repositório para CI/registry | CI valida Pull Requests sem publicação, incluindo geração do SBOM, executa smoke test integrado descartável e, na `main`, reconstrói, analisa, publica no GHCR e atesta proveniência e SBOM por digest com permissão mínima |
 | B7 — registry para OCI | Não implementado |
 
 ## Riscos prioritários
@@ -92,7 +92,7 @@ flowchart LR
 |---|---|---|---|---|
 | TM-01 | Spoofing | Credencial compartilhada ou roubada | Alto | Issue #29 |
 | TM-03 | Tampering | Alteração de IDs, status, horário ou quilometragem | Alto | Issues #29 e #31 |
-| TM-05 | Tampering | Workflow, dependência ou imagem comprometida | Alto | Issues #25, #90 e #104; actions fixadas, scan anterior ao push, tags por commit, permissão mínima e proveniência SLSA v1 verificável; SBOM e política de admissão pendentes na #106 |
+| TM-05 | Tampering | Workflow, dependência ou imagem comprometida | Alto | Issues #25, #90, #104 e #106; actions fixadas, scan anterior ao push, tags por commit, permissão mínima, proveniência SLSA v1 e SBOM SPDX 2.3 verificáveis; política de admissão depende do ambiente de destino |
 | TM-06 | Repudiation | Operador nega inclusão ou correção | Alto | Issues #29 e #31 |
 | TM-07 | Disclosure | Erro, log ou telemetria expõe dado, token ou configuração | Alto | Issues #31, #49 e #102; OTLP limitado a métricas/traces, valores de query redigidos e revisão externa pendente |
 | TM-09 | Disclosure | Segredo entra no Git, imagem, artefato ou Wiki | Alto | Issue #25 |
@@ -135,6 +135,7 @@ residuais e responsáveis na fonte versionada.
 - branch protegida, PRs e CI;
 - imagens de backend e frontend reconstruídas e analisadas antes da publicação no GHCR após integração na `main`, com tag por commit e credencial efêmera de privilégio mínimo;
 - proveniência SLSA v1 assinada e verificável por nome, digest, repositório, workflow e branch para cada imagem publicada na `main`;
+- SBOM SPDX 2.3 gerado pelo Trivy, validado e atestado para o mesmo nome e digest de cada imagem publicada;
 - stack de PostgreSQL, API e frontend iniciada com credenciais, portas e volume descartáveis na CI, com readiness obrigatório antes da publicação;
 - 175 testes de Domain, Application, API e PostgreSQL real;
 - auditoria de dependências NuGet nas Issues #23 e #24.

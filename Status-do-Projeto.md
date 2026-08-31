@@ -1,11 +1,18 @@
 # Status do Projeto
 
+> **Atualização de inventário da cadeia de entrega — 31 de agosto de 2026:** a
+> Issue #106 e a PR #107 adicionaram SBOM SPDX 2.3 às imagens publicadas. A
+> execução da `main` no commit `83fdd5e` concluiu com sucesso, e as atestações
+> foram verificadas exigindo repositório, workflow e `refs/heads/main`: 128
+> pacotes no backend e 72 no frontend. O SBOM melhora rastreabilidade, mas não
+> substitui o scan de vulnerabilidades nem uma futura política de admissão.
+
 > **Atualização de segurança da cadeia de entrega — 31 de agosto de 2026:** a
 > Issue #104 e a PR #105 adicionaram proveniência SLSA v1 às imagens de backend e
 > frontend publicadas no GHCR. A execução da `main` no commit `4287e57` concluiu
 > build, scan, smoke test, publicação e atestação, e os dois artefatos foram
 > verificados exigindo o repositório, o workflow assinante e a origem
-> `refs/heads/main`. A Issue #106 acompanha a geração e atestação de SBOM.
+> `refs/heads/main`. A geração e atestação de SBOM foi concluída na Issue #106.
 
 > **Atualização de observabilidade — 31 de agosto de 2026:** a Issue #102 e a PR
 > #103 adicionaram OpenTelemetry opt-in com traces ASP.NET Core, métricas HTTP e
@@ -59,7 +66,7 @@
 
 **Cliente inicial:** Eurico Lopes — Setor de Transporte  
 **Data de referência:** 31 de agosto de 2026<br>
-**Versão do documento:** 0.20<br>
+**Versão do documento:** 0.21<br>
 **Status geral:** Fluxos geral e institucional, catálogos, autorização básica de eventos e resumo operacional diário implementados; produto ainda não validado nem pronto para operação real<br>
 
 ---
