@@ -1,13 +1,21 @@
 # Matriz de Ferramentas Técnicas
 
+> **Baseline técnica — 31/08/2026:** GitHub Actions executa formatação/lint,
+> builds, testes, cobertura, Dependency Review, build de containers, Trivy e
+> ensaio de recuperação do PostgreSQL. Após push na `main`, as imagens verificadas
+> são publicadas no GHCR com tags `sha-<commit>` e `main`. Pull Requests não
+> recebem permissão de escrita em packages. Rastreabilidade: Issue #90 e PR #91.
+> As seções históricas abaixo permanecem para registrar a evolução acadêmica;
+> quando houver divergência de estado, esta baseline prevalece.
+
 **Projeto:** Controle de Acesso de Veículos  
 **Instituição:** Instituto Federal de Pernambuco — Campus Belo Jardim  
 **Disciplina:** Projeto Integrador — Práticas Reais de Software e Segurança  
 **Equipe:** José Ernandes Gonçalves Costa; Raíssa Beatriz Marinho dos Santos  
 **Cliente inicial:** Eurico Lopes — Setor de Transporte  
 **Versão:** 0.3  
-**Status:** Parcialmente implementado e validado localmente  
-**Data de referência:** Agosto de 2026  
+**Status:** Fundação de CI e registry implementada; deploy pendente<br>
+**Data de referência:** 31 de agosto de 2026<br>
 **Documentos relacionados:** Decisão de Stack Tecnológica v0.2; Arquitetura de Software — arc42 v0.2; Estratégia de Testes v0.3; Guia de Execução, Configuração, Deploy e Operação v0.2; Segurança e Privacidade v0.1  
 
 ---
@@ -612,11 +620,13 @@ GitHub Actions
 
 **Situação atual:**
 
-- Workflow de backend criado.
-- Workflow de frontend criado.
-- Checks executados com sucesso no Pull Request da estrutura inicial.
-- Workflow backend configurado para utilizar o arquivo `ControleAcessoVeiculos.slnx`.
-- Workflow frontend configurado para instalar dependências, executar lint e gerar build.
+- Backend executa restore, `dotnet format`, build com warnings como erros, 164
+  testes e coleta de cobertura.
+- Frontend executa instalação travada, lint e build.
+- Dependency Review bloqueia novas dependências de severidade alta ou crítica.
+- Containers de backend e frontend são construídos e analisados pelo Trivy.
+- Push na `main` reconstrói e analisa as imagens antes da publicação no GHCR.
+- Recuperação do PostgreSQL é ensaiada em banco isolado pela CI.
 
 ### 8.2. Pipeline atual
 
@@ -625,35 +635,22 @@ Push ou Pull Request
     ↓
 Checkout do código
     ↓
-Configuração de .NET ou Node.js
+Lint, formatação, builds e testes
     ↓
-Restauração ou instalação de dependências
+Build das imagens de backend e frontend
     ↓
-Lint do frontend
+Trivy HIGH/CRITICAL
     ↓
-Build do backend
-    ↓
-Build do frontend
-    ↓
-Execução de testes existentes
+Pull Request: encerra sem credencial de package
+main: novo build e scan → GHCR (`sha-<commit>` e `main`)
 ```
 
 ### 8.3. Evoluções previstas
 
 ```text
-Testes unitários
+SBOM, assinatura e atestação de proveniência
     ↓
-Testes de integração
-    ↓
-Cobertura de testes
-    ↓
-Análise de dependências
-    ↓
-Build de imagens Docker
-    ↓
-Análise de vulnerabilidades de imagens
-    ↓
-Publicação e deploy futuro
+Promoção controlada e deploy futuro
 ```
 
 ### 8.4. Dependabot
@@ -670,7 +667,9 @@ Dependabot
 - Criar Pull Requests de atualização.
 - Ajudar a acompanhar atualizações de dependências.
 
-**Situação:** Proposta recomendada.
+**Situação:** Configurado semanalmente para NuGet, npm, imagens Docker e GitHub
+Actions. Atualizações continuam sujeitas a Pull Request, revisão e CI; não há
+merge automático.
 
 ### 8.5. Secret Scanning
 
@@ -917,5 +916,7 @@ Depois da implementação inicial do MVP, a equipe deverá planejar:
 - Docker Compose, Dockerfiles e workflows do GitHub Actions criados.
 - Workflow de backend ajustado para utilizar `ControleAcessoVeiculos.slnx`.
 - GitHub Actions validado com checks de backend e frontend aprovados no Pull Request da estrutura inicial.
-- Testes automatizados de domínio, integração e ponta a ponta ainda não foram implementados.
-- OCI, proxy reverso, monitoramento, backup e deploy permanecem fora do escopo atual.
+- 164 testes automatizados de Domain, Application, API e PostgreSQL real estão
+  integrados à CI; testes de interface permanecem dependentes das telas.
+- Imagens OCI são publicadas no GHCR; ambiente OCI, proxy reverso, monitoramento,
+  backup protegido e deploy permanecem fora do escopo implementado.

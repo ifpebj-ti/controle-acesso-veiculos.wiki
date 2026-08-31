@@ -1,5 +1,12 @@
 # Status do Projeto
 
+> **Atualização de infraestrutura — 31 de agosto de 2026:** a Issue #90 e a
+> PR #91 habilitaram a publicação verificada das imagens de backend e frontend no
+> GitHub Container Registry após integração na `main`. O workflow executou build,
+> Trivy e push das duas imagens com sucesso no commit `182b999`. As tags por SHA
+> foram confirmadas diretamente no registry. Essa entrega completa a fundação de
+> registry da Unidade 1, mas não representa deploy, homologação ou produção.
+
 > **Baseline de implementação — 30 de agosto de 2026:** a `main` contém a
 > fundação técnica, PostgreSQL/EF Core, doze migrations, containers e CI
 > endurecidos, 164 testes, autenticação JWT, ciclo administrativo de contas, consulta administrativa da auditoria, controles
@@ -21,7 +28,7 @@
 - Raíssa Beatriz Marinho dos Santos.
 
 **Cliente inicial:** Eurico Lopes — Setor de Transporte  
-**Data de referência:** 30 de agosto de 2026<br>
+**Data de referência:** 31 de agosto de 2026<br>
 **Versão do documento:** 0.18<br>
 **Status geral:** Fluxos geral e institucional, catálogos, autorização básica de eventos e resumo operacional diário implementados; produto ainda não validado nem pronto para operação real<br>
 

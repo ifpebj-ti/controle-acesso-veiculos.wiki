@@ -4,9 +4,9 @@
 
 **Escopo:** produto, frontend, backend, banco, CI/CD, containers e operação
 
-**Status:** versão 2.2 integrada e sincronizada com os fluxos operacionais, consulta restrita da auditoria, atores humanos e de sistema, ciclo administrativo de contas, recuperação local e rate limiting
+**Status:** versão 2.3 integrada e sincronizada com os fluxos operacionais, consulta restrita da auditoria, atores humanos e de sistema, ciclo administrativo de contas, recuperação local, rate limiting e publicação verificada no GHCR
 
-**Issue:** [#26](https://github.com/ifpebj-ti/controle-acesso-veiculos/issues/26)
+**Issues:** [#26](https://github.com/ifpebj-ti/controle-acesso-veiculos/issues/26) e [#90](https://github.com/ifpebj-ti/controle-acesso-veiculos/issues/90)
 
 ## Objetivo
 
@@ -63,7 +63,7 @@ flowchart LR
     Audit[Logs e auditoria]
     Backup[(Backup local verificável)]
     GitHub[GitHub Actions]
-    Registry[Registry futuro]
+    Registry[GitHub Container Registry]
     Oci[OCI futura]
 
     Usuario --> Browser
@@ -72,7 +72,7 @@ flowchart LR
     Api -->|B3| Db
     Api -->|B4| Audit
     Db -->|B5| Backup
-    GitHub -->|B6| Registry
+    GitHub -->|B6 build, scan e publicação| Registry
     Registry -->|B7| Oci
 ```
 
@@ -83,7 +83,7 @@ flowchart LR
 | B3 — API para PostgreSQL | Implementado localmente |
 | B4 — aplicação para auditoria | Eventos relevantes são gravados transacionalmente; consulta paginada da trilha restrita a Administrador |
 | B5 — banco para backup | Dump e restauração isolada implementados no desenvolvimento; proteção externa pendente |
-| B6 — repositório para CI/artefatos | CI inicial implementada |
+| B6 — repositório para CI/registry | CI valida PRs sem publicação; push na `main` reconstrói, analisa e publica no GHCR com permissão mínima |
 | B7 — registry para OCI | Não implementado |
 
 ## Riscos prioritários
@@ -92,7 +92,7 @@ flowchart LR
 |---|---|---|---|---|
 | TM-01 | Spoofing | Credencial compartilhada ou roubada | Alto | Issue #29 |
 | TM-03 | Tampering | Alteração de IDs, status, horário ou quilometragem | Alto | Issues #29 e #31 |
-| TM-05 | Tampering | Workflow, dependência ou imagem comprometida | Alto | Issue #25 |
+| TM-05 | Tampering | Workflow, dependência ou imagem comprometida | Alto | Issues #25 e #90; actions fixadas, scan anterior ao push, tags por commit e permissão mínima; assinatura e proveniência pendentes |
 | TM-06 | Repudiation | Operador nega inclusão ou correção | Alto | Issues #29 e #31 |
 | TM-07 | Disclosure | Erro ou log expõe dado, token ou configuração | Alto | Issues #31 e #49 |
 | TM-09 | Disclosure | Segredo entra no Git, imagem, artefato ou Wiki | Alto | Issue #25 |
@@ -131,7 +131,8 @@ residuais e responsáveis na fonte versionada.
 - `.env` ignorado e exemplos sem credenciais reais;
 - dump lógico local fora do Git e restauração completa em banco temporário isolado, verificados também pela CI;
 - branch protegida, PRs e CI;
-- 136 testes de Domain, Application, API e PostgreSQL real;
+- imagens de backend e frontend reconstruídas e analisadas antes da publicação no GHCR após integração na `main`, com tag por commit e credencial efêmera de privilégio mínimo;
+- 164 testes de Domain, Application, API e PostgreSQL real;
 - auditoria de dependências NuGet nas Issues #23 e #24.
 
 ## Risco residual
@@ -145,6 +146,7 @@ apresentada como pronta para exposição pública ou produção.
 ## Mitigações abertas
 
 - [#25 — CI/CD e containers](https://github.com/ifpebj-ti/controle-acesso-veiculos/issues/25)
+- [#90 — publicação verificada no GHCR](https://github.com/ifpebj-ti/controle-acesso-veiculos/issues/90)
 - [#29 — autenticação e autorização](https://github.com/ifpebj-ti/controle-acesso-veiculos/issues/29)
 - [#30 — retenção, backup e contingência](https://github.com/ifpebj-ti/controle-acesso-veiculos/issues/30)
 - [#31 — segurança transversal e auditoria](https://github.com/ifpebj-ti/controle-acesso-veiculos/issues/31)

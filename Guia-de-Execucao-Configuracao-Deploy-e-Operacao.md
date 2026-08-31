@@ -5,13 +5,47 @@
 **Disciplina:** Projeto Integrador — Práticas Reais de Software e Segurança  
 **Equipe:** José Ernandes Gonçalves Costa; Raíssa Beatriz Marinho dos Santos  
 **Cliente inicial:** Eurico Lopes — Setor de Transporte  
-**Versão:** 0.11<br>
-**Status:** Execução local, segurança inicial e containers documentados; deploy e operação de produção pendentes<br>
-**Data de referência:** 30 de agosto de 2026<br>
+**Versão:** 0.12<br>
+**Status:** Execução local, containers e publicação no GHCR documentados; deploy e operação de produção pendentes<br>
+**Data de referência:** 31 de agosto de 2026<br>
 **Issue relacionada:** #13 — Criar guia de execução, configuração, deploy e operação  
 **Documentos relacionados:** MVP e Fluxo Digital v0.1; Requisitos e Backlog v0.3; Modelo de Dados v0.3; Arquitetura de Software — arc42 v0.2; Segurança e Privacidade v0.1; Estratégia de Testes v0.2; Decisão de Stack Tecnológica v0.2  
 
 ---
+
+## Atualização de registry — 31 de agosto de 2026
+
+A Issue #90, concluída pela PR #91, adicionou publicação automática no GitHub
+Container Registry. O workflow mantém build e scan sem publicação em Pull
+Requests. Somente após push na `main`, um job separado recebe `packages: write`,
+reconstrói as imagens, executa novamente o Trivy e autentica com o
+`GITHUB_TOKEN` efêmero para realizar o push.
+
+Imagens disponíveis:
+
+```text
+ghcr.io/ifpebj-ti/controle-acesso-veiculos-backend
+ghcr.io/ifpebj-ti/controle-acesso-veiculos-frontend
+```
+
+As tags `sha-<commit>` identificam uma revisão específica e `main` acompanha a
+integração mais recente. Para o merge da PR #91, foram confirmadas no registry:
+
+```text
+backend  sha-182b9990dbd831ae3f7dcd681d504ce752a67128
+frontend sha-182b9990dbd831ae3f7dcd681d504ce752a67128
+```
+
+Exemplo:
+
+```bash
+docker pull ghcr.io/ifpebj-ti/controle-acesso-veiculos-backend:sha-182b9990dbd831ae3f7dcd681d504ce752a67128
+```
+
+Pacotes privados exigem autenticação com `read:packages`. A visibilidade pública
+deve ser decidida e configurada por um responsável da organização. Registry não
+é ambiente de execução: HTTPS institucional, observabilidade, backups protegidos,
+promoção, rollback e deploy continuam pendentes.
 
 ## Baseline operacional — 29 de agosto de 2026
 
@@ -1087,7 +1121,9 @@ O ambiente de produção ainda não foi definido.
 
 Nenhum deploy foi realizado.
 
-Não existe VM configurada, rede configurada, domínio, proxy reverso, certificado, imagem de container ou workflow de deploy definido.
+Não existe VM configurada, rede configurada, domínio, proxy reverso, certificado
+ou workflow de deploy definido. As imagens de container existem no GHCR, mas não
+foram promovidas nem implantadas em um ambiente de execução.
 
 A OCI foi identificada como infraestrutura futura, mas a VM, a VCN, as regras de rede e os serviços ainda não foram criados.
 
