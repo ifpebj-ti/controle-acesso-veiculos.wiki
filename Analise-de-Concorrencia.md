@@ -5,9 +5,9 @@
 **Disciplina:** Projeto Integrador — Práticas Reais de Software e Segurança  
 **Equipe:** José Ernandes Gonçalves Costa; Raíssa Beatriz Marinho dos Santos  
 **Cliente inicial:** Eurico Lopes — Setor de Transporte  
-**Versão:** 0.3<br>
+**Versão:** 0.4<br>
 **Status:** Pesquisa revisada — pendente de revisão da equipe e validação institucional quando houver impacto no MVP<br>
-**Data de referência:** 27 de agosto de 2026<br>
+**Data de referência:** 30 de agosto de 2026<br>
 **Área:** Produto  
 
 ---
@@ -55,6 +55,12 @@ O cliente orientou que a equipe:
 - Avalie o que realmente precisa ser levado para o sistema.
 - Não copie automaticamente todos os campos das planilhas.
 - Deixe outros fluxos para evoluções futuras.
+
+Desde a primeira versão desta análise, o backend passou a implementar os fluxos
+geral e institucional, consultas históricas, auditoria, catálogos de frota e
+motoristas e autorização básica de eventos com veículos. A comparação abaixo
+passa, portanto, a separar capacidades já entregues no MVP de referências para
+homologação ou evolução futura.
 
 ---
 
@@ -112,7 +118,7 @@ As soluções foram comparadas pelos seguintes critérios:
 
 ### 4.1. Método e força das evidências
 
-A revisão de 26 de agosto de 2026 consultou páginas públicas oficiais dos próprios fornecedores. Para evitar conclusões indevidas, o documento usa três níveis de evidência:
+A revisão consolidada em 30 de agosto de 2026 consultou páginas públicas oficiais e documentação dos próprios fornecedores. Para evitar conclusões indevidas, o documento usa três níveis de evidência:
 
 - **Identificado:** a funcionalidade aparece explicitamente na fonte consultada.
 - **Parcial:** a fonte apresenta função relacionada, mas não comprova todo o critério avaliado.
@@ -133,6 +139,10 @@ As páginas comerciais descrevem capacidades, mas não permitem confirmar qualid
 | SEC System | Controle de acesso veicular | Condomínios e empresas | Referência de integração entre identificação e acesso físico | Apenas conceitos de registro e histórico | TAG/RFID, LPR, CFTV e cancelas | 26/08/2026 |
 | Placa.AI | Automação de acesso por reconhecimento de placas | Estacionamentos e locais com portões controlados | Referência especializada em leitura automática de placas | Não recomendado | LPR e automação de portões | 26/08/2026 |
 | Axis License Plate Verifier | Reconhecimento de placas executado na borda | Tráfego, estacionamento e controle de acesso | Referência de arquitetura, listas, eventos e operação sem servidor dedicado | Nenhuma dependência no MVP | Avaliação de câmeras e reconhecimento assistido | 27/08/2026 |
+| Control iD iDSecure | Controle de acesso de pessoas e veículos | Empresas e organizações com controle físico de acesso | Referência de regras por área/horário, contingência, auditoria e relatórios | Apenas conceitos compatíveis com os fluxos já implementados | Dispositivos, CFTV, tags e controle de vagas | 30/08/2026 |
+| Senior Ronda Senior X | Segurança patrimonial, portaria e controle de acesso | Organizações com pessoas, veículos, locais e dispositivos integrados | Referência de papéis, credenciais, veículos, horários e integrações | Separação de permissões e vínculos pessoa-veículo | LPR, credenciais e portaria integrada | 30/08/2026 |
+| Odoo Fleet 19 | Gestão de frota | Organizações que administram veículos, motoristas e manutenção | Referência para cadastro institucional, motorista e odômetro | Conceitos de frota já sustentados pelo Formulário nº 01 | Manutenção, custos e indicadores de uso | 30/08/2026 |
+| HikCentral Professional | Segurança e gestão de estacionamento | Operações com câmeras e infraestrutura de estacionamento | Referência de ANPR, entrada/saída e integração física | Nenhuma dependência no MVP | Experimento futuro de LPR e automação | 30/08/2026 |
 
 Os detalhes, pontos positivos, limitações e fontes de cada referência são apresentados a seguir. O público-alvo foi resumido conforme o posicionamento das páginas consultadas, sem avaliação comercial independente.
 
@@ -483,6 +493,126 @@ Ambas possuem condições de uso acadêmico e não comercial que devem ser aceit
 
 ---
 
+### 5.9. Control iD iDSecure — regras de acesso e contingência
+
+A documentação oficial apresenta uma plataforma web para controlar pessoas e
+veículos, com regras por área e horário, cadastro de veículos e responsáveis,
+histórico, auditoria, relatórios e operação de contingência com equipamentos.
+
+#### Contribuições para o projeto
+
+- Confirma a utilidade de separar cadastro, autorização e evento de acesso.
+- Reforça filtros, relatórios, auditoria e regras temporais como capacidades
+  profissionais, sem torná-las automaticamente requisitos institucionais.
+- Mostra que contingência e integração física exigem desenho próprio; elas não
+  devem ser simuladas apenas com uma opção de tela.
+
+#### Limitações para o IFPE
+
+- Parte relevante depende do ecossistema de dispositivos e licenças do fornecedor.
+- Controle de vagas, visitantes em geral e automação física excedem o MVP atual.
+- A existência de CPF, biometria ou fotografia na plataforma não justifica a
+  coleta desses dados pelo projeto.
+
+**Fontes oficiais:** [produto iDSecure](https://www.controlid.com.br/controle-de-acesso/idsecure/),
+[cadastro de veículos](https://www.controlid.com.br/docs/idsecure-pt/cadastros/),
+[regras de acesso](https://www.controlid.com.br/docs/idsecure-pt/acesso/) e
+[relatórios](https://www.controlid.com.br/docs/idsecure-pt/relatorios/).
+
+**Data da consulta:** 30 de agosto de 2026.
+
+---
+
+### 5.10. Senior Ronda Senior X — papéis, veículos e integração
+
+A documentação oficial descreve papéis que determinam telas e validações,
+veículos vinculados a pessoas, faixas horárias, credenciais e integração em tempo
+real com dispositivos. Também documenta LPR integrado para validar placas em
+equipamentos homologados.
+
+#### Contribuições para o projeto
+
+- Reforça a matriz de menor privilégio já aplicada entre Portaria, Vigilância,
+  Transporte e Administração.
+- Demonstra que veículo e pessoa possuem permissões relacionadas, mas não
+  necessariamente idênticas.
+- Oferece referência futura para integrar LPR por contrato, mantendo o domínio
+  independente do fabricante da câmera.
+
+#### Limitações para o IFPE
+
+- É uma plataforma patrimonial mais ampla do que o problema acadêmico atual.
+- Credenciais, dispositivos e liberação automática dependem de infraestrutura e
+  regras institucionais ainda inexistentes.
+- O modo “uso livre” descrito pelo fornecedor não deve ser copiado como regra do
+  campus sem aprovação explícita.
+
+**Fontes oficiais:** [controle de acesso](https://documentacao.senior.com.br/seniorxplatform/manual-do-usuario/ronda/home-controle-de-acesso.htm),
+[veículos](https://documentacao.senior.com.br/seniorxplatform/manual-do-usuario/ronda/cadastros-gerais/veiculos.htm),
+[papéis](https://documentacao.senior.com.br/seniorxplatform/manual-do-usuario/ronda/cadastros-gerais/papeis.htm) e
+[integrações LPR](https://documentacao.senior.com.br/seniorx-produtos/ronda/integracoes-com-dispositivos/lista-de-integracoes-com-dispositivos.htm).
+
+**Data da consulta:** 30 de agosto de 2026.
+
+---
+
+### 5.11. Odoo Fleet 19 — gestão de frota e odômetro
+
+A documentação do módulo Fleet registra veículos, placas, motoristas atuais e
+futuros, categorias, odômetro, serviços e custos. Trata-se de gestão de frota, não
+de autorização de entrada na portaria.
+
+#### Contribuições para o projeto
+
+- Sustenta a separação já adotada entre o catálogo institucional e cada uso do
+  veículo.
+- Reforça odômetro, motorista e histórico como dados úteis à conferência.
+- Aponta manutenção, custos e indicadores como possíveis evoluções, não como
+  campos obrigatórios do registro de saída e retorno atual.
+
+#### Limitações para o IFPE
+
+- Não substitui o controle geral de acesso ao campus.
+- Seu cadastro amplo de frota não deve aumentar o Formulário nº 01 digital sem
+  necessidade validada.
+- Custos, contratos, acidentes e manutenção permanecem fora do MVP.
+
+**Fontes oficiais:** [cadastro de veículos no Odoo 19](https://www.odoo.com/documentation/19.0/applications/hr/fleet/new_vehicle.html) e
+[análise de odômetro](https://www.odoo.com/documentation/19.0/applications/hr/fleet/odometers.html).
+
+**Data da consulta:** 30 de agosto de 2026.
+
+---
+
+### 5.12. HikCentral Professional — estacionamento e ANPR
+
+A página oficial apresenta gestão de estacionamento com autenticação por câmera
+ANPR, registros de entrada e saída, orientação de vagas e integração com sistemas
+e dispositivos. É referência de automação física, não candidata a dependência do
+backend atual.
+
+#### Contribuições para o projeto
+
+- Mostra que LPR pode reduzir digitação e filas em cenários com infraestrutura
+  adequada.
+- Reforça a necessidade de preservar imagem, confiança da leitura, placa
+  confirmada e evento de acesso como conceitos diferentes.
+- Apoia um experimento futuro assistido, no qual o operador confirma a placa antes
+  de qualquer decisão.
+
+#### Limitações para o IFPE
+
+- Exige câmeras, rede, licenciamento, instalação e avaliação prática no local.
+- Funções de cobrança, localização de vaga e estacionamento não pertencem ao
+  problema levantado.
+- A página comercial não comprova precisão nas condições reais do campus.
+
+**Fonte oficial:** [HikCentral Professional](https://pro-av.hikvision.com/us-en/products/software/HikCentral-Professional-series/HikCentral-Professional/).
+
+**Data da consulta:** 30 de agosto de 2026.
+
+---
+
 ## 6. Comparação geral
 
 | Solução ou referência | Entrada e saída | Motorista | Quilometragem | Itinerário | Consulta histórica | Placa automática | Equipamentos físicos | Adequação ao MVP |
@@ -494,6 +624,10 @@ Ambas possuem condições de uso acadêmico e não comercial que devem ser aceit
 | SEC System | Sim | Parcial | Não identificada | Não identificada | Sim | Sim | Sim | Baixa para o MVP |
 | Placa.AI | Sim | Parcial | Não identificada | Não identificada | Sim | Sim | Sim | Baixa para o MVP; possível futuro |
 | Axis License Plate Verifier | Sim | Parcial | Não identificada | Não identificada | Sim | Sim | Sim | Baixa para o MVP; referência forte para evolução técnica |
+| Control iD iDSecure | Sim | Sim | Não identificada | Não identificada | Sim | Parcial, por integração com câmeras | Sim | Média como referência operacional; baixa como dependência |
+| Senior Ronda Senior X | Sim | Sim | Não identificada | Não identificada | Sim | Sim | Sim | Média como referência de permissões; baixa como plataforma do MVP |
+| Odoo Fleet 19 | Não é o foco | Sim | Sim | Parcial | Sim | Não | Não obrigatoriamente | Alta como referência do fluxo institucional |
+| HikCentral Professional | Sim | Parcial | Não identificada | Não identificada | Sim | Sim | Sim | Baixa para o MVP; referência futura de LPR |
 
 ### 6.1. Matriz de decisão para o IFPE
 
@@ -522,7 +656,7 @@ Ambas possuem condições de uso acadêmico e não comercial que devem ser aceit
 
 ### 7.1. Funcionalidades recorrentes na amostra
 
-A amostra de seis páginas apresenta, com diferentes níveis de detalhe, funções recorrentes como:
+A amostra revisada apresenta, com diferentes níveis de detalhe, funções recorrentes como:
 
 - Registro de entrada.
 - Registro de saída.
@@ -570,9 +704,9 @@ Essas funcionalidades não devem entrar automaticamente no MVP.
 | Auditoria | Recurso comum em soluções profissionais | Incluir no MVP |
 | Perfis de usuários | Recurso comum | Incluir no MVP |
 | RG ou CPF | Pode ser utilizado, mas não é obrigatório em todos os sistemas | Manter pendente |
-| Autorizações temporárias | Presente em soluções avançadas | Futuro ou inclusão posterior |
+| Autorizações temporárias | Presente em soluções avançadas | Autorização básica de evento implementada; outros contextos dependem de validação |
 | Mototáxis | Não é necessariamente padrão de mercado | Avaliar conforme processo local |
-| Eventos | Presente em sistemas de visitantes | Inclusão posterior |
+| Eventos | Presente em sistemas de visitantes e controle de acesso | Recorte veicular básico implementado; sistema completo fora do MVP |
 | Reconhecimento de placas | Recurso avançado | Futuro |
 | Câmeras | Recurso avançado | Futuro |
 | Catraca ou cancela | Recurso de automação física | Futuro |
@@ -609,9 +743,11 @@ A tecnologia faz parte da visão futura do produto, mas será implementada depoi
 
 O sistema deve funcionar sem catraca automática, câmera, cancela, sensor ou RFID.
 
-### DP-07 — Autorizações temporárias ficam para evolução
+### DP-07 — Autorização básica de eventos permanece reversível
 
-A funcionalidade pode ser útil para eventos, visitantes e prestadores, mas depende de regras institucionais.
+O recorte veicular básico foi implementado com período, estado, placa opcional e
+cota por tipo. Participantes, credenciamento, convites, pedestres e liberação
+automática não foram incluídos e dependem de validação institucional.
 
 ### DP-08 — O levantamento local é prioritário
 
@@ -646,6 +782,7 @@ Com base na análise e no levantamento local, o MVP deve conter:
 - Correções controladas.
 - Auditoria.
 - Conferência pelo Setor de Transporte.
+- Autorização básica de eventos com placa opcional ou cota por tipo.
 
 ---
 
@@ -658,8 +795,8 @@ As funcionalidades abaixo poderão ser analisadas depois:
 - RFID.
 - Tags veiculares.
 - Catraca ou cancela integrada.
-- Autorizações temporárias.
-- Eventos com veículos.
+- Ampliação de autorizações para outros contextos além do evento veicular básico.
+- Credenciamento completo de participantes e programação de eventos.
 - Mototáxis.
 - Permanência excepcional.
 - Veículos de discentes residentes.
@@ -713,10 +850,11 @@ A análise de concorrência reforça a necessidade das seguintes entidades do MV
 - Usuário.
 - Perfil.
 - Auditoria.
+- EventoAcesso.
+- AutorizacaoVeiculoEvento.
 
 As funcionalidades futuras podem exigir entidades como:
 
-- Evento.
 - Mototáxi.
 - PermanenciaVeiculo.
 - Ocorrencia.
@@ -905,6 +1043,10 @@ A análise de concorrência apoia a priorização, mas o levantamento local, os 
 | [SEC System — Controle de acesso veicular](https://secsystem.com.br/servicos/controle-de-acesso-veicular/) | RFID, LPR, cancelas, portões e CFTV | 26/08/2026 | Acessível |
 | [Placa.AI — Access Control](https://www.placa.ai/access-control/) | Reconhecimento automático de placas e automação de portões | 26/08/2026 | Acessível |
 | [Axis — AXIS License Plate Verifier](https://www.axis.com/products/axis-license-plate-verifier) | LPR na borda, listas, eventos e controle de acesso | 27/08/2026 | Acessível |
+| [Control iD — iDSecure](https://www.controlid.com.br/controle-de-acesso/idsecure/) | Pessoas, veículos, regras, contingência, relatórios e dispositivos | 30/08/2026 | Acessível |
+| [Senior — Controle de acesso](https://documentacao.senior.com.br/seniorxplatform/manual-do-usuario/ronda/home-controle-de-acesso.htm) | Papéis, veículos, credenciais, horários e integrações | 30/08/2026 | Acessível |
+| [Odoo 19 — Fleet](https://www.odoo.com/documentation/19.0/applications/hr/fleet/new_vehicle.html) | Veículos, motoristas, odômetro e gestão de frota | 30/08/2026 | Acessível |
+| [Hikvision — HikCentral Professional](https://pro-av.hikvision.com/us-en/products/software/HikCentral-Professional-series/HikCentral-Professional/) | ANPR, entrada/saída, estacionamento e integração física | 30/08/2026 | Acessível |
 | [RodoSol-ALPR](https://github.com/raysonlaroca/rodosol-alpr-dataset) | Dataset brasileiro, placas antigas e Mercosul e generalização entre bases | 27/08/2026 | Acessível; licença acadêmica e não comercial |
 | [UFPR-ALPR](https://github.com/raysonlaroca/ufpr-alpr-dataset) | Dataset acadêmico brasileiro de carros e motocicletas | 27/08/2026 | Acessível; licença acadêmica e não comercial |
 
@@ -912,7 +1054,7 @@ A análise de concorrência apoia a priorização, mas o levantamento local, os 
 
 ## 21. Próximas etapas
 
-1. Revisar a versão 0.3 com a equipe.
+1. Revisar a versão 0.4 com a equipe.
 2. Confirmar com o cliente apenas os pontos que possam alterar o MVP, especialmente o significado de itinerário.
 3. Manter LPR e câmeras no roadmap futuro, fora do MVP; definir experimento, privacidade e arquitetura antes da implementação.
 4. Abrir issue específica antes de qualquer alteração aprovada em requisitos, modelo de dados ou arquitetura.
@@ -924,7 +1066,7 @@ A análise de concorrência apoia a priorização, mas o levantamento local, os 
 
 **Documento:** Análise de Concorrência.
 
-**Versão:** 0.3.
+**Versão:** 0.4.
 
 **Status:** Pesquisa revisada e publicada — pendente de revisão da equipe.
 
@@ -934,7 +1076,7 @@ A análise de concorrência apoia a priorização, mas o levantamento local, os 
 
 **MVP impactado:** Formulários nº 01 e nº 02.
 
-**Implementação:** Não alterada; nenhum requisito novo foi criado por esta análise.
+**Implementação:** Estado atual refletido; nenhum requisito novo foi criado apenas por esta análise.
 
 **Validação pelo cliente:** Pendente, caso a análise provoque mudança no MVP.
 
