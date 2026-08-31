@@ -2,9 +2,12 @@
 
 > **Baseline técnica — 31/08/2026:** GitHub Actions executa formatação/lint,
 > builds, testes, cobertura, Dependency Review, build de containers, Trivy e
-> ensaio de recuperação do PostgreSQL. Após push na `main`, as imagens verificadas
-> são publicadas no GHCR com tags `sha-<commit>` e `main`. Pull Requests não
-> recebem permissão de escrita em packages. Rastreabilidade: Issue #90 e PR #91.
+> ensaio de recuperação do PostgreSQL. A stack de PostgreSQL, API e frontend
+> também é iniciada em um projeto Compose descartável e precisa passar por
+> readiness antes da publicação. Após push na `main`, as imagens verificadas são
+> publicadas no GHCR com tags `sha-<commit>` e `main`. Pull Requests não recebem
+> permissão de escrita em packages. Rastreabilidade: Issues #90 e #92; PRs #91 e
+> #93.
 > As seções históricas abaixo permanecem para registrar a evolução acadêmica;
 > quando houver divergência de estado, esta baseline prevalece.
 

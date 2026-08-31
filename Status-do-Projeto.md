@@ -1,5 +1,12 @@
 # Status do Projeto
 
+> **Atualização de QA/infraestrutura — 31 de agosto de 2026:** a Issue #92 e a
+> PR #93 adicionaram um smoke test integrado e descartável do Docker Compose. A
+> CI agora comprova que PostgreSQL, API e frontend iniciam juntos, exige readiness
+> saudável da API e resposta HTTP do frontend, e remove containers, rede e volume
+> ao final. A publicação no GHCR depende dessa verificação. O job passou na
+> `main` no commit `2a4649d`.
+
 > **Atualização de infraestrutura — 31 de agosto de 2026:** a Issue #90 e a
 > PR #91 habilitaram a publicação verificada das imagens de backend e frontend no
 > GitHub Container Registry após integração na `main`. O workflow executou build,

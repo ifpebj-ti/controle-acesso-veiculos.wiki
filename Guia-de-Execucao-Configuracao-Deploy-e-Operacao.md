@@ -47,6 +47,25 @@ deve ser decidida e configurada por um responsável da organização. Registry n
 é ambiente de execução: HTTPS institucional, observabilidade, backups protegidos,
 promoção, rollback e deploy continuam pendentes.
 
+## Smoke test integrado do Compose — 31 de agosto de 2026
+
+A Issue #92, concluída pela PR #93, adicionou à CI uma verificação descartável da
+stack completa. O job gera credenciais efêmeras e mascaradas, usa nome de projeto
+exclusivo e portas aleatórias, valida o Compose sem imprimir a configuração,
+constrói e inicia PostgreSQL, API e frontend e verifica:
+
+- PostgreSQL saudável;
+- `GET /health/ready` com estado `Healthy`;
+- frontend HTTP 200 contendo o ponto de montagem da aplicação React.
+
+Em caso de falha, a CI apresenta estado e logs dos containers. Com sucesso ou
+falha, `docker compose down --volumes --remove-orphans` é executado apenas no
+projeto descartável. A publicação no GHCR depende desse job, portanto uma revisão
+cuja stack integrada não inicia não é publicada automaticamente.
+
+O smoke test não aplica migrations, não provisiona contas, não utiliza dados
+institucionais e não substitui a suíte funcional nem a homologação com usuários.
+
 ## Baseline operacional — 29 de agosto de 2026
 
 O guia foi criado antes da fundação técnica. Atualmente já existem monorepo,
