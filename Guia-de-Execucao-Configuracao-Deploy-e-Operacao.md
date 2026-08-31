@@ -5,7 +5,7 @@
 **Disciplina:** Projeto Integrador — Práticas Reais de Software e Segurança  
 **Equipe:** José Ernandes Gonçalves Costa; Raíssa Beatriz Marinho dos Santos  
 **Cliente inicial:** Eurico Lopes — Setor de Transporte  
-**Versão:** 0.14<br>
+**Versão:** 0.15<br>
 **Status:** Execução local, containers e publicação no GHCR documentados; deploy e operação de produção pendentes<br>
 **Data de referência:** 31 de agosto de 2026<br>
 **Issue relacionada:** #13 — Criar guia de execução, configuração, deploy e operação  
@@ -46,6 +46,35 @@ Pacotes privados exigem autenticação com `read:packages`. A visibilidade públ
 deve ser decidida e configurada por um responsável da organização. Registry não
 é ambiente de execução: HTTPS institucional, observabilidade, backups protegidos,
 promoção, rollback e deploy continuam pendentes.
+
+## Proveniência verificável das imagens — 31 de agosto de 2026
+
+A Issue #104, concluída pela PR #105, adicionou atestações de proveniência SLSA
+v1 para cada imagem publicada. O job resolve o digest imutável depois do push,
+valida seu formato e solicita uma atestação vinculada ao nome e ao digest. As
+permissões `attestations: write` e `id-token: write` existem apenas no job de
+publicação da `main`.
+
+Verificação recomendada, exigindo também o workflow assinante e a origem:
+
+```bash
+gh attestation verify \
+  oci://ghcr.io/ifpebj-ti/controle-acesso-veiculos-backend:main \
+  --repo ifpebj-ti/controle-acesso-veiculos \
+  --signer-workflow ifpebj-ti/controle-acesso-veiculos/.github/workflows/ci-containers.yml \
+  --source-ref refs/heads/main
+
+gh attestation verify \
+  oci://ghcr.io/ifpebj-ti/controle-acesso-veiculos-frontend:main \
+  --repo ifpebj-ti/controle-acesso-veiculos \
+  --signer-workflow ifpebj-ti/controle-acesso-veiculos/.github/workflows/ci-containers.yml \
+  --source-ref refs/heads/main
+```
+
+Na validação pós-merge do commit `4287e57`, backend e frontend apresentaram uma
+atestação válida cada, emitida para `refs/heads/main`. Isso comprova origem e
+integridade, mas não substitui scan, SBOM, política de admissão ou deploy. A
+Issue #106 acompanha o SBOM.
 
 ## Smoke test integrado do Compose — 31 de agosto de 2026
 

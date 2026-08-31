@@ -1,5 +1,12 @@
 # Status do Projeto
 
+> **Atualização de segurança da cadeia de entrega — 31 de agosto de 2026:** a
+> Issue #104 e a PR #105 adicionaram proveniência SLSA v1 às imagens de backend e
+> frontend publicadas no GHCR. A execução da `main` no commit `4287e57` concluiu
+> build, scan, smoke test, publicação e atestação, e os dois artefatos foram
+> verificados exigindo o repositório, o workflow assinante e a origem
+> `refs/heads/main`. A Issue #106 acompanha a geração e atestação de SBOM.
+
 > **Atualização de observabilidade — 31 de agosto de 2026:** a Issue #102 e a PR
 > #103 adicionaram OpenTelemetry opt-in com traces ASP.NET Core, métricas HTTP e
 > métricas do runtime exportáveis por OTLP. Health checks não geram traces,
@@ -52,7 +59,7 @@
 
 **Cliente inicial:** Eurico Lopes — Setor de Transporte  
 **Data de referência:** 31 de agosto de 2026<br>
-**Versão do documento:** 0.19<br>
+**Versão do documento:** 0.20<br>
 **Status geral:** Fluxos geral e institucional, catálogos, autorização básica de eventos e resumo operacional diário implementados; produto ainda não validado nem pronto para operação real<br>
 
 ---
