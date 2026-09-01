@@ -5,13 +5,30 @@
 **Disciplina:** Projeto Integrador — Práticas Reais de Software e Segurança  
 **Equipe:** José Ernandes Gonçalves Costa; Raíssa Beatriz Marinho dos Santos  
 **Cliente inicial:** Eurico Lopes — Setor de Transporte  
-**Versão:** 0.17<br>
+**Versão:** 0.18<br>
 **Status:** Execução local, containers e publicação no GHCR documentados; deploy e operação de produção pendentes<br>
 **Data de referência:** 31 de agosto de 2026<br>
 **Issue relacionada:** #13 — Criar guia de execução, configuração, deploy e operação  
 **Documentos relacionados:** MVP e Fluxo Digital v0.1; Requisitos e Backlog v0.3; Modelo de Dados v0.3; Arquitetura de Software — arc42 v0.2; Segurança e Privacidade v0.1; Estratégia de Testes v0.2; Decisão de Stack Tecnológica v0.2  
 
 ---
+
+## Conexão PostgreSQL local sem GSSAPI — 31 de agosto de 2026
+
+A Issue #110, concluída pela PR #111, registrou que o Npgsql 10 tenta por padrão
+negociar criptografia de sessão GSSAPI. Em ambientes Linux locais sem Kerberos,
+o runtime podia escrever um aviso de biblioteca ausente antes de o Npgsql fazer
+o fallback e conectar normalmente por usuário e senha.
+
+O Compose e o `appsettings.Development.json` agora definem
+`GSS Encryption Mode=Disable` exclusivamente nos exemplos locais. A decisão
+remove o ruído sem instalar pacotes Kerberos desnecessários na imagem e sem
+alterar a autenticação PostgreSQL existente.
+
+Essa opção não fornece criptografia de transporte. Homologação e produção devem
+escolher explicitamente `SSL Mode=VerifyFull`, com cadeia de certificados
+confiável, ou GSSAPI/Kerberos quando houver infraestrutura institucional para
+isso. A configuração local não deve ser copiada automaticamente para produção.
 
 ## Dados fictícios para demonstração — 31 de agosto de 2026
 
@@ -1692,7 +1709,7 @@ O MVP não deve depender da catraca para operar o controle de veículos.
 ## 22. Status, validação e próximas etapas
 
 **Documento:** Guia de Execução, Configuração, Deploy e Operação  
-**Versão:** 0.17<br>
+**Versão:** 0.18<br>
 **Status:** Execução local e containers documentados; deploy e operação de produção pendentes<br>
 **Issue relacionada:** #13 — Criar guia de execução, configuração, deploy e operação  
 
@@ -1817,6 +1834,12 @@ O MVP não deve depender da catraca para operar o controle de veículos.
 - Documentado o inicializador repetível de dados fictícios da Issue #108 e PR #109.
 - Atualizada a baseline vigente para doze migrations e 175 testes, sendo 93 de integração.
 - Mantida a distinção entre demonstração local, homologação e produção real.
+
+### Principais alterações da versão 0.18
+
+- Registrada a causa do aviso opcional de GSSAPI observado com Npgsql 10.
+- Documentada a desativação somente local, sem instalar bibliotecas Kerberos desnecessárias.
+- Mantida para homologação e produção a decisão explícita entre TLS verificado e GSSAPI institucional.
 
 ### Próximas etapas
 

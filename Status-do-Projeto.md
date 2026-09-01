@@ -1,5 +1,12 @@
 # Status do Projeto
 
+> **Atualização de conexão local — 31 de agosto de 2026:** a Issue #110 e a PR
+> #111 desabilitaram a tentativa opcional de GSSAPI somente nas conexões locais
+> por senha. Bootstrap, readiness, Compose e 175 testes foram aprovados sem o
+> aviso de biblioteca Kerberos ausente. A mudança não substitui TLS: homologação
+> e produção ainda precisam escolher certificados verificados ou GSSAPI
+> institucional conforme a infraestrutura definitiva.
+
 > **Atualização de preparação para demonstração — 31 de agosto de 2026:** a
 > Issue #108 e a PR #109 adicionaram à `main`, no commit `4157cf9`, um conjunto
 > repetível de dados exclusivamente fictícios. O inicializador opera pelos
@@ -74,7 +81,7 @@
 
 **Cliente inicial:** Eurico Lopes — Setor de Transporte  
 **Data de referência:** 31 de agosto de 2026<br>
-**Versão do documento:** 0.22<br>
+**Versão do documento:** 0.23<br>
 **Status geral:** Fluxos geral e institucional, catálogos, autorização básica de eventos e resumo operacional diário implementados; produto ainda não validado nem pronto para operação real<br>
 
 ---
@@ -669,6 +676,7 @@ O estado das issues deve ser confirmado diretamente no GitHub antes de encerrar 
 | #104 | Proveniência verificável das imagens | Concluída e integrada pela PR #105 |
 | #106 | SBOM atestado das imagens | Concluída e integrada pela PR #107 |
 | #108 | Dados fictícios repetíveis para demonstração | Concluída e integrada pela PR #109 |
+| #110 | Aviso opcional de GSSAPI na conexão local | Concluída e integrada pela PR #111 |
 
 ---
 
@@ -950,7 +958,7 @@ Este documento deverá ser atualizado após:
 
 **Status geral:** Fundação técnica e persistência implementadas; produto operacional ainda em construção.
 
-**Versão do documento:** 0.22.
+**Versão do documento:** 0.23.
 
 **Formulários analisados:** 7 de 7.
 
