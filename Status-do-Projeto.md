@@ -1,5 +1,12 @@
 # Status do Projeto
 
+> **Atualização de QA da demonstração — 31 de agosto de 2026:** a Issue #112 e a
+> PR #113 adicionaram o workflow `CI - Demo data` à `main`, no commit `70b2112`.
+> Em Linux, ele aplica migrations, provisiona o Administrador e executa duas
+> vezes os cenários fictícios do MVP em infraestrutura descartável. As execuções
+> de `push` e `pull_request` foram aprovadas. Isso reduz regressões antes da
+> apresentação, mas não substitui a validação de Eurico e dos usuários.
+
 > **Atualização de conexão local — 31 de agosto de 2026:** a Issue #110 e a PR
 > #111 desabilitaram a tentativa opcional de GSSAPI somente nas conexões locais
 > por senha. Bootstrap, readiness, Compose e 175 testes foram aprovados sem o
@@ -81,7 +88,7 @@
 
 **Cliente inicial:** Eurico Lopes — Setor de Transporte  
 **Data de referência:** 31 de agosto de 2026<br>
-**Versão do documento:** 0.23<br>
+**Versão do documento:** 0.24<br>
 **Status geral:** Fluxos geral e institucional, catálogos, autorização básica de eventos e resumo operacional diário implementados; produto ainda não validado nem pronto para operação real<br>
 
 ---
@@ -677,6 +684,7 @@ O estado das issues deve ser confirmado diretamente no GitHub antes de encerrar 
 | #106 | SBOM atestado das imagens | Concluída e integrada pela PR #107 |
 | #108 | Dados fictícios repetíveis para demonstração | Concluída e integrada pela PR #109 |
 | #110 | Aviso opcional de GSSAPI na conexão local | Concluída e integrada pela PR #111 |
+| #112 | Validação automática dos dados fictícios de demonstração | Concluída e integrada pela PR #113 |
 
 ---
 
@@ -958,7 +966,7 @@ Este documento deverá ser atualizado após:
 
 **Status geral:** Fundação técnica e persistência implementadas; produto operacional ainda em construção.
 
-**Versão do documento:** 0.23.
+**Versão do documento:** 0.24.
 
 **Formulários analisados:** 7 de 7.
 

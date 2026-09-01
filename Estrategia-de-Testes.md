@@ -5,15 +5,15 @@
 **Disciplina:** Projeto Integrador — Práticas Reais de Software e Segurança  
 **Equipe:** José Ernandes Gonçalves Costa; Raíssa Beatriz Marinho dos Santos  
 **Cliente inicial:** Eurico Lopes — Setor de Transporte  
-**Versão:** 0.24<br>
+**Versão:** 0.25<br>
 **Status:** Suíte automatizada de Domain, Application, API e PostgreSQL implementada; frontend, carga e homologação pendentes<br>
-**Data de referência:** 30 de agosto de 2026<br>
+**Data de referência:** 31 de agosto de 2026<br>
 **Documentos relacionados:** MVP e Fluxo Digital v0.1; Requisitos e Backlog v0.3; Regras de Negócio v0.1; Modelo de Dados v0.3; Arquitetura de Software — arc42 v0.2; Segurança e Privacidade v0.1; Decisão de Stack Tecnológica v0.2; Guia de Execução, Configuração, Deploy e Operação v0.2  
 **Issue relacionada:** #12 — Criar estratégia de testes  
 
 ---
 
-## Baseline de testes — 30 de agosto de 2026
+## Baseline de testes — 31 de agosto de 2026
 
 Esta atualização complementa o planejamento detalhado abaixo e deve prevalecer
 quando houver divergência de status. O conteúdo acadêmico e a estratégia completa
@@ -21,7 +21,7 @@ foram preservados para revisão da equipe.
 
 Estado atual:
 
-- 164 testes estão integrados à `main`: 42 de Domain, 40 de Application e 82 de integração;
+- 175 testes estão integrados à `main`: 42 de Domain, 40 de Application e 93 de integração;
 - os testes de integração utilizam PostgreSQL 16 real e descartável por
   Testcontainers, sem provider InMemory;
 - todas as migrations são aplicadas no setup dos testes;
@@ -29,6 +29,9 @@ Estado atual:
   `/health`, os fluxos geral e institucional, os catálogos de frota, motoristas e autorizações de eventos, sua manutenção controlada, associação de entradas, validade, placa, cota e concorrência, as consultas históricas, o resumo operacional diário, suas auditorias transacionais e os controles transversais das requisições são validados;
 - o resumo diário possui testes de limites no fuso institucional, registros atravessando dias, autorização dos quatro perfis, rejeição de acesso indevido e ausência de dados pessoais na resposta;
 - a CI publica resultados TRX e cobertura Cobertura como artefato;
+- o workflow `CI - Demo data` aplica migrations, provisiona uma conta
+  administrativa e executa duas vezes os cenários fictícios do MVP em API e
+  PostgreSQL descartáveis, exigindo resultado observável idêntico;
 - dados e credenciais de testes são exclusivamente fictícios.
 
 Ferramentas confirmadas: .NET 10, xUnit, `WebApplicationFactory`, EF Core 10,
@@ -38,7 +41,7 @@ Metas de cobertura, testes dos futuros casos de uso, testes end-to-end, carga,
 segurança e homologação continuam como evolução. O percentual de cobertura não
 deve ser usado isoladamente como medida de qualidade.
 
-**Rastreabilidade:** Issues #23, #24, #29, #47, #49, #51, #53, #55, #57, #59, #61, #63, #65, #69, #71 e #86; PRs #27, #28, #45, #46, #48, #50, #52, #54, #56, #58, #60, #62, #64, #66, #70, #72 e #87.
+**Rastreabilidade:** Issues #23, #24, #29, #47, #49, #51, #53, #55, #57, #59, #61, #63, #65, #69, #71, #86 e #112; PRs #27, #28, #45, #46, #48, #50, #52, #54, #56, #58, #60, #62, #64, #66, #70, #72, #87 e #113.
 
 ---
 
@@ -1087,8 +1090,8 @@ As evidências esperadas durante a implementação incluem:
 ## 23. Status, validação e próximas etapas
 
 **Documento:** Estratégia de Testes  
-**Versão:** 0.21<br>
-**Status:** Fundação de domínio implementada; testes de Application, API e PostgreSQL em revisão<br>
+**Versão:** 0.25<br>
+**Status:** Suíte backend e barreiras descartáveis de banco, containers e demonstração implementadas; frontend, carga e homologação pendentes<br>
 **Núcleo considerado:** Formulários nº 01 e nº 02  
 **MVP:** Preliminar  
 **Issue relacionada:** #12 — Criar estratégia de testes  
@@ -1108,14 +1111,14 @@ As evidências esperadas durante a implementação incluem:
 ### Estado atual
 
 - Ferramentas de teste backend: xUnit, Testcontainers e `WebApplicationFactory` implementados.
-- Testes na `main`: 155 testes — 42 de Domain, 38 de Application e 75 de integração.
-- Pipeline: Workflows de backend e frontend implementados; artefatos de teste/cobertura em revisão.
+- Testes na `main`: 175 testes — 42 de Domain, 40 de Application e 93 de integração.
+- Pipeline: Workflows de backend, frontend, containers, recuperação e dados de demonstração implementados.
 - Cobertura: coletada como Cobertura pela CI, sem meta percentual aprovada.
 - Ambiente de homologação: Ainda não existe ou não foi confirmado.
 - Testes de carga: Futuros.
-- Código: Domínio e persistência implementados; casos de uso pendentes.
-- Banco: PostgreSQL/EF Core implementados; integração automatizada em revisão.
-- Containers: Estrutura implementada; endurecimento pendente na Issue #25.
+- Código: Backend do MVP com fluxos geral, institucional, eventos e resumo diário implementado.
+- Banco: PostgreSQL/EF Core e integração automatizada implementados.
+- Containers: Build, hardening, scans, smoke test e publicação verificável implementados.
 - Deploy: Ainda não realizado.
 
 ### Principais alterações da versão 0.3
@@ -1228,6 +1231,12 @@ As evidências esperadas durante a implementação incluem:
 - Registrada a associação operacional de entradas às autorizações de eventos da Issue #82.
 - Cobertos validade, cancelamento, precedência de placa, cota por tipo, concorrência PostgreSQL e preservação no histórico.
 - Elevada a baseline para 155 testes na `main`.
+
+### Principais alterações da versão 0.25
+
+- Atualizada a baseline para 175 testes, sendo 93 de integração com PostgreSQL.
+- Registrado o workflow descartável `CI - Demo data` da Issue #112 e PR #113.
+- Separada a repetibilidade técnica automatizada da homologação ainda pendente com usuários.
 
 ### Próximas etapas
 

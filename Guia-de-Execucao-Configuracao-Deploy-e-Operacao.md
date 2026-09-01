@@ -5,13 +5,25 @@
 **Disciplina:** Projeto Integrador — Práticas Reais de Software e Segurança  
 **Equipe:** José Ernandes Gonçalves Costa; Raíssa Beatriz Marinho dos Santos  
 **Cliente inicial:** Eurico Lopes — Setor de Transporte  
-**Versão:** 0.18<br>
+**Versão:** 0.19<br>
 **Status:** Execução local, containers e publicação no GHCR documentados; deploy e operação de produção pendentes<br>
 **Data de referência:** 31 de agosto de 2026<br>
 **Issue relacionada:** #13 — Criar guia de execução, configuração, deploy e operação  
 **Documentos relacionados:** MVP e Fluxo Digital v0.1; Requisitos e Backlog v0.3; Modelo de Dados v0.3; Arquitetura de Software — arc42 v0.2; Segurança e Privacidade v0.1; Estratégia de Testes v0.2; Decisão de Stack Tecnológica v0.2  
 
 ---
+
+## Validação automatizada dos dados de demonstração — 31 de agosto de 2026
+
+A Issue #112, concluída pela PR #113, adicionou o workflow `CI - Demo data`.
+Quando backend, Compose ou inicializador mudam, a CI cria credenciais efêmeras,
+constrói a imagem backend, inicia PostgreSQL em porta aleatória, aplica todas as
+migrations, provisiona o Administrador e executa duas vezes os cenários
+fictícios. Resultados observáveis diferentes fazem o job falhar.
+
+O job possui somente `contents: read`, não publica imagem ou banco e remove
+containers, rede e volume mesmo após falha. Seu sucesso comprova repetibilidade
+técnica no Linux; não comprova usabilidade nem aceitação pelo cliente.
 
 ## Conexão PostgreSQL local sem GSSAPI — 31 de agosto de 2026
 
@@ -1709,7 +1721,7 @@ O MVP não deve depender da catraca para operar o controle de veículos.
 ## 22. Status, validação e próximas etapas
 
 **Documento:** Guia de Execução, Configuração, Deploy e Operação  
-**Versão:** 0.18<br>
+**Versão:** 0.19<br>
 **Status:** Execução local e containers documentados; deploy e operação de produção pendentes<br>
 **Issue relacionada:** #13 — Criar guia de execução, configuração, deploy e operação  
 
@@ -1840,6 +1852,12 @@ O MVP não deve depender da catraca para operar o controle de veículos.
 - Registrada a causa do aviso opcional de GSSAPI observado com Npgsql 10.
 - Documentada a desativação somente local, sem instalar bibliotecas Kerberos desnecessárias.
 - Mantida para homologação e produção a decisão explícita entre TLS verificado e GSSAPI institucional.
+
+### Principais alterações da versão 0.19
+
+- Registrado o workflow `CI - Demo data` da Issue #112 e PR #113.
+- Documentados isolamento, credenciais efêmeras, migrations, repetição e limpeza obrigatória.
+- Mantida a homologação com usuários como etapa manual e institucional.
 
 ### Próximas etapas
 
