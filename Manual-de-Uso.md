@@ -2,9 +2,9 @@
 
 **Projeto:** Controle de Acesso de Veículos  
 **Instituição:** Instituto Federal de Pernambuco — Campus Belo Jardim  
-**Versão:** 1.1<br>
+**Versão:** 1.2<br>
 **Status:** Fluxos geral e institucional disponíveis apenas para desenvolvimento e QA; produto ainda não liberado para operação real<br>
-**Data de referência:** 30 de agosto de 2026<br>
+**Data de referência:** 31 de agosto de 2026<br>
 
 ---
 
@@ -134,6 +134,28 @@ irregularidades.
 
 O esquema PostgreSQL é criado por migrations do Entity Framework Core. Doze migrations estão versionadas. O resumo diário consulta as tabelas existentes e não exige migration ou tabela de fechamento. A API já executa os dois fluxos verticais, suas consultas históricas, a autorização básica de eventos e o resumo agregado, mas a operação completa ainda depende das demais funcionalidades, validação institucional e interface.
 
+### 3.5. Dados fictícios para demonstração
+
+Desenvolvimento e QA podem preparar uma demonstração local representativa sem
+usar dados pessoais reais nem escrever diretamente no PostgreSQL. Com a API
+local saudável e o Administrador provisionado, execute a partir da raiz:
+
+```powershell
+./infrastructure/demo/Initialize-DemoData.ps1
+```
+
+O script aceita somente uma API em `localhost` ou outro endereço de loopback,
+solicita credenciais por prompts protegidos e cria, pelos endpoints normais,
+contas fictícias, acessos gerais aberto e encerrado, frota e motorista
+institucionais, usos aberto e concluído, evento vigente e resumo diário. As três
+contas operacionais devem receber senhas temporárias diferentes.
+
+A execução pode ser repetida com as mesmas senhas e o mesmo banco sem duplicar o
+conjunto. O procedimento não representa carga de produção nem homologação já
+realizada. Durante a apresentação, prompts, senhas e tokens não devem ser
+projetados. O guia completo e a limpeza segura estão no
+[`infrastructure/demo/README.md`](https://github.com/ifpebj-ti/controle-acesso-veiculos/blob/main/infrastructure/demo/README.md).
+
 ---
 
 ## 4. Fluxos que o manual deverá cobrir
@@ -202,3 +224,4 @@ Cada fluxo somente deverá ser marcado como disponível quando:
 | 0.4 | 29/08/2026 | Registradas a consulta histórica institucional e a manutenção controlada da frota |
 | 0.5 | 29/08/2026 | Registrada a consulta histórica paginada do fluxo geral |
 | 0.6 | 29/08/2026 | Registrada a correção descritiva rastreável dos acessos gerais |
+| 1.2 | 31/08/2026 | Documentada a preparação repetível e segura de dados fictícios para demonstração local |

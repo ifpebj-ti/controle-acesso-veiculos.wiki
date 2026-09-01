@@ -1,5 +1,13 @@
 # Status do Projeto
 
+> **Atualização de preparação para demonstração — 31 de agosto de 2026:** a
+> Issue #108 e a PR #109 adicionaram à `main`, no commit `4157cf9`, um conjunto
+> repetível de dados exclusivamente fictícios. O inicializador opera pelos
+> endpoints autenticados, aceita somente loopback, protege credenciais e cobre
+> contas operacionais, acessos geral e institucional, evento e resumo diário.
+> Isso melhora a preparação da apresentação, mas não representa homologação já
+> realizada nem autoriza uso de dados institucionais.
+
 > **Atualização de inventário da cadeia de entrega — 31 de agosto de 2026:** a
 > Issue #106 e a PR #107 adicionaram SBOM SPDX 2.3 às imagens publicadas. A
 > execução da `main` no commit `83fdd5e` concluiu com sucesso, e as atestações
@@ -66,7 +74,7 @@
 
 **Cliente inicial:** Eurico Lopes — Setor de Transporte  
 **Data de referência:** 31 de agosto de 2026<br>
-**Versão do documento:** 0.21<br>
+**Versão do documento:** 0.22<br>
 **Status geral:** Fluxos geral e institucional, catálogos, autorização básica de eventos e resumo operacional diário implementados; produto ainda não validado nem pronto para operação real<br>
 
 ---
@@ -658,6 +666,9 @@ O estado das issues deve ser confirmado diretamente no GitHub antes de encerrar 
 | #65 | Correção descritiva rastreável dos acessos gerais | Concluída e integrada pelo PR #66 |
 | #100 | Reconciliação segura após contingência | Backlog condicionado à homologação da Issue #30 |
 | #102 | Observabilidade OpenTelemetry configurável | Concluída e integrada pela PR #103 |
+| #104 | Proveniência verificável das imagens | Concluída e integrada pela PR #105 |
+| #106 | SBOM atestado das imagens | Concluída e integrada pela PR #107 |
+| #108 | Dados fictícios repetíveis para demonstração | Concluída e integrada pela PR #109 |
 
 ---
 
@@ -939,7 +950,7 @@ Este documento deverá ser atualizado após:
 
 **Status geral:** Fundação técnica e persistência implementadas; produto operacional ainda em construção.
 
-**Versão do documento:** 0.19.
+**Versão do documento:** 0.22.
 
 **Formulários analisados:** 7 de 7.
 

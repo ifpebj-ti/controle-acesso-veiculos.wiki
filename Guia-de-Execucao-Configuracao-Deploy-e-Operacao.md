@@ -5,13 +5,37 @@
 **Disciplina:** Projeto Integrador — Práticas Reais de Software e Segurança  
 **Equipe:** José Ernandes Gonçalves Costa; Raíssa Beatriz Marinho dos Santos  
 **Cliente inicial:** Eurico Lopes — Setor de Transporte  
-**Versão:** 0.16<br>
+**Versão:** 0.17<br>
 **Status:** Execução local, containers e publicação no GHCR documentados; deploy e operação de produção pendentes<br>
 **Data de referência:** 31 de agosto de 2026<br>
 **Issue relacionada:** #13 — Criar guia de execução, configuração, deploy e operação  
 **Documentos relacionados:** MVP e Fluxo Digital v0.1; Requisitos e Backlog v0.3; Modelo de Dados v0.3; Arquitetura de Software — arc42 v0.2; Segurança e Privacidade v0.1; Estratégia de Testes v0.2; Decisão de Stack Tecnológica v0.2  
 
 ---
+
+## Dados fictícios para demonstração — 31 de agosto de 2026
+
+A Issue #108, concluída pela PR #109, adicionou um inicializador repetível para
+demonstração local do MVP. Ele usa somente os endpoints autenticados da API,
+aceita endereços de loopback e não contém credenciais nem dados pessoais reais.
+
+Com a API saudável e o Administrador local provisionado:
+
+```powershell
+./infrastructure/demo/Initialize-DemoData.ps1
+```
+
+O operador informa a credencial administrativa e três senhas temporárias
+distintas por prompts protegidos. O conjunto inclui contas de Porteiro,
+Vigilante e Setor de Transporte, acessos gerais aberto e encerrado, frota e
+motorista institucionais, usos aberto e concluído e autorização de evento. Uma
+segunda execução com as mesmas senhas comprova que os cenários não são
+duplicados. O banco deve ser exclusivamente local e descartável; o procedimento
+não substitui homologação com usuários nem autoriza dados institucionais.
+
+Consulte o
+[`infrastructure/demo/README.md`](https://github.com/ifpebj-ti/controle-acesso-veiculos/blob/main/infrastructure/demo/README.md)
+para pré-requisitos, proteções e limpeza.
 
 ## Atualização de registry — 31 de agosto de 2026
 
@@ -137,12 +161,14 @@ dotnet build src/backend/ControleAcessoVeiculos.slnx --no-restore
 dotnet test src/backend/ControleAcessoVeiculos.slnx --no-build --no-restore
 ```
 
-Os 51 testes de integração exigem Docker disponível, criam PostgreSQL 16
-isolado e removem o container automaticamente. A CI publica TRX e Cobertura.
+Os 93 testes de integração — dentro da suíte atual de 175 testes — exigem Docker
+disponível, criam PostgreSQL 16 isolado e removem o container automaticamente. A
+CI publica TRX e Cobertura.
 Instruções operacionais atuais e comandos de migration também estão no README.
 
-Produção, OCI, HTTPS, backup protegido externo, observabilidade e resposta a incidentes continuam
-planejados e não devem ser apresentados como implementados.
+Produção, OCI, HTTPS, backup protegido externo, plataforma externa de
+observabilidade e resposta a incidentes continuam planejados e não devem ser
+apresentados como implementados.
 
 **Rastreabilidade:** Issues #20, #23, #24, #29, #47, #67 e #69; PRs #21, #27, #28, #45, #46, #48, #68 e #70.
 
@@ -241,7 +267,7 @@ Já foram produzidos documentos relacionados a:
 - Estratégia de Testes.
 - Decisão de Stack Tecnológica.
 
-A implementação inclui o monorepo, frontend inicial, backend .NET 10, modelo de domínio, persistência PostgreSQL, containers, CI, 137 testes, autenticação, ciclo administrativo de contas e consulta restrita da auditoria, controles HTTP, rate limiting e os fluxos geral e institucional. O produto ainda não está disponível para operação real.
+A implementação inclui o monorepo, frontend inicial, backend .NET 10, modelo de domínio, persistência PostgreSQL, containers, CI, 175 testes, autenticação, ciclo administrativo de contas e consulta restrita da auditoria, controles HTTP, rate limiting e os fluxos geral e institucional. O produto ainda não está disponível para operação real.
 
 ### 4.2. Decisões técnicas registradas
 
@@ -282,9 +308,9 @@ A implementação inclui o monorepo, frontend inicial, backend .NET 10, modelo d
 | Pipeline | Workflows de aplicação, containers, dependências e recuperação do PostgreSQL implementados |
 | Lint | ESLint configurado no frontend |
 | Build | Backend e frontend configurados na CI |
-| Testes automatizados | 137 testes na `main`, incluindo 69 com PostgreSQL via Testcontainers |
+| Testes automatizados | 175 testes na `main`, incluindo 93 com PostgreSQL via Testcontainers |
 | Cobertura de testes | Coleta e artefato implementados; meta não definida |
-| Monitoramento | Não implementado |
+| Monitoramento | Instrumentação OpenTelemetry opt-in implementada; collector, painéis e alertas pendentes |
 | Backup | Dump/restauração local verificáveis; armazenamento protegido de produção pendente |
 | Deploy | Não realizado |
 
@@ -1666,7 +1692,7 @@ O MVP não deve depender da catraca para operar o controle de veículos.
 ## 22. Status, validação e próximas etapas
 
 **Documento:** Guia de Execução, Configuração, Deploy e Operação  
-**Versão:** 0.14<br>
+**Versão:** 0.17<br>
 **Status:** Execução local e containers documentados; deploy e operação de produção pendentes<br>
 **Issue relacionada:** #13 — Criar guia de execução, configuração, deploy e operação  
 
@@ -1697,9 +1723,9 @@ O MVP não deve depender da catraca para operar o controle de veículos.
 
 ### Estado de implementação
 
-- Código: Fundação frontend/backend e modelo de domínio implementados; funcionalidades do MVP pendentes.
+- Código: Backend do MVP com fluxos geral, institucional, eventos e resumo diário implementado; telas operacionais do frontend pendentes.
 - Banco: PostgreSQL integrado ao backend.
-- Migrations: Nove migrations versionadas.
+- Migrations: Doze migrations versionadas.
 - Ambiente local: Configurado e documentado.
 - Homologação: Ainda não existe ou não foi confirmada.
 - Produção: Ainda não definida.
@@ -1707,9 +1733,9 @@ O MVP não deve depender da catraca para operar o controle de veículos.
 - Pipeline: Workflows de código, containers, dependências e recuperação do PostgreSQL implementados.
 - Lint e formatação: ESLint configurado no frontend e `dotnet format --verify-no-changes` aplicado ao backend na validação local.
 - Build: Backend e frontend configurados na CI.
-- Testes automatizados: 137 testes na `main`.
+- Testes automatizados: 175 testes na `main`, sendo 93 de integração com PostgreSQL.
 - Cobertura real: Artefato publicado pela CI; meta não definida.
-- Monitoramento: Ainda não implementado.
+- Monitoramento: Instrumentação OpenTelemetry opt-in implementada; collector, painéis e alertas pendentes.
 - Backup: Dump lógico e restauração isolada configurados para desenvolvimento; backup protegido de produção pendente.
 - Deploy: Ainda não realizado.
 
@@ -1785,6 +1811,12 @@ O MVP não deve depender da catraca para operar o controle de veículos.
 - Documentada a exportação OpenTelemetry opt-in de métricas e traces da Issue #102.
 - Registradas redação obrigatória de query, validação do endpoint OTLP e exclusão dos health checks dos traces.
 - Separada a instrumentação existente da plataforma externa, dos painéis e dos alertas ainda pendentes.
+
+### Principais alterações da versão 0.17
+
+- Documentado o inicializador repetível de dados fictícios da Issue #108 e PR #109.
+- Atualizada a baseline vigente para doze migrations e 175 testes, sendo 93 de integração.
+- Mantida a distinção entre demonstração local, homologação e produção real.
 
 ### Próximas etapas
 
