@@ -926,6 +926,7 @@ Os seguintes indicadores podem ser utilizados para acompanhar o projeto:
 - Guia de Execução, Configuração, Deploy e Operação v0.3 sincronizado.
 - Decisão de Stack Tecnológica v0.4 documentada.
 - Wiki criada e organizada.
+- Instruções hierárquicas para agentes incorporadas na raiz e no frontend pelo PR #134.
 - Issues criadas para acompanhamento.
 - Pendências classificadas.
 - Stack principal definida pela equipe.
@@ -966,7 +967,7 @@ Este documento deverá ser atualizado após:
 
 **Status geral:** Fundação técnica e persistência implementadas; produto operacional ainda em construção.
 
-**Versão do documento:** 0.24.
+**Versão do documento:** 0.25.
 
 **Formulários analisados:** 7 de 7.
 

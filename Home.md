@@ -44,6 +44,8 @@ Esta wiki centraliza toda a documentação do projeto integrador: visão, requis
 - [Requisitos e Backlog](Requisitos-e-Backlog)
 - [MVP e Fluxo Digital](MVP-e-Fluxo-Digital)
 - [Regras de Negócio](Regras-de-Negócio)
+- [Instruções compartilhadas para agentes](https://github.com/ifpebj-ti/controle-acesso-veiculos/blob/main/AGENTS.md)
+- [Instruções de frontend, UX e acessibilidade](https://github.com/ifpebj-ti/controle-acesso-veiculos/blob/main/src/frontend/AGENTS.md)
 
 
 ### Produto
