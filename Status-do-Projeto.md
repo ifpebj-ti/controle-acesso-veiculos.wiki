@@ -1,5 +1,16 @@
 # Status do Projeto
 
+> **Atualização do frontend — 2 de setembro de 2026:** a Issue #127 e o PR #135
+> alinharam o protótipo do fluxo geral de veículos ao escopo vigente dos
+> Formulários nº 01 e nº 02. O registro geral passou a tratar placa, condutor,
+> categoria e objetivo como dados centrais, mantendo o uso da frota
+> institucional em fluxo separado. Foram removidas da interface hipóteses sem
+> contrato aprovado, como previsão de permanência, alerta por tempo e descarte
+> automático ou autorizado após prazo fixo. Lint, 10 testes frontend, build,
+> revisão de dependências e testes de containers foram aprovados. Os registros
+> operacionais ainda são demonstrativos e a integração com a API permanece na
+> Issue #118.
+
 > **Atualização de QA da demonstração — 31 de agosto de 2026:** a Issue #112 e a
 > PR #113 adicionaram o workflow `CI - Demo data` à `main`, no commit `70b2112`.
 > Em Linux, ele aplica migrations, provisiona o Administrador e executa duas
@@ -967,7 +978,7 @@ Este documento deverá ser atualizado após:
 
 **Status geral:** Fundação técnica e persistência implementadas; produto operacional ainda em construção.
 
-**Versão do documento:** 0.25.
+**Versão do documento:** 0.26.
 
 **Formulários analisados:** 7 de 7.
 
