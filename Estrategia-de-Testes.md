@@ -5,15 +5,15 @@
 **Disciplina:** Projeto Integrador — Práticas Reais de Software e Segurança  
 **Equipe:** José Ernandes Gonçalves Costa; Raíssa Beatriz Marinho dos Santos  
 **Cliente inicial:** Eurico Lopes — Setor de Transporte  
-**Versão:** 0.25<br>
-**Status:** Suíte automatizada de Domain, Application, API e PostgreSQL implementada; frontend, carga e homologação pendentes<br>
-**Data de referência:** 31 de agosto de 2026<br>
+**Versão:** 0.26<br>
+**Status:** Suítes automatizadas de backend e frontend implementadas; carga, testes ponta a ponta e homologação pendentes<br>
+**Data de referência:** 3 de setembro de 2026<br>
 **Documentos relacionados:** MVP e Fluxo Digital v0.1; Requisitos e Backlog v0.3; Regras de Negócio v0.1; Modelo de Dados v0.3; Arquitetura de Software — arc42 v0.2; Segurança e Privacidade v0.1; Decisão de Stack Tecnológica v0.2; Guia de Execução, Configuração, Deploy e Operação v0.2  
 **Issue relacionada:** #12 — Criar estratégia de testes  
 
 ---
 
-## Baseline de testes — 31 de agosto de 2026
+## Baseline de testes — 3 de setembro de 2026
 
 Esta atualização complementa o planejamento detalhado abaixo e deve prevalecer
 quando houver divergência de status. O conteúdo acadêmico e a estratégia completa
@@ -22,6 +22,11 @@ foram preservados para revisão da equipe.
 Estado atual:
 
 - 175 testes estão integrados à `main`: 42 de Domain, 40 de Application e 93 de integração;
+- 32 testes frontend em 8 arquivos estão integrados à `main`, cobrindo fluxos
+  críticos, estados de consulta, navegação por perfil e regressões de
+  acessibilidade;
+- a CI do frontend executa ESLint, Vitest com Testing Library e auditoria
+  automatizada com axe-core antes do build;
 - os testes de integração utilizam PostgreSQL 16 real e descartável por
   Testcontainers, sem provider InMemory;
 - todas as migrations são aplicadas no setup dos testes;
@@ -178,8 +183,8 @@ Não fazem parte dos testes obrigatórios do primeiro incremento:
 | Testes backend | xUnit | Implementado |
 | Testes de integração | xUnit, Testcontainers.PostgreSql e PostgreSQL 16 | Implementado |
 | Testes de API | `WebApplicationFactory` | Implementado |
-| Testes frontend | Ferramenta a definir | Pendente |
-| Testes de interface ou ponta a ponta | Ferramenta a definir | Pendente |
+| Testes frontend | Vitest, Testing Library e axe-core | Implementado para os fluxos críticos atuais |
+| Testes de interface ponta a ponta | Ferramenta a definir | Pendente |
 | Cobertura backend | coverlet.collector e artefato Cobertura | Implementado |
 | Testes de carga | Ferramenta a definir | Futuro |
 | Lint backend | Ferramenta a definir | Pendente |
@@ -361,7 +366,10 @@ Exemplos:
 - Exibição de registros abertos.
 - Ocultação de funções não permitidas ao perfil.
 
-A ferramenta de testes de interface ainda não foi definida.
+A suíte atual utiliza Vitest, Testing Library e axe-core para verificar
+comportamento, semântica e violações automatizáveis sérias ou críticas. Contraste
+real, zoom, responsividade e uso com tecnologias assistivas continuam exigindo
+avaliação em navegador e homologação humana.
 
 **Classificação:** Proposta.
 
@@ -944,7 +952,7 @@ Pull Requests devem incluir:
 
 ### 19.3. Pipeline
 
-A pipeline existente executa restore, build e testes do backend, publica TRX/cobertura, executa lint/build do frontend, constrói e analisa imagens e comprova backup/restauração do PostgreSQL em banco isolado. A evolução deve considerar progressivamente:
+A pipeline existente executa restore, build e testes do backend, publica TRX/cobertura, executa lint, testes e build do frontend, constrói e analisa imagens e comprova backup/restauração do PostgreSQL em banco isolado. A evolução deve considerar progressivamente:
 
 ```text
 Configuração do .NET e frontend
@@ -1017,7 +1025,7 @@ As evidências esperadas durante a implementação incluem:
 | Risco ou limitação | Impacto | Tratamento preliminar | Classificação |
 |---|---|---|---|
 | Casos de uso ainda não implementados | A cobertura atual não verifica fluxos funcionais completos | Adicionar testes junto de cada caso de uso | Pendente |
-| Primeiro fluxo ainda sem interface | A API é coberta, mas o uso completo pelo frontend ainda não é testado | Adicionar testes frontend e ponta a ponta quando as telas existirem | Pendente |
+| Fluxos futuros ainda sem interface integrada | A cobertura atual não verifica módulos ainda não conectados à API | Adicionar testes junto de cada integração e planejar testes ponta a ponta | Pendente |
 | Infraestrutura não confirmada | Testes de implantação e carga ficam adiados | Validar ambiente antes da implantação | Pendente |
 | Regras institucionais pendentes | Casos de teste podem mudar | Manter cenários condicionais e não implementar como regra definitiva | Pendente |
 | Volume de acessos não medido | Metas de desempenho não podem ser definidas | Levantar horários de pico e volume | Pendente |
@@ -1025,7 +1033,7 @@ As evidências esperadas durante a implementação incluem:
 | MVP pode crescer excessivamente | Aumento de cenários e atraso | Manter fluxos condicionais fora do núcleo | Preliminar |
 | Catraca quebrada | Não permite testes de integração física | Não depender de automação no MVP | Informado |
 | Não há ambiente de homologação confirmado | Limita testes integrados e demonstrações | Planejar ambiente após definir infraestrutura | Pendente |
-| Frontend sem testes automatizados | Regressões de interface ainda dependem de lint e build | Definir Vitest/Testing Library com a equipe de frontend | Pendente |
+| Limites do ambiente JSDOM | Contraste real, zoom, breakpoints e anúncio por leitor de tela não são comprovados automaticamente | Manter revisão manual em navegador e homologação com usuários | Pendente |
 | Cobertura sem meta aprovada | O número isolado pode induzir conclusão inadequada | Medir por risco e não bloquear apenas por percentual | Pendente |
 
 ---
@@ -1053,12 +1061,12 @@ As evidências esperadas durante a implementação incluem:
 - Definir gerenciamento de estado.
 - Validar a arquitetura existente do cliente HTTP e dos formulários quando houver endpoints.
 - Definir estratégia de autenticação.
-- Definir testes de interface.
-- Definir ferramentas de teste e cobertura do frontend; ESLint já está configurado.
+- Ampliar os testes de interface junto de cada novo fluxo integrado.
+- Definir testes ponta a ponta e critérios de cobertura por risco.
 
 ### 22.3. Qualidade e automação
 
-- Definir lint/format do backend e ferramentas de teste do frontend.
+- Definir lint/format do backend e estratégia de testes ponta a ponta do frontend.
 - Manter a publicação de cobertura e interpretar o resultado por risco.
 - Definir scanner de dependências.
 - Definir scanner de imagem Docker.
@@ -1090,8 +1098,8 @@ As evidências esperadas durante a implementação incluem:
 ## 23. Status, validação e próximas etapas
 
 **Documento:** Estratégia de Testes  
-**Versão:** 0.25<br>
-**Status:** Suíte backend e barreiras descartáveis de banco, containers e demonstração implementadas; frontend, carga e homologação pendentes<br>
+**Versão:** 0.26<br>
+**Status:** Suítes backend e frontend e barreiras descartáveis de banco, containers e demonstração implementadas; carga, ponta a ponta e homologação pendentes<br>
 **Núcleo considerado:** Formulários nº 01 e nº 02  
 **MVP:** Preliminar  
 **Issue relacionada:** #12 — Criar estratégia de testes  
@@ -1112,6 +1120,7 @@ As evidências esperadas durante a implementação incluem:
 
 - Ferramentas de teste backend: xUnit, Testcontainers e `WebApplicationFactory` implementados.
 - Testes na `main`: 175 testes — 42 de Domain, 40 de Application e 93 de integração.
+- Testes frontend na `main`: 32 testes em 8 arquivos com Vitest, Testing Library e axe-core.
 - Pipeline: Workflows de backend, frontend, containers, recuperação e dados de demonstração implementados.
 - Cobertura: coletada como Cobertura pela CI, sem meta percentual aprovada.
 - Ambiente de homologação: Ainda não existe ou não foi confirmado.
@@ -1241,9 +1250,9 @@ As evidências esperadas durante a implementação incluem:
 ### Próximas etapas
 
 1. Validar o documento com os professores.
-2. Adicionar testes frontend quando as telas operacionais forem implementadas.
+2. Ampliar os testes frontend a cada nova tela operacional integrada.
 3. Adicionar testes a cada caso de uso e endpoint novo.
-4. Definir e implementar testes do frontend com a responsável pela área.
+4. Planejar testes ponta a ponta e homologação do frontend com usuários representativos.
 5. Endurecer os workflows na Issue #25.
 6. Concluir os testes de auditoria e dos demais controles pendentes na Issue #31.
 7. Planejar homologação, carga e contingência quando houver ambiente e volume conhecidos.

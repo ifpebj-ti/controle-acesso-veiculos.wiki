@@ -1,5 +1,14 @@
 # Status do Projeto
 
+> **Testes e acessibilidade do frontend — 3 de setembro de 2026:** a Issue #120
+> e o PR #137 incorporaram 32 testes em 8 arquivos com Vitest, Testing Library e
+> axe-core. Login, layout autenticado, entrada geral, acessos em aberto e histórico
+> possuem cobertura automatizada de comportamento e acessibilidade. O menu móvel
+> passou a controlar foco, fechar com `Escape` e restaurar o foco ao acionador. A
+> CI executa a suíte antes do build. Onze checks foram aprovados no PR. Contraste
+> real, zoom, responsividade e tecnologias assistivas permanecem como validações
+> manuais e não houve homologação institucional.
+>
 > **Integração do fluxo geral no frontend — 3 de setembro de 2026:** a Issue
 > #118 e o PR #136 conectaram à API as telas de registro de entrada, acessos em
 > aberto, encerramento manual e histórico paginado. Os fluxos respeitam os
@@ -110,7 +119,7 @@
 
 **Cliente inicial:** Eurico Lopes — Setor de Transporte  
 **Data de referência:** 3 de setembro de 2026<br>
-**Versão do documento:** 0.27<br>
+**Versão do documento:** 0.28<br>
 **Status geral:** Fluxos geral e institucional, catálogos, autorização básica de eventos e resumo operacional diário implementados; produto ainda não validado nem pronto para operação real<br>
 
 ---
@@ -708,6 +717,7 @@ O estado das issues deve ser confirmado diretamente no GitHub antes de encerrar 
 | #110 | Aviso opcional de GSSAPI na conexão local | Concluída e integrada pela PR #111 |
 | #112 | Validação automática dos dados fictícios de demonstração | Concluída e integrada pela PR #113 |
 | #118 | Integração do fluxo geral no frontend | Concluída e integrada pelo PR #136 |
+| #120 | Testes de interface e auditoria de acessibilidade | Concluída e integrada pelo PR #137 |
 | #127 | Alinhamento do registro geral ao MVP | Concluída e integrada pelo PR #135 |
 
 ---
@@ -778,8 +788,8 @@ O estado das issues deve ser confirmado diretamente no GitHub antes de encerrar 
 - Definir gerenciamento de estado.
 - Validar cliente HTTP e formulários quando houver contratos de API.
 - Definir estratégia de autenticação.
-- Definir testes de interface.
-- Definir testes e cobertura do frontend; ESLint já está configurado.
+- Ampliar testes de interface junto de cada módulo integrado.
+- Definir testes ponta a ponta e critérios de cobertura por risco.
 
 ### 11.5. Segurança e privacidade
 
@@ -796,7 +806,7 @@ O estado das issues deve ser confirmado diretamente no GitHub antes de encerrar 
 
 ### 11.6. Qualidade e testes
 
-- Definir ferramentas de testes frontend.
+- Definir estratégia de testes ponta a ponta do frontend.
 - Definir lint/format do backend.
 - Ampliar cobertura e testes PostgreSQL junto de cada novo fluxo.
 - Acompanhar e manter os scans da pipeline.
@@ -924,7 +934,7 @@ Esses itens não devem ser tratados como requisitos obrigatórios do primeiro in
 - Dificuldade de migração dos documentos físicos antigos.
 - Necessidade de proteção de dados pessoais.
 - Dependência de definição dos perfis e permissões.
-- Testes automatizados do frontend ainda não definidos.
+- Contraste real, zoom, responsividade e leitores de tela ainda exigem validação manual do frontend.
 - Lint/format do backend e metas de qualidade ainda não definidos.
 - Workflows ainda não incluem imagens, scanners ou deploy.
 - Ambiente de homologação ainda não confirmado.
@@ -965,6 +975,7 @@ Os seguintes indicadores podem ser utilizados para acompanhar o projeto:
 - Consulta, desativação e reativação administrativas implementadas; conta ou perfil inativo invalida o JWT na próxima requisição.
 - Criação administrativa e bootstrap auditados atomicamente, distinguindo ator humano de origem de sistema.
 - Primeiro fluxo vertical de entrada, acessos abertos e saída implementado.
+- 32 testes frontend em 8 arquivos e auditoria automatizada com axe-core integrados à CI.
 - Deploy ainda não realizado.
 - Validação formal ainda não concluída.
 
@@ -991,7 +1002,7 @@ Este documento deverá ser atualizado após:
 
 **Status geral:** Fundação técnica e persistência implementadas; produto operacional ainda em construção.
 
-**Versão do documento:** 0.27.
+**Versão do documento:** 0.28.
 
 **Formulários analisados:** 7 de 7.
 
@@ -1007,7 +1018,7 @@ Este documento deverá ser atualizado após:
 
 **Segurança e Privacidade:** Documento v1.2 registra autenticação, rate limiting, auditoria transacional e a proposta de continuidade, mantendo validações institucionais pendentes.
 
-**Estratégia de Testes:** Documento v0.24 registra 175 testes na `main`, incluindo observabilidade, limites do dia institucional, registros atravessando dias, perfis e minimização de dados do resumo operacional.
+**Estratégia de Testes:** Documento v0.26 registra 175 testes backend e 32 testes frontend na `main`, incluindo auditoria automatizada de acessibilidade nos fluxos críticos atuais.
 
 **Guia de Execução, Configuração, Deploy e Operação:** Documento v0.13 separa execução atual, ensaio local de recuperação, proposta de continuidade e produção planejada.
 
