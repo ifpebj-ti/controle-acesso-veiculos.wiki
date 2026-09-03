@@ -1,5 +1,16 @@
 # Status do Projeto
 
+> **Integração do fluxo geral no frontend — 3 de setembro de 2026:** a Issue
+> #118 e o PR #136 conectaram à API as telas de registro de entrada, acessos em
+> aberto, encerramento manual e histórico paginado. Os fluxos respeitam os
+> perfis atuais do backend, validam os contratos recebidos e distinguem
+> carregamento, sucesso vazio, indisponibilidade e acesso negado. Falhas removem
+> dados antigos sem apresentar contadores zerados como se fossem resultados
+> confirmados. Lint, build, 25 testes frontend, revisão de dependências e testes
+> de containers foram aprovados. A entrega permanece destinada a
+> desenvolvimento e QA até a homologação institucional; frota, eventos,
+> administração e visão geral ainda não estão integralmente conectados à API.
+
 > **Atualização do frontend — 2 de setembro de 2026:** a Issue #127 e o PR #135
 > alinharam o protótipo do fluxo geral de veículos ao escopo vigente dos
 > Formulários nº 01 e nº 02. O registro geral passou a tratar placa, condutor,
@@ -8,8 +19,8 @@
 > contrato aprovado, como previsão de permanência, alerta por tempo e descarte
 > automático ou autorizado após prazo fixo. Lint, 10 testes frontend, build,
 > revisão de dependências e testes de containers foram aprovados. Os registros
-> operacionais ainda são demonstrativos e a integração com a API permanece na
-> Issue #118.
+> operacionais ainda eram demonstrativos nessa etapa; a integração prevista na
+> Issue #118 foi concluída posteriormente pelo PR #136.
 
 > **Atualização de QA da demonstração — 31 de agosto de 2026:** a Issue #112 e a
 > PR #113 adicionaram o workflow `CI - Demo data` à `main`, no commit `70b2112`.
@@ -98,8 +109,8 @@
 - Raíssa Beatriz Marinho dos Santos.
 
 **Cliente inicial:** Eurico Lopes — Setor de Transporte  
-**Data de referência:** 31 de agosto de 2026<br>
-**Versão do documento:** 0.24<br>
+**Data de referência:** 3 de setembro de 2026<br>
+**Versão do documento:** 0.27<br>
 **Status geral:** Fluxos geral e institucional, catálogos, autorização básica de eventos e resumo operacional diário implementados; produto ainda não validado nem pronto para operação real<br>
 
 ---
@@ -128,7 +139,7 @@ Já existem documentos estruturados sobre:
 
 Já estão implementados o monorepo, o frontend inicial, o backend .NET 10, o domínio e a persistência, o PostgreSQL 16 no Compose, doze migrations, Docker/CI endurecidos, autenticação JWT, provisionamento e ciclo administrativo de contas individuais, consulta administrativa da auditoria, controles transversais, os fluxos geral e institucional, as autorizações de eventos, o resumo operacional diário e a exportação OpenTelemetry opcional. Entradas podem consumir placa específica ou cota por tipo, com validação de vigência e concorrência no PostgreSQL. A matriz do MVP permite ao Transporte supervisionar e consultar o histórico geral sem operar ou corrigir registros. O resumo por data institucional agrega movimentos, registros herdados do dia anterior e acessos vinculados a eventos sem expor pessoas ou veículos. A suíte possui 175 testes: 42 de Domain, 40 de Application e 93 de integração com PostgreSQL via Testcontainers.
 
-Ainda não estão implementados as telas operacionais, correções de placa, condutor ou horários, correções institucionais, auditoria dos demais casos de uso, recuperação de senha e encerramento explícito de sessões, ambiente de homologação, deploy, backup protegido de produção e plataforma externa de monitoramento. O ambiente local já possui dump lógico, restauração completa em banco isolado e verificação contínua no GitHub Actions; a API já oferece sinais OTLP, mas ainda não possui collector, painéis ou alertas. Isso não substitui as decisões institucionais da Issue #30; por isso, o sistema não está pronto para uso real na portaria.
+Ainda não estão implementadas no frontend as telas integradas de frota, eventos, administração e resumo operacional. Também permanecem pendentes correções de placa, condutor ou horários, correções institucionais, auditoria dos demais casos de uso, recuperação de senha e encerramento explícito de sessões, ambiente de homologação, deploy, backup protegido de produção e plataforma externa de monitoramento. O ambiente local já possui dump lógico, restauração completa em banco isolado e verificação contínua no GitHub Actions; a API já oferece sinais OTLP, mas ainda não possui collector, painéis ou alertas. Isso não substitui as decisões institucionais da Issue #30; por isso, o sistema não está pronto para uso real na portaria.
 
 As decisões documentadas continuam preliminares até serem validadas pela equipe, pelos professores, pelo cliente e pelos responsáveis envolvidos no processo.
 
@@ -696,6 +707,8 @@ O estado das issues deve ser confirmado diretamente no GitHub antes de encerrar 
 | #108 | Dados fictícios repetíveis para demonstração | Concluída e integrada pela PR #109 |
 | #110 | Aviso opcional de GSSAPI na conexão local | Concluída e integrada pela PR #111 |
 | #112 | Validação automática dos dados fictícios de demonstração | Concluída e integrada pela PR #113 |
+| #118 | Integração do fluxo geral no frontend | Concluída e integrada pelo PR #136 |
+| #127 | Alinhamento do registro geral ao MVP | Concluída e integrada pelo PR #135 |
 
 ---
 
@@ -711,7 +724,7 @@ O estado das issues deve ser confirmado diretamente no GitHub antes de encerrar 
 - Planejamento de infraestrutura futura na OCI.
 - Validação da matriz preliminar de perfis e das categorias de acesso.
 - Consolidação de segurança, privacidade, backup e contingência.
-- Integração do frontend com o primeiro fluxo operacional.
+- Integração progressiva dos demais módulos do frontend com contratos existentes da API.
 
 ---
 
@@ -978,7 +991,7 @@ Este documento deverá ser atualizado após:
 
 **Status geral:** Fundação técnica e persistência implementadas; produto operacional ainda em construção.
 
-**Versão do documento:** 0.26.
+**Versão do documento:** 0.27.
 
 **Formulários analisados:** 7 de 7.
 
@@ -1026,7 +1039,7 @@ Este documento deverá ser atualizado após:
 
 **Deploy:** Ainda não realizado.
 
-**Próximo passo:** Validar os fluxos, o resumo diário e a política de correção com o cliente, integrar o frontend e preparar homologação sem antecipar decisões de produção.
+**Próximo passo:** Homologar o fluxo geral integrado com os usuários, conectar os próximos módulos do frontend conforme contratos existentes e preparar homologação sem antecipar decisões de produção.
 
 **Responsáveis pela documentação:**
 

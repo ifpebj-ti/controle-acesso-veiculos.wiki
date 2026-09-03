@@ -13,11 +13,12 @@ na organização dos registros e na segurança do campus.
 
 Esta wiki centraliza toda a documentação do projeto integrador: visão, requisitos, arquitetura, segurança, operação, testes e status das sprints.
 
-> **Estado em 02/09/2026:** a base técnica, PostgreSQL, containers, CI, testes,
+> **Estado em 03/09/2026:** a base técnica, PostgreSQL, containers, CI, testes,
 > autenticação, provisionamento de contas, os fluxos operacionais geral e
 > institucional, suas consultas históricas, a manutenção controlada dos catálogos de frota e motoristas, a proposta de continuidade, a base de observabilidade OTLP, a proveniência verificável e os SBOMs atestados das imagens OCI estão documentados. O protótipo
-> do fluxo geral de veículos está alinhado ao escopo vigente, mas sua integração
-> com a API, a auditoria dos demais casos de uso,
+> do fluxo geral de veículos está alinhado ao escopo vigente e sua interface já
+> integra login, registro de entrada, acessos em aberto, saída manual e histórico
+> com a API. Os demais módulos do frontend, a auditoria dos demais casos de uso,
 > homologação e produção continuam
 > em desenvolvimento. O sistema ainda não está pronto para uso real. Consulte o
 > [Status do Projeto](Status-do-Projeto) para distinguir entregas concluídas,

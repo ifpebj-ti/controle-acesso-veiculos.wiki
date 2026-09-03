@@ -2,9 +2,9 @@
 
 **Projeto:** Controle de Acesso de Veículos  
 **Instituição:** Instituto Federal de Pernambuco — Campus Belo Jardim  
-**Versão:** 1.2<br>
-**Status:** Fluxos geral e institucional disponíveis apenas para desenvolvimento e QA; produto ainda não liberado para operação real<br>
-**Data de referência:** 31 de agosto de 2026<br>
+**Versão:** 1.3<br>
+**Status:** Fluxo geral integrado no frontend para desenvolvimento e QA; produto ainda não liberado para operação real<br>
+**Data de referência:** 3 de setembro de 2026<br>
 
 ---
 
@@ -12,7 +12,7 @@
 
 Este manual será a referência de uso do sistema para porteiros, vigilantes, Setor de Transporte e demais perfis que forem validados. Ele existe desde o início para que instruções operacionais acompanhem a implementação e sejam verificadas com usuários reais.
 
-O documento não representa uma aplicação pronta. A API já possui login, provisionamento de contas, entrada/saída geral, uso de veículos institucionais, manutenção controlada dos catálogos de frota e motoristas, autorização básica de eventos com veículos e resumo operacional diário, mas o frontend ainda não oferece telas operacionais e as regras precisam de validação com a portaria.
+O documento não representa uma aplicação pronta. O frontend já integra com a API o login e o fluxo geral de entrada, consulta de acessos abertos, saída manual e histórico. A API também possui provisionamento de contas, uso de veículos institucionais, manutenção controlada dos catálogos de frota e motoristas, autorização básica de eventos com veículos e resumo operacional diário, mas esses outros módulos ainda não estão integralmente conectados à interface e as regras precisam de validação com a portaria.
 
 Para instalação, configuração, migrations, containers e diagnóstico técnico, consulte o [Guia de Execução, Configuração, Deploy e Operação](Guia-de-Execucao-Configuracao-Deploy-e-Operacao).
 
@@ -35,9 +35,20 @@ Permissões definitivas não devem ser inferidas deste manual. Elas serão docum
 
 ## 3. O que já pode ser verificado
 
-### 3.1. Interface web inicial
+### 3.1. Interface web e fluxo geral integrado
 
-O frontend React possui estrutura de navegação, layout e página inicial para desenvolvimento. As telas do MVP ainda não estão implementadas, portanto essa interface não deve ser usada na operação da portaria.
+O frontend React oferece, para desenvolvimento e QA, os seguintes caminhos integrados à API:
+
+- `/login`: autenticação com usuário e senha; a sessão permanece somente em memória e uma atualização completa da página exige novo login;
+- `/acessos/novo`: registro de placa, condutor, categoria, objetivo e dados complementares opcionais; o horário oficial é definido pelo servidor;
+- `/acessos/abertos`: consulta e busca local dos acessos ainda abertos, atualização manual da lista e registro de saída após confirmação;
+- `/acessos/historico`: consulta paginada por período, placa, condutor, categoria e situação.
+
+Porteiro, Vigilante e Administrador acessam o registro e o encerramento do fluxo geral conforme a política atual da API. Setor de Transporte possui consulta ao histórico, mas não recebe operação de entrada ou saída. A restrição visual orienta a navegação; a autorização efetiva continua sendo aplicada pelo servidor.
+
+Carregamento, resposta vazia, indisponibilidade e acesso negado possuem estados distintos. Se uma consulta falhar, resultados anteriores são removidos, a quantidade não é apresentada como zero e a interface oferece “Tentar novamente”. Uma mensagem de lista vazia aparece apenas quando a API responde com sucesso sem itens.
+
+Essas telas não devem ser usadas na operação real da portaria antes da homologação institucional, definição do ambiente e conclusão dos controles operacionais pendentes. Frota, eventos, administração e visão geral ainda contêm partes demonstrativas claramente identificadas.
 
 ### 3.2. Disponibilidade da API
 
@@ -160,7 +171,7 @@ projetados. O guia completo e a limpeza segura estão no
 
 ## 4. Fluxos que o manual deverá cobrir
 
-Quando as funcionalidades forem implementadas e validadas, este manual deverá explicar, com capturas de tela sem dados reais:
+Os itens 1, 3, 4 e 5 já possuem fluxo integrado para desenvolvimento e QA. À medida que as demais funcionalidades forem implementadas e validadas, este manual deverá explicá-las com capturas de tela sem dados reais:
 
 1. Entrar e sair do sistema com segurança.
 2. Localizar ou cadastrar pessoa e veículo.
@@ -207,7 +218,7 @@ Cada fluxo somente deverá ser marcado como disponível quando:
 ## 7. Pendências
 
 - Validar os perfis e permissões com os responsáveis.
-- Validar a política de correção e implementar as telas operacionais do MVP.
+- Validar a política de correção e implementar as demais telas operacionais do MVP.
 - Definir o procedimento de contingência da portaria.
 - Realizar teste de usabilidade com representantes dos perfis operacionais.
 - Substituir esta estrutura por instruções verificadas e imagens seguras à medida que cada fluxo for entregue.
@@ -225,3 +236,4 @@ Cada fluxo somente deverá ser marcado como disponível quando:
 | 0.5 | 29/08/2026 | Registrada a consulta histórica paginada do fluxo geral |
 | 0.6 | 29/08/2026 | Registrada a correção descritiva rastreável dos acessos gerais |
 | 1.2 | 31/08/2026 | Documentada a preparação repetível e segura de dados fictícios para demonstração local |
+| 1.3 | 03/09/2026 | Documentado o fluxo geral do frontend integrado à API pela Issue #118 e pelo PR #136 |
