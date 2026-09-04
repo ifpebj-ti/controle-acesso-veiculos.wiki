@@ -2,9 +2,9 @@
 
 **Projeto:** Controle de Acesso de Veículos  
 **Instituição:** Instituto Federal de Pernambuco — Campus Belo Jardim  
-**Versão:** 1.3<br>
-**Status:** Fluxo geral integrado no frontend para desenvolvimento e QA; produto ainda não liberado para operação real<br>
-**Data de referência:** 3 de setembro de 2026<br>
+**Versão:** 1.4<br>
+**Status:** Fluxo geral e catálogo ativo da frota integrados no frontend para desenvolvimento e QA; produto ainda não liberado para operação real<br>
+**Data de referência:** 4 de setembro de 2026<br>
 
 ---
 
@@ -12,7 +12,7 @@
 
 Este manual será a referência de uso do sistema para porteiros, vigilantes, Setor de Transporte e demais perfis que forem validados. Ele existe desde o início para que instruções operacionais acompanhem a implementação e sejam verificadas com usuários reais.
 
-O documento não representa uma aplicação pronta. O frontend já integra com a API o login e o fluxo geral de entrada, consulta de acessos abertos, saída manual e histórico. A API também possui provisionamento de contas, uso de veículos institucionais, manutenção controlada dos catálogos de frota e motoristas, autorização básica de eventos com veículos e resumo operacional diário, mas esses outros módulos ainda não estão integralmente conectados à interface e as regras precisam de validação com a portaria.
+O documento não representa uma aplicação pronta. O frontend já integra com a API o login, o fluxo geral de entrada, consulta de acessos abertos, saída manual, histórico e o catálogo ativo de veículos institucionais. A API também possui provisionamento de contas, uso de veículos institucionais, catálogo de motoristas, autorização básica de eventos com veículos e resumo operacional diário, mas esses outros módulos ainda não estão integralmente conectados à interface e as regras precisam de validação com a portaria.
 
 Para instalação, configuração, migrations, containers e diagnóstico técnico, consulte o [Guia de Execução, Configuração, Deploy e Operação](Guia-de-Execucao-Configuracao-Deploy-e-Operacao).
 
@@ -48,9 +48,19 @@ Porteiro, Vigilante e Administrador acessam o registro e o encerramento do fluxo
 
 Carregamento, resposta vazia, indisponibilidade e acesso negado possuem estados distintos. Se uma consulta falhar, resultados anteriores são removidos, a quantidade não é apresentada como zero e a interface oferece “Tentar novamente”. Uma mensagem de lista vazia aparece apenas quando a API responde com sucesso sem itens.
 
-Essas telas não devem ser usadas na operação real da portaria antes da homologação institucional, definição do ambiente e conclusão dos controles operacionais pendentes. Frota, eventos, administração e visão geral ainda contêm partes demonstrativas claramente identificadas.
+Essas telas não devem ser usadas na operação real da portaria antes da homologação institucional, definição do ambiente e conclusão dos controles operacionais pendentes. Eventos, administração e visão geral ainda contêm partes demonstrativas claramente identificadas.
 
-### 3.2. Disponibilidade da API
+### 3.2. Catálogo ativo de veículos institucionais
+
+O caminho `/frota` consulta `GET /institutional-vehicles` e apresenta somente os veículos ativos devolvidos pela API. Os quatro perfis autenticados podem consultar e pesquisar o catálogo. Porteiro e Vigilante utilizam a tela para conferência e não recebem ações de manutenção. Setor de Transporte e Administrador podem criar, editar e desativar veículos conforme a autorização aplicada pelo servidor.
+
+A criação e a edição validam placa, identificação institucional, tipo, marca, modelo, cor e ano de acordo com o contrato atual. A desativação exige confirmação explícita, é lógica e retira o item da lista ativa sem apagar o histórico mantido no servidor. Operações duplicadas e a troca de formulário permanecem bloqueadas enquanto uma requisição está em andamento.
+
+Carregamento, resposta vazia, falha e acesso negado possuem apresentações distintas. Erros de campo locais e devolvidos pela API são associados aos controles do formulário também para tecnologias assistivas. A interface não oferece reativação porque a API ainda não possui um contrato para consultar os veículos inativos; ela não mantém uma lista paralela no navegador.
+
+Este incremento foi incorporado pela [Issue #138](https://github.com/ifpebj-ti/controle-acesso-veiculos/issues/138) e pelo [PR #139](https://github.com/ifpebj-ti/controle-acesso-veiculos/pull/139). Motoristas, saídas, retornos, quilometragem, itinerário e histórico de utilizações institucionais permanecem fora dessa tela e devem ser integrados em entregas próprias.
+
+### 3.3. Disponibilidade da API
 
 Desenvolvedores e responsáveis por QA podem verificar a disponibilidade técnica da API pelos endpoints:
 
@@ -62,7 +72,7 @@ GET /health/ready
 
 `/health` e `/health/live` verificam o processo HTTP. `/health/ready` também verifica o PostgreSQL. O endpoint `/weatherforecast` permanece apenas como verificação técnica temporária e não faz parte do produto.
 
-### 3.3. API funcional para desenvolvimento e QA
+### 3.4. API funcional para desenvolvimento e QA
 
 Após autenticar uma conta autorizada em `POST /auth/login`, é possível testar:
 
@@ -141,11 +151,11 @@ resposta contém somente totais agregados: não inclui nome, documento, placa,
 itinerário ou observação e não classifica automaticamente atrasos ou
 irregularidades.
 
-### 3.4. Persistência
+### 3.5. Persistência
 
 O esquema PostgreSQL é criado por migrations do Entity Framework Core. Doze migrations estão versionadas. O resumo diário consulta as tabelas existentes e não exige migration ou tabela de fechamento. A API já executa os dois fluxos verticais, suas consultas históricas, a autorização básica de eventos e o resumo agregado, mas a operação completa ainda depende das demais funcionalidades, validação institucional e interface.
 
-### 3.5. Dados fictícios para demonstração
+### 3.6. Dados fictícios para demonstração
 
 Desenvolvimento e QA podem preparar uma demonstração local representativa sem
 usar dados pessoais reais nem escrever diretamente no PostgreSQL. Com a API
@@ -237,3 +247,4 @@ Cada fluxo somente deverá ser marcado como disponível quando:
 | 0.6 | 29/08/2026 | Registrada a correção descritiva rastreável dos acessos gerais |
 | 1.2 | 31/08/2026 | Documentada a preparação repetível e segura de dados fictícios para demonstração local |
 | 1.3 | 03/09/2026 | Documentado o fluxo geral do frontend integrado à API pela Issue #118 e pelo PR #136 |
+| 1.4 | 04/09/2026 | Documentado o catálogo ativo da frota integrado pela Issue #138 e pelo PR #139 |
