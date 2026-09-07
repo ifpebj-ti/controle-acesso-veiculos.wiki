@@ -1,5 +1,17 @@
 # Status do Projeto
 
+> **Catálogo de motoristas no frontend — 7 de setembro de 2026:** a Issue #141
+> e o PR #142 conectaram a tela de motoristas institucionais ao catálogo ativo da
+> API. Os quatro perfis autenticados podem consultar; Setor de Transporte e
+> Administrador podem autorizar e desativar, enquanto Porteiro e Vigilante
+> permanecem em modo de conferência. O documento é utilizado somente na
+> autorização e não é devolvido nem exibido pela interface. A tela diferencia
+> carregamento, vazio, falha e acesso negado, bloqueia operações duplicadas e
+> associa erros aos campos para tecnologias assistivas. Os 56 testes frontend e
+> os checks de frontend, containers e dependências foram aprovados. Edição e
+> consulta de inativos dependem de contratos futuros. Não houve homologação
+> institucional.
+>
 > **Catálogo institucional no frontend — 4 de setembro de 2026:** a Issue #138
 > e o PR #139 conectaram a tela de frota ao catálogo ativo da API. Os quatro
 > perfis autenticados podem consultar; Setor de Transporte e Administrador podem
@@ -130,8 +142,8 @@
 - Raíssa Beatriz Marinho dos Santos.
 
 **Cliente inicial:** Eurico Lopes — Setor de Transporte  
-**Data de referência:** 4 de setembro de 2026<br>
-**Versão do documento:** 0.29<br>
+**Data de referência:** 7 de setembro de 2026<br>
+**Versão do documento:** 0.30<br>
 **Status geral:** Fluxos geral e institucional, catálogos, autorização básica de eventos e resumo operacional diário implementados; produto ainda não validado nem pronto para operação real<br>
 
 ---
@@ -160,7 +172,7 @@ Já existem documentos estruturados sobre:
 
 Já estão implementados o monorepo, o frontend inicial, o backend .NET 10, o domínio e a persistência, o PostgreSQL 16 no Compose, doze migrations, Docker/CI endurecidos, autenticação JWT, provisionamento e ciclo administrativo de contas individuais, consulta administrativa da auditoria, controles transversais, os fluxos geral e institucional, as autorizações de eventos, o resumo operacional diário e a exportação OpenTelemetry opcional. Entradas podem consumir placa específica ou cota por tipo, com validação de vigência e concorrência no PostgreSQL. A matriz do MVP permite ao Transporte supervisionar e consultar o histórico geral sem operar ou corrigir registros. O resumo por data institucional agrega movimentos, registros herdados do dia anterior e acessos vinculados a eventos sem expor pessoas ou veículos. A suíte possui 175 testes: 42 de Domain, 40 de Application e 93 de integração com PostgreSQL via Testcontainers.
 
-Ainda não estão implementadas no frontend as telas integradas de motoristas, utilizações institucionais, eventos, administração e resumo operacional. Também permanecem pendentes correções de placa, condutor ou horários, correções institucionais, auditoria dos demais casos de uso, recuperação de senha e encerramento explícito de sessões, ambiente de homologação, deploy, backup protegido de produção e plataforma externa de monitoramento. O ambiente local já possui dump lógico, restauração completa em banco isolado e verificação contínua no GitHub Actions; a API já oferece sinais OTLP, mas ainda não possui collector, painéis ou alertas. Isso não substitui as decisões institucionais da Issue #30; por isso, o sistema não está pronto para uso real na portaria.
+Ainda não estão implementadas no frontend as telas integradas de utilizações institucionais, eventos, administração e resumo operacional. Também permanecem pendentes correções de placa, condutor ou horários, correções institucionais, auditoria dos demais casos de uso, recuperação de senha e encerramento explícito de sessões, ambiente de homologação, deploy, backup protegido de produção e plataforma externa de monitoramento. O ambiente local já possui dump lógico, restauração completa em banco isolado e verificação contínua no GitHub Actions; a API já oferece sinais OTLP, mas ainda não possui collector, painéis ou alertas. Isso não substitui as decisões institucionais da Issue #30; por isso, o sistema não está pronto para uso real na portaria.
 
 As decisões documentadas continuam preliminares até serem validadas pela equipe, pelos professores, pelo cliente e pelos responsáveis envolvidos no processo.
 
@@ -732,6 +744,7 @@ O estado das issues deve ser confirmado diretamente no GitHub antes de encerrar 
 | #120 | Testes de interface e auditoria de acessibilidade | Concluída e integrada pelo PR #137 |
 | #127 | Alinhamento do registro geral ao MVP | Concluída e integrada pelo PR #135 |
 | #138 | Catálogo de veículos institucionais no frontend | Concluída e integrada pelo PR #139 |
+| #141 | Catálogo de motoristas institucionais no frontend | Concluída e integrada pelo PR #142 |
 
 ---
 
@@ -988,7 +1001,7 @@ Os seguintes indicadores podem ser utilizados para acompanhar o projeto:
 - Consulta, desativação e reativação administrativas implementadas; conta ou perfil inativo invalida o JWT na próxima requisição.
 - Criação administrativa e bootstrap auditados atomicamente, distinguindo ator humano de origem de sistema.
 - Primeiro fluxo vertical de entrada, acessos abertos e saída implementado.
-- 44 testes frontend em 10 arquivos e auditoria automatizada com axe-core integrados à CI.
+- 56 testes frontend em 12 arquivos e auditoria automatizada com axe-core integrados à CI.
 - Deploy ainda não realizado.
 - Validação formal ainda não concluída.
 
@@ -1015,7 +1028,7 @@ Este documento deverá ser atualizado após:
 
 **Status geral:** Fundação técnica e persistência implementadas; produto operacional ainda em construção.
 
-**Versão do documento:** 0.29.
+**Versão do documento:** 0.30.
 
 **Formulários analisados:** 7 de 7.
 
@@ -1031,7 +1044,7 @@ Este documento deverá ser atualizado após:
 
 **Segurança e Privacidade:** Documento v1.2 registra autenticação, rate limiting, auditoria transacional e a proposta de continuidade, mantendo validações institucionais pendentes.
 
-**Estratégia de Testes:** Documento v0.26 registra 175 testes backend e 44 testes frontend na `main`, incluindo auditoria automatizada de acessibilidade nos fluxos críticos atuais.
+**Estratégia de Testes:** Documento v0.26 registra 175 testes backend e 56 testes frontend na `main`, incluindo auditoria automatizada de acessibilidade nos fluxos críticos atuais.
 
 **Guia de Execução, Configuração, Deploy e Operação:** Documento v0.13 separa execução atual, ensaio local de recuperação, proposta de continuidade e produção planejada.
 
@@ -1063,7 +1076,7 @@ Este documento deverá ser atualizado após:
 
 **Deploy:** Ainda não realizado.
 
-**Próximo passo:** Homologar o fluxo geral e o catálogo institucional integrados com os usuários, conectar os próximos módulos do frontend conforme contratos existentes e preparar homologação sem antecipar decisões de produção.
+**Próximo passo:** Homologar o fluxo geral e os catálogos institucionais integrados com os usuários, conectar o fluxo de utilizações institucionais no frontend conforme os contratos existentes e preparar homologação sem antecipar decisões de produção.
 
 **Responsáveis pela documentação:**
 
