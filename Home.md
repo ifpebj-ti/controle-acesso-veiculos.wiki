@@ -18,11 +18,13 @@ Esta wiki centraliza toda a documentação do projeto integrador: visão, requis
 > institucional, suas consultas históricas, a manutenção controlada dos catálogos de frota e motoristas, a proposta de continuidade, a base de observabilidade OTLP, a proveniência verificável e os SBOMs atestados das imagens OCI estão documentados. O protótipo
 > do fluxo geral de veículos está alinhado ao escopo vigente e sua interface já
 > integra login, registro de entrada, acessos em aberto, saída manual e histórico
-> com a API. Os catálogos ativos da frota e dos motoristas institucionais também
-> estão integrados: Porteiro e Vigilante podem consultá-los, enquanto Setor de
-> Transporte e Administrador podem manter os registros permitidos pela API. A CI executa 56 testes
+> com a API. Os catálogos ativos da frota e dos motoristas institucionais e as
+> autorizações de eventos também estão integrados: Porteiro e Vigilante podem
+> consultá-los, enquanto Setor de Transporte e Administrador podem manter os
+> registros permitidos pela API. A CI executa 73 testes
 > frontend e auditoria automatizada de acessibilidade nos fluxos críticos atuais.
-> Os demais módulos do frontend, a auditoria dos demais casos de uso,
+> As utilizações institucionais, a administração, o resumo operacional, a
+> auditoria dos demais casos de uso,
 > homologação e produção continuam
 > em desenvolvimento. O sistema ainda não está pronto para uso real. Consulte o
 > [Status do Projeto](Status-do-Projeto) para distinguir entregas concluídas,
