@@ -1,5 +1,16 @@
 # Status do Projeto
 
+> **Utilizações institucionais no frontend — 7 de setembro de 2026:** a Issue
+> #152 e o PR #153 conectaram a saída, as utilizações abertas, o retorno e o
+> histórico institucional aos contratos reais da API. Porteiro e Vigilante
+> operam saídas e retornos; Setor de Transporte consulta o histórico;
+> Administrador possui ambas as visões conforme a política do servidor. A tela
+> diferencia validação local, erros de campo da API, falha de consulta, acesso
+> negado e resposta vazia; protege mutações duplicadas e permite repetir somente
+> a recarga quando uma mutação já foi persistida. Os 91 testes frontend e os
+> checks de frontend, containers e dependências foram aprovados. Homologação em
+> navegador, com tecnologias assistivas e com os usuários permanece pendente.
+>
 > **Autorizações de eventos no frontend — 7 de setembro de 2026:** a Issue #148
 > e o PR #149 conectaram a tela de eventos à consulta e manutenção autenticadas
 > da API. Os quatro perfis autenticados podem consultar; Setor de Transporte e
@@ -154,8 +165,8 @@
 
 **Cliente inicial:** Eurico Lopes — Setor de Transporte  
 **Data de referência:** 7 de setembro de 2026<br>
-**Versão do documento:** 0.31<br>
-**Status geral:** Fluxos geral e institucional, catálogos, autorização básica de eventos e resumo operacional diário implementados; produto ainda não validado nem pronto para operação real<br>
+**Versão do documento:** 0.32<br>
+**Status geral:** Fluxos geral e institucional integrados no frontend, catálogos, autorização básica de eventos e resumo operacional diário implementados; produto ainda não validado nem pronto para operação real<br>
 
 ---
 
@@ -183,7 +194,7 @@ Já existem documentos estruturados sobre:
 
 Já estão implementados o monorepo, o frontend inicial, o backend .NET 10, o domínio e a persistência, o PostgreSQL 16 no Compose, doze migrations, Docker/CI endurecidos, autenticação JWT, provisionamento e ciclo administrativo de contas individuais, consulta administrativa da auditoria, controles transversais, os fluxos geral e institucional, as autorizações de eventos, o resumo operacional diário e a exportação OpenTelemetry opcional. Entradas podem consumir placa específica ou cota por tipo, com validação de vigência e concorrência no PostgreSQL. A matriz do MVP permite ao Transporte supervisionar e consultar o histórico geral sem operar ou corrigir registros. O resumo por data institucional agrega movimentos, registros herdados do dia anterior e acessos vinculados a eventos sem expor pessoas ou veículos. A suíte possui 175 testes: 42 de Domain, 40 de Application e 93 de integração com PostgreSQL via Testcontainers.
 
-Ainda não estão implementadas no frontend as telas integradas de utilizações institucionais, administração e resumo operacional. Também permanecem pendentes correções de placa, condutor ou horários, correções institucionais, auditoria dos demais casos de uso, recuperação de senha e encerramento explícito de sessões, ambiente de homologação, deploy, backup protegido de produção e plataforma externa de monitoramento. O ambiente local já possui dump lógico, restauração completa em banco isolado e verificação contínua no GitHub Actions; a API já oferece sinais OTLP, mas ainda não possui collector, painéis ou alertas. Isso não substitui as decisões institucionais da Issue #30; por isso, o sistema não está pronto para uso real na portaria.
+Ainda não estão implementadas no frontend as telas integradas de administração e resumo operacional. Também permanecem pendentes correções de placa, condutor ou horários, correções institucionais, auditoria dos demais casos de uso, recuperação de senha e encerramento explícito de sessões, ambiente de homologação, deploy, backup protegido de produção e plataforma externa de monitoramento. O ambiente local já possui dump lógico, restauração completa em banco isolado e verificação contínua no GitHub Actions; a API já oferece sinais OTLP, mas ainda não possui collector, painéis ou alertas. Isso não substitui as decisões institucionais da Issue #30; por isso, o sistema não está pronto para uso real na portaria.
 
 As decisões documentadas continuam preliminares até serem validadas pela equipe, pelos professores, pelo cliente e pelos responsáveis envolvidos no processo.
 
@@ -757,6 +768,7 @@ O estado das issues deve ser confirmado diretamente no GitHub antes de encerrar 
 | #138 | Catálogo de veículos institucionais no frontend | Concluída e integrada pelo PR #139 |
 | #141 | Catálogo de motoristas institucionais no frontend | Concluída e integrada pelo PR #142 |
 | #148 | Autorizações de eventos no frontend | Concluída e integrada pelo PR #149 |
+| #152 | Utilizações de veículos institucionais no frontend | Concluída e integrada pelo PR #153 |
 
 ---
 
@@ -1056,7 +1068,7 @@ Este documento deverá ser atualizado após:
 
 **Segurança e Privacidade:** Documento v1.2 registra autenticação, rate limiting, auditoria transacional e a proposta de continuidade, mantendo validações institucionais pendentes.
 
-**Estratégia de Testes:** Documento v0.26 registra 175 testes backend e 73 testes frontend na `main`, incluindo auditoria automatizada de acessibilidade nos fluxos críticos atuais.
+**Estratégia de Testes:** Documento v0.26 registra 175 testes backend e 91 testes frontend na `main`, incluindo auditoria automatizada de acessibilidade nos fluxos críticos atuais.
 
 **Guia de Execução, Configuração, Deploy e Operação:** Documento v0.13 separa execução atual, ensaio local de recuperação, proposta de continuidade e produção planejada.
 
@@ -1088,7 +1100,7 @@ Este documento deverá ser atualizado após:
 
 **Deploy:** Ainda não realizado.
 
-**Próximo passo:** Homologar o fluxo geral e os catálogos institucionais integrados com os usuários, conectar o fluxo de utilizações institucionais no frontend conforme os contratos existentes e preparar homologação sem antecipar decisões de produção.
+**Próximo passo:** Homologar com os usuários os fluxos geral e institucional e os catálogos integrados, conectar o resumo operacional no frontend conforme o contrato existente e preparar a homologação sem antecipar decisões de produção.
 
 **Responsáveis pela documentação:**
 
