@@ -795,7 +795,7 @@ O estado das issues deve ser confirmado diretamente no GitHub antes de encerrar 
 | #110 | Aviso opcional de GSSAPI na conexão local | Concluída e integrada pela PR #111 |
 | #112 | Validação automática dos dados fictícios de demonstração | Concluída e integrada pela PR #113 |
 | #118 | Integração do fluxo geral no frontend | Concluída e integrada pelo PR #136 |
-| #119 | Cadastros e permissões administrativas no frontend | Implementação concluída; revisão agregada pendente |
+| #119 | Cadastros e permissões administrativas no frontend | Concluída após revisão agregada das entregas filhas |
 | #120 | Testes de interface e auditoria de acessibilidade | Concluída e integrada pelo PR #137 |
 | #121 | Sincronização dos fluxos homologados com o Figma | Aguardando homologação da Issue #162 |
 | #127 | Alinhamento do registro geral ao MVP | Concluída e integrada pelo PR #135 |
