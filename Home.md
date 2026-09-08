@@ -24,9 +24,11 @@ Esta wiki centraliza toda a documentação do projeto integrador: visão, requis
 > registros permitidos pela API. As utilizações de veículos institucionais também
 > estão integradas: Porteiro e Vigilante registram saídas e retornos e consultam
 > utilizações abertas; Setor de Transporte consulta o histórico; Administrador
-> possui ambas as visões conforme a política aplicada pela API. A CI executa 91 testes
+> possui ambas as visões conforme a política aplicada pela API. A Visão geral
+> consulta o resumo operacional por data, com totais agregados dos acessos gerais,
+> da frota institucional e dos eventos, sem expor pessoas ou veículos. A CI executa 104 testes
 > frontend e auditoria automatizada de acessibilidade nos fluxos críticos atuais.
-> A administração, o resumo operacional, a
+> A administração, a
 > auditoria dos demais casos de uso,
 > homologação e produção continuam
 > em desenvolvimento. O sistema ainda não está pronto para uso real. Consulte o

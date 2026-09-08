@@ -2,9 +2,9 @@
 
 **Projeto:** Controle de Acesso de Veículos  
 **Instituição:** Instituto Federal de Pernambuco — Campus Belo Jardim  
-**Versão:** 1.7<br>
-**Status:** Fluxo geral, catálogos, autorizações de eventos e utilizações institucionais integrados no frontend para desenvolvimento e QA; produto ainda não liberado para operação real<br>
-**Data de referência:** 7 de setembro de 2026<br>
+**Versão:** 1.8<br>
+**Status:** Fluxos geral e institucional, catálogos, autorizações de eventos e resumo operacional integrados no frontend para desenvolvimento e QA; produto ainda não liberado para operação real<br>
+**Data de referência:** 8 de setembro de 2026<br>
 
 ---
 
@@ -12,7 +12,7 @@
 
 Este manual será a referência de uso do sistema para porteiros, vigilantes, Setor de Transporte e demais perfis que forem validados. Ele existe desde o início para que instruções operacionais acompanhem a implementação e sejam verificadas com usuários reais.
 
-O documento não representa uma aplicação pronta. O frontend já integra com a API o login, o fluxo geral de entrada, consulta de acessos abertos, saída manual, histórico, os catálogos ativos de veículos e motoristas institucionais, as autorizações de eventos e as utilizações de veículos institucionais. A API também possui provisionamento de contas e resumo operacional diário, mas esses outros módulos ainda não estão integralmente conectados à interface e as regras precisam de validação com a portaria.
+O documento não representa uma aplicação pronta. O frontend já integra com a API o login, o fluxo geral de entrada, consulta de acessos abertos, saída manual, histórico, os catálogos ativos de veículos e motoristas institucionais, as autorizações de eventos, as utilizações de veículos institucionais e o resumo operacional diário. A API também possui provisionamento e administração de contas, mas esse módulo ainda não está conectado à interface e as regras precisam de validação com a portaria.
 
 Para instalação, configuração, migrations, containers e diagnóstico técnico, consulte o [Guia de Execução, Configuração, Deploy e Operação](Guia-de-Execucao-Configuracao-Deploy-e-Operacao).
 
@@ -90,7 +90,17 @@ O histórico oferece filtros por período, placa, identificação da frota, veí
 
 Este incremento foi incorporado pela [Issue #152](https://github.com/ifpebj-ti/controle-acesso-veiculos/issues/152) e pelo [PR #153](https://github.com/ifpebj-ti/controle-acesso-veiculos/pull/153). Correções posteriores de dados, homologação em navegador e com tecnologias assistivas e validação institucional continuam fora desta entrega.
 
-### 3.6. Disponibilidade da API
+### 3.6. Resumo operacional diário
+
+O caminho `/visao-geral` consulta `GET /operations/daily-summary`. Os quatro perfis autenticados podem selecionar uma data local e consultar três grupos de totais: entradas, saídas e registros gerais abertos; saídas, retornos e utilizações institucionais abertas; entradas vinculadas a eventos e quantidade de eventos com entradas.
+
+“No início” representa registros recebidos do dia anterior. “No fim” representa os registros que permanecem abertos ao final do período consultado. Esses números não classificam atraso, irregularidade, ocorrência nem fechamento formal de turno. A resposta é agregada e não contém nomes, documentos, placas, itinerários ou observações.
+
+A interface distingue carregamento, dia sem movimentações, falha de consulta e acesso negado. Uma falha remove totais antigos e não apresenta zero como quantidade conhecida. “Tentar novamente” repete somente a consulta da data aplicada. A data e o fuso exibidos vêm da resposta validada da API.
+
+Este incremento foi incorporado pela [Issue #155](https://github.com/ifpebj-ti/controle-acesso-veiculos/issues/155) e pelo [PR #156](https://github.com/ifpebj-ti/controle-acesso-veiculos/pull/156). Validação em navegador real, responsividade, tecnologias assistivas e homologação institucional permanecem pendentes.
+
+### 3.7. Disponibilidade da API
 
 Desenvolvedores e responsáveis por QA podem verificar a disponibilidade técnica da API pelos endpoints:
 
@@ -102,7 +112,7 @@ GET /health/ready
 
 `/health` e `/health/live` verificam o processo HTTP. `/health/ready` também verifica o PostgreSQL. O endpoint `/weatherforecast` permanece apenas como verificação técnica temporária e não faz parte do produto.
 
-### 3.7. API funcional para desenvolvimento e QA
+### 3.8. API funcional para desenvolvimento e QA
 
 Após autenticar uma conta autorizada em `POST /auth/login`, é possível testar:
 
@@ -182,11 +192,11 @@ resposta contém somente totais agregados: não inclui nome, documento, placa,
 itinerário ou observação e não classifica automaticamente atrasos ou
 irregularidades.
 
-### 3.8. Persistência
+### 3.9. Persistência
 
 O esquema PostgreSQL é criado por migrations do Entity Framework Core. Doze migrations estão versionadas. O resumo diário consulta as tabelas existentes e não exige migration ou tabela de fechamento. A API já executa os dois fluxos verticais, suas consultas históricas, a autorização básica de eventos e o resumo agregado, mas a operação completa ainda depende das demais funcionalidades, validação institucional e interface.
 
-### 3.9. Dados fictícios para demonstração
+### 3.10. Dados fictícios para demonstração
 
 Desenvolvimento e QA podem preparar uma demonstração local representativa sem
 usar dados pessoais reais nem escrever diretamente no PostgreSQL. Com a API
@@ -283,3 +293,4 @@ Cada fluxo somente deverá ser marcado como disponível quando:
 | 1.5 | 07/09/2026 | Documentado o catálogo ativo de motoristas integrado pela Issue #141 e pelo PR #142 |
 | 1.6 | 07/09/2026 | Documentadas as autorizações de eventos integradas pela Issue #148 e pelo PR #149 |
 | 1.7 | 07/09/2026 | Documentadas as utilizações institucionais integradas pela Issue #152 e pelo PR #153 |
+| 1.8 | 08/09/2026 | Documentado o resumo operacional integrado pela Issue #155 e pelo PR #156 |
