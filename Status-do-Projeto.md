@@ -1,5 +1,16 @@
 # Status do Projeto
 
+> **Administração de contas no frontend — 8 de setembro de 2026:** a Issue #158
+> e o PR #159 conectaram a área do Administrador ao catálogo autenticado de
+> contas. A interface pesquisa por nome ou e-mail, filtra por situação, pagina,
+> cria, desativa e reativa contas conforme o contrato da API. Estados de
+> carregamento, vazio, falha, acesso negado e recarga após mutação persistida são
+> distintos; erros de campo possuem associação acessível e operações duplicadas
+> são bloqueadas. A terminologia não presume vínculo funcional nem e-mail
+> institucional. Os 118 testes frontend e os checks de frontend, dependências e
+> containers foram aprovados. Consulta da auditoria, recuperação de senha,
+> homologação em navegador e validação institucional permanecem pendentes.
+>
 > **Resumo operacional no frontend — 8 de setembro de 2026:** a Issue #155 e o
 > PR #156 substituíram os indicadores demonstrativos da Visão geral pela consulta
 > autenticada de `GET /operations/daily-summary`. Os quatro perfis consultam uma
@@ -176,8 +187,8 @@
 
 **Cliente inicial:** Eurico Lopes — Setor de Transporte  
 **Data de referência:** 8 de setembro de 2026<br>
-**Versão do documento:** 0.33<br>
-**Status geral:** Fluxos geral e institucional, catálogos, autorização básica de eventos e resumo operacional diário integrados no frontend; produto ainda não validado nem pronto para operação real<br>
+**Versão do documento:** 0.34<br>
+**Status geral:** Fluxos geral e institucional, catálogos, autorização básica de eventos, resumo operacional diário e administração de contas integrados no frontend; produto ainda não validado nem pronto para operação real<br>
 
 ---
 
@@ -205,7 +216,7 @@ Já existem documentos estruturados sobre:
 
 Já estão implementados o monorepo, o frontend inicial, o backend .NET 10, o domínio e a persistência, o PostgreSQL 16 no Compose, doze migrations, Docker/CI endurecidos, autenticação JWT, provisionamento e ciclo administrativo de contas individuais, consulta administrativa da auditoria, controles transversais, os fluxos geral e institucional, as autorizações de eventos, o resumo operacional diário e a exportação OpenTelemetry opcional. Entradas podem consumir placa específica ou cota por tipo, com validação de vigência e concorrência no PostgreSQL. A matriz do MVP permite ao Transporte supervisionar e consultar o histórico geral sem operar ou corrigir registros. O resumo por data institucional agrega movimentos, registros herdados do dia anterior e acessos vinculados a eventos sem expor pessoas ou veículos. A suíte possui 175 testes: 42 de Domain, 40 de Application e 93 de integração com PostgreSQL via Testcontainers.
 
-Ainda não está implementada no frontend a tela integrada de administração. Também permanecem pendentes correções de placa, condutor ou horários, correções institucionais, auditoria dos demais casos de uso, recuperação de senha e encerramento explícito de sessões, ambiente de homologação, deploy, backup protegido de produção e plataforma externa de monitoramento. O ambiente local já possui dump lógico, restauração completa em banco isolado e verificação contínua no GitHub Actions; a API já oferece sinais OTLP, mas ainda não possui collector, painéis ou alertas. Isso não substitui as decisões institucionais da Issue #30; por isso, o sistema não está pronto para uso real na portaria.
+A administração de contas está integrada no frontend; a consulta da trilha de auditoria permanece pendente na Issue #161. Também permanecem pendentes correções de placa, condutor ou horários, correções institucionais, recuperação de senha e encerramento explícito de sessões, ambiente de homologação, deploy, backup protegido de produção e plataforma externa de monitoramento. O ambiente local já possui dump lógico, restauração completa em banco isolado e verificação contínua no GitHub Actions; a API já oferece sinais OTLP, mas ainda não possui collector, painéis ou alertas. Isso não substitui as decisões institucionais da Issue #30; por isso, o sistema não está pronto para uso real na portaria.
 
 As decisões documentadas continuam preliminares até serem validadas pela equipe, pelos professores, pelo cliente e pelos responsáveis envolvidos no processo.
 
@@ -781,6 +792,9 @@ O estado das issues deve ser confirmado diretamente no GitHub antes de encerrar 
 | #148 | Autorizações de eventos no frontend | Concluída e integrada pelo PR #149 |
 | #152 | Utilizações de veículos institucionais no frontend | Concluída e integrada pelo PR #153 |
 | #155 | Resumo operacional diário no frontend | Concluída e integrada pelo PR #156 |
+| #158 | Administração de contas no frontend | Concluída e integrada pelo PR #159 |
+| #160 | Atualização da Wiki após o PR #159 | Concluída após a integração |
+| #161 | Consulta de auditoria no frontend | Planejada; filha da Issue #119 |
 
 ---
 
@@ -1064,7 +1078,7 @@ Este documento deverá ser atualizado após:
 
 **Status geral:** Fundação técnica e persistência implementadas; produto operacional ainda em construção.
 
-**Versão do documento:** 0.33.
+**Versão do documento:** 0.34.
 
 **Formulários analisados:** 7 de 7.
 
@@ -1080,7 +1094,7 @@ Este documento deverá ser atualizado após:
 
 **Segurança e Privacidade:** Documento v1.2 registra autenticação, rate limiting, auditoria transacional e a proposta de continuidade, mantendo validações institucionais pendentes.
 
-**Estratégia de Testes:** Documento v0.26 registra 175 testes backend e 104 testes frontend na `main`, incluindo auditoria automatizada de acessibilidade nos fluxos críticos atuais.
+**Estratégia de Testes:** Documento v0.27 registra 175 testes backend e 118 testes frontend na `main`, incluindo auditoria automatizada de acessibilidade nos fluxos críticos atuais.
 
 **Guia de Execução, Configuração, Deploy e Operação:** Documento v0.13 separa execução atual, ensaio local de recuperação, proposta de continuidade e produção planejada.
 
@@ -1106,13 +1120,13 @@ Este documento deverá ser atualizado após:
 
 **Validação pelos professores:** Pendente.
 
-**Implementação:** Fundação frontend/backend, segurança inicial, fluxos geral e institucional, manutenção controlada dos catálogos, vínculo operacional das entradas aos eventos e resumo operacional diário integrado ao frontend; validação e produto completo pendentes.
+**Implementação:** Fundação frontend/backend, segurança inicial, fluxos geral e institucional, manutenção controlada dos catálogos, vínculo operacional das entradas aos eventos, resumo operacional diário e administração de contas integrados ao frontend; validação e produto completo pendentes.
 
 **Pipeline:** Workflows, build, scans de imagens e ensaio de recuperação do PostgreSQL implementados.
 
 **Deploy:** Ainda não realizado.
 
-**Próximo passo:** Homologar com os usuários os fluxos e o resumo integrados, conectar a administração de contas e a auditoria no frontend conforme os contratos existentes e preparar a homologação sem antecipar decisões de produção.
+**Próximo passo:** Integrar a consulta da auditoria pela Issue #161, homologar os quatro perfis e sincronizar no Figma somente os fluxos aprovados pela Issue #121, sem antecipar decisões de produção.
 
 **Responsáveis pela documentação:**
 

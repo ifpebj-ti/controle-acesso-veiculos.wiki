@@ -2,8 +2,8 @@
 
 **Projeto:** Controle de Acesso de Veículos  
 **Instituição:** Instituto Federal de Pernambuco — Campus Belo Jardim  
-**Versão:** 1.8<br>
-**Status:** Fluxos geral e institucional, catálogos, autorizações de eventos e resumo operacional integrados no frontend para desenvolvimento e QA; produto ainda não liberado para operação real<br>
+**Versão:** 1.9<br>
+**Status:** Fluxos geral e institucional, catálogos, autorizações de eventos, resumo operacional e administração de contas integrados no frontend para desenvolvimento e QA; produto ainda não liberado para operação real<br>
 **Data de referência:** 8 de setembro de 2026<br>
 
 ---
@@ -12,7 +12,7 @@
 
 Este manual será a referência de uso do sistema para porteiros, vigilantes, Setor de Transporte e demais perfis que forem validados. Ele existe desde o início para que instruções operacionais acompanhem a implementação e sejam verificadas com usuários reais.
 
-O documento não representa uma aplicação pronta. O frontend já integra com a API o login, o fluxo geral de entrada, consulta de acessos abertos, saída manual, histórico, os catálogos ativos de veículos e motoristas institucionais, as autorizações de eventos, as utilizações de veículos institucionais e o resumo operacional diário. A API também possui provisionamento e administração de contas, mas esse módulo ainda não está conectado à interface e as regras precisam de validação com a portaria.
+O documento não representa uma aplicação pronta. O frontend já integra com a API o login, o fluxo geral de entrada, consulta de acessos abertos, saída manual, histórico, os catálogos ativos de veículos e motoristas institucionais, as autorizações de eventos, as utilizações de veículos institucionais, o resumo operacional diário e a administração de contas. A consulta administrativa da trilha de auditoria ainda não está conectada à interface, e as regras precisam de validação com os perfis envolvidos.
 
 Para instalação, configuração, migrations, containers e diagnóstico técnico, consulte o [Guia de Execução, Configuração, Deploy e Operação](Guia-de-Execucao-Configuracao-Deploy-e-Operacao).
 
@@ -100,7 +100,15 @@ A interface distingue carregamento, dia sem movimentações, falha de consulta e
 
 Este incremento foi incorporado pela [Issue #155](https://github.com/ifpebj-ti/controle-acesso-veiculos/issues/155) e pelo [PR #156](https://github.com/ifpebj-ti/controle-acesso-veiculos/pull/156). Validação em navegador real, responsividade, tecnologias assistivas e homologação institucional permanecem pendentes.
 
-### 3.7. Disponibilidade da API
+### 3.7. Administração de contas
+
+O caminho `/usuarios` é destinado ao Administrador e consulta o catálogo real de contas. A interface permite pesquisar por nome ou e-mail, filtrar contas ativas ou inativas, navegar entre páginas, criar uma conta e confirmar sua desativação ou reativação. Os rótulos “Nome da pessoa”, “E-mail de acesso” e “Usuário” evitam presumir vínculo empregatício ou obrigatoriedade de endereço institucional.
+
+A senha temporária é enviada diretamente na criação e deixa de permanecer no formulário após o sucesso. A interface não exibe hash, não armazena credenciais e não substitui a autorização do servidor. Carregamento, resultado vazio, falha de consulta, acesso negado e falha após uma mutação já persistida possuem mensagens distintas. Quando o catálogo está indisponível, uma nova conta não pode ser iniciada até a consulta ser recuperada.
+
+A API atual não permite alterar nome, e-mail, perfil ou senha de uma conta existente, nem oferece recuperação de senha. A trilha de auditoria será integrada pela [Issue #161](https://github.com/ifpebj-ti/controle-acesso-veiculos/issues/161). A administração de contas foi incorporada pela [Issue #158](https://github.com/ifpebj-ti/controle-acesso-veiculos/issues/158) e pelo [PR #159](https://github.com/ifpebj-ti/controle-acesso-veiculos/pull/159). A definição de quem exercerá o papel de Administrador depende de homologação institucional.
+
+### 3.8. Disponibilidade da API
 
 Desenvolvedores e responsáveis por QA podem verificar a disponibilidade técnica da API pelos endpoints:
 
@@ -112,7 +120,7 @@ GET /health/ready
 
 `/health` e `/health/live` verificam o processo HTTP. `/health/ready` também verifica o PostgreSQL. O endpoint `/weatherforecast` permanece apenas como verificação técnica temporária e não faz parte do produto.
 
-### 3.8. API funcional para desenvolvimento e QA
+### 3.9. API funcional para desenvolvimento e QA
 
 Após autenticar uma conta autorizada em `POST /auth/login`, é possível testar:
 
@@ -192,11 +200,11 @@ resposta contém somente totais agregados: não inclui nome, documento, placa,
 itinerário ou observação e não classifica automaticamente atrasos ou
 irregularidades.
 
-### 3.9. Persistência
+### 3.10. Persistência
 
 O esquema PostgreSQL é criado por migrations do Entity Framework Core. Doze migrations estão versionadas. O resumo diário consulta as tabelas existentes e não exige migration ou tabela de fechamento. A API já executa os dois fluxos verticais, suas consultas históricas, a autorização básica de eventos e o resumo agregado, mas a operação completa ainda depende das demais funcionalidades, validação institucional e interface.
 
-### 3.10. Dados fictícios para demonstração
+### 3.11. Dados fictícios para demonstração
 
 Desenvolvimento e QA podem preparar uma demonstração local representativa sem
 usar dados pessoais reais nem escrever diretamente no PostgreSQL. Com a API
@@ -222,7 +230,7 @@ projetados. O guia completo e a limpeza segura estão no
 
 ## 4. Fluxos que o manual deverá cobrir
 
-Os itens 1, 3, 4, 5 e 11 já possuem fluxo integrado para desenvolvimento e QA. À medida que as demais funcionalidades forem implementadas e validadas, este manual deverá explicá-las com capturas de tela sem dados reais:
+Os itens 1, 3, 4, 5, 11 e 12 já possuem fluxo integrado para desenvolvimento e QA. À medida que as demais funcionalidades forem implementadas e validadas, este manual deverá explicá-las com capturas de tela sem dados reais:
 
 1. Entrar e sair do sistema com segurança.
 2. Localizar ou cadastrar pessoa e veículo.
@@ -235,6 +243,7 @@ Os itens 1, 3, 4, 5 e 11 já possuem fluxo integrado para desenvolvimento e QA. 
 9. Conferir registros conforme a permissão do perfil.
 10. Encerrar a sessão e agir em caso de indisponibilidade.
 11. Consultar e, conforme o perfil, manter autorizações de eventos.
+12. Pesquisar, criar, desativar e reativar contas como Administrador.
 
 O conteúdo deverá seguir o [MVP e Fluxo Digital](MVP-e-Fluxo-Digital), os [Requisitos e Backlog](Requisitos-e-Backlog) e as [Regras de Negócio](Regras-de-Negócio). Divergências devem gerar uma issue antes de alterar o comportamento do produto.
 
@@ -294,3 +303,4 @@ Cada fluxo somente deverá ser marcado como disponível quando:
 | 1.6 | 07/09/2026 | Documentadas as autorizações de eventos integradas pela Issue #148 e pelo PR #149 |
 | 1.7 | 07/09/2026 | Documentadas as utilizações institucionais integradas pela Issue #152 e pelo PR #153 |
 | 1.8 | 08/09/2026 | Documentado o resumo operacional integrado pela Issue #155 e pelo PR #156 |
+| 1.9 | 08/09/2026 | Documentada a administração de contas integrada pela Issue #158 e pelo PR #159 |
