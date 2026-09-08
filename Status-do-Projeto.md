@@ -1,5 +1,13 @@
 # Status do Projeto
 
+> **Clareza do estado do MVP e limpeza do frontend — 8 de setembro de 2026:** a
+> Issue #169 e o PR #170 corrigiram o aviso global para informar que o MVP está
+> integrado à API, sem confundir integração técnica com homologação
+> institucional ou liberação para produção. Arquivos sem referência do scaffold
+> inicial foram removidos, preservando a identidade visual em uso. A `main`
+> possui 130 testes frontend em 21 arquivos, e os checks de frontend,
+> dependências e containers foram aprovados.
+>
 > **Consulta da auditoria no frontend — 8 de setembro de 2026:** a Issue #161 e
 > o PR #164 integraram `GET /audits` à área do Administrador em modo somente
 > leitura. A interface filtra por período, ação, entidade, registro, usuário e
@@ -197,7 +205,7 @@
 
 **Cliente inicial:** Eurico Lopes — Setor de Transporte  
 **Data de referência:** 8 de setembro de 2026<br>
-**Versão do documento:** 0.35<br>
+**Versão do documento:** 0.36<br>
 **Status geral:** Fluxos geral e institucional, catálogos, autorização básica de eventos, resumo operacional, administração de contas e consulta da auditoria integrados no frontend; produto ainda não validado nem pronto para operação real<br>
 
 ---
@@ -810,6 +818,8 @@ O estado das issues deve ser confirmado diretamente no GitHub antes de encerrar 
 | #162 | Homologação manual dos quatro perfis | Pendente de execução com representantes adequados |
 | #163 | Validação do fluxo rápido de servidores e terceirizados | Pesquisa separada; fora do núcleo atual do MVP |
 | #165 | Atualização da Wiki após o PR #164 | Concluída nesta atualização |
+| #169 | Estado do MVP e limpeza do scaffold do frontend | Concluída e integrada pelo PR #170 |
+| #171 | Atualização da Wiki após o PR #170 | Concluída nesta atualização |
 
 ---
 
@@ -1094,7 +1104,7 @@ Este documento deverá ser atualizado após:
 
 **Status geral:** Fundação técnica e persistência implementadas; produto operacional ainda em construção.
 
-**Versão do documento:** 0.35.
+**Versão do documento:** 0.36.
 
 **Formulários analisados:** 7 de 7.
 
@@ -1110,7 +1120,7 @@ Este documento deverá ser atualizado após:
 
 **Segurança e Privacidade:** Documento v1.2 registra autenticação, rate limiting, auditoria transacional e a proposta de continuidade, mantendo validações institucionais pendentes.
 
-**Estratégia de Testes:** Documento v0.28 registra 175 testes backend e 129 testes frontend na `main`, incluindo a consulta administrativa da auditoria e auditoria automatizada de acessibilidade nos fluxos críticos atuais.
+**Estratégia de Testes:** Documento v0.29 registra 175 testes backend e 130 testes frontend na `main`, incluindo a consulta administrativa da auditoria e auditoria automatizada de acessibilidade nos fluxos críticos atuais.
 
 **Guia de Execução, Configuração, Deploy e Operação:** Documento v0.13 separa execução atual, ensaio local de recuperação, proposta de continuidade e produção planejada.
 

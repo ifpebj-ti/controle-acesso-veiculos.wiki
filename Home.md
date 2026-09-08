@@ -31,8 +31,11 @@ Esta wiki centraliza toda a documentação do projeto integrador: visão, requis
 > conforme o contrato e a autorização da API. Na mesma área administrativa, a
 > consulta somente leitura da trilha de auditoria oferece filtros por período,
 > ação, entidade, registro, ator e origem, com paginação e estados distintos. A
-> CI executa 129 testes
+> CI executa 130 testes
 > frontend e auditoria automatizada de acessibilidade nos fluxos críticos atuais.
+> O aviso global distingue a integração técnica já concluída da homologação e
+> da liberação para produção ainda pendentes; resíduos sem uso do scaffold
+> inicial foram removidos pelo PR #170.
 > A homologação com os quatro perfis e a produção continuam
 > em desenvolvimento. O sistema ainda não está pronto para uso real. Consulte o
 > [Status do Projeto](Status-do-Projeto) para distinguir entregas concluídas,

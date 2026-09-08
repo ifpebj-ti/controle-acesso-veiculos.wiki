@@ -5,7 +5,7 @@
 **Disciplina:** Projeto Integrador — Práticas Reais de Software e Segurança  
 **Equipe:** José Ernandes Gonçalves Costa; Raíssa Beatriz Marinho dos Santos  
 **Cliente inicial:** Eurico Lopes — Setor de Transporte  
-**Versão:** 0.28<br>
+**Versão:** 0.29<br>
 **Status:** Suítes automatizadas de backend e frontend implementadas; carga, testes ponta a ponta e homologação pendentes<br>
 **Data de referência:** 8 de setembro de 2026<br>
 **Documentos relacionados:** MVP e Fluxo Digital v0.1; Requisitos e Backlog v0.3; Regras de Negócio v0.1; Modelo de Dados v0.3; Arquitetura de Software — arc42 v0.2; Segurança e Privacidade v0.1; Decisão de Stack Tecnológica v0.2; Guia de Execução, Configuração, Deploy e Operação v0.2  
@@ -22,7 +22,7 @@ foram preservados para revisão da equipe.
 Estado atual:
 
 - 175 testes estão integrados à `main`: 42 de Domain, 40 de Application e 93 de integração;
-- 129 testes frontend em 21 arquivos estão integrados à `main`, cobrindo fluxos
+- 130 testes frontend em 21 arquivos estão integrados à `main`, cobrindo fluxos
   críticos, estados de consulta, navegação por perfil e regressões de
   acessibilidade;
 - a CI do frontend executa ESLint, Vitest com Testing Library e auditoria
@@ -1098,7 +1098,7 @@ As evidências esperadas durante a implementação incluem:
 ## 23. Status, validação e próximas etapas
 
 **Documento:** Estratégia de Testes  
-**Versão:** 0.28<br>
+**Versão:** 0.29<br>
 **Status:** Suítes backend e frontend e barreiras descartáveis de banco, containers e demonstração implementadas; carga, ponta a ponta e homologação pendentes<br>
 **Núcleo considerado:** Formulários nº 01 e nº 02  
 **MVP:** Preliminar  
@@ -1120,7 +1120,7 @@ As evidências esperadas durante a implementação incluem:
 
 - Ferramentas de teste backend: xUnit, Testcontainers e `WebApplicationFactory` implementados.
 - Testes na `main`: 175 testes — 42 de Domain, 40 de Application e 93 de integração.
-- Testes frontend na `main`: 129 testes em 21 arquivos com Vitest, Testing Library e axe-core.
+- Testes frontend na `main`: 130 testes em 21 arquivos com Vitest, Testing Library e axe-core.
 - Pipeline: Workflows de backend, frontend, containers, recuperação e dados de demonstração implementados.
 - Cobertura: coletada como Cobertura pela CI, sem meta percentual aprovada.
 - Ambiente de homologação: Ainda não existe ou não foi confirmado.
@@ -1257,6 +1257,15 @@ As evidências esperadas durante a implementação incluem:
 - Atualizada a baseline para 129 testes frontend em 21 arquivos após a integração da consulta administrativa da auditoria pela Issue #161 e pelo PR #164.
 - Registrados testes de contrato, restrição por perfil, filtros locais e da API, paginação, falha, nova tentativa, conteúdo JSON seguro, acessibilidade e preservação das contas ao alternar áreas.
 - Mantida separada a cobertura automatizada da homologação manual com os quatro perfis na Issue #162.
+
+### Principais alterações da versão 0.29
+
+- Atualizada a baseline para 130 testes frontend em 21 arquivos após a correção
+  do estado global do MVP pela Issue #169 e pelo PR #170.
+- Registrada a proteção automatizada do texto que separa integração técnica,
+  homologação institucional e liberação para produção.
+- Confirmada pelo build a remoção de estilos, página e imagens sem referências
+  do scaffold inicial.
 
 ### Próximas etapas
 
