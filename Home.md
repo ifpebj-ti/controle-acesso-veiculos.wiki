@@ -28,10 +28,12 @@ Esta wiki centraliza toda a documentação do projeto integrador: visão, requis
 > consulta o resumo operacional por data, com totais agregados dos acessos gerais,
 > da frota institucional e dos eventos, sem expor pessoas ou veículos. O
 > Administrador também pesquisa, cria, desativa e reativa contas pela interface,
-> conforme o contrato e a autorização da API. A CI executa 118 testes
+> conforme o contrato e a autorização da API. Na mesma área administrativa, a
+> consulta somente leitura da trilha de auditoria oferece filtros por período,
+> ação, entidade, registro, ator e origem, com paginação e estados distintos. A
+> CI executa 129 testes
 > frontend e auditoria automatizada de acessibilidade nos fluxos críticos atuais.
-> A consulta da trilha de auditoria no frontend,
-> homologação e produção continuam
+> A homologação com os quatro perfis e a produção continuam
 > em desenvolvimento. O sistema ainda não está pronto para uso real. Consulte o
 > [Status do Projeto](Status-do-Projeto) para distinguir entregas concluídas,
 > hipóteses que precisam de validação e itens planejados.

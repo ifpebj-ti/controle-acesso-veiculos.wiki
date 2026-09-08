@@ -2,8 +2,8 @@
 
 **Projeto:** Controle de Acesso de Veículos  
 **Instituição:** Instituto Federal de Pernambuco — Campus Belo Jardim  
-**Versão:** 1.9<br>
-**Status:** Fluxos geral e institucional, catálogos, autorizações de eventos, resumo operacional e administração de contas integrados no frontend para desenvolvimento e QA; produto ainda não liberado para operação real<br>
+**Versão:** 2.0<br>
+**Status:** Fluxos geral e institucional, catálogos, autorizações de eventos, resumo operacional, administração de contas e consulta da auditoria integrados no frontend para desenvolvimento e QA; produto ainda não liberado para operação real<br>
 **Data de referência:** 8 de setembro de 2026<br>
 
 ---
@@ -12,7 +12,7 @@
 
 Este manual será a referência de uso do sistema para porteiros, vigilantes, Setor de Transporte e demais perfis que forem validados. Ele existe desde o início para que instruções operacionais acompanhem a implementação e sejam verificadas com usuários reais.
 
-O documento não representa uma aplicação pronta. O frontend já integra com a API o login, o fluxo geral de entrada, consulta de acessos abertos, saída manual, histórico, os catálogos ativos de veículos e motoristas institucionais, as autorizações de eventos, as utilizações de veículos institucionais, o resumo operacional diário e a administração de contas. A consulta administrativa da trilha de auditoria ainda não está conectada à interface, e as regras precisam de validação com os perfis envolvidos.
+O documento não representa uma aplicação pronta. O frontend já integra com a API o login, o fluxo geral de entrada, consulta de acessos abertos, saída manual, histórico, os catálogos ativos de veículos e motoristas institucionais, as autorizações de eventos, as utilizações de veículos institucionais, o resumo operacional diário, a administração de contas e a consulta administrativa da trilha de auditoria. As regras e a experiência de uso ainda precisam de validação com os perfis envolvidos.
 
 Para instalação, configuração, migrations, containers e diagnóstico técnico, consulte o [Guia de Execução, Configuração, Deploy e Operação](Guia-de-Execucao-Configuracao-Deploy-e-Operacao).
 
@@ -102,13 +102,23 @@ Este incremento foi incorporado pela [Issue #155](https://github.com/ifpebj-ti/c
 
 ### 3.7. Administração de contas
 
-O caminho `/usuarios` é destinado ao Administrador e consulta o catálogo real de contas. A interface permite pesquisar por nome ou e-mail, filtrar contas ativas ou inativas, navegar entre páginas, criar uma conta e confirmar sua desativação ou reativação. Os rótulos “Nome da pessoa”, “E-mail de acesso” e “Usuário” evitam presumir vínculo empregatício ou obrigatoriedade de endereço institucional.
+O caminho `/administracao` é destinado ao Administrador e consulta o catálogo real de contas. A interface permite pesquisar por nome ou e-mail, filtrar contas ativas ou inativas, navegar entre páginas, criar uma conta e confirmar sua desativação ou reativação. Os rótulos “Nome da pessoa”, “E-mail de acesso” e “Usuário” evitam presumir vínculo empregatício ou obrigatoriedade de endereço institucional.
 
 A senha temporária é enviada diretamente na criação e deixa de permanecer no formulário após o sucesso. A interface não exibe hash, não armazena credenciais e não substitui a autorização do servidor. Carregamento, resultado vazio, falha de consulta, acesso negado e falha após uma mutação já persistida possuem mensagens distintas. Quando o catálogo está indisponível, uma nova conta não pode ser iniciada até a consulta ser recuperada.
 
-A API atual não permite alterar nome, e-mail, perfil ou senha de uma conta existente, nem oferece recuperação de senha. A trilha de auditoria será integrada pela [Issue #161](https://github.com/ifpebj-ti/controle-acesso-veiculos/issues/161). A administração de contas foi incorporada pela [Issue #158](https://github.com/ifpebj-ti/controle-acesso-veiculos/issues/158) e pelo [PR #159](https://github.com/ifpebj-ti/controle-acesso-veiculos/pull/159). A definição de quem exercerá o papel de Administrador depende de homologação institucional.
+A API atual não permite alterar nome, e-mail, perfil ou senha de uma conta existente, nem oferece recuperação de senha. A administração de contas foi incorporada pela [Issue #158](https://github.com/ifpebj-ti/controle-acesso-veiculos/issues/158) e pelo [PR #159](https://github.com/ifpebj-ti/controle-acesso-veiculos/pull/159). A definição de quem exercerá o papel de Administrador depende de homologação institucional.
 
-### 3.8. Disponibilidade da API
+### 3.8. Trilha de auditoria
+
+Na área “Trilha de auditoria” de `/administracao`, o Administrador consulta `GET /audits` em modo somente leitura. A tela inicia com os últimos 30 dias e permite filtrar por período de até 90 dias, ação, entidade, identificador do registro, identificador do usuário e origem humana ou do sistema. Os resultados são paginados e exibem data e hora, ação, entidade, registro, origem, detalhes e os estados anterior e novo disponíveis.
+
+Detalhes e estados JSON são apresentados como texto, sem interpretar seu conteúdo como HTML. Campos nulos são identificados como não informados; a interface não inventa nomes para atores que a API identifica apenas por número nem oferece um catálogo de entidades inexistente no contrato.
+
+Erros locais e devolvidos pela API são associados aos filtros correspondentes. Um erro de preenchimento preserva o último resultado válido e não cria nova requisição. Uma falha real de consulta remove resultados antigos, não apresenta zero como quantidade conhecida e oferece “Tentar novamente”. Ao alternar entre contas e auditoria, os filtros e resultados das contas permanecem coerentes.
+
+O frontend oculta essa área dos demais perfis, e o backend continua responsável pela autorização efetiva. A exclusividade do Administrador e a experiência de uso ainda dependem da homologação da [Issue #162](https://github.com/ifpebj-ti/controle-acesso-veiculos/issues/162). A integração foi incorporada pela [Issue #161](https://github.com/ifpebj-ti/controle-acesso-veiculos/issues/161) e pelo [PR #164](https://github.com/ifpebj-ti/controle-acesso-veiculos/pull/164).
+
+### 3.9. Disponibilidade da API
 
 Desenvolvedores e responsáveis por QA podem verificar a disponibilidade técnica da API pelos endpoints:
 
@@ -120,7 +130,7 @@ GET /health/ready
 
 `/health` e `/health/live` verificam o processo HTTP. `/health/ready` também verifica o PostgreSQL. O endpoint `/weatherforecast` permanece apenas como verificação técnica temporária e não faz parte do produto.
 
-### 3.9. API funcional para desenvolvimento e QA
+### 3.10. API funcional para desenvolvimento e QA
 
 Após autenticar uma conta autorizada em `POST /auth/login`, é possível testar:
 
@@ -200,11 +210,11 @@ resposta contém somente totais agregados: não inclui nome, documento, placa,
 itinerário ou observação e não classifica automaticamente atrasos ou
 irregularidades.
 
-### 3.10. Persistência
+### 3.11. Persistência
 
 O esquema PostgreSQL é criado por migrations do Entity Framework Core. Doze migrations estão versionadas. O resumo diário consulta as tabelas existentes e não exige migration ou tabela de fechamento. A API já executa os dois fluxos verticais, suas consultas históricas, a autorização básica de eventos e o resumo agregado, mas a operação completa ainda depende das demais funcionalidades, validação institucional e interface.
 
-### 3.11. Dados fictícios para demonstração
+### 3.12. Dados fictícios para demonstração
 
 Desenvolvimento e QA podem preparar uma demonstração local representativa sem
 usar dados pessoais reais nem escrever diretamente no PostgreSQL. Com a API
@@ -304,3 +314,4 @@ Cada fluxo somente deverá ser marcado como disponível quando:
 | 1.7 | 07/09/2026 | Documentadas as utilizações institucionais integradas pela Issue #152 e pelo PR #153 |
 | 1.8 | 08/09/2026 | Documentado o resumo operacional integrado pela Issue #155 e pelo PR #156 |
 | 1.9 | 08/09/2026 | Documentada a administração de contas integrada pela Issue #158 e pelo PR #159 |
+| 2.0 | 08/09/2026 | Documentada a consulta administrativa da auditoria integrada pela Issue #161 e pelo PR #164 |
