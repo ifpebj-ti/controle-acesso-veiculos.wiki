@@ -2,9 +2,9 @@
 
 **Projeto:** Controle de Acesso de Veículos  
 **Instituição:** Instituto Federal de Pernambuco — Campus Belo Jardim  
-**Versão:** 2.0<br>
+**Versão:** 2.1<br>
 **Status:** Fluxos geral e institucional, catálogos, autorizações de eventos, resumo operacional, administração de contas e consulta da auditoria integrados no frontend para desenvolvimento e QA; produto ainda não liberado para operação real<br>
-**Data de referência:** 8 de setembro de 2026<br>
+**Data de referência:** 9 de setembro de 2026<br>
 
 ---
 
@@ -43,6 +43,21 @@ O frontend React oferece, para desenvolvimento e QA, os seguintes caminhos integ
 - `/acessos/novo`: registro de placa, condutor, categoria, objetivo e dados complementares opcionais; o horário oficial é definido pelo servidor;
 - `/acessos/abertos`: consulta e busca local dos acessos ainda abertos, atualização manual da lista e registro de saída após confirmação;
 - `/acessos/historico`: consulta paginada por período, placa, condutor, categoria e situação.
+
+Em `/acessos/novo`, “Registrar e continuar” é o caminho principal para uma
+sequência de atendimento: depois de uma resposta bem-sucedida, os dados
+concluídos são limpos, o sucesso é anunciado de forma acessível e o foco retorna
+ao campo Placa. “Registrar e ver acessos” conclui a mesma entrada e abre
+`/acessos/abertos` para conferência. As duas ações ficam bloqueadas enquanto a
+requisição está pendente. Se a validação ou a API falhar, os valores permanecem
+disponíveis para correção e uma confirmação anterior não continua visível.
+
+O caminho consecutivo foi incorporado pela
+[Issue #167](https://github.com/ifpebj-ti/controle-acesso-veiculos/issues/167) e
+pelo [PR #168](https://github.com/ifpebj-ti/controle-acesso-veiculos/pull/168).
+Sua utilidade, nomenclatura e prioridade visual ainda dependem da homologação
+com os perfis operacionais na
+[Issue #162](https://github.com/ifpebj-ti/controle-acesso-veiculos/issues/162).
 
 Porteiro, Vigilante e Administrador acessam o registro e o encerramento do fluxo geral conforme a política atual da API. Setor de Transporte possui consulta ao histórico, mas não recebe operação de entrada ou saída. A restrição visual orienta a navegação; a autorização efetiva continua sendo aplicada pelo servidor.
 
@@ -315,3 +330,4 @@ Cada fluxo somente deverá ser marcado como disponível quando:
 | 1.8 | 08/09/2026 | Documentado o resumo operacional integrado pela Issue #155 e pelo PR #156 |
 | 1.9 | 08/09/2026 | Documentada a administração de contas integrada pela Issue #158 e pelo PR #159 |
 | 2.0 | 08/09/2026 | Documentada a consulta administrativa da auditoria integrada pela Issue #161 e pelo PR #164 |
+| 2.1 | 09/09/2026 | Documentado o fluxo consecutivo de entradas gerais incorporado pela Issue #167 e pelo PR #168 |

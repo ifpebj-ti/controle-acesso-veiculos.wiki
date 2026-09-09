@@ -13,7 +13,7 @@ na organização dos registros e na segurança do campus.
 
 Esta wiki centraliza toda a documentação do projeto integrador: visão, requisitos, arquitetura, segurança, operação, testes e status das sprints.
 
-> **Estado em 08/09/2026:** a base técnica, PostgreSQL, containers, CI, testes,
+> **Estado em 09/09/2026:** a base técnica, PostgreSQL, containers, CI, testes,
 > autenticação, provisionamento de contas, os fluxos operacionais geral e
 > institucional, suas consultas históricas, a manutenção controlada dos catálogos de frota e motoristas, a proposta de continuidade, a base de observabilidade OTLP, a proveniência verificável e os SBOMs atestados das imagens OCI estão documentados. O protótipo
 > do fluxo geral de veículos está alinhado ao escopo vigente e sua interface já
@@ -31,7 +31,10 @@ Esta wiki centraliza toda a documentação do projeto integrador: visão, requis
 > conforme o contrato e a autorização da API. Na mesma área administrativa, a
 > consulta somente leitura da trilha de auditoria oferece filtros por período,
 > ação, entidade, registro, ator e origem, com paginação e estados distintos. A
-> CI executa 130 testes
+> entrada geral também oferece um caminho consecutivo que, após o sucesso,
+> reinicia o formulário e devolve o foco à placa, além do caminho que abre os
+> acessos em aberto. Falhas preservam os dados para correção e não mantêm uma
+> confirmação anterior. Esse incremento foi incorporado pelo PR #168. A CI executa 134 testes
 > frontend e auditoria automatizada de acessibilidade nos fluxos críticos atuais.
 > O aviso global distingue a integração técnica já concluída da homologação e
 > da liberação para produção ainda pendentes; resíduos sem uso do scaffold

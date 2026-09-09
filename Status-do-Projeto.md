@@ -1,5 +1,15 @@
 # Status do Projeto
 
+> **Fluxo consecutivo de entradas gerais — 9 de setembro de 2026:** a Issue
+> #167 e o PR #168 incorporaram dois caminhos de conclusão em
+> `/acessos/novo`. “Registrar e continuar” limpa os dados somente após sucesso,
+> anuncia a conclusão e devolve o foco à placa; “Registrar e ver acessos” abre a
+> lista operacional. Falhas preservam os valores, removem sucesso antigo e as
+> duas ações permanecem bloqueadas durante a requisição. A `main` possui 134
+> testes frontend em 21 arquivos. A validação técnica em teclado e nas larguras
+> 390 × 844 e 1440 × 1000 foi concluída, mas a utilidade do atalho e a aprovação
+> institucional permanecem pendentes na Issue #162.
+>
 > **Clareza do estado do MVP e limpeza do frontend — 8 de setembro de 2026:** a
 > Issue #169 e o PR #170 corrigiram o aviso global para informar que o MVP está
 > integrado à API, sem confundir integração técnica com homologação
@@ -204,8 +214,8 @@
 - Raíssa Beatriz Marinho dos Santos.
 
 **Cliente inicial:** Eurico Lopes — Setor de Transporte  
-**Data de referência:** 8 de setembro de 2026<br>
-**Versão do documento:** 0.36<br>
+**Data de referência:** 9 de setembro de 2026<br>
+**Versão do documento:** 0.37<br>
 **Status geral:** Fluxos geral e institucional, catálogos, autorização básica de eventos, resumo operacional, administração de contas e consulta da auditoria integrados no frontend; produto ainda não validado nem pronto para operação real<br>
 
 ---
@@ -818,8 +828,10 @@ O estado das issues deve ser confirmado diretamente no GitHub antes de encerrar 
 | #162 | Homologação manual dos quatro perfis | Pendente de execução com representantes adequados |
 | #163 | Validação do fluxo rápido de servidores e terceirizados | Pesquisa separada; fora do núcleo atual do MVP |
 | #165 | Atualização da Wiki após o PR #164 | Concluída nesta atualização |
+| #167 | Fluxo consecutivo de entradas gerais | Concluída e integrada pelo PR #168 |
 | #169 | Estado do MVP e limpeza do scaffold do frontend | Concluída e integrada pelo PR #170 |
 | #171 | Atualização da Wiki após o PR #170 | Concluída nesta atualização |
+| #173 | Atualização da Wiki após o PR #168 | Concluída nesta atualização |
 
 ---
 
@@ -1104,7 +1116,7 @@ Este documento deverá ser atualizado após:
 
 **Status geral:** Fundação técnica e persistência implementadas; produto operacional ainda em construção.
 
-**Versão do documento:** 0.36.
+**Versão do documento:** 0.37.
 
 **Formulários analisados:** 7 de 7.
 
@@ -1120,7 +1132,7 @@ Este documento deverá ser atualizado após:
 
 **Segurança e Privacidade:** Documento v1.2 registra autenticação, rate limiting, auditoria transacional e a proposta de continuidade, mantendo validações institucionais pendentes.
 
-**Estratégia de Testes:** Documento v0.29 registra 175 testes backend e 130 testes frontend na `main`, incluindo a consulta administrativa da auditoria e auditoria automatizada de acessibilidade nos fluxos críticos atuais.
+**Estratégia de Testes:** Documento v0.30 registra 175 testes backend e 134 testes frontend na `main`, incluindo o fluxo consecutivo de entradas, a consulta administrativa da auditoria e auditoria automatizada de acessibilidade nos fluxos críticos atuais.
 
 **Guia de Execução, Configuração, Deploy e Operação:** Documento v0.13 separa execução atual, ensaio local de recuperação, proposta de continuidade e produção planejada.
 
@@ -1146,7 +1158,7 @@ Este documento deverá ser atualizado após:
 
 **Validação pelos professores:** Pendente.
 
-**Implementação:** Fundação frontend/backend, segurança inicial, fluxos geral e institucional, manutenção controlada dos catálogos, vínculo operacional das entradas aos eventos, resumo operacional diário, administração de contas e consulta da auditoria integrados ao frontend; validação e produto completo pendentes.
+**Implementação:** Fundação frontend/backend, segurança inicial, fluxos geral e institucional, registro consecutivo de entradas gerais, manutenção controlada dos catálogos, vínculo operacional das entradas aos eventos, resumo operacional diário, administração de contas e consulta da auditoria integrados ao frontend; validação e produto completo pendentes.
 
 **Pipeline:** Workflows, build, scans de imagens e ensaio de recuperação do PostgreSQL implementados.
 
