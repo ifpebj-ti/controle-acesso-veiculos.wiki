@@ -21,8 +21,8 @@ foram preservados para revisão da equipe.
 
 Estado atual:
 
-- 175 testes estão integrados à `main`: 42 de Domain, 40 de Application e 93 de integração;
-- 134 testes frontend em 21 arquivos estão integrados à `main`, cobrindo fluxos
+- 193 testes de backend estão integrados à `main`: 52 de Domain, 40 de Application e 101 de integração, além de 254 testes de frontend;
+- 254 testes frontend estão integrados à `main`, cobrindo fluxos
   críticos, estados de consulta, navegação por perfil e regressões de
   acessibilidade;
 - a CI do frontend executa ESLint, Vitest com Testing Library e auditoria
@@ -1119,8 +1119,8 @@ As evidências esperadas durante a implementação incluem:
 ### Estado atual
 
 - Ferramentas de teste backend: xUnit, Testcontainers e `WebApplicationFactory` implementados.
-- Testes na `main`: 175 testes — 42 de Domain, 40 de Application e 93 de integração.
-- Testes frontend na `main`: 134 testes em 21 arquivos com Vitest, Testing Library e axe-core.
+- Testes na `main`: 193 testes de backend — 52 de Domain, 40 de Application e 101 de integração — além de 254 testes de frontend.
+- Testes frontend na `main`: 254 testes com Vitest, Testing Library e axe-core.
 - Pipeline: Workflows de backend, frontend, containers, recuperação e dados de demonstração implementados.
 - Cobertura: coletada como Cobertura pela CI, sem meta percentual aprovada.
 - Ambiente de homologação: Ainda não existe ou não foi confirmado.

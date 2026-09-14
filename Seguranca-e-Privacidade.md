@@ -5,15 +5,15 @@
 **Disciplina:** Projeto Integrador — Práticas Reais de Software e Segurança  
 **Equipe:** José Ernandes Gonçalves Costa; Raíssa Beatriz Marinho dos Santos  
 **Cliente inicial:** Eurico Lopes — Setor de Transporte  
-**Versão:** 1.3<br>
+**Versão:** 1.4<br>
 **Status:** Preliminar — pendente de validação pela equipe, pelos professores, pelo Setor de Transporte e pelos responsáveis institucionais                         
-**Data de referência:** 31 de agosto de 2026<br>
+**Data de referência:** 14 de setembro de 2026<br>
 **Documentos relacionados:** MVP e Fluxo Digital v0.1; Arquitetura de Software — arc42 v0.1; Modelo de Dados v0.3; Regras de Negócio v0.1; Requisitos e Backlog v0.3  
 
 ---
 
-> **Baseline de segurança — 29/08/2026:** a modelagem STRIDE e o guia seguro foram
-> como documentos complementares. Consulte [Modelagem de Ameaças](Modelagem-de-Ameacas)
+> **Baseline de segurança — atualizada em 14/09/2026:** a modelagem STRIDE e o guia seguro foram
+> publicados como documentos complementares. Consulte [Modelagem de Ameaças](Modelagem-de-Ameacas)
 > e [Guia de Boas Práticas de Desenvolvimento Seguro](Guia-de-Boas-Praticas-de-Desenvolvimento-Seguro).
 > A fonte versionada foi integrada pelo PR #32. JWT, contas individuais,
 > bloqueio de login, rate limiting, autorização preliminar e identificação do ator nos fluxos
@@ -24,9 +24,15 @@
 > observação ou placa. O resumo operacional diário é autorizado para os quatro
 > perfis do MVP e retorna somente totais agregados, limites UTC e o fuso aplicado;
 > não inclui nomes, documentos, placas, motoristas, itinerários ou observações.
-> Recuperação de senha, encerramento explícito de sessão, matriz final,
-> auditoria dos demais casos de uso, aprovação da retenção, backup protegido de
-> produção e produção permanecem pendentes. A proposta de continuidade está em
+> O servidor possui access token curto, sessão renovável por refresh token opaco
+> em cookie `HttpOnly`, rotação, revogação, proteção CSRF, logout e atualização
+> progressiva de hashes compatíveis obsoletos. O Nginx local aplica CSP,
+> bloqueio de frames, proteção contra MIME sniffing, política de referência e
+> permissões mínimas, verificados pela CI. A renovação transparente no frontend
+> permanece na Issue #191; HTTPS, persistência protegida das chaves
+> antifalsificação, recuperação de senha, matriz final, aprovação da retenção,
+> backup protegido de produção e implantação institucional permanecem
+> pendentes. A proposta de continuidade está em
 > [Retenção, Backup e Continuidade](Retencao-Backup-e-Continuidade).
 
 ---

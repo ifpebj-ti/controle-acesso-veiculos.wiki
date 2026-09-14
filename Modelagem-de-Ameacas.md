@@ -137,7 +137,7 @@ residuais e responsáveis na fonte versionada.
 - proveniência SLSA v1 assinada e verificável por nome, digest, repositório, workflow e branch para cada imagem publicada na `main`;
 - SBOM SPDX 2.3 gerado pelo Trivy, validado e atestado para o mesmo nome e digest de cada imagem publicada;
 - stack de PostgreSQL, API e frontend iniciada com credenciais, portas e volume descartáveis na CI, com readiness obrigatório antes da publicação;
-- 175 testes de Domain, Application, API e PostgreSQL real;
+- 193 testes de backend, sendo 101 de integração com PostgreSQL real, além de 254 testes de frontend;
 - auditoria de dependências NuGet nas Issues #23 e #24.
 
 ## Risco residual

@@ -5,13 +5,32 @@
 **Disciplina:** Projeto Integrador — Práticas Reais de Software e Segurança  
 **Equipe:** José Ernandes Gonçalves Costa; Raíssa Beatriz Marinho dos Santos  
 **Cliente inicial:** Eurico Lopes — Setor de Transporte  
-**Versão:** 0.19<br>
+**Versão:** 0.20<br>
 **Status:** Execução local, containers e publicação no GHCR documentados; deploy e operação de produção pendentes<br>
-**Data de referência:** 31 de agosto de 2026<br>
+**Data de referência:** 14 de setembro de 2026<br>
 **Issue relacionada:** #13 — Criar guia de execução, configuração, deploy e operação  
 **Documentos relacionados:** MVP e Fluxo Digital v0.1; Requisitos e Backlog v0.3; Modelo de Dados v0.3; Arquitetura de Software — arc42 v0.2; Segurança e Privacidade v0.1; Estratégia de Testes v0.2; Decisão de Stack Tecnológica v0.2  
 
 ---
+
+## Estado técnico consolidado — 14 de setembro de 2026
+
+A `main` utiliza 13 migrations e possui 193 testes automatizados no backend,
+sendo 101 de integração com PostgreSQL real via Testcontainers. A aplicação
+local integrada possui frontend funcional, API e PostgreSQL em containers. O
+endpoint demonstrativo `/weatherforecast` foi removido; validações técnicas
+devem utilizar os health checks e endpoints reais do produto.
+
+O backend implementa access token curto e sessão renovável no servidor por
+refresh token opaco em cookie `HttpOnly`, com rotação, revogação, CSRF e logout.
+O frontend ainda precisa integrar esse ciclo na Issue #191 e, até lá, perde a
+sessão em memória após expiração ou recarregamento. O Nginx aplica CSP e
+cabeçalhos defensivos no ambiente local, mas isso não substitui HTTPS, gestão de
+segredos e validação no ambiente institucional.
+
+Produção, backup externo protegido, collector, alertas, retenção, RPO, RTO e
+contingência continuam pendentes. As seções datadas abaixo preservam o histórico
+dos incrementos e não devem ser interpretadas isoladamente como o estado atual.
 
 ## Validação automatizada dos dados de demonstração — 31 de agosto de 2026
 
@@ -190,7 +209,7 @@ dotnet build src/backend/ControleAcessoVeiculos.slnx --no-restore
 dotnet test src/backend/ControleAcessoVeiculos.slnx --no-build --no-restore
 ```
 
-Os 93 testes de integração — dentro da suíte atual de 175 testes — exigem Docker
+Os 101 testes de integração — dentro da suíte atual de 193 testes de backend — exigem Docker
 disponível, criam PostgreSQL 16 isolado e removem o container automaticamente. A
 CI publica TRX e Cobertura.
 Instruções operacionais atuais e comandos de migration também estão no README.
@@ -296,7 +315,7 @@ Já foram produzidos documentos relacionados a:
 - Estratégia de Testes.
 - Decisão de Stack Tecnológica.
 
-A implementação inclui o monorepo, frontend inicial, backend .NET 10, modelo de domínio, persistência PostgreSQL, containers, CI, 175 testes, autenticação, ciclo administrativo de contas e consulta restrita da auditoria, controles HTTP, rate limiting e os fluxos geral e institucional. O produto ainda não está disponível para operação real.
+A implementação inclui o monorepo, frontend funcional, backend .NET 10, modelo de domínio, persistência PostgreSQL, containers, CI, 193 testes de backend, 254 testes de frontend, autenticação com sessão renovável no servidor, ciclo administrativo de contas e consulta restrita da auditoria, controles HTTP, rate limiting e os fluxos geral e institucional. O produto ainda não está disponível para operação real.
 
 ### 4.2. Decisões técnicas registradas
 
@@ -337,7 +356,7 @@ A implementação inclui o monorepo, frontend inicial, backend .NET 10, modelo d
 | Pipeline | Workflows de aplicação, containers, dependências e recuperação do PostgreSQL implementados |
 | Lint | ESLint configurado no frontend |
 | Build | Backend e frontend configurados na CI |
-| Testes automatizados | 175 testes na `main`, incluindo 93 com PostgreSQL via Testcontainers |
+| Testes automatizados | 193 testes de backend na `main`, incluindo 101 com PostgreSQL via Testcontainers, além de 254 testes de frontend |
 | Cobertura de testes | Coleta e artefato implementados; meta não definida |
 | Monitoramento | Instrumentação OpenTelemetry opt-in implementada; collector, painéis e alertas pendentes |
 | Backup | Dump/restauração local verificáveis; armazenamento protegido de produção pendente |
@@ -1745,16 +1764,16 @@ O MVP não deve depender da catraca para operar o controle de veículos.
 - Docker e Docker Compose.
 - GitHub Actions.
 - VM Linux na OCI.
-- Proxy reverso: pendente.
+- Proxy reverso: Nginx implementado no Compose; destino institucional pendente.
 - HTTPS: pendente.
-- Logs, métricas e traces: pendentes.
+- Logs estruturados, métricas e traces: base exportável implementada; operação externa pendente.
 - Backup e recuperação: ensaio local automatizado; política e infraestrutura de produção pendentes.
 
 ### Estado de implementação
 
-- Código: Backend do MVP com fluxos geral, institucional, eventos e resumo diário implementado; telas operacionais do frontend pendentes.
+- Código: backend e frontend do MVP integrados nos fluxos geral, institucional, eventos, resumo, auditoria e contas; homologação pendente.
 - Banco: PostgreSQL integrado ao backend.
-- Migrations: Doze migrations versionadas.
+- Migrations: Treze migrations versionadas.
 - Ambiente local: Configurado e documentado.
 - Homologação: Ainda não existe ou não foi confirmada.
 - Produção: Ainda não definida.
@@ -1762,7 +1781,7 @@ O MVP não deve depender da catraca para operar o controle de veículos.
 - Pipeline: Workflows de código, containers, dependências e recuperação do PostgreSQL implementados.
 - Lint e formatação: ESLint configurado no frontend e `dotnet format --verify-no-changes` aplicado ao backend na validação local.
 - Build: Backend e frontend configurados na CI.
-- Testes automatizados: 175 testes na `main`, sendo 93 de integração com PostgreSQL.
+- Testes automatizados: 193 testes de backend na `main`, sendo 101 de integração com PostgreSQL, além de 254 testes de frontend.
 - Cobertura real: Artefato publicado pela CI; meta não definida.
 - Monitoramento: Instrumentação OpenTelemetry opt-in implementada; collector, painéis e alertas pendentes.
 - Backup: Dump lógico e restauração isolada configurados para desenvolvimento; backup protegido de produção pendente.
@@ -1862,9 +1881,9 @@ O MVP não deve depender da catraca para operar o controle de veículos.
 ### Próximas etapas
 
 1. Validar o documento com os professores.
-2. Integrar o frontend com os fluxos operacionais já implementados.
+2. Integrar no frontend a renovação segura de sessão da Issue #191.
 3. Validar perfis, categorias e campos com o cliente.
-4. Concluir auditoria e os controles transversais restantes na Issue #31.
+4. Revisar auditoria e controles transversais durante a homologação integrada.
 5. Homologar retenção, backup protegido de produção, recuperação operacional e contingência na Issue #30.
 6. Planejar homologação antes de qualquer produção.
 7. Definir homologação e produção antes de qualquer deploy.
