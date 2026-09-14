@@ -143,7 +143,7 @@ GET /health/live
 GET /health/ready
 ```
 
-`/health` e `/health/live` verificam o processo HTTP. `/health/ready` também verifica o PostgreSQL. O endpoint `/weatherforecast` permanece apenas como verificação técnica temporária e não faz parte do produto.
+`/health` e `/health/live` verificam o processo HTTP. `/health/ready` também verifica o PostgreSQL. O antigo endpoint demonstrativo `/weatherforecast` foi removido; testes e diagnóstico devem usar health checks e endpoints reais do produto.
 
 ### 3.10. API funcional para desenvolvimento e QA
 
@@ -227,7 +227,7 @@ irregularidades.
 
 ### 3.11. Persistência
 
-O esquema PostgreSQL é criado por migrations do Entity Framework Core. Doze migrations estão versionadas. O resumo diário consulta as tabelas existentes e não exige migration ou tabela de fechamento. A API já executa os dois fluxos verticais, suas consultas históricas, a autorização básica de eventos e o resumo agregado, mas a operação completa ainda depende das demais funcionalidades, validação institucional e interface.
+O esquema PostgreSQL é criado por migrations do Entity Framework Core. Treze migrations estão versionadas. O resumo diário consulta as tabelas existentes e não exige migration ou tabela de fechamento. API e frontend já integram os fluxos gerais, institucionais, eventos, resumo, contas e auditoria; a operação real ainda depende de homologação, infraestrutura e decisões institucionais.
 
 ### 3.12. Dados fictícios para demonstração
 

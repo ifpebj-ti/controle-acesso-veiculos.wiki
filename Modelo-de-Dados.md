@@ -17,7 +17,7 @@
 > não são o contrato físico atual nem devem ser executadas. O estado físico
 > autoritativo está na seção 3.2 e nas migrations versionadas no repositório.
 
-> **Baseline física atual:** doze migrations estão na `main`. As migrations
+> **Baseline física atual:** 13 migrations estão na `main`. As migrations
 > `PreventDuplicateOpenVehicleAccess` e
 > `PreventDuplicateOpenInstitutionalVehicleUsage` adicionam índices únicos
 > parciais que permitem somente um registro aberto por veículo em cada fluxo.

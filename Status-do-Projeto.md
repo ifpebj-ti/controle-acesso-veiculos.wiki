@@ -1,5 +1,23 @@
 # Status do Projeto
 
+> **Retrato técnico atual — 14 de setembro de 2026:** a `main` incorpora os
+> fluxos funcionais do MVP no backend e no frontend, PostgreSQL com 13
+> migrations, containers verificados e pipelines de código, dependências,
+> imagens, dados fictícios e recuperação do banco. O backend possui 193 testes
+> automatizados aprovados, sendo 101 de integração com PostgreSQL real via
+> Testcontainers; o frontend possui 254 testes aprovados. O servidor implementa
+> access token curto, renovação por cookie `HttpOnly`, rotação, revogação,
+> proteção CSRF, logout e atualização progressiva de hashes de senha. A
+> integração dessa renovação no cliente permanece na Issue #191. O Nginx local
+> aplica CSP e cabeçalhos defensivos verificados pela CI, mas HTTPS, segredos,
+> backup externo, observabilidade operada e deploy institucional continuam
+> pendentes. Homologação com os quatro perfis, regras finais, retenção e
+> contingência não estão aprovadas e permanecem nas Issues #162 e #30.
+>
+> As entradas datadas abaixo preservam o histórico incremental. Quando uma
+> afirmação histórica divergir deste retrato, prevalece o estado da `main` e dos
+> checks atuais.
+
 > **Fluxo consecutivo de entradas gerais — 9 de setembro de 2026:** a Issue
 > #167 e o PR #168 incorporaram dois caminhos de conclusão em
 > `/acessos/novo`. “Registrar e continuar” limpa os dados somente após sucesso,
@@ -242,9 +260,9 @@ Já existem documentos estruturados sobre:
 - Organização da Wiki.
 - Acompanhamento das atividades no GitHub.
 
-Já estão implementados o monorepo, o frontend inicial, o backend .NET 10, o domínio e a persistência, o PostgreSQL 16 no Compose, doze migrations, Docker/CI endurecidos, autenticação JWT, provisionamento e ciclo administrativo de contas individuais, consulta administrativa da auditoria, controles transversais, os fluxos geral e institucional, as autorizações de eventos, o resumo operacional diário e a exportação OpenTelemetry opcional. Entradas podem consumir placa específica ou cota por tipo, com validação de vigência e concorrência no PostgreSQL. A matriz do MVP permite ao Transporte supervisionar e consultar o histórico geral sem operar ou corrigir registros. O resumo por data institucional agrega movimentos, registros herdados do dia anterior e acessos vinculados a eventos sem expor pessoas ou veículos. A suíte possui 175 testes: 42 de Domain, 40 de Application e 93 de integração com PostgreSQL via Testcontainers.
+Já estão implementados o monorepo, o frontend funcional, o backend .NET 10, o domínio e a persistência, o PostgreSQL 16 no Compose, 13 migrations, Docker/CI endurecidos, autenticação com sessão renovável no servidor, provisionamento e ciclo administrativo de contas individuais, consulta administrativa da auditoria, controles transversais, os fluxos geral e institucional, as autorizações de eventos, o resumo operacional diário e a exportação OpenTelemetry opcional. Entradas podem consumir placa específica ou cota por tipo, com validação de vigência e concorrência no PostgreSQL. A matriz do MVP permite ao Transporte supervisionar e consultar o histórico geral sem operar ou corrigir registros. O resumo por data institucional agrega movimentos, registros herdados do dia anterior e acessos vinculados a eventos sem expor pessoas ou veículos. A suíte do backend possui 193 testes: 52 de Domain, 40 de Application e 101 de integração com PostgreSQL via Testcontainers; o frontend possui 254 testes.
 
-A administração de contas e a consulta somente leitura da trilha de auditoria estão integradas no frontend. Permanecem pendentes correções de placa, condutor ou horários, correções institucionais, recuperação de senha e encerramento explícito de sessões, ambiente de homologação, deploy, backup protegido de produção e plataforma externa de monitoramento. O ambiente local já possui dump lógico, restauração completa em banco isolado e verificação contínua no GitHub Actions; a API já oferece sinais OTLP, mas ainda não possui collector, painéis ou alertas. Isso não substitui as decisões institucionais da Issue #30; por isso, o sistema não está pronto para uso real na portaria.
+A administração de contas e a consulta somente leitura da trilha de auditoria estão integradas no frontend. Permanecem pendentes correções de placa, condutor ou horários, correções institucionais, recuperação de senha, integração da renovação transparente no frontend, ambiente de homologação, deploy, backup protegido de produção e plataforma externa de monitoramento. O ambiente local já possui dump lógico, restauração completa em banco isolado e verificação contínua no GitHub Actions; a API já oferece sinais OTLP, mas ainda não possui collector, painéis ou alertas. Isso não substitui as decisões institucionais da Issue #30; por isso, o sistema não está pronto para uso real na portaria.
 
 As decisões documentadas continuam preliminares até serem validadas pela equipe, pelos professores, pelo cliente e pelos responsáveis envolvidos no processo.
 
@@ -1079,8 +1097,8 @@ Os seguintes indicadores podem ser utilizados para acompanhar o projeto:
 - Pendências classificadas.
 - Stack principal definida pela equipe.
 - Backend em .NET 10 e frontend React estruturados.
-- PostgreSQL 16, EF Core e doze migrations implementados.
-- 175 testes de Domain, Application, API e PostgreSQL aprovados.
+- PostgreSQL 16, EF Core e 13 migrations implementados.
+- 193 testes de backend aprovados, sendo 101 de integração com PostgreSQL, além de 254 testes de frontend.
 - Rate limiting global por usuário/IP e política específica de login implementados, com health checks isentos.
 - Login bem-sucedido e bloqueio temporário auditados na mesma transação da alteração da conta, sem senha, token ou e-mail nos detalhes.
 - Workflows, build e scans de backend/frontend implementados.
@@ -1130,11 +1148,11 @@ Este documento deverá ser atualizado após:
 
 **Arquitetura de Software:** Documento arc42 v0.5 atualizado sem remover o contexto acadêmico.
 
-**Segurança e Privacidade:** Documento v1.2 registra autenticação, rate limiting, auditoria transacional e a proposta de continuidade, mantendo validações institucionais pendentes.
+**Segurança e Privacidade:** Documento v1.4 registra autenticação, sessão renovável no servidor, rate limiting, auditoria transacional, cabeçalhos defensivos e a proposta de continuidade, mantendo validações institucionais pendentes.
 
-**Estratégia de Testes:** Documento v0.30 registra 175 testes backend e 134 testes frontend na `main`, incluindo o fluxo consecutivo de entradas, a consulta administrativa da auditoria e auditoria automatizada de acessibilidade nos fluxos críticos atuais.
+**Estratégia de Testes:** a baseline atual registra 193 testes de backend e 254 testes de frontend na `main`, incluindo persistência PostgreSQL real, fluxos operacionais, sessão segura e verificações automatizadas de acessibilidade.
 
-**Guia de Execução, Configuração, Deploy e Operação:** Documento v0.13 separa execução atual, ensaio local de recuperação, proposta de continuidade e produção planejada.
+**Guia de Execução, Configuração, Deploy e Operação:** Documento v0.20 separa execução atual, ensaio local de recuperação, proposta de continuidade e produção planejada.
 
 **Decisão de Stack Tecnológica:** Documento v0.4 sincronizado com a implementação.
 

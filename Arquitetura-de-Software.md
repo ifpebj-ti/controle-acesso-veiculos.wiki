@@ -5,9 +5,9 @@
 **Disciplina:** Projeto Integrador — Práticas Reais de Software e Segurança  
 **Equipe:** José Ernandes Gonçalves Costa; Raíssa Beatriz Marinho dos Santos  
 **Cliente inicial:** Eurico Lopes — Setor de Transporte  
-**Versão:** 1.8<br>
-**Status:** Arquitetura base, segurança inicial, fluxos geral e institucional, autorização básica de eventos e resumo operacional implementados; produto e implantação permanecem em evolução<br>
-**Data de referência:** 31 de agosto de 2026<br>
+**Versão:** 1.9<br>
+**Status:** Arquitetura, fluxos funcionais do MVP e controles técnicos principais implementados; homologação e implantação institucional permanecem em evolução<br>
+**Data de referência:** 14 de setembro de 2026<br>
 **Estrutura documental:** arc42 adaptado ao escopo do projeto  
 **Issue relacionada:** #9 — Definir arquitetura inicial  
 **Issue de implementação:** #16 — Estruturar monorepo inicial  
@@ -15,17 +15,19 @@
 
 ---
 
-> **Baseline arquitetural — 30/08/2026:** as quatro camadas do backend, o
-> frontend inicial, PostgreSQL via EF Core, doze migrations, containers, CI,
-> autenticação JWT, provisionamento de contas, os fluxos geral e institucional, a autorização básica de eventos e o resumo operacional diário estão
+> **Baseline arquitetural — atualizada em 14/09/2026:** as quatro camadas do backend, o
+> frontend funcional, PostgreSQL via EF Core, 13 migrations, containers, CI,
+> autenticação e sessões renováveis no servidor, provisionamento de contas, os fluxos geral e institucional, a autorização de eventos e o resumo operacional diário estão
 > na `main`. O fluxo segue `API → Application → Domain`, com persistência em
 > Infrastructure, transação e restrição concorrente no PostgreSQL. O consumo de
 > cotas de evento bloqueia a linha do evento durante a reserva, impedindo
 > ultrapassagem silenciosa por requisições simultâneas. O resumo diário segue
 > `API → Application → Infrastructure`, converte o dia local configurado para um
 > intervalo UTC semiaberto e executa agregações no PostgreSQL sem carregar
-> entidades completas nem criar uma tabela de fechamento. Telas,
-> correções de identidade/tempo, auditoria dos demais casos de uso e produção ainda não estão prontos.
+> entidades completas nem criar uma tabela de fechamento. As telas funcionais,
+> correção descritiva auditada, catálogo e operação institucional e consulta da
+> auditoria também estão integrados. Renovação transparente no frontend,
+> correções de identidade/tempo, homologação e produção ainda não estão prontas.
 > As fronteiras de confiança e riscos
 > da arquitetura agora estão detalhados em [Modelagem de Ameaças](Modelagem-de-Ameacas).
 > O arc42 completo abaixo permanece como documento arquitetural principal.
@@ -42,7 +44,7 @@ A arquitetura segue as doze seções principais do arc42, adaptadas ao escopo do
 
 O objetivo é orientar decisões de estrutura, componentes, segurança, dados, testes, implantação e evolução, considerando a stack tecnológica definida e o estado real da implementação.
 
-A arquitetura não representa um sistema completo. A estrutura do monorepo, PostgreSQL, autenticação e o primeiro caso de uso operacional estão implementados, mas os demais fluxos, as telas funcionais e a operação de produção ainda serão implementados.
+A arquitetura não representa um sistema completo. A estrutura do monorepo, PostgreSQL, autenticação, fluxos funcionais do MVP e telas integradas estão implementados, mas a homologação institucional, a renovação transparente da sessão no frontend e a operação de produção ainda precisam ser concluídas.
 
 O documento utiliza como base:
 
@@ -374,10 +376,10 @@ A arquitetura em camadas e o monólito modular são recomendados porque:
 | ASP.NET Core Web API | Atenderá às operações do backend | Implementado na estrutura inicial |
 | C# e .NET 10 | Aproveita experiência da equipe e fornece base orientada a objetos | Implementado e validado |
 | PostgreSQL | Adequado para relações, integridade e consultas históricas | Confirmado |
-| Entity Framework Core | Organiza persistência e migrations | Confirmado; configuração pendente |
-| Autenticação por conta de usuário | Permite rastrear o responsável por cada operação | Proposta |
-| Autorização por perfil | Restringe operações conforme função | Proposta |
-| Auditoria de operações relevantes | Preserva histórico de criação, correção e encerramento | Proposta |
+| Entity Framework Core | Organiza persistência e migrations | Implementado com configurações Fluent API e migrations versionadas |
+| Autenticação por conta de usuário | Permite rastrear o responsável por cada operação | Implementada; integração da renovação no frontend pendente |
+| Autorização por perfil | Restringe operações conforme função | Implementada com matriz preliminar |
+| Auditoria de operações relevantes | Preserva histórico de criação, correção e encerramento | Implementada nos casos de uso do MVP |
 | Exclusão lógica | Preserva rastreabilidade de cadastros e registros | Proposta |
 | Docker e Docker Compose | Permitem ambientes reproduzíveis | Estrutura inicial criada |
 | GitHub Actions | Automatiza qualidade e entrega | Implementado e validado |
@@ -460,7 +462,7 @@ flowchart TB
 
 **Tecnologias:** React, TypeScript, Vite e Tailwind CSS 4.
 
-**Estado atual:** estrutura inicial criada; arquitetura interna detalhada pendente.
+**Estado atual:** frontend funcional organizado por páginas, features, componentes, serviços e contratos; refinamentos e homologação permanecem em evolução.
 
 **Responsabilidades previstas:**
 
@@ -481,7 +483,7 @@ flowchart TB
 
 **Tecnologias:** ASP.NET Core Web API, C# e .NET 10.
 
-**Estado atual:** API criada, autenticada e com o primeiro endpoint vertical de negócio implementado; demais fluxos pendentes.
+**Estado atual:** API autenticada com os fluxos funcionais do MVP implementados; homologação institucional e evolução pós-MVP permanecem pendentes.
 
 **Responsabilidades previstas:**
 
@@ -952,9 +954,9 @@ O sistema deverá exigir autenticação para operações internas.
 
 Cada usuário deverá possuir uma conta associada a uma pessoa e a um perfil. A senha deverá ser armazenada somente como hash.
 
-A biblioteca específica, o mecanismo de sessão ou token e a política de senha ainda serão definidos.
+O backend usa `PasswordHasher` do ASP.NET Core Identity, JWT curto e sessão renovável controlada pelo servidor. A integração transparente do cliente permanece na Issue #191, e tempos e política final precisam de validação institucional.
 
-**Situação:** Proposta e não implementada.
+**Situação:** Implementada no servidor; integração transparente no frontend e validação dos tempos permanecem pendentes.
 
 ### 8.2. Autorização
 
@@ -1298,11 +1300,11 @@ Vigilância e Setor de Transporte. Consulte
 
 | Item | Consequência | Tratamento proposto | Situação |
 |---|---|---|---|
-| Autenticação não implementada | Operações ainda não possuem controle real | Criar módulo específico antes do uso operacional | Pendente |
-| Casos de uso ainda não implementados | O modelo persistido não está disponível ao usuário | Implementar a camada Application e expor endpoints revisados | Pendente |
-| Frontend sem fluxos funcionais | Não há operação real pela interface | Criar telas do primeiro incremento | Pendente |
-| Docker ainda não validado | Ambiente não é reproduzível ainda | Construir e testar imagens | Pendente |
-| Pipeline inicial limitada | Qualidade ainda não cobre o sistema | Expandir workflows conforme o código evoluir | Pendente |
+| Integração da renovação no frontend pendente | A sessão ainda exige novo login após expiração ou recarregamento | Concluir a Issue #191 sem armazenar tokens no navegador | Em andamento |
+| Regras ainda não homologadas | Casos de uso podem precisar de ajustes após uso observado | Executar a Issue #162 e registrar decisões | Pendente |
+| Frontend funcional ainda não homologado | Integração técnica não comprova adequação ao trabalho real | Observar os quatro perfis e ajustar hipóteses | Pendente |
+| Docker validado apenas localmente e na CI | Reprodutibilidade técnica não define produção | Definir e validar ambiente institucional | Parcial |
+| Pipelines sem ambiente institucional | CI valida código, imagens e recuperação local, mas não opera o campus | Definir deploy, segredos, observabilidade e recuperação | Parcial |
 | Perfis sem matriz definitiva | Autorização pode precisar de revisão | Validar permissões com responsáveis | Pendente |
 | RG/CPF pendente | Modelo pode exigir ajuste futuro | Não coletar sem aprovação | Pendente |
 | Campo “veículo” indefinido | Pode gerar modelagem inadequada | Validar antes de fixar o significado | Pendente |
