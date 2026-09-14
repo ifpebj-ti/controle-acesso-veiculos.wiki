@@ -39,7 +39,7 @@ Permissões definitivas não devem ser inferidas deste manual. Elas serão docum
 
 O frontend React oferece, para desenvolvimento e QA, os seguintes caminhos integrados à API:
 
-- `/login`: autenticação com usuário e senha; a sessão permanece somente em memória e uma atualização completa da página exige novo login;
+- `/login`: autenticação com usuário e senha; o access token permanece somente em memória, enquanto uma sessão válida pode ser restaurada com segurança por cookie protegido gerenciado pelo servidor;
 - `/acessos/novo`: registro de placa, condutor, categoria, objetivo e dados complementares opcionais; o horário oficial é definido pelo servidor;
 - `/acessos/abertos`: consulta e busca local dos acessos ainda abertos, atualização manual da lista e registro de saída após confirmação;
 - `/acessos/historico`: consulta paginada por período, placa, condutor, categoria e situação.

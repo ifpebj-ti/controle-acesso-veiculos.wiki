@@ -5,10 +5,11 @@
 > migrations, containers verificados e pipelines de código, dependências,
 > imagens, dados fictícios e recuperação do banco. O backend possui 193 testes
 > automatizados aprovados, sendo 101 de integração com PostgreSQL real via
-> Testcontainers; o frontend possui 254 testes aprovados. O servidor implementa
+> Testcontainers; o frontend possui 273 testes aprovados. O servidor implementa
 > access token curto, renovação por cookie `HttpOnly`, rotação, revogação,
-> proteção CSRF, logout e atualização progressiva de hashes de senha. A
-> integração dessa renovação no cliente permanece na Issue #191. O Nginx local
+> proteção CSRF, logout e atualização progressiva de hashes de senha. O frontend
+> integra restauração e renovação sem persistir tokens e coordena o encerramento
+> entre abas. O Nginx local
 > aplica CSP e cabeçalhos defensivos verificados pela CI, mas HTTPS, segredos,
 > backup externo, observabilidade operada e deploy institucional continuam
 > pendentes. Homologação com os quatro perfis, regras finais, retenção e
@@ -260,9 +261,9 @@ Já existem documentos estruturados sobre:
 - Organização da Wiki.
 - Acompanhamento das atividades no GitHub.
 
-Já estão implementados o monorepo, o frontend funcional, o backend .NET 10, o domínio e a persistência, o PostgreSQL 16 no Compose, 13 migrations, Docker/CI endurecidos, autenticação com sessão renovável no servidor, provisionamento e ciclo administrativo de contas individuais, consulta administrativa da auditoria, controles transversais, os fluxos geral e institucional, as autorizações de eventos, o resumo operacional diário e a exportação OpenTelemetry opcional. Entradas podem consumir placa específica ou cota por tipo, com validação de vigência e concorrência no PostgreSQL. A matriz do MVP permite ao Transporte supervisionar e consultar o histórico geral sem operar ou corrigir registros. O resumo por data institucional agrega movimentos, registros herdados do dia anterior e acessos vinculados a eventos sem expor pessoas ou veículos. A suíte do backend possui 193 testes: 52 de Domain, 40 de Application e 101 de integração com PostgreSQL via Testcontainers; o frontend possui 254 testes.
+Já estão implementados o monorepo, o frontend funcional, o backend .NET 10, o domínio e a persistência, o PostgreSQL 16 no Compose, 13 migrations, Docker/CI endurecidos, autenticação com sessão renovável integrada, provisionamento e ciclo administrativo de contas individuais, consulta administrativa da auditoria, controles transversais, os fluxos geral e institucional, as autorizações de eventos, o resumo operacional diário e a exportação OpenTelemetry opcional. Entradas podem consumir placa específica ou cota por tipo, com validação de vigência e concorrência no PostgreSQL. A matriz do MVP permite ao Transporte supervisionar e consultar o histórico geral sem operar ou corrigir registros. O resumo por data institucional agrega movimentos, registros herdados do dia anterior e acessos vinculados a eventos sem expor pessoas ou veículos. A suíte do backend possui 193 testes: 52 de Domain, 40 de Application e 101 de integração com PostgreSQL via Testcontainers; o frontend possui 273 testes.
 
-A administração de contas e a consulta somente leitura da trilha de auditoria estão integradas no frontend. Permanecem pendentes correções de placa, condutor ou horários, correções institucionais, recuperação de senha, integração da renovação transparente no frontend, ambiente de homologação, deploy, backup protegido de produção e plataforma externa de monitoramento. O ambiente local já possui dump lógico, restauração completa em banco isolado e verificação contínua no GitHub Actions; a API já oferece sinais OTLP, mas ainda não possui collector, painéis ou alertas. Isso não substitui as decisões institucionais da Issue #30; por isso, o sistema não está pronto para uso real na portaria.
+A administração de contas, a consulta somente leitura da trilha de auditoria e a renovação transparente da sessão estão integradas no frontend. Permanecem pendentes correções de placa, condutor ou horários, correções institucionais, recuperação de senha, ambiente de homologação, deploy, backup protegido de produção e plataforma externa de monitoramento. O ambiente local já possui dump lógico, restauração completa em banco isolado e verificação contínua no GitHub Actions; a API já oferece sinais OTLP, mas ainda não possui collector, painéis ou alertas. Isso não substitui as decisões institucionais da Issue #30; por isso, o sistema não está pronto para uso real na portaria.
 
 As decisões documentadas continuam preliminares até serem validadas pela equipe, pelos professores, pelo cliente e pelos responsáveis envolvidos no processo.
 
@@ -1098,7 +1099,7 @@ Os seguintes indicadores podem ser utilizados para acompanhar o projeto:
 - Stack principal definida pela equipe.
 - Backend em .NET 10 e frontend React estruturados.
 - PostgreSQL 16, EF Core e 13 migrations implementados.
-- 193 testes de backend aprovados, sendo 101 de integração com PostgreSQL, além de 254 testes de frontend.
+- 193 testes de backend aprovados, sendo 101 de integração com PostgreSQL, além de 273 testes de frontend.
 - Rate limiting global por usuário/IP e política específica de login implementados, com health checks isentos.
 - Login bem-sucedido e bloqueio temporário auditados na mesma transação da alteração da conta, sem senha, token ou e-mail nos detalhes.
 - Workflows, build e scans de backend/frontend implementados.
@@ -1148,9 +1149,9 @@ Este documento deverá ser atualizado após:
 
 **Arquitetura de Software:** Documento arc42 v0.5 atualizado sem remover o contexto acadêmico.
 
-**Segurança e Privacidade:** Documento v1.4 registra autenticação, sessão renovável no servidor, rate limiting, auditoria transacional, cabeçalhos defensivos e a proposta de continuidade, mantendo validações institucionais pendentes.
+**Segurança e Privacidade:** Documento v1.5 registra autenticação e sessão renovável integradas, rate limiting, auditoria transacional, cabeçalhos defensivos e a proposta de continuidade, mantendo validações institucionais pendentes.
 
-**Estratégia de Testes:** a baseline atual registra 193 testes de backend e 254 testes de frontend na `main`, incluindo persistência PostgreSQL real, fluxos operacionais, sessão segura e verificações automatizadas de acessibilidade.
+**Estratégia de Testes:** a baseline atual registra 193 testes de backend e 273 testes de frontend na `main`, incluindo persistência PostgreSQL real, fluxos operacionais, sessão segura e verificações automatizadas de acessibilidade.
 
 **Guia de Execução, Configuração, Deploy e Operação:** Documento v0.20 separa execução atual, ensaio local de recuperação, proposta de continuidade e produção planejada.
 

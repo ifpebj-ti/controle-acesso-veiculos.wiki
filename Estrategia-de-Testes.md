@@ -21,8 +21,8 @@ foram preservados para revisão da equipe.
 
 Estado atual:
 
-- 193 testes de backend estão integrados à `main`: 52 de Domain, 40 de Application e 101 de integração, além de 254 testes de frontend;
-- 254 testes frontend estão integrados à `main`, cobrindo fluxos
+- 193 testes de backend estão integrados à `main`: 52 de Domain, 40 de Application e 101 de integração, além de 273 testes de frontend;
+- 273 testes frontend estão integrados à `main`, cobrindo fluxos
   críticos, estados de consulta, navegação por perfil e regressões de
   acessibilidade;
 - a CI do frontend executa ESLint, Vitest com Testing Library e auditoria
@@ -589,6 +589,14 @@ A estratégia recomendada é priorizar testes unitários e de integração, mant
 | CT-AUT-13 | Administrador tenta desativar a própria conta | Operação é rejeitada | Aplicação e integração |
 | CT-AUT-14 | Dois administradores tentam se desativar concorrentemente | Pelo menos um Administrador permanece ativo | Integração com PostgreSQL |
 | CT-AUT-15 | Auditoria da desativação falha | Estado da conta sofre rollback | Integração |
+| CT-AUT-16 | Access token expira com sessão renovável válida | Cliente renova de forma controlada e repete cada requisição no máximo uma vez | Frontend e integração |
+| CT-AUT-17 | Refresh token é reutilizado após rotação | Servidor revoga a família e nega nova renovação | Segurança e integração |
+| CT-AUT-18 | Refresh ou logout é enviado sem proteção CSRF válida | Servidor rejeita a operação | Segurança e integração |
+| CT-AUT-19 | Página é recarregada com sessão válida | Cliente restaura a sessão sem persistir tokens no armazenamento do navegador | Frontend e integração |
+| CT-AUT-20 | Requisições simultâneas encontram token expirado | Renovações são coordenadas e não criam ciclo de repetição | Frontend |
+| CT-AUT-21 | Logout não recebe confirmação do servidor | Estado local é encerrado e a incerteza é anunciada | Frontend |
+| CT-AUT-22 | Sessão é encerrada em uma de duas abas | Outra aba encerra o estado local sem receber token | Frontend |
+| CT-AUT-23 | Sessão muda em desktop, mobile, teclado e reflow de 200% | Foco, mensagens e conteúdo permanecem acessíveis | Frontend e validação humana |
 
 ### 10.2. Autorização
 
@@ -1009,7 +1017,7 @@ As evidências esperadas durante a implementação incluem:
 | Veículos institucionais | CT-INS-01 a CT-INS-12 |
 | Consultas históricas | CT-CON-01 a CT-CON-07 |
 | Correções e auditoria | CT-AUD-01 a CT-AUD-07 |
-| Autenticação | CT-AUT-01 a CT-AUT-06 |
+| Autenticação | CT-AUT-01 a CT-AUT-23 |
 | Perfis e permissões | CT-PER-01 a CT-PER-07 |
 | Privacidade | CT-PRI-01 a CT-PRI-05 |
 | Integridade | CT-INT-01 a CT-INT-05 |
@@ -1119,8 +1127,8 @@ As evidências esperadas durante a implementação incluem:
 ### Estado atual
 
 - Ferramentas de teste backend: xUnit, Testcontainers e `WebApplicationFactory` implementados.
-- Testes na `main`: 193 testes de backend — 52 de Domain, 40 de Application e 101 de integração — além de 254 testes de frontend.
-- Testes frontend na `main`: 254 testes com Vitest, Testing Library e axe-core.
+- Testes na `main`: 193 testes de backend — 52 de Domain, 40 de Application e 101 de integração — além de 273 testes de frontend.
+- Testes frontend na `main`: 273 testes com Vitest, Testing Library e axe-core.
 - Pipeline: Workflows de backend, frontend, containers, recuperação e dados de demonstração implementados.
 - Cobertura: coletada como Cobertura pela CI, sem meta percentual aprovada.
 - Ambiente de homologação: Ainda não existe ou não foi confirmado.

@@ -28,8 +28,9 @@
 > em cookie `HttpOnly`, rotação, revogação, proteção CSRF, logout e atualização
 > progressiva de hashes compatíveis obsoletos. O Nginx local aplica CSP,
 > bloqueio de frames, proteção contra MIME sniffing, política de referência e
-> permissões mínimas, verificados pela CI. A renovação transparente no frontend
-> permanece na Issue #191; HTTPS, persistência protegida das chaves
+> permissões mínimas, verificados pela CI. O frontend integra restauração,
+> renovação transparente, logout e coordenação entre abas sem persistir ou
+> compartilhar tokens. HTTPS, persistência protegida das chaves
 > antifalsificação, recuperação de senha, matriz final, aprovação da retenção,
 > backup protegido de produção e implantação institucional permanecem
 > pendentes. A proposta de continuidade está em
@@ -298,7 +299,7 @@ Ainda precisa ser definido:
 - Se tentativas inválidas adicionais podem ser registradas com segurança sem permitir enumeração de contas.
 - Se haverá autenticação institucional integrada no futuro.
 
-**Classificação:** Parcialmente implementada; recuperação de senha e encerramento explícito de sessão permanecem pendentes.
+**Classificação:** Ciclo técnico de sessão implementado e integrado; recuperação de senha, autenticação institucional e política operacional final permanecem pendentes.
 
 ---
 

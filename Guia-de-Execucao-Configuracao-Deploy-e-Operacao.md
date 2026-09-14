@@ -23,8 +23,9 @@ devem utilizar os health checks e endpoints reais do produto.
 
 O backend implementa access token curto e sessão renovável no servidor por
 refresh token opaco em cookie `HttpOnly`, com rotação, revogação, CSRF e logout.
-O frontend ainda precisa integrar esse ciclo na Issue #191 e, até lá, perde a
-sessão em memória após expiração ou recarregamento. O Nginx aplica CSP e
+O frontend integra esse ciclo sem persistir tokens no armazenamento do navegador,
+restaura sessões válidas, limita cada repetição após renovação e coordena o
+encerramento entre abas. O Nginx aplica CSP e
 cabeçalhos defensivos no ambiente local, mas isso não substitui HTTPS, gestão de
 segredos e validação no ambiente institucional.
 
@@ -315,7 +316,7 @@ Já foram produzidos documentos relacionados a:
 - Estratégia de Testes.
 - Decisão de Stack Tecnológica.
 
-A implementação inclui o monorepo, frontend funcional, backend .NET 10, modelo de domínio, persistência PostgreSQL, containers, CI, 193 testes de backend, 254 testes de frontend, autenticação com sessão renovável no servidor, ciclo administrativo de contas e consulta restrita da auditoria, controles HTTP, rate limiting e os fluxos geral e institucional. O produto ainda não está disponível para operação real.
+A implementação inclui o monorepo, frontend funcional, backend .NET 10, modelo de domínio, persistência PostgreSQL, containers, CI, 193 testes de backend, 273 testes de frontend, autenticação com sessão renovável integrada, ciclo administrativo de contas e consulta restrita da auditoria, controles HTTP, rate limiting e os fluxos geral e institucional. O produto ainda não está disponível para operação real.
 
 ### 4.2. Decisões técnicas registradas
 
@@ -331,7 +332,7 @@ A implementação inclui o monorepo, frontend funcional, backend .NET 10, modelo
 | Infraestrutura | Docker e Docker Compose | Configurados e endurecidos para o estágio atual |
 | Infraestrutura | GitHub Actions | Build, testes, cobertura e scans implementados |
 | Infraestrutura | VM Linux na OCI | Confirmada como direcionamento de implantação |
-| Segurança | Autenticação e contas individuais | Fundação implementada; ciclo completo pendente |
+| Segurança | Autenticação e contas individuais | Ciclo técnico de login, renovação, revogação e logout implementado; recuperação de senha e política institucional pendentes |
 | Segurança | Rate limiting | Global por usuário/IP e específico para login; calibração distribuída pendente |
 | Infraestrutura | Proxy reverso e HTTPS | Pendentes |
 | Operação | Logs, métricas e traces | Pendentes |
@@ -356,7 +357,7 @@ A implementação inclui o monorepo, frontend funcional, backend .NET 10, modelo
 | Pipeline | Workflows de aplicação, containers, dependências e recuperação do PostgreSQL implementados |
 | Lint | ESLint configurado no frontend |
 | Build | Backend e frontend configurados na CI |
-| Testes automatizados | 193 testes de backend na `main`, incluindo 101 com PostgreSQL via Testcontainers, além de 254 testes de frontend |
+| Testes automatizados | 193 testes de backend na `main`, incluindo 101 com PostgreSQL via Testcontainers, além de 273 testes de frontend |
 | Cobertura de testes | Coleta e artefato implementados; meta não definida |
 | Monitoramento | Instrumentação OpenTelemetry opt-in implementada; collector, painéis e alertas pendentes |
 | Backup | Dump/restauração local verificáveis; armazenamento protegido de produção pendente |
@@ -1781,7 +1782,7 @@ O MVP não deve depender da catraca para operar o controle de veículos.
 - Pipeline: Workflows de código, containers, dependências e recuperação do PostgreSQL implementados.
 - Lint e formatação: ESLint configurado no frontend e `dotnet format --verify-no-changes` aplicado ao backend na validação local.
 - Build: Backend e frontend configurados na CI.
-- Testes automatizados: 193 testes de backend na `main`, sendo 101 de integração com PostgreSQL, além de 254 testes de frontend.
+- Testes automatizados: 193 testes de backend na `main`, sendo 101 de integração com PostgreSQL, além de 273 testes de frontend.
 - Cobertura real: Artefato publicado pela CI; meta não definida.
 - Monitoramento: Instrumentação OpenTelemetry opt-in implementada; collector, painéis e alertas pendentes.
 - Backup: Dump lógico e restauração isolada configurados para desenvolvimento; backup protegido de produção pendente.
@@ -1881,9 +1882,8 @@ O MVP não deve depender da catraca para operar o controle de veículos.
 ### Próximas etapas
 
 1. Validar o documento com os professores.
-2. Integrar no frontend a renovação segura de sessão da Issue #191.
-3. Validar perfis, categorias e campos com o cliente.
-4. Revisar auditoria e controles transversais durante a homologação integrada.
-5. Homologar retenção, backup protegido de produção, recuperação operacional e contingência na Issue #30.
-6. Planejar homologação antes de qualquer produção.
-7. Definir homologação e produção antes de qualquer deploy.
+2. Validar perfis, categorias, campos e comportamento da sessão com os usuários na Issue #162.
+3. Revisar auditoria e controles transversais durante a homologação integrada.
+4. Homologar retenção, backup protegido de produção, recuperação operacional e contingência na Issue #30.
+5. Planejar homologação antes de qualquer produção.
+6. Definir ambiente, HTTPS, segredos e operação antes de qualquer deploy institucional.

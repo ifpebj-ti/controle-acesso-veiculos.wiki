@@ -4,9 +4,9 @@
 
 **Escopo:** produto, frontend, backend, banco, CI/CD, containers e operação
 
-**Status:** versão 2.7 integrada e sincronizada com os fluxos operacionais, consulta restrita da auditoria, atores humanos e de sistema, ciclo administrativo de contas, recuperação local, proposta de continuidade, observabilidade OTLP, rate limiting e publicação no GHCR com proveniência e SBOM verificáveis
+**Status:** versão 2.8 integrada e sincronizada com os fluxos operacionais, consulta restrita da auditoria, atores humanos e de sistema, ciclo administrativo de contas, renovação segura de sessão, recuperação local, proposta de continuidade, observabilidade OTLP, rate limiting e publicação no GHCR com proveniência e SBOM verificáveis
 
-**Issues:** [#26](https://github.com/ifpebj-ti/controle-acesso-veiculos/issues/26), [#30](https://github.com/ifpebj-ti/controle-acesso-veiculos/issues/30), [#90](https://github.com/ifpebj-ti/controle-acesso-veiculos/issues/90), [#100](https://github.com/ifpebj-ti/controle-acesso-veiculos/issues/100), [#102](https://github.com/ifpebj-ti/controle-acesso-veiculos/issues/102), [#104](https://github.com/ifpebj-ti/controle-acesso-veiculos/issues/104) e [#106](https://github.com/ifpebj-ti/controle-acesso-veiculos/issues/106)
+**Issues:** [#26](https://github.com/ifpebj-ti/controle-acesso-veiculos/issues/26), [#30](https://github.com/ifpebj-ti/controle-acesso-veiculos/issues/30), [#90](https://github.com/ifpebj-ti/controle-acesso-veiculos/issues/90), [#100](https://github.com/ifpebj-ti/controle-acesso-veiculos/issues/100), [#102](https://github.com/ifpebj-ti/controle-acesso-veiculos/issues/102), [#104](https://github.com/ifpebj-ti/controle-acesso-veiculos/issues/104), [#106](https://github.com/ifpebj-ti/controle-acesso-veiculos/issues/106), [#190](https://github.com/ifpebj-ti/controle-acesso-veiculos/issues/190) e [#191](https://github.com/ifpebj-ti/controle-acesso-veiculos/issues/191)
 
 ## Objetivo
 
@@ -79,7 +79,7 @@ flowchart LR
 | Fronteira | Estado |
 |---|---|
 | B1 — dispositivo/rede para frontend | Local implementado; produção pendente |
-| B2 — navegador para API | JWT, contratos operacionais, consultas históricas e manutenção controlada dos catálogos de frota e motoristas implementados; matriz final e frontend pendentes |
+| B2 — navegador para API | Contratos operacionais e sessão renovável integrados; access token somente em memória, refresh token opaco em cookie protegido, CSRF, repetição limitada e coordenação entre abas; HTTPS e matriz final pendentes |
 | B3 — API para PostgreSQL | Implementado localmente |
 | B4 — aplicação para auditoria | Eventos relevantes são gravados transacionalmente; consulta paginada da trilha restrita a Administrador |
 | B5 — banco para backup | Dump e restauração isolada implementados no desenvolvimento; proteção externa pendente |
@@ -114,6 +114,8 @@ residuais e responsáveis na fonte versionada.
 - migrations versionadas e revisadas;
 - falha explícita diante de migração semanticamente insegura;
 - autenticação JWT, hash de senha, bloqueio temporário, contas individuais e validação do estado da conta/perfil em cada requisição autenticada;
+- access token curto somente em memória, refresh token opaco em cookie `HttpOnly`, `Secure` e `SameSite`, rotação com detecção de reutilização, revogação e proteção CSRF;
+- restauração e renovação controladas no frontend, com uma repetição máxima por requisição, encerramento local previsível e coordenação entre abas sem compartilhar tokens;
 - ciclo administrativo restrito, auditado e serializado para preservar um Administrador ativo;
 - criação administrativa e bootstrap auditados atomicamente, distinguindo ator autenticado de origem de sistema sem duplicar dados da conta;
 - autorização deny-by-default e política operacional preliminar;
@@ -137,7 +139,7 @@ residuais e responsáveis na fonte versionada.
 - proveniência SLSA v1 assinada e verificável por nome, digest, repositório, workflow e branch para cada imagem publicada na `main`;
 - SBOM SPDX 2.3 gerado pelo Trivy, validado e atestado para o mesmo nome e digest de cada imagem publicada;
 - stack de PostgreSQL, API e frontend iniciada com credenciais, portas e volume descartáveis na CI, com readiness obrigatório antes da publicação;
-- 193 testes de backend, sendo 101 de integração com PostgreSQL real, além de 254 testes de frontend;
+- 193 testes de backend, sendo 101 de integração com PostgreSQL real, além de 273 testes de frontend;
 - auditoria de dependências NuGet nas Issues #23 e #24.
 
 ## Risco residual

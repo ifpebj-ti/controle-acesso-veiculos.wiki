@@ -25,9 +25,9 @@
 > `API → Application → Infrastructure`, converte o dia local configurado para um
 > intervalo UTC semiaberto e executa agregações no PostgreSQL sem carregar
 > entidades completas nem criar uma tabela de fechamento. As telas funcionais,
-> correção descritiva auditada, catálogo e operação institucional e consulta da
-> auditoria também estão integrados. Renovação transparente no frontend,
-> correções de identidade/tempo, homologação e produção ainda não estão prontas.
+> correção descritiva auditada, catálogo e operação institucional, consulta da
+> auditoria e renovação segura da sessão no frontend também estão integrados.
+> Correções de identidade/tempo, homologação e produção ainda não estão prontas.
 > As fronteiras de confiança e riscos
 > da arquitetura agora estão detalhados em [Modelagem de Ameaças](Modelagem-de-Ameacas).
 > O arc42 completo abaixo permanece como documento arquitetural principal.
@@ -44,7 +44,7 @@ A arquitetura segue as doze seções principais do arc42, adaptadas ao escopo do
 
 O objetivo é orientar decisões de estrutura, componentes, segurança, dados, testes, implantação e evolução, considerando a stack tecnológica definida e o estado real da implementação.
 
-A arquitetura não representa um sistema completo. A estrutura do monorepo, PostgreSQL, autenticação, fluxos funcionais do MVP e telas integradas estão implementados, mas a homologação institucional, a renovação transparente da sessão no frontend e a operação de produção ainda precisam ser concluídas.
+A arquitetura não representa um sistema completo. A estrutura do monorepo, PostgreSQL, autenticação com renovação segura integrada, fluxos funcionais do MVP e telas integradas estão implementados, mas a homologação institucional e a operação de produção ainda precisam ser concluídas.
 
 O documento utiliza como base:
 
@@ -377,7 +377,7 @@ A arquitetura em camadas e o monólito modular são recomendados porque:
 | C# e .NET 10 | Aproveita experiência da equipe e fornece base orientada a objetos | Implementado e validado |
 | PostgreSQL | Adequado para relações, integridade e consultas históricas | Confirmado |
 | Entity Framework Core | Organiza persistência e migrations | Implementado com configurações Fluent API e migrations versionadas |
-| Autenticação por conta de usuário | Permite rastrear o responsável por cada operação | Implementada; integração da renovação no frontend pendente |
+| Autenticação por conta de usuário | Permite rastrear o responsável por cada operação | Implementada com renovação segura integrada entre servidor e frontend |
 | Autorização por perfil | Restringe operações conforme função | Implementada com matriz preliminar |
 | Auditoria de operações relevantes | Preserva histórico de criação, correção e encerramento | Implementada nos casos de uso do MVP |
 | Exclusão lógica | Preserva rastreabilidade de cadastros e registros | Proposta |
@@ -954,9 +954,9 @@ O sistema deverá exigir autenticação para operações internas.
 
 Cada usuário deverá possuir uma conta associada a uma pessoa e a um perfil. A senha deverá ser armazenada somente como hash.
 
-O backend usa `PasswordHasher` do ASP.NET Core Identity, JWT curto e sessão renovável controlada pelo servidor. A integração transparente do cliente permanece na Issue #191, e tempos e política final precisam de validação institucional.
+O backend usa `PasswordHasher` do ASP.NET Core Identity, JWT curto e sessão renovável controlada pelo servidor. O frontend mantém o access token somente em memória, restaura e renova a sessão por cookie opaco `HttpOnly`, aplica proteção CSRF e coordena renovação e encerramento entre abas. Os tempos e a política operacional final ainda precisam de validação institucional.
 
-**Situação:** Implementada no servidor; integração transparente no frontend e validação dos tempos permanecem pendentes.
+**Situação:** Implementada e integrada tecnicamente; validação institucional dos tempos permanece pendente.
 
 ### 8.2. Autorização
 
@@ -1300,7 +1300,7 @@ Vigilância e Setor de Transporte. Consulte
 
 | Item | Consequência | Tratamento proposto | Situação |
 |---|---|---|---|
-| Integração da renovação no frontend pendente | A sessão ainda exige novo login após expiração ou recarregamento | Concluir a Issue #191 sem armazenar tokens no navegador | Em andamento |
+| Política institucional de duração da sessão não homologada | Os limites técnicos podem precisar de ajuste ao turno e à operação real | Validar tempos e comportamento na Issue #162 sem enfraquecer os controles | Pendente |
 | Regras ainda não homologadas | Casos de uso podem precisar de ajustes após uso observado | Executar a Issue #162 e registrar decisões | Pendente |
 | Frontend funcional ainda não homologado | Integração técnica não comprova adequação ao trabalho real | Observar os quatro perfis e ajustar hipóteses | Pendente |
 | Docker validado apenas localmente e na CI | Reprodutibilidade técnica não define produção | Definir e validar ambiente institucional | Parcial |
