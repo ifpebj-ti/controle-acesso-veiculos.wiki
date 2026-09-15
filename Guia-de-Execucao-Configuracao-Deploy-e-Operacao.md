@@ -101,6 +101,42 @@ ghcr.io/ifpebj-ti/controle-acesso-veiculos-backend
 ghcr.io/ifpebj-ti/controle-acesso-veiculos-frontend
 ```
 
+### Publicação multi-arquitetura verificada — 15 de setembro de 2026
+
+A Issue #218, concluída pelo PR #224, passou a validar e publicar backend e
+frontend para `linux/amd64` e `linux/arm64`. Cada variante é construída,
+analisada e recebe um SBOM SPDX 2.3 antes do envio. O workflow rejeita toda
+vulnerabilidade crítica, inclusive sem correção publicada; vulnerabilidades
+altas são sempre reportadas e bloqueiam a publicação quando possuem correção.
+
+Somente depois da aprovação das quatro variantes e do smoke test integrado, a
+`main` publica tags imutáveis por arquitetura, cria um manifesto com exatamente
+as duas plataformas e atualiza as tags `sha-<commit>` e `main`. Pull Requests
+continuam sem permissão de publicação.
+
+Inspeção do manifesto:
+
+```bash
+docker buildx imagetools inspect \
+  ghcr.io/ifpebj-ti/controle-acesso-veiculos-backend:main
+
+docker buildx imagetools inspect \
+  ghcr.io/ifpebj-ti/controle-acesso-veiculos-frontend:main
+```
+
+Na execução pós-merge `35022984248`, associada ao commit `5c278ec`, foram
+verificados externamente:
+
+```text
+backend  sha256:0330de81d39df05ab05de8e5f17ed640ea6c291e133ecb783301cfdb2fb69d62
+frontend sha256:4b803dddbda442ac9a3ee7ef39879d635770404fda88222048e53404a89fe84a
+```
+
+Cada digest final possui uma atestação SLSA de proveniência e duas atestações
+SPDX 2.3, uma para cada arquitetura. Scan, SBOM e proveniência reduzem riscos da
+cadeia de entrega, mas não substituem política de admissão, monitoramento,
+segredos, HTTPS ou homologação do ambiente institucional.
+
 As tags `sha-<commit>` identificam uma revisão específica e `main` acompanha a
 integração mais recente. Para o merge da PR #91, foram confirmadas no registry:
 

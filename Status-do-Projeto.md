@@ -19,6 +19,18 @@
 > afirmação histórica divergir deste retrato, prevalece o estado da `main` e dos
 > checks atuais.
 
+> **Publicação OCI multi-arquitetura — 15 de setembro de 2026:** a Issue #218 e
+> o PR #224 passaram a validar e publicar backend e frontend para
+> `linux/amd64` e `linux/arm64`. A execução `35022984248`, no commit de merge
+> `5c278ec`, aprovou build e scan por arquitetura, rejeição de vulnerabilidades
+> críticas e altas corrigíveis, quatro SBOMs, smoke test integrado, publicação e
+> montagem dos manifestos. A inspeção externa confirmou exatamente as duas
+> plataformas nos digests `sha256:0330de81...d62` (backend) e
+> `sha256:4b803ddb...84a` (frontend). Cada manifesto possui uma atestação SLSA de
+> proveniência e duas SPDX 2.3 verificadas contra o repositório, o workflow e
+> `refs/heads/main`. Isso fortalece a cadeia de entrega, mas não representa deploy
+> ou liberação para produção institucional.
+
 > **Fluxo consecutivo de entradas gerais — 9 de setembro de 2026:** a Issue
 > #167 e o PR #168 incorporaram dois caminhos de conclusão em
 > `/acessos/novo`. “Registrar e continuar” limpa os dados somente após sucesso,
