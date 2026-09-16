@@ -106,7 +106,8 @@ Este documento diferencia ferramentas confirmadas, implementadas, propostas, pen
 | CI/CD | GitHub Actions | Automatizar lint, build e testes | Implementado e validado no Pull Request |
 | Dependências | Dependabot | Alertar sobre dependências vulneráveis | Proposta recomendada |
 | Segredos | GitHub Secret Scanning | Identificar credenciais expostas | Proposta recomendada |
-| Análise de imagens | Trivy ou equivalente | Analisar vulnerabilidades de imagens Docker | Futuro recomendado |
+| Análise de imagens | Trivy | Analisar vulnerabilidades de imagens Docker por arquitetura | Implementado na CI |
+| DAST passiva | OWASP ZAP Baseline Scan | Observar a superfície HTTP em execução sem ataque ativo | Implementado na CI; fluxos autenticados e pentest permanecem pendentes |
 | Teste de carga | k6 | Executar testes básicos de carga | Futuro recomendado |
 | Proxy reverso | Caddy ou Nginx | Encaminhar tráfego e configurar HTTPS | Pendente de discussão |
 | HTTPS | Let's Encrypt ou equivalente | Proteger acesso à aplicação | Futuro |

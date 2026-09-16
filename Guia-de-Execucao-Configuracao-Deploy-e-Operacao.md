@@ -5,9 +5,9 @@
 **Disciplina:** Projeto Integrador — Práticas Reais de Software e Segurança  
 **Equipe:** José Ernandes Gonçalves Costa; Raíssa Beatriz Marinho dos Santos  
 **Cliente inicial:** Eurico Lopes — Setor de Transporte  
-**Versão:** 0.20<br>
-**Status:** Execução local, containers e publicação no GHCR documentados; deploy e operação de produção pendentes<br>
-**Data de referência:** 14 de setembro de 2026<br>
+**Versão:** 0.21<br>
+**Status:** Execução local, containers, publicação no GHCR e baseline DAST passiva documentados; deploy e operação de produção pendentes<br>
+**Data de referência:** 16 de setembro de 2026<br>
 **Issue relacionada:** #13 — Criar guia de execução, configuração, deploy e operação  
 **Documentos relacionados:** MVP e Fluxo Digital v0.1; Requisitos e Backlog v0.3; Modelo de Dados v0.3; Arquitetura de Software — arc42 v0.2; Segurança e Privacidade v0.1; Estratégia de Testes v0.2; Decisão de Stack Tecnológica v0.2  
 
@@ -32,6 +32,29 @@ segredos e validação no ambiente institucional.
 Produção, backup externo protegido, collector, alertas, retenção, RPO, RTO e
 contingência continuam pendentes. As seções datadas abaixo preservam o histórico
 dos incrementos e não devem ser interpretadas isoladamente como o estado atual.
+
+## Baseline DAST passiva com OWASP ZAP — 16 de setembro de 2026
+
+A Issue #227, concluída pelo PR #228, integrou o OWASP ZAP ao smoke test do
+workflow `CI - Containers`. Depois de PostgreSQL, API e frontend ficarem
+saudáveis, o scanner acessa somente `http://frontend:8080` dentro da rede
+descartável do Compose, executa spider tradicional e análise passiva e preserva
+relatórios HTML, JSON e Markdown por 14 dias.
+
+A imagem oficial ZAP 2.17.0 está fixada por digest e executa sem capacidades
+Linux adicionais. A política versionada em
+`infrastructure/security/zap-baseline.conf` reprova achados classificados como
+`FAIL`, registra hipóteses e informações como `WARN` e também falha quando o
+scanner ou seus relatórios não são confiáveis. `WARN` não significa aprovação
+automática: precisa ser revisado no artefato do workflow.
+
+O baseline atual é passivo e não autenticado. Ele verifica a superfície pública
+e os cabeçalhos entregues pelo Nginx, mas não substitui revisão de código,
+Dependency Review, Trivy, SBOM, testes autenticados, HTTPS nem pentest autorizado
+no ambiente de destino. A decisão sobre um quality gate estático adicional,
+como SonarQube Cloud, permanece separada.
+
+Fonte técnica: [`docs/security/dynamic-application-security-testing.md`](https://github.com/ifpebj-ti/controle-acesso-veiculos/blob/main/docs/security/dynamic-application-security-testing.md).
 
 ## Validação automatizada dos dados de demonstração — 31 de agosto de 2026
 

@@ -1,5 +1,16 @@
 # Status do Projeto
 
+> **Baseline DAST passiva — 16 de setembro de 2026:** a Issue #227 e o PR #228
+> integraram o OWASP ZAP 2.17.0 ao ambiente descartável do Docker Compose na CI.
+> O scanner verifica a superfície pública do frontend e os cabeçalhos HTTP sem
+> executar ataques ativos, bloqueia achados classificados como `FAIL` e preserva
+> relatórios HTML, JSON e Markdown por 14 dias. A validação técnica do PR percorreu
+> 7 URLs, com 63 regras aprovadas, nenhum `FAIL` e quatro `WARN` revisáveis. Isso
+> amplia a defesa automatizada, mas não comprova ausência de vulnerabilidades:
+> fluxos autenticados, HTTPS, ambiente institucional e pentest autorizado
+> continuam fora dessa baseline. A adoção de um quality gate estático adicional
+> permanece uma decisão separada na Issue #219.
+
 > **Retrato técnico atual — 14 de setembro de 2026:** a `main` incorpora os
 > fluxos funcionais do MVP no backend e no frontend, PostgreSQL com 13
 > migrations, containers verificados e pipelines de código, dependências,

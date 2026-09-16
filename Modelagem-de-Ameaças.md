@@ -4,9 +4,9 @@
 
 **Escopo:** produto, frontend, backend, banco, CI/CD, containers e operação
 
-**Status:** versão 3.0 integrada e sincronizada com os fluxos operacionais, consulta restrita da auditoria, atores humanos e de sistema, ciclo administrativo de contas, renovação segura de sessão, recuperação local, proposta de continuidade, observabilidade OTLP, rate limiting e publicação multi-arquitetura no GHCR com proveniência e SBOM verificáveis
+**Status:** versão 3.1 integrada e sincronizada com os fluxos operacionais, consulta restrita da auditoria, atores humanos e de sistema, ciclo administrativo de contas, renovação segura de sessão, recuperação local, proposta de continuidade, observabilidade OTLP, rate limiting, publicação multi-arquitetura no GHCR com proveniência e SBOM verificáveis e baseline DAST passiva com OWASP ZAP
 
-**Issues:** [#26](https://github.com/ifpebj-ti/controle-acesso-veiculos/issues/26), [#30](https://github.com/ifpebj-ti/controle-acesso-veiculos/issues/30), [#90](https://github.com/ifpebj-ti/controle-acesso-veiculos/issues/90), [#100](https://github.com/ifpebj-ti/controle-acesso-veiculos/issues/100), [#102](https://github.com/ifpebj-ti/controle-acesso-veiculos/issues/102), [#104](https://github.com/ifpebj-ti/controle-acesso-veiculos/issues/104), [#106](https://github.com/ifpebj-ti/controle-acesso-veiculos/issues/106), [#190](https://github.com/ifpebj-ti/controle-acesso-veiculos/issues/190), [#191](https://github.com/ifpebj-ti/controle-acesso-veiculos/issues/191) e [#218](https://github.com/ifpebj-ti/controle-acesso-veiculos/issues/218)
+**Issues:** [#26](https://github.com/ifpebj-ti/controle-acesso-veiculos/issues/26), [#30](https://github.com/ifpebj-ti/controle-acesso-veiculos/issues/30), [#90](https://github.com/ifpebj-ti/controle-acesso-veiculos/issues/90), [#100](https://github.com/ifpebj-ti/controle-acesso-veiculos/issues/100), [#102](https://github.com/ifpebj-ti/controle-acesso-veiculos/issues/102), [#104](https://github.com/ifpebj-ti/controle-acesso-veiculos/issues/104), [#106](https://github.com/ifpebj-ti/controle-acesso-veiculos/issues/106), [#190](https://github.com/ifpebj-ti/controle-acesso-veiculos/issues/190), [#191](https://github.com/ifpebj-ti/controle-acesso-veiculos/issues/191), [#218](https://github.com/ifpebj-ti/controle-acesso-veiculos/issues/218) e [#227](https://github.com/ifpebj-ti/controle-acesso-veiculos/issues/227)
 
 ## Objetivo
 
@@ -83,7 +83,7 @@ flowchart LR
 | B3 — API para PostgreSQL | Implementado localmente |
 | B4 — aplicação para auditoria | Eventos relevantes são gravados transacionalmente; consulta paginada da trilha restrita a Administrador |
 | B5 — banco para backup | Dump e restauração isolada implementados no desenvolvimento; proteção externa pendente |
-| B6 — repositório para CI/registry | CI valida Pull Requests sem publicação, incluindo build, scan e SBOM por arquitetura; executa smoke test integrado descartável e, na `main`, publica imagens AMD64/ARM64 verificadas, cria o manifesto final e atesta proveniência e os dois SBOMs por digest com permissão mínima |
+| B6 — repositório para CI/registry | CI valida Pull Requests sem publicação, incluindo build, scan e SBOM por arquitetura; executa smoke test e baseline DAST passiva com OWASP ZAP em stack descartável e, na `main`, publica imagens AMD64/ARM64 verificadas, cria o manifesto final e atesta proveniência e os dois SBOMs por digest com permissão mínima |
 | B7 — registry para OCI | Não implementado |
 
 ## Riscos prioritários
@@ -104,6 +104,7 @@ flowchart LR
 | TM-17 | Tampering | Migration causa perda ou transformação inválida | Alto | Testes de migration e restauração local nas Issues #23 e #67; processo de produção na #30 |
 | TM-18 | Repudiation | Operação persiste sem trilha de auditoria | Alto | Mitigado para autenticação, fluxos geral e institucional e catálogos da frota e de motoristas nas Issues #31, #51, #53, #55, #57, #61 e #71; demais operações pendentes |
 | TM-19 | Disclosure | Collector falso ou mal configurado recebe telemetria | Alto | Issue #102; exportação desabilitada por padrão, endpoint sem credenciais e TLS/autenticação da infraestrutura pendentes |
+| TM-22 | Tampering / Disclosure | Conteúdo não autorizado é carregado ou a aplicação é incorporada por página externa | Médio | CSP e cabeçalhos defensivos na Issue #196; baseline DAST passiva e não autenticada na Issue #227; HTTPS, HSTS e fluxos autenticados pendentes |
 
 A matriz completa contém probabilidade, impacto, controles atuais, riscos
 residuais e responsáveis na fonte versionada.
@@ -141,6 +142,7 @@ residuais e responsáveis na fonte versionada.
 - proveniência SLSA v1 assinada e verificável por nome, digest, repositório, workflow e branch para cada manifesto publicado na `main`;
 - um SBOM SPDX 2.3 por arquitetura é gerado pelo Trivy, validado e atestado no digest do manifesto final;
 - stack de PostgreSQL, API e frontend iniciada com credenciais, portas e volume descartáveis na CI, com readiness obrigatório antes da publicação;
+- baseline DAST passiva com OWASP ZAP 2.17.0 fixado por digest, executada somente contra a stack descartável, com política explícita de `PASS`, `WARN` e `FAIL` e relatórios preservados por 14 dias;
 - 193 testes de backend, sendo 101 de integração com PostgreSQL real, além de 273 testes de frontend;
 - auditoria de dependências NuGet nas Issues #23 e #24.
 
