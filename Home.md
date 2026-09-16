@@ -13,36 +13,28 @@ na organização dos registros e na segurança do campus.
 
 Esta wiki centraliza toda a documentação do projeto integrador: visão, requisitos, arquitetura, segurança, operação, testes e status das sprints.
 
-> **Estado em 09/09/2026:** a base técnica, PostgreSQL, containers, CI, testes,
-> autenticação, provisionamento de contas, os fluxos operacionais geral e
-> institucional, suas consultas históricas, a manutenção controlada dos catálogos de frota e motoristas, a proposta de continuidade, a base de observabilidade OTLP, a proveniência verificável e os SBOMs atestados das imagens OCI estão documentados. O protótipo
-> do fluxo geral de veículos está alinhado ao escopo vigente e sua interface já
-> integra login, registro de entrada, acessos em aberto, saída manual e histórico
-> com a API. Os catálogos ativos da frota e dos motoristas institucionais e as
-> autorizações de eventos também estão integrados: Porteiro e Vigilante podem
-> consultá-los, enquanto Setor de Transporte e Administrador podem manter os
-> registros permitidos pela API. As utilizações de veículos institucionais também
-> estão integradas: Porteiro e Vigilante registram saídas e retornos e consultam
-> utilizações abertas; Setor de Transporte consulta o histórico; Administrador
-> possui ambas as visões conforme a política aplicada pela API. A Visão geral
-> consulta o resumo operacional por data, com totais agregados dos acessos gerais,
-> da frota institucional e dos eventos, sem expor pessoas ou veículos. O
-> Administrador também pesquisa, cria, desativa e reativa contas pela interface,
-> conforme o contrato e a autorização da API. Na mesma área administrativa, a
-> consulta somente leitura da trilha de auditoria oferece filtros por período,
-> ação, entidade, registro, ator e origem, com paginação e estados distintos. A
-> entrada geral também oferece um caminho consecutivo que, após o sucesso,
-> reinicia o formulário e devolve o foco à placa, além do caminho que abre os
-> acessos em aberto. Falhas preservam os dados para correção e não mantêm uma
-> confirmação anterior. Esse incremento foi incorporado pelo PR #168. A CI executa 134 testes
-> frontend e auditoria automatizada de acessibilidade nos fluxos críticos atuais.
-> O aviso global distingue a integração técnica já concluída da homologação e
-> da liberação para produção ainda pendentes; resíduos sem uso do scaffold
-> inicial foram removidos pelo PR #170.
-> A homologação com os quatro perfis e a produção continuam
-> em desenvolvimento. O sistema ainda não está pronto para uso real. Consulte o
+> **Estado em 16/09/2026:** o MVP técnico está integrado na `main`, com frontend,
+> API .NET 10, PostgreSQL, 13 migrations e fluxos autenticados para acesso geral,
+> frota, motoristas, eventos, resumo diário, contas e auditoria. A autenticação
+> possui access token curto, renovação por cookie protegido, rotação, revogação,
+> CSRF e logout; a matriz de perfis continua aplicada no servidor. A baseline
+> consolidada registra 193 testes de backend e 273 de frontend, além das
+> verificações de acessibilidade e dos checks de CI.
+>
+> A cadeia de entrega constrói e analisa imagens de backend e frontend para
+> `linux/amd64` e `linux/arm64`, publica manifestos no GHCR e associa proveniência
+> e SBOMs por arquitetura. O smoke test integrado e a baseline passiva do OWASP
+> ZAP foram aprovados na execução pós-merge `35054736853`; o ZAP cobre somente a
+> superfície pública e não substitui teste autenticado ou pentest. O quality gate
+> estático preparado no PR #226 ainda depende da configuração do serviço externo.
+>
+> Integração técnica não significa aprovação institucional ou prontidão para
+> produção. A homologação observada com os quatro perfis permanece na Issue #162,
+> a busca recorrente está em revisão no PR #216 e retenção, backup externo e
+> contingência permanecem na Issue #30. HTTPS, segredos, monitoramento operado e
+> deploy institucional também continuam pendentes. Consulte o
 > [Status do Projeto](Status-do-Projeto) para distinguir entregas concluídas,
-> hipóteses que precisam de validação e itens planejados.
+> hipóteses em validação e itens planejados.
 
 ---
 
