@@ -19,7 +19,7 @@
 > continuam fora dessa baseline. A adoção de um quality gate estático adicional
 > permanece uma decisão separada na Issue #219.
 
-> **Retrato técnico atual — 14 de setembro de 2026:** a `main` incorpora os
+> **Retrato técnico atual — 16 de setembro de 2026:** a `main` incorpora os
 > fluxos funcionais do MVP no backend e no frontend, PostgreSQL com 13
 > migrations, containers verificados e pipelines de código, dependências,
 > imagens, dados fictícios e recuperação do banco. O backend possui 193 testes
@@ -32,7 +32,10 @@
 > aplica CSP e cabeçalhos defensivos verificados pela CI, mas HTTPS, segredos,
 > backup externo, observabilidade operada e deploy institucional continuam
 > pendentes. Homologação com os quatro perfis, regras finais, retenção e
-> contingência não estão aprovadas e permanecem nas Issues #162 e #30.
+> contingência não estão aprovadas e permanecem nas Issues #162 e #30. A
+> baseline DAST passiva e a publicação OCI multi-arquitetura foram confirmadas
+> na execução pós-merge `35054736853`; os relatórios ZAP estão no artefato
+> `zap-baseline-35054736853-1` dessa execução, preservado por 14 dias.
 >
 > As entradas datadas abaixo preservam o histórico incremental. Quando uma
 > afirmação histórica divergir deste retrato, prevalece o estado da `main` e dos
@@ -264,8 +267,8 @@
 - Raíssa Beatriz Marinho dos Santos.
 
 **Cliente inicial:** Eurico Lopes — Setor de Transporte  
-**Data de referência:** 9 de setembro de 2026<br>
-**Versão do documento:** 0.37<br>
+**Data de referência:** 16 de setembro de 2026<br>
+**Versão do documento:** 0.38<br>
 **Status geral:** Fluxos geral e institucional, catálogos, autorização básica de eventos, resumo operacional, administração de contas e consulta da auditoria integrados no frontend; produto ainda não validado nem pronto para operação real<br>
 
 ---
@@ -1164,9 +1167,11 @@ Este documento deverá ser atualizado após:
 
 ## 18. Status final
 
-**Status geral:** Fundação técnica e persistência implementadas; produto operacional ainda em construção.
+**Status geral:** MVP técnico integrado na `main`, com fluxos funcionais no backend e frontend e cadeia de entrega verificada; homologação institucional e produção permanecem pendentes.
 
-**Versão do documento:** 0.37.
+**Data de referência:** 16 de setembro de 2026.
+
+**Versão do documento:** 0.38.
 
 **Formulários analisados:** 7 de 7.
 
@@ -1198,7 +1203,7 @@ Este documento deverá ser atualizado após:
 
 **Arquitetura:** Clean Architecture adaptada ao MVP e monólito modular.
 
-**Infraestrutura e entrega:** Docker, Docker Compose, GitHub Actions e VM Linux na OCI.
+**Infraestrutura e entrega:** Docker, Docker Compose e GitHub Actions implementados; imagens de backend e frontend publicadas no GHCR para `linux/amd64` e `linux/arm64`, com scan, proveniência e SBOM por arquitetura. VM Linux na OCI permanece planejada.
 
 **Versão do .NET:** .NET 10 com target `net10.0`.
 
@@ -1210,11 +1215,11 @@ Este documento deverá ser atualizado após:
 
 **Implementação:** Fundação frontend/backend, segurança inicial, fluxos geral e institucional, registro consecutivo de entradas gerais, manutenção controlada dos catálogos, vínculo operacional das entradas aos eventos, resumo operacional diário, administração de contas e consulta da auditoria integrados ao frontend; validação e produto completo pendentes.
 
-**Pipeline:** Workflows, build, scans de imagens e ensaio de recuperação do PostgreSQL implementados.
+**Pipeline:** Workflows, build, testes, Dependency Review, scans Trivy, smoke test integrado, baseline DAST passiva com OWASP ZAP, ensaio de recuperação do PostgreSQL e publicação OCI verificável implementados. O quality gate estático preparado no PR #226 ainda depende da configuração do serviço externo.
 
 **Deploy:** Ainda não realizado.
 
-**Próximo passo:** Homologar os quatro perfis pela Issue #162, revisar a Issue #119 e sincronizar no Figma somente os fluxos aprovados pela Issue #121, sem antecipar decisões de produção.
+**Próximo passo:** Homologar os quatro perfis pela Issue #162, concluir a integração recorrente em revisão no PR #216 e sincronizar no Figma somente os fluxos aprovados pela Issue #121, sem antecipar decisões de produção. Retenção, backup externo e contingência permanecem na Issue #30.
 
 **Responsáveis pela documentação:**
 
