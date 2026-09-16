@@ -1,5 +1,13 @@
 # Status do Projeto
 
+> **Metadados das atestações OCI — 16 de setembro de 2026:** a Issue #230 e o
+> PR #231 restringiram `artifact-metadata: write` ao job que monta e atesta os
+> manifestos. Na execução pós-merge `35054736853`, backend e frontend foram
+> publicados para AMD64 e ARM64, os dois manifestos receberam proveniência e
+> dois SBOMs cada, e os jobs de manifesto terminaram sem anotações. A permissão
+> registra onde o artefato atestado está armazenado; ela não concede acesso aos
+> jobs de Pull Request, build, scan ou publicação por arquitetura.
+
 > **Baseline DAST passiva — 16 de setembro de 2026:** a Issue #227 e o PR #228
 > integraram o OWASP ZAP 2.17.0 ao ambiente descartável do Docker Compose na CI.
 > O scanner verifica a superfície pública do frontend e os cabeçalhos HTTP sem

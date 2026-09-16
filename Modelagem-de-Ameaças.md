@@ -83,7 +83,7 @@ flowchart LR
 | B3 — API para PostgreSQL | Implementado localmente |
 | B4 — aplicação para auditoria | Eventos relevantes são gravados transacionalmente; consulta paginada da trilha restrita a Administrador |
 | B5 — banco para backup | Dump e restauração isolada implementados no desenvolvimento; proteção externa pendente |
-| B6 — repositório para CI/registry | CI valida Pull Requests sem publicação, incluindo build, scan e SBOM por arquitetura; executa smoke test e baseline DAST passiva com OWASP ZAP em stack descartável e, na `main`, publica imagens AMD64/ARM64 verificadas, cria o manifesto final e atesta proveniência e os dois SBOMs por digest com permissão mínima |
+| B6 — repositório para CI/registry | CI valida Pull Requests sem publicação, incluindo build, scan e SBOM por arquitetura; executa smoke test e baseline DAST passiva com OWASP ZAP em stack descartável e, na `main`, publica imagens AMD64/ARM64 verificadas, cria o manifesto final e atesta proveniência e os dois SBOMs por digest com permissões restritas ao job; o registro de armazenamento do artefato usa `artifact-metadata: write` somente nesse job |
 | B7 — registry para OCI | Não implementado |
 
 ## Riscos prioritários

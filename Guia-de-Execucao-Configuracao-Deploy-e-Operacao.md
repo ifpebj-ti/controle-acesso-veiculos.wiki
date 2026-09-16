@@ -5,7 +5,7 @@
 **Disciplina:** Projeto Integrador — Práticas Reais de Software e Segurança  
 **Equipe:** José Ernandes Gonçalves Costa; Raíssa Beatriz Marinho dos Santos  
 **Cliente inicial:** Eurico Lopes — Setor de Transporte  
-**Versão:** 0.21<br>
+**Versão:** 0.22<br>
 **Status:** Execução local, containers, publicação no GHCR e baseline DAST passiva documentados; deploy e operação de produção pendentes<br>
 **Data de referência:** 16 de setembro de 2026<br>
 **Issue relacionada:** #13 — Criar guia de execução, configuração, deploy e operação  
@@ -185,7 +185,11 @@ A Issue #104, concluída pela PR #105, adicionou atestações de proveniência S
 v1 para cada imagem publicada. O job resolve o digest imutável depois do push,
 valida seu formato e solicita uma atestação vinculada ao nome e ao digest. As
 permissões `attestations: write` e `id-token: write` existem apenas no job de
-publicação da `main`.
+publicação da `main`. Depois do PR #231, somente o job que monta e atesta o
+manifesto também recebe `artifact-metadata: write`, permissão utilizada pela
+action oficial para registrar onde a imagem atestada está armazenada. Jobs de
+Pull Request, build, scan e publicação por arquitetura não recebem essa
+capacidade.
 
 Verificação recomendada, exigindo também o workflow assinante e a origem:
 
