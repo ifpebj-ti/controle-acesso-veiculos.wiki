@@ -13,25 +13,28 @@ na organização dos registros e na segurança do campus.
 
 Esta wiki centraliza toda a documentação do projeto integrador: visão, requisitos, arquitetura, segurança, operação, testes e status das sprints.
 
-> **Estado em 16/09/2026:** o MVP técnico está integrado na `main`, com frontend,
+> **Estado em 21/09/2026:** o MVP técnico está integrado na `main`, com frontend,
 > API .NET 10, PostgreSQL, 13 migrations e fluxos autenticados para acesso geral,
 > frota, motoristas, eventos, resumo diário, contas e auditoria. A autenticação
 > possui access token curto, renovação por cookie protegido, rotação, revogação,
-> CSRF e logout; a matriz de perfis continua aplicada no servidor. A baseline
-> consolidada registra 193 testes de backend e 273 de frontend, além das
+> CSRF e logout; a matriz de perfis continua aplicada no servidor. A suíte atual
+> reúne 201 testes de backend e 299 de frontend, além das
 > verificações de acessibilidade e dos checks de CI.
 >
 > A cadeia de entrega constrói e analisa imagens de backend e frontend para
 > `linux/amd64` e `linux/arm64`, publica manifestos no GHCR e associa proveniência
-> e SBOMs por arquitetura. O smoke test integrado e a baseline passiva do OWASP
-> ZAP foram aprovados na execução pós-merge `35054736853`; o ZAP cobre somente a
-> superfície pública e não substitui teste autenticado ou pentest. O quality gate
-> estático preparado no PR #226 ainda depende da configuração do serviço externo.
+> e SBOMs por arquitetura. A [release técnica `v0.2.0`](https://github.com/ifpebj-ti/controle-acesso-veiculos/releases/tag/v0.2.0)
+> foi publicada a partir do commit `149c3c4`, com tags semânticas verificadas no
+> GHCR, smoke test integrado e baseline passiva do OWASP ZAP aprovados na execução
+> `35556008849`. O ZAP cobre somente a superfície pública e não substitui teste
+> autenticado ou pentest. Por decisão arquitetural registrada na Issue #219, o
+> projeto usa GitHub Code Quality e os controles nativos existentes, sem depender
+> do SonarQube Cloud.
 >
 > Integração técnica não significa aprovação institucional ou prontidão para
 > produção. A homologação observada com os quatro perfis permanece na Issue #162,
-> a busca recorrente está em revisão no PR #216 e retenção, backup externo e
-> contingência permanecem na Issue #30. HTTPS, segredos, monitoramento operado e
+> enquanto retenção, backup externo e contingência permanecem na Issue #30.
+> HTTPS, segredos, monitoramento operado e
 > deploy institucional também continuam pendentes. Consulte o
 > [Status do Projeto](Status-do-Projeto) para distinguir entregas concluídas,
 > hipóteses em validação e itens planejados.

@@ -5,18 +5,18 @@
 **Disciplina:** Projeto Integrador — Práticas Reais de Software e Segurança  
 **Equipe:** José Ernandes Gonçalves Costa; Raíssa Beatriz Marinho dos Santos  
 **Cliente inicial:** Eurico Lopes — Setor de Transporte  
-**Versão:** 0.22<br>
-**Status:** Execução local, containers, publicação no GHCR e baseline DAST passiva documentados; deploy e operação de produção pendentes<br>
-**Data de referência:** 16 de setembro de 2026<br>
+**Versão:** 0.23<br>
+**Status:** Execução local, containers, release técnica no GHCR e baseline DAST passiva documentados; deploy e operação de produção pendentes<br>
+**Data de referência:** 21 de setembro de 2026<br>
 **Issue relacionada:** #13 — Criar guia de execução, configuração, deploy e operação  
 **Documentos relacionados:** MVP e Fluxo Digital v0.1; Requisitos e Backlog v0.3; Modelo de Dados v0.3; Arquitetura de Software — arc42 v0.2; Segurança e Privacidade v0.1; Estratégia de Testes v0.2; Decisão de Stack Tecnológica v0.2  
 
 ---
 
-## Estado técnico consolidado — 14 de setembro de 2026
+## Estado técnico consolidado — 21 de setembro de 2026
 
-A `main` utiliza 13 migrations e possui 193 testes automatizados no backend,
-sendo 101 de integração com PostgreSQL real via Testcontainers. A aplicação
+A `main` utiliza 13 migrations e possui 201 testes automatizados no backend,
+sendo 105 de integração com PostgreSQL real via Testcontainers. A aplicação
 local integrada possui frontend funcional, API e PostgreSQL em containers. O
 endpoint demonstrativo `/weatherforecast` foi removido; validações técnicas
 devem utilizar os health checks e endpoints reais do produto.
@@ -51,8 +51,8 @@ automática: precisa ser revisado no artefato do workflow.
 O baseline atual é passivo e não autenticado. Ele verifica a superfície pública
 e os cabeçalhos entregues pelo Nginx, mas não substitui revisão de código,
 Dependency Review, Trivy, SBOM, testes autenticados, HTTPS nem pentest autorizado
-no ambiente de destino. A decisão sobre um quality gate estático adicional,
-como SonarQube Cloud, permanece separada.
+no ambiente de destino. A Issue #219 registrou a decisão de utilizar GitHub Code
+Quality e os controles nativos existentes, sem depender do SonarQube Cloud.
 
 Fonte técnica: [`docs/security/dynamic-application-security-testing.md`](https://github.com/ifpebj-ti/controle-acesso-veiculos/blob/main/docs/security/dynamic-application-security-testing.md).
 
@@ -179,6 +179,31 @@ deve ser decidida e configurada por um responsável da organização. Registry n
 é ambiente de execução: HTTPS institucional, observabilidade, backups protegidos,
 promoção, rollback e deploy continuam pendentes.
 
+### Release técnica 0.2.0 — 21 de setembro de 2026
+
+A primeira release técnica versionada foi publicada a partir da tag anotada
+`v0.2.0`, no commit de `main` `149c3c4`. As imagens podem ser obtidas por uma tag
+legível e estável para essa versão:
+
+```bash
+docker pull ghcr.io/ifpebj-ti/controle-acesso-veiculos-backend:0.2.0
+docker pull ghcr.io/ifpebj-ti/controle-acesso-veiculos-frontend:0.2.0
+```
+
+A execução `35556008849` confirmou build, scans, SBOMs, smoke test, OWASP ZAP,
+publicação e atestações. Os aliases `0.2.0` apontam exatamente para estes
+manifestos multi-arquitetura:
+
+```text
+backend  sha256:6525113e3ae9132f4082d464cc564a393902d1d7a559a5b2b2469044261e2d97
+frontend sha256:9bc8293dc0bbbf9bd83d46981dca0c33e6ecb4bf1835bf7a7fb5a1cbf7e4f8bd
+```
+
+Para ambientes que exigem reprodutibilidade máxima, deve-se fixar a imagem pelo
+digest, não apenas pela tag. A [GitHub Release](https://github.com/ifpebj-ti/controle-acesso-veiculos/releases/tag/v0.2.0)
+registra as limitações conhecidas. A versão é adequada a demonstração e
+avaliação técnica; não autoriza uso institucional em produção.
+
 ## Proveniência verificável das imagens — 31 de agosto de 2026
 
 A Issue #104, concluída pela PR #105, adicionou atestações de proveniência SLSA
@@ -273,7 +298,7 @@ dotnet build src/backend/ControleAcessoVeiculos.slnx --no-restore
 dotnet test src/backend/ControleAcessoVeiculos.slnx --no-build --no-restore
 ```
 
-Os 101 testes de integração — dentro da suíte atual de 193 testes de backend — exigem Docker
+Os 105 testes de integração — dentro da suíte atual de 201 testes de backend — exigem Docker
 disponível, criam PostgreSQL 16 isolado e removem o container automaticamente. A
 CI publica TRX e Cobertura.
 Instruções operacionais atuais e comandos de migration também estão no README.
@@ -379,7 +404,7 @@ Já foram produzidos documentos relacionados a:
 - Estratégia de Testes.
 - Decisão de Stack Tecnológica.
 
-A implementação inclui o monorepo, frontend funcional, backend .NET 10, modelo de domínio, persistência PostgreSQL, containers, CI, 193 testes de backend, 273 testes de frontend, autenticação com sessão renovável integrada, ciclo administrativo de contas e consulta restrita da auditoria, controles HTTP, rate limiting e os fluxos geral e institucional. O produto ainda não está disponível para operação real.
+A implementação inclui o monorepo, frontend funcional, backend .NET 10, modelo de domínio, persistência PostgreSQL, containers, CI, 201 testes de backend, 299 testes de frontend, autenticação com sessão renovável integrada, ciclo administrativo de contas e consulta restrita da auditoria, controles HTTP, rate limiting e os fluxos geral e institucional. O produto ainda não está disponível para operação real.
 
 ### 4.2. Decisões técnicas registradas
 
@@ -420,7 +445,7 @@ A implementação inclui o monorepo, frontend funcional, backend .NET 10, modelo
 | Pipeline | Workflows de aplicação, containers, dependências e recuperação do PostgreSQL implementados |
 | Lint | ESLint configurado no frontend |
 | Build | Backend e frontend configurados na CI |
-| Testes automatizados | 193 testes de backend na `main`, incluindo 101 com PostgreSQL via Testcontainers, além de 273 testes de frontend |
+| Testes automatizados | 201 testes de backend na `main`, incluindo 105 com PostgreSQL via Testcontainers, além de 299 testes de frontend |
 | Cobertura de testes | Coleta e artefato implementados; meta não definida |
 | Monitoramento | Instrumentação OpenTelemetry opt-in implementada; collector, painéis e alertas pendentes |
 | Backup | Dump/restauração local verificáveis; armazenamento protegido de produção pendente |
@@ -801,23 +826,27 @@ security: restringir acesso à correção de registros
 
 ### 8.5. Tags, releases e changelog
 
-O projeto deverá utilizar tags, releases e changelog quando houver incrementos relevantes e versões demonstráveis.
+O projeto utiliza tags Git anotadas, GitHub Releases e `CHANGELOG.md` para
+incrementos relevantes e versões demonstráveis. A primeira versão publicada é
+`v0.2.0`.
 
-A convenção de versão será definida futuramente, podendo seguir o formato:
+A convenção segue Semantic Versioning no formato:
 
 ```text
 v<MAJOR>.<MINOR>.<PATCH>
 ```
 
-Exemplo:
+Exemplo publicado:
 
 ```text
-v0.1.0
+v0.2.0
 ```
 
-Não deve ser criada release antes de existir um incremento implementado, testado e demonstrável.
+Não deve ser criada release antes de existir um incremento implementado, testado
+e demonstrável. A publicação das tags semânticas de container ocorre somente
+depois da validação do commit marcado e não substitui aprovação de produção.
 
-**Classificação:** Confirmado em documento da disciplina e futuro para implementação.
+**Classificação:** Implementado e verificado na release técnica `v0.2.0`.
 
 ---
 
@@ -1804,7 +1833,7 @@ O MVP não deve depender da catraca para operar o controle de veículos.
 ## 22. Status, validação e próximas etapas
 
 **Documento:** Guia de Execução, Configuração, Deploy e Operação  
-**Versão:** 0.19<br>
+**Versão:** 0.23<br>
 **Status:** Execução local e containers documentados; deploy e operação de produção pendentes<br>
 **Issue relacionada:** #13 — Criar guia de execução, configuração, deploy e operação  
 
@@ -1845,7 +1874,7 @@ O MVP não deve depender da catraca para operar o controle de veículos.
 - Pipeline: Workflows de código, containers, dependências e recuperação do PostgreSQL implementados.
 - Lint e formatação: ESLint configurado no frontend e `dotnet format --verify-no-changes` aplicado ao backend na validação local.
 - Build: Backend e frontend configurados na CI.
-- Testes automatizados: 193 testes de backend na `main`, sendo 101 de integração com PostgreSQL, além de 273 testes de frontend.
+- Testes automatizados: 201 testes de backend na `main`, sendo 105 de integração com PostgreSQL, além de 299 testes de frontend.
 - Cobertura real: Artefato publicado pela CI; meta não definida.
 - Monitoramento: Instrumentação OpenTelemetry opt-in implementada; collector, painéis e alertas pendentes.
 - Backup: Dump lógico e restauração isolada configurados para desenvolvimento; backup protegido de produção pendente.
