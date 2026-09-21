@@ -190,8 +190,9 @@ docker pull ghcr.io/ifpebj-ti/controle-acesso-veiculos-backend:0.2.0
 docker pull ghcr.io/ifpebj-ti/controle-acesso-veiculos-frontend:0.2.0
 ```
 
-A execução `35556008849` confirmou build, scans, SBOMs, smoke test, OWASP ZAP,
-publicação e atestações. Os aliases `0.2.0` apontam exatamente para estes
+A [execução `35556008849`](https://github.com/ifpebj-ti/controle-acesso-veiculos/actions/runs/35556008849)
+confirmou build, scans, SBOMs, smoke test, OWASP ZAP, publicação e atestações. Os
+aliases `0.2.0` apontam exatamente para estes
 manifestos multi-arquitetura:
 
 ```text

@@ -2,7 +2,9 @@
 
 > **Release técnica 0.2.0 — 21 de setembro de 2026:** a tag anotada `v0.2.0` e a
 > [GitHub Release](https://github.com/ifpebj-ti/controle-acesso-veiculos/releases/tag/v0.2.0)
-> apontam para o commit de `main` `149c3c4`. A execução `35556008849` reconstruiu,
+> apontam para o commit de `main` `149c3c4`. A
+> [execução `35556008849`](https://github.com/ifpebj-ti/controle-acesso-veiculos/actions/runs/35556008849)
+> reconstruiu,
 > analisou e publicou as tags semânticas de backend e frontend, aprovou o smoke
 > test integrado e a baseline passiva do OWASP ZAP e verificou os manifestos
 > `linux/amd64` e `linux/arm64`. Proveniência SLSA e SBOMs SPDX 2.3 foram
@@ -45,7 +47,8 @@
 > pendentes. Homologação com os quatro perfis, regras finais, retenção e
 > contingência não estão aprovadas e permanecem nas Issues #162 e #30. A
 > baseline DAST passiva e a publicação OCI multi-arquitetura da release foram
-> confirmadas na execução `35556008849`; os relatórios ZAP dessa execução são
+> confirmadas na [execução `35556008849`](https://github.com/ifpebj-ti/controle-acesso-veiculos/actions/runs/35556008849);
+> os relatórios ZAP dessa execução são
 > preservados como artefato por 14 dias. O GitHub Code Quality nativo, os testes,
 > lint, CodeQL, Dependency Review, Trivy e ZAP formam a estratégia automatizada
 > atual; o SonarQube Cloud foi descartado na Issue #219 para evitar dependência

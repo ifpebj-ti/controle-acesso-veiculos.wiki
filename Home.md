@@ -25,8 +25,9 @@ Esta wiki centraliza toda a documentação do projeto integrador: visão, requis
 > `linux/amd64` e `linux/arm64`, publica manifestos no GHCR e associa proveniência
 > e SBOMs por arquitetura. A [release técnica `v0.2.0`](https://github.com/ifpebj-ti/controle-acesso-veiculos/releases/tag/v0.2.0)
 > foi publicada a partir do commit `149c3c4`, com tags semânticas verificadas no
-> GHCR, smoke test integrado e baseline passiva do OWASP ZAP aprovados na execução
-> `35556008849`. O ZAP cobre somente a superfície pública e não substitui teste
+> GHCR, smoke test integrado e baseline passiva do OWASP ZAP aprovados na
+> [execução `35556008849`](https://github.com/ifpebj-ti/controle-acesso-veiculos/actions/runs/35556008849).
+> O ZAP cobre somente a superfície pública e não substitui teste
 > autenticado ou pentest. Por decisão arquitetural registrada na Issue #219, o
 > projeto usa GitHub Code Quality e os controles nativos existentes, sem depender
 > do SonarQube Cloud.
