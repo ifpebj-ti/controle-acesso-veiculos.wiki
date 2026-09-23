@@ -4,9 +4,9 @@
 
 **Escopo:** produto, frontend, backend, banco, CI/CD, containers e operação
 
-**Status:** versão 3.1 integrada e sincronizada com os fluxos operacionais, consulta restrita da auditoria, atores humanos e de sistema, ciclo administrativo de contas, renovação segura de sessão, recuperação local, proposta de continuidade, observabilidade OTLP, rate limiting, publicação multi-arquitetura no GHCR com proveniência e SBOM verificáveis e baseline DAST passiva com OWASP ZAP
+**Status:** versão 3.2 integrada e sincronizada com os fluxos operacionais, consulta restrita da auditoria, atores humanos e de sistema, credenciais temporárias com troca obrigatória, ciclo administrativo de contas, renovação segura de sessão, recuperação local, proposta de continuidade, observabilidade OTLP, rate limiting, publicação multi-arquitetura no GHCR com proveniência e SBOM verificáveis e baseline DAST passiva com OWASP ZAP
 
-**Issues:** [#26](https://github.com/ifpebj-ti/controle-acesso-veiculos/issues/26), [#30](https://github.com/ifpebj-ti/controle-acesso-veiculos/issues/30), [#90](https://github.com/ifpebj-ti/controle-acesso-veiculos/issues/90), [#100](https://github.com/ifpebj-ti/controle-acesso-veiculos/issues/100), [#102](https://github.com/ifpebj-ti/controle-acesso-veiculos/issues/102), [#104](https://github.com/ifpebj-ti/controle-acesso-veiculos/issues/104), [#106](https://github.com/ifpebj-ti/controle-acesso-veiculos/issues/106), [#190](https://github.com/ifpebj-ti/controle-acesso-veiculos/issues/190), [#191](https://github.com/ifpebj-ti/controle-acesso-veiculos/issues/191), [#218](https://github.com/ifpebj-ti/controle-acesso-veiculos/issues/218) e [#227](https://github.com/ifpebj-ti/controle-acesso-veiculos/issues/227)
+**Issues:** [#26](https://github.com/ifpebj-ti/controle-acesso-veiculos/issues/26), [#30](https://github.com/ifpebj-ti/controle-acesso-veiculos/issues/30), [#90](https://github.com/ifpebj-ti/controle-acesso-veiculos/issues/90), [#100](https://github.com/ifpebj-ti/controle-acesso-veiculos/issues/100), [#102](https://github.com/ifpebj-ti/controle-acesso-veiculos/issues/102), [#104](https://github.com/ifpebj-ti/controle-acesso-veiculos/issues/104), [#106](https://github.com/ifpebj-ti/controle-acesso-veiculos/issues/106), [#190](https://github.com/ifpebj-ti/controle-acesso-veiculos/issues/190), [#191](https://github.com/ifpebj-ti/controle-acesso-veiculos/issues/191), [#218](https://github.com/ifpebj-ti/controle-acesso-veiculos/issues/218), [#227](https://github.com/ifpebj-ti/controle-acesso-veiculos/issues/227), [#258](https://github.com/ifpebj-ti/controle-acesso-veiculos/issues/258), [#260](https://github.com/ifpebj-ti/controle-acesso-veiculos/issues/260) e [#261](https://github.com/ifpebj-ti/controle-acesso-veiculos/issues/261)
 
 ## Objetivo
 
@@ -79,7 +79,7 @@ flowchart LR
 | Fronteira | Estado |
 |---|---|
 | B1 — dispositivo/rede para frontend | Local implementado; produção pendente |
-| B2 — navegador para API | Contratos operacionais e sessão renovável integrados; access token somente em memória, refresh token opaco em cookie protegido, CSRF, repetição limitada e coordenação entre abas; HTTPS e matriz final pendentes |
+| B2 — navegador para API | Contratos operacionais, sessão renovável e primeiro acesso obrigatório integrados; access token e credencial temporária somente em memória, refresh token opaco em cookie protegido, CSRF, repetição limitada e coordenação entre abas; HTTPS, canal institucional de entrega e matriz final pendentes |
 | B3 — API para PostgreSQL | Implementado localmente |
 | B4 — aplicação para auditoria | Eventos relevantes são gravados transacionalmente; consulta paginada da trilha restrita a Administrador |
 | B5 — banco para backup | Dump e restauração isolada implementados no desenvolvimento; proteção externa pendente |
@@ -90,7 +90,7 @@ flowchart LR
 
 | ID | Categoria | Risco | Nível | Mitigação rastreada |
 |---|---|---|---|---|
-| TM-01 | Spoofing | Credencial compartilhada ou roubada | Alto | Issue #29 |
+| TM-01 | Spoofing | Credencial compartilhada, roubada ou temporária reutilizada | Alto | Issues #29, #190, #251 e #258; contas individuais, bloqueio, sessão renovável, versão de credencial, credencial temporária expirável e de uso único, troca obrigatória e revogação transacional; canal institucional de entrega e recuperação permanece na #220 |
 | TM-03 | Tampering | Alteração de IDs, status, horário ou quilometragem | Alto | Issues #29 e #31 |
 | TM-05 | Tampering | Workflow, dependência, variante de arquitetura ou imagem comprometida | Alto | Issues #25, #90, #104, #106 e #218; actions fixadas, scan AMD64/ARM64 anterior ao push, rejeição de toda vulnerabilidade crítica e das altas com correção, tags por commit, manifesto com conjunto exato de plataformas, permissão mínima, proveniência SLSA v1 e dois SBOMs SPDX 2.3 verificáveis; política de admissão depende do ambiente de destino |
 | TM-06 | Repudiation | Operador nega inclusão ou correção | Alto | Issues #29 e #31 |
@@ -119,6 +119,9 @@ residuais e responsáveis na fonte versionada.
 - restauração e renovação controladas no frontend, com uma repetição máxima por requisição, encerramento local previsível e coordenação entre abas sem compartilhar tokens;
 - ciclo administrativo restrito, auditado e serializado para preservar um Administrador ativo;
 - criação administrativa e bootstrap auditados atomicamente, distinguindo ator autenticado de origem de sistema sem duplicar dados da conta;
+- credencial temporária gerada pelo servidor com 144 bits de aleatoriedade, expiração, uso único, resposta `no-store`, persistência somente do hash e bloqueio das operações até a troca permanente;
+- redefinição administrativa de outra conta ativa com motivo obrigatório, revogação de sessões, versão de credencial e auditoria transacional sem guardar o segredo;
+- frontend com exibição única da credencial somente em memória, limpeza ao fechar ou perder a sessão e fluxo obrigatório acessível antes das rotas operacionais;
 - autorização deny-by-default e política operacional preliminar;
 - políticas separadas para leitura e gestão da frota institucional;
 - políticas separadas para histórico geral e histórico institucional;
@@ -143,13 +146,16 @@ residuais e responsáveis na fonte versionada.
 - um SBOM SPDX 2.3 por arquitetura é gerado pelo Trivy, validado e atestado no digest do manifesto final;
 - stack de PostgreSQL, API e frontend iniciada com credenciais, portas e volume descartáveis na CI, com readiness obrigatório antes da publicação;
 - baseline DAST passiva com OWASP ZAP 2.17.0 fixado por digest, executada somente contra a stack descartável, com política explícita de `PASS`, `WARN` e `FAIL` e relatórios preservados por 14 dias;
-- 193 testes de backend, sendo 101 de integração com PostgreSQL real, além de 273 testes de frontend;
+- 232 testes de backend e 354 testes de frontend validados na integração do ciclo de credenciais, incluindo PostgreSQL real, navegador, teclado, reflow e leitor de tela;
 - auditoria de dependências NuGet nas Issues #23 e #24.
 
 ## Risco residual
 
-O risco atual continua alto para ciclo completo de identidade, autorização
-definitiva, auditoria, privacidade e continuidade de produção. O ensaio local
+O risco atual continua alto para recuperação institucional de identidade, autorização
+definitiva, privacidade e continuidade de produção. O ciclo técnico de credenciais
+temporárias reduz o risco de senha permanente conhecida pelo Administrador, mas
+o canal de entrega e o responsável pela recuperação ainda dependem das Issues
+#162 e #220. O ensaio local
 reduz o risco de manter um dump irrecuperável. A proposta da Issue #30 orienta
 armazenamento externo protegido, retenção, RPO, RTO e contingência, mas não
 substitui aprovação, infraestrutura real ou exercício com os usuários. A aplicação não deve ser

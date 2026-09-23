@@ -2,9 +2,9 @@
 
 **Projeto:** Controle de Acesso de Veículos  
 **Instituição:** Instituto Federal de Pernambuco — Campus Belo Jardim  
-**Versão:** 2.1<br>
-**Status:** Fluxos geral e institucional, catálogos, autorizações de eventos, resumo operacional, administração de contas e consulta da auditoria integrados no frontend para desenvolvimento e QA; produto ainda não liberado para operação real<br>
-**Data de referência:** 9 de setembro de 2026<br>
+**Versão:** 2.2<br>
+**Status:** Fluxos geral e institucional, catálogos, autorizações de eventos, resumo operacional, administração de contas, primeiro acesso obrigatório e consulta da auditoria integrados no frontend para desenvolvimento e QA; produto ainda não liberado para operação real<br>
+**Data de referência:** 23 de setembro de 2026<br>
 
 ---
 
@@ -117,11 +117,15 @@ Este incremento foi incorporado pela [Issue #155](https://github.com/ifpebj-ti/c
 
 ### 3.7. Administração de contas
 
-O caminho `/administracao` é destinado ao Administrador e consulta o catálogo real de contas. A interface permite pesquisar por nome ou e-mail, filtrar contas ativas ou inativas, navegar entre páginas, criar uma conta e confirmar sua desativação ou reativação. Os rótulos “Nome da pessoa”, “E-mail de acesso” e “Usuário” evitam presumir vínculo empregatício ou obrigatoriedade de endereço institucional.
+O caminho `/administracao` é destinado ao Administrador e consulta o catálogo real de contas. A interface permite pesquisar por nome ou e-mail, filtrar contas ativas ou inativas, navegar entre páginas, criar uma conta, redefinir a credencial temporária de outra conta ativa e confirmar sua desativação ou reativação. Os rótulos “Nome da pessoa”, “E-mail de acesso” e “Usuário” evitam presumir vínculo empregatício ou obrigatoriedade de endereço institucional.
 
-A senha temporária é enviada diretamente na criação e deixa de permanecer no formulário após o sucesso. A interface não exibe hash, não armazena credenciais e não substitui a autorização do servidor. Carregamento, resultado vazio, falha de consulta, acesso negado e falha após uma mutação já persistida possuem mensagens distintas. Quando o catálogo está indisponível, uma nova conta não pode ser iniciada até a consulta ser recuperada.
+O Administrador não escolhe a senha permanente. Ao criar uma conta, o servidor gera uma credencial temporária aleatória, expirável e de uso único. Ela aparece somente depois da resposta bem-sucedida, em um diálogo acessível de exibição única, e permanece apenas na memória da interface. Fechar o diálogo, encerrar ou perder a sessão remove o valor; a interface não o grava em URL, armazenamento do navegador, log ou telemetria.
 
-A API atual não permite alterar nome, e-mail, perfil ou senha de uma conta existente, nem oferece recuperação de senha. A administração de contas foi incorporada pela [Issue #158](https://github.com/ifpebj-ti/controle-acesso-veiculos/issues/158) e pelo [PR #159](https://github.com/ifpebj-ti/controle-acesso-veiculos/pull/159). A definição de quem exercerá o papel de Administrador depende de homologação institucional.
+No primeiro uso da credencial temporária, a conta entra em uma sessão restrita: pode apenas criar a senha permanente ou sair. Menus e operações do sistema permanecem indisponíveis até a troca. Depois do sucesso, a sessão é encerrada e a pessoa deve entrar novamente com a senha permanente. Credencial expirada, consumida ou substituída não pode ser reutilizada.
+
+O Administrador pode gerar uma nova credencial temporária para outra conta ativa, informando um motivo categorizado. A redefinição invalida a credencial anterior, incrementa a versão de segurança, revoga sessões existentes e produz auditoria transacional sem guardar o segredo. A API ainda não permite alterar nome, e-mail ou perfil de uma conta existente. A criação inicial foi incorporada pela [Issue #158](https://github.com/ifpebj-ti/controle-acesso-veiculos/issues/158) e pelo [PR #159](https://github.com/ifpebj-ti/controle-acesso-veiculos/pull/159); o ciclo seguro atual foi integrado pelas Issues #258, #260 e #261 e pelo [PR #259](https://github.com/ifpebj-ti/controle-acesso-veiculos/pull/259).
+
+O canal definitivo para entregar a credencial, o responsável institucional pela recuperação e o identificador principal da conta continuam pendentes nas [Issues #162](https://github.com/ifpebj-ti/controle-acesso-veiculos/issues/162) e [#220](https://github.com/ifpebj-ti/controle-acesso-veiculos/issues/220). Não se deve copiar a credencial para planilhas, issues, capturas ou mensageria não aprovada.
 
 ### 3.8. Trilha de auditoria
 
@@ -227,7 +231,7 @@ irregularidades.
 
 ### 3.11. Persistência
 
-O esquema PostgreSQL é criado por migrations do Entity Framework Core. Treze migrations estão versionadas. O resumo diário consulta as tabelas existentes e não exige migration ou tabela de fechamento. API e frontend já integram os fluxos gerais, institucionais, eventos, resumo, contas e auditoria; a operação real ainda depende de homologação, infraestrutura e decisões institucionais.
+O esquema PostgreSQL é criado por migrations do Entity Framework Core. Quinze migrations estão versionadas, incluindo ciclo de sessão, versão de credencial, troca autenticada e credenciais temporárias. O resumo diário consulta as tabelas existentes e não exige migration ou tabela de fechamento. API e frontend já integram os fluxos gerais, institucionais, eventos, resumo, contas e auditoria; a operação real ainda depende de homologação, infraestrutura e decisões institucionais.
 
 ### 3.12. Dados fictícios para demonstração
 
@@ -242,8 +246,9 @@ local saudável e o Administrador provisionado, execute a partir da raiz:
 O script aceita somente uma API em `localhost` ou outro endereço de loopback,
 solicita credenciais por prompts protegidos e cria, pelos endpoints normais,
 contas fictícias, acessos gerais aberto e encerrado, frota e motorista
-institucionais, usos aberto e concluído, evento vigente e resumo diário. As três
-contas operacionais devem receber senhas temporárias diferentes.
+institucionais, usos aberto e concluído, evento vigente e resumo diário. O
+servidor gera uma credencial temporária para cada conta, e o script conclui o
+primeiro acesso pela API usando três senhas permanentes locais distintas.
 
 A execução pode ser repetida com as mesmas senhas e o mesmo banco sem duplicar o
 conjunto. O procedimento não representa carga de produção nem homologação já
@@ -255,7 +260,7 @@ projetados. O guia completo e a limpeza segura estão no
 
 ## 4. Fluxos que o manual deverá cobrir
 
-Os itens 1, 3, 4, 5, 11 e 12 já possuem fluxo integrado para desenvolvimento e QA. À medida que as demais funcionalidades forem implementadas e validadas, este manual deverá explicá-las com capturas de tela sem dados reais:
+Os itens 1, 3, 4, 5, 11, 12, 13 e 14 já possuem fluxo integrado para desenvolvimento e QA. À medida que as demais funcionalidades forem implementadas e validadas, este manual deverá explicá-las com capturas de tela sem dados reais:
 
 1. Entrar e sair do sistema com segurança.
 2. Localizar ou cadastrar pessoa e veículo.
@@ -269,6 +274,8 @@ Os itens 1, 3, 4, 5, 11 e 12 já possuem fluxo integrado para desenvolvimento e 
 10. Encerrar a sessão e agir em caso de indisponibilidade.
 11. Consultar e, conforme o perfil, manter autorizações de eventos.
 12. Pesquisar, criar, desativar e reativar contas como Administrador.
+13. Entregar uma credencial temporária por canal aprovado e orientar a troca obrigatória no primeiro acesso.
+14. Redefinir a credencial temporária de outra conta ativa com motivo e auditoria.
 
 O conteúdo deverá seguir o [MVP e Fluxo Digital](MVP-e-Fluxo-Digital), os [Requisitos e Backlog](Requisitos-e-Backlog) e as [Regras de Negócio](Regras-de-Negócio). Divergências devem gerar uma issue antes de alterar o comportamento do produto.
 
@@ -278,6 +285,7 @@ O conteúdo deverá seguir o [MVP e Fluxo Digital](MVP-e-Fluxo-Digital), os [Req
 
 - Não utilizar dados reais em ambientes de desenvolvimento, demonstração ou documentação.
 - Não compartilhar senha, sessão ou conta entre usuários.
+- Não registrar, capturar ou guardar credencial temporária após sua exibição única.
 - Não registrar documento pessoal sem finalidade e autorização confirmadas.
 - Não inserir segredos em capturas de tela, issues, logs ou exemplos.
 - Não corrigir ou excluir registros de forma a apagar o histórico operacional.
@@ -331,3 +339,4 @@ Cada fluxo somente deverá ser marcado como disponível quando:
 | 1.9 | 08/09/2026 | Documentada a administração de contas integrada pela Issue #158 e pelo PR #159 |
 | 2.0 | 08/09/2026 | Documentada a consulta administrativa da auditoria integrada pela Issue #161 e pelo PR #164 |
 | 2.1 | 09/09/2026 | Documentado o fluxo consecutivo de entradas gerais incorporado pela Issue #167 e pelo PR #168 |
+| 2.2 | 23/09/2026 | Documentados credencial temporária, primeiro acesso obrigatório e redefinição administrativa integrados pelo PR #259 |

@@ -5,14 +5,14 @@
 **Disciplina:** Projeto Integrador — Práticas Reais de Software e Segurança  
 **Equipe:** José Ernandes Gonçalves Costa; Raíssa Beatriz Marinho dos Santos  
 **Cliente inicial:** Eurico Lopes — Setor de Transporte  
-**Versão:** 1.4<br>
+**Versão:** 1.5<br>
 **Status:** Preliminar — pendente de validação pela equipe, pelos professores, pelo Setor de Transporte e pelos responsáveis institucionais                         
-**Data de referência:** 14 de setembro de 2026<br>
+**Data de referência:** 23 de setembro de 2026<br>
 **Documentos relacionados:** MVP e Fluxo Digital v0.1; Arquitetura de Software — arc42 v0.1; Modelo de Dados v0.3; Regras de Negócio v0.1; Requisitos e Backlog v0.3  
 
 ---
 
-> **Baseline de segurança — atualizada em 14/09/2026:** a modelagem STRIDE e o guia seguro foram
+> **Baseline de segurança — atualizada em 23/09/2026:** a modelagem STRIDE e o guia seguro foram
 > publicados como documentos complementares. Consulte [Modelagem de Ameaças](Modelagem-de-Ameacas)
 > e [Guia de Boas Práticas de Desenvolvimento Seguro](Guia-de-Boas-Praticas-de-Desenvolvimento-Seguro).
 > A fonte versionada foi integrada pelo PR #32. JWT, contas individuais,
@@ -30,8 +30,11 @@
 > bloqueio de frames, proteção contra MIME sniffing, política de referência e
 > permissões mínimas, verificados pela CI. O frontend integra restauração,
 > renovação transparente, logout e coordenação entre abas sem persistir ou
-> compartilhar tokens. HTTPS, persistência protegida das chaves
-> antifalsificação, recuperação de senha, matriz final, aprovação da retenção,
+> compartilhar tokens. O ciclo de contas usa credencial temporária aleatória,
+> expirável e de uso único, troca obrigatória antes das operações e redefinição
+> administrativa auditada com revogação de sessões. O Administrador não escolhe
+> nem conhece a senha permanente do titular. HTTPS, persistência protegida das chaves
+> antifalsificação, canal institucional de entrega e recuperação, matriz final, aprovação da retenção,
 > backup protegido de produção e implantação institucional permanecem
 > pendentes. A proposta de continuidade está em
 > [Retenção, Backup e Continuidade](Retencao-Backup-e-Continuidade).
@@ -233,6 +236,8 @@ A indisponibilidade da rede, do sistema ou do dispositivo não deve levar à per
 | Username ou identificador de usuário | Identificar conta autenticada | Deve ser único |
 | Senha | Autenticação | Nunca armazenar em texto puro |
 | Senha hash | Validação de senha | Deve ser armazenada usando algoritmo adequado de derivação de senha |
+| Credencial temporária | Primeiro acesso ou redefinição | Texto claro somente na resposta de exibição única; banco mantém apenas hash e estado mínimo |
+| Versão da credencial | Revogação imediata | Invalida access tokens emitidos antes de troca ou redefinição |
 | Perfil | Autorização | Deve definir permissões operacionais |
 | Situação do usuário | Controle de acesso | Usuários inativos não devem acessar o sistema |
 | Último acesso | Auditoria operacional futura | Pode ser incluído após validação |
@@ -261,9 +266,9 @@ A implementação atual utiliza o `PasswordHasher<TUser>` do ASP.NET Core Identi
 
 ### 7.3. Política de senha
 
-A política definitiva de senha será definida após a escolha da stack e validação técnica.
+A política técnica exige senha permanente individual de 12 a 128 caracteres e impede reutilizar a credencial atual. Ajustes operacionais ainda dependem de validação institucional.
 
-A proposta inicial é exigir:
+Os controles atuais exigem:
 
 - Senha individual.
 - Tamanho mínimo adequado.
@@ -272,7 +277,7 @@ A proposta inicial é exigir:
 - Armazenamento exclusivo de hash.
 - Proteção contra tentativa excessiva de login.
 
-**Classificação:** Proposta.
+**Classificação:** Controle técnico implementado; política institucional final pendente.
 
 ### 7.4. Bloqueio e recuperação de acesso
 
@@ -291,15 +296,28 @@ de pessoa e conta. A criação HTTP exige Administrador autenticado; o bootstrap
 usa ator nulo e origem explícita de sistema, sem atribuição falsa e sem copiar
 nome, e-mail, senha ou hash.
 
+Na criação HTTP, o Administrador informa nome, e-mail e perfil, mas não escolhe
+a senha permanente. O servidor gera uma credencial temporária com fonte
+criptograficamente segura, validade padrão de 30 minutos e uso único. O texto
+claro é devolvido somente uma vez com resposta não armazenável; o banco mantém
+apenas o hash e os estados mínimos. O primeiro login consome a credencial
+atomicamente e restringe a conta à troca da senha ou ao logout.
+
+Somente o Administrador pode redefinir a credencial temporária de outra conta
+ativa, com motivo categorizado. A operação invalida a credencial anterior,
+incrementa a versão, revoga sessões e grava auditoria transacional sem senha,
+hash ou token. Porteiro, Vigilante e Setor de Transporte não recebem essa
+permissão.
+
 Ainda precisa ser definido:
 
-- Quem pode redefinir senhas.
-- Como será feita a recuperação de acesso.
-- Como encerrar uma sessão específica sem desativar a conta.
+- Qual setor e quais pessoas exercerão institucionalmente a redefinição administrativa já restrita ao perfil Administrador.
+- Qual canal confiável será usado para entregar e recuperar o acesso.
+- Como encerrar uma sessão específica sem revogar todas as sessões da conta.
 - Se tentativas inválidas adicionais podem ser registradas com segurança sem permitir enumeração de contas.
 - Se haverá autenticação institucional integrada no futuro.
 
-**Classificação:** Ciclo técnico de sessão implementado e integrado; recuperação de senha, autenticação institucional e política operacional final permanecem pendentes.
+**Classificação:** Ciclo técnico de sessão, credencial temporária, troca obrigatória e redefinição administrativa implementados e integrados; canal de recuperação, autenticação institucional e política operacional final permanecem pendentes nas Issues #162 e #220.
 
 ---
 
@@ -957,14 +975,14 @@ Este documento poderá ser considerado validado quando:
 ## 22. Status, validação e próximas etapas
 
 **Documento:** Segurança e Privacidade  
-**Versão:** 1.3<br>
+**Versão:** 1.5<br>
 **Status:** Preliminar — pendente de validação pela equipe, pelos professores e pelos responsáveis pelo processo  
 **Núcleo considerado:** Formulários nº 01 e nº 02  
 **MVP:** Preliminar  
 **Stack tecnológica:** React, ASP.NET Core/.NET 10, EF Core e PostgreSQL
 **Infraestrutura:** Pendente de confirmação  
-**Implementação:** Fundação técnica, autenticação e ciclo administrativo de contas com auditoria transacional, autorização preliminar, controles HTTP e rate limiting implementados; validações institucionais e produção pendentes
-**Issue relacionada:** #11 — Criar documento de segurança e privacidade  
+**Implementação:** Fundação técnica, autenticação, sessão renovável, credenciais temporárias, troca obrigatória e ciclo administrativo de contas com auditoria transacional, autorização preliminar, controles HTTP e rate limiting implementados; validações institucionais e produção pendentes
+**Issues relacionadas:** #11, #258, #260, #261 e #279
 
 ### Principais decisões documentadas
 
@@ -972,6 +990,8 @@ Este documento poderá ser considerado validado quando:
 - Não tornar RG ou CPF obrigatório antes da validação.
 - Utilizar autenticação com contas individuais.
 - Armazenar senha somente como hash.
+- Não permitir que o Administrador escolha a senha permanente de outra pessoa.
+- Exibir credencial temporária somente uma vez e exigir sua substituição antes das operações.
 - Aplicar autorização por perfil e menor privilégio.
 - Manter auditoria de operações relevantes e correções.
 - Não permitir alteração silenciosa de registros importantes.
@@ -983,6 +1003,7 @@ Este documento poderá ser considerado validado quando:
 
 - Validar necessidade de RG ou CPF.
 - Definir matriz final de perfis e permissões.
+- Definir canal de entrega, responsável institucional pela recuperação e identificador principal das contas.
 - Homologar retenção digital, backup e recuperação.
 - Homologar a contingência operacional e então implementar a reconciliação da Issue #100.
 - Confirmar infraestrutura e ambiente de implantação.

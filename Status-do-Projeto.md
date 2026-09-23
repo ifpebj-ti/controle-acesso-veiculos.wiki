@@ -1,5 +1,19 @@
 # Status do Projeto
 
+> **Credenciais temporárias e primeiro acesso — 23 de setembro de 2026:** as
+> Issues #258, #260 e #261 foram integradas pelo PR #259. O servidor gera uma
+> credencial temporária aleatória, expirável e de uso único, devolvida somente
+> uma vez e armazenada apenas como hash. O primeiro login fica restrito à criação
+> da senha permanente; a conclusão revoga sessões anteriores e invalida tokens
+> pela versão da credencial. O Administrador pode redefinir a credencial de outra
+> conta ativa com motivo obrigatório e auditoria transacional, mas não escolhe a
+> senha permanente. O frontend implementa a exibição única em memória, a troca
+> obrigatória e os estados de expiração e redefinição. A integração validou 232
+> testes de backend, 354 de frontend, PostgreSQL real, fluxos em navegador,
+> acessibilidade, Docker AMD64/ARM64, dados fictícios repetíveis, Dependency
+> Review e CodeQL. Canal de entrega, responsável institucional pela recuperação
+> e identificador principal continuam pendentes nas Issues #162 e #220.
+>
 > **Release técnica 0.2.0 — 21 de setembro de 2026:** a tag anotada `v0.2.0` e a
 > [GitHub Release](https://github.com/ifpebj-ti/controle-acesso-veiculos/releases/tag/v0.2.0)
 > apontam para o commit de `main` `149c3c4`. A
@@ -32,16 +46,18 @@
 > utilizar GitHub Code Quality e os controles nativos existentes, sem manter uma
 > dependência operacional do SonarQube Cloud.
 
-> **Retrato técnico atual — 21 de setembro de 2026:** a `main` incorpora os
-> fluxos funcionais do MVP no backend e no frontend, PostgreSQL com 13
+> **Retrato técnico atual — 23 de setembro de 2026:** a `main` incorpora os
+> fluxos funcionais do MVP no backend e no frontend, PostgreSQL com 15
 > migrations, containers verificados e pipelines de código, dependências,
-> imagens, dados fictícios e recuperação do banco. A suíte atual reúne 201 testes
-> de backend, incluindo integração com PostgreSQL real via Testcontainers, e 299
+> imagens, dados fictícios e recuperação do banco. A suíte integrada reúne 232 testes
+> de backend, incluindo integração com PostgreSQL real via Testcontainers, e 354
 > testes de frontend. O servidor implementa
 > access token curto, renovação por cookie `HttpOnly`, rotação, revogação,
-> proteção CSRF, logout e atualização progressiva de hashes de senha. O frontend
+> proteção CSRF, logout, atualização progressiva de hashes e credenciais
+> temporárias de uso único com troca obrigatória. O frontend
 > integra restauração e renovação sem persistir tokens e coordena o encerramento
-> entre abas. O Nginx local
+> entre abas, além do provisionamento e da redefinição administrativa sem
+> persistir o segredo temporário. O Nginx local
 > aplica CSP e cabeçalhos defensivos verificados pela CI, mas HTTPS, segredos,
 > backup externo, observabilidade operada e deploy institucional continuam
 > pendentes. Homologação com os quatro perfis, regras finais, retenção e
@@ -284,9 +300,9 @@
 - Raíssa Beatriz Marinho dos Santos.
 
 **Cliente inicial:** Eurico Lopes — Setor de Transporte  
-**Data de referência:** 21 de setembro de 2026<br>
-**Versão do documento:** 0.39<br>
-**Status geral:** Fluxos geral e institucional, catálogos, autorização básica de eventos, resumo operacional, administração de contas e consulta da auditoria integrados no frontend; produto ainda não validado nem pronto para operação real<br>
+**Data de referência:** 23 de setembro de 2026<br>
+**Versão do documento:** 0.40<br>
+**Status geral:** Fluxos geral e institucional, catálogos, autorização básica de eventos, resumo operacional, administração de contas, primeiro acesso obrigatório e consulta da auditoria integrados no frontend; produto ainda não validado nem pronto para operação real<br>
 
 ---
 
@@ -312,9 +328,9 @@ Já existem documentos estruturados sobre:
 - Organização da Wiki.
 - Acompanhamento das atividades no GitHub.
 
-Já estão implementados o monorepo, o frontend funcional, o backend .NET 10, o domínio e a persistência, o PostgreSQL 16 no Compose, 13 migrations, Docker/CI endurecidos, autenticação com sessão renovável integrada, provisionamento e ciclo administrativo de contas individuais, consulta administrativa da auditoria, controles transversais, os fluxos geral e institucional, as autorizações de eventos, o resumo operacional diário e a exportação OpenTelemetry opcional. Entradas podem consumir placa específica ou cota por tipo, com validação de vigência e concorrência no PostgreSQL. A matriz do MVP permite ao Transporte supervisionar e consultar o histórico geral sem operar ou corrigir registros. O resumo por data institucional agrega movimentos, registros herdados do dia anterior e acessos vinculados a eventos sem expor pessoas ou veículos. A suíte do backend possui 201 testes: 52 de Domain, 44 de Application e 105 de integração com PostgreSQL via Testcontainers; o frontend possui 299 testes.
+Já estão implementados o monorepo, o frontend funcional, o backend .NET 10, o domínio e a persistência, o PostgreSQL 16 no Compose, 15 migrations, Docker/CI endurecidos, autenticação com sessão renovável integrada, credencial temporária de uso único, troca obrigatória no primeiro acesso, redefinição administrativa auditada, consulta administrativa da auditoria, controles transversais, os fluxos geral e institucional, as autorizações de eventos, o resumo operacional diário e a exportação OpenTelemetry opcional. Entradas podem consumir placa específica ou cota por tipo, com validação de vigência e concorrência no PostgreSQL. A matriz do MVP permite ao Transporte supervisionar e consultar o histórico geral sem operar ou corrigir registros. O resumo por data institucional agrega movimentos, registros herdados do dia anterior e acessos vinculados a eventos sem expor pessoas ou veículos. A validação integrada mais recente aprovou 232 testes de backend e 354 de frontend.
 
-A administração de contas, a consulta somente leitura da trilha de auditoria e a renovação transparente da sessão estão integradas no frontend. Permanecem pendentes correções de placa, condutor ou horários, correções institucionais, recuperação de senha, ambiente de homologação, deploy, backup protegido de produção e plataforma externa de monitoramento. O ambiente local já possui dump lógico, restauração completa em banco isolado e verificação contínua no GitHub Actions; a API já oferece sinais OTLP, mas ainda não possui collector, painéis ou alertas. Isso não substitui as decisões institucionais da Issue #30; por isso, o sistema não está pronto para uso real na portaria.
+A administração de contas, a consulta somente leitura da trilha de auditoria, a renovação transparente da sessão e o primeiro acesso obrigatório estão integrados no frontend. Permanecem pendentes correções de placa, condutor ou horários, correções institucionais, o canal institucional de entrega e recuperação de credenciais, ambiente de homologação, deploy, backup protegido de produção e plataforma externa de monitoramento. O ambiente local já possui dump lógico, restauração completa em banco isolado e verificação contínua no GitHub Actions; a API já oferece sinais OTLP, mas ainda não possui collector, painéis ou alertas. Isso não substitui as decisões institucionais das Issues #30, #162 e #220; por isso, o sistema não está pronto para uso real na portaria.
 
 As decisões documentadas continuam preliminares até serem validadas pela equipe, pelos professores, pelo cliente e pelos responsáveis envolvidos no processo.
 
@@ -1184,11 +1200,11 @@ Este documento deverá ser atualizado após:
 
 ## 18. Status final
 
-**Status geral:** MVP técnico integrado na `main`, com fluxos funcionais no backend e frontend e cadeia de entrega verificada; homologação institucional e produção permanecem pendentes.
+**Status geral:** MVP técnico integrado na `main`, com fluxos funcionais no backend e frontend, credenciais temporárias com troca obrigatória e cadeia de entrega verificada; homologação institucional e produção permanecem pendentes.
 
-**Data de referência:** 21 de setembro de 2026.
+**Data de referência:** 23 de setembro de 2026.
 
-**Versão do documento:** 0.39.
+**Versão do documento:** 0.40.
 
 **Formulários analisados:** 7 de 7.
 
@@ -1230,13 +1246,13 @@ Este documento deverá ser atualizado após:
 
 **Validação pelos professores:** Pendente.
 
-**Implementação:** Fundação frontend/backend, segurança inicial, fluxos geral e institucional, registro consecutivo de entradas gerais, manutenção controlada dos catálogos, vínculo operacional das entradas aos eventos, resumo operacional diário, administração de contas e consulta da auditoria integrados ao frontend; validação e produto completo pendentes.
+**Implementação:** Fundação frontend/backend, segurança inicial, fluxos geral e institucional, registro consecutivo de entradas gerais, manutenção controlada dos catálogos, vínculo operacional das entradas aos eventos, resumo operacional diário, administração de contas, credenciais temporárias com troca obrigatória e consulta da auditoria integrados ao frontend; validação e produto completo pendentes.
 
 **Pipeline:** Workflows, build, testes, GitHub Code Quality, CodeQL, Dependency Review, scans Trivy, smoke test integrado, baseline DAST passiva com OWASP ZAP, ensaio de recuperação do PostgreSQL e publicação OCI verificável implementados. O SonarQube Cloud foi descartado por decisão arquitetural na Issue #219.
 
 **Deploy:** Ainda não realizado.
 
-**Próximo passo:** Homologar os quatro perfis pela Issue #162 e sincronizar no Figma somente os fluxos aprovados pela Issue #121, sem antecipar decisões de produção. Retenção, backup externo e contingência permanecem na Issue #30; troca e recuperação segura de acesso permanecem na Issue #220.
+**Próximo passo:** Homologar os quatro perfis pela Issue #162 e sincronizar no Figma somente os fluxos aprovados pela Issue #121, sem antecipar decisões de produção. Retenção, backup externo e contingência permanecem na Issue #30; o canal de entrega, a responsabilidade institucional pela recuperação e o identificador principal das contas permanecem na Issue #220.
 
 **Responsáveis pela documentação:**
 
