@@ -5,20 +5,21 @@
 **Disciplina:** Projeto Integrador — Práticas Reais de Software e Segurança  
 **Equipe:** José Ernandes Gonçalves Costa; Raíssa Beatriz Marinho dos Santos  
 **Cliente inicial:** Eurico Lopes — Setor de Transporte  
-**Versão:** 1.5<br>
+**Versão:** 1.6<br>
 **Status:** Preliminar — pendente de validação pela equipe, pelos professores, pelo Setor de Transporte e pelos responsáveis institucionais                         
-**Data de referência:** 23 de setembro de 2026<br>
+**Data de referência:** 24 de setembro de 2026<br>
 **Documentos relacionados:** MVP e Fluxo Digital v0.1; Arquitetura de Software — arc42 v0.1; Modelo de Dados v0.3; Regras de Negócio v0.1; Requisitos e Backlog v0.3  
 
 ---
 
-> **Baseline de segurança — atualizada em 23/09/2026:** a modelagem STRIDE e o guia seguro foram
+> **Baseline de segurança — atualizada em 24/09/2026:** a modelagem STRIDE e o guia seguro foram
 > publicados como documentos complementares. Consulte [Modelagem de Ameaças](Modelagem-de-Ameacas)
 > e [Guia de Boas Práticas de Desenvolvimento Seguro](Guia-de-Boas-Praticas-de-Desenvolvimento-Seguro).
 > A fonte versionada foi integrada pelo PR #32. JWT, contas individuais,
 > bloqueio de login, rate limiting, autorização preliminar e identificação do ator nos fluxos
-> geral e institucional estão implementados. O fluxo de eventos separa leitura
-> operacional de gestão por Transporte/Administração, valida estado, período,
+> geral e institucional estão implementados. O fluxo de eventos preserva a
+> leitura para os quatro perfis e restringe criação, alteração e cancelamento ao
+> Administrador, conforme a política aplicada no servidor. Ele valida estado, período,
 > placa e cota dentro da transação e serializa o consumo concorrente. A auditoria
 > registra identificadores sem copiar nome do evento, responsável, área,
 > observação ou placa. O resumo operacional diário é autorizado para os quatro
@@ -332,7 +333,7 @@ Ainda precisa ser definido:
 | Setor de Transporte | Supervisionar e consultar históricos geral e institucional; gerir frota e motoristas | Confirmado para o MVP |
 | Setor de Segurança | Consultar informações relacionadas a atividades, restrições e ocorrências, se aprovadas | Preliminar |
 | SEGAI | Consultar ou gerenciar dados de veículos de residentes, se esse fluxo for aprovado | Preliminar |
-| Administrador | Gerenciar contas, perfis, parâmetros e configurações técnicas | Proposta |
+| Administrador | Gerenciar contas, perfis, autorizações de eventos, parâmetros e configurações técnicas | Confirmado para a manutenção de eventos; demais responsabilidades em validação |
 
 ### 8.2. Matriz preliminar de permissões
 
@@ -345,6 +346,8 @@ Ainda precisa ser definido:
 | Consultar histórico | Conforme necessidade | Conforme necessidade | Sim | Conforme necessidade | Conforme necessidade | Sim |
 | Corrigir registros | Não | Sim, campos descritivos | Não | Não definido | Não definido | Sim, conforme política |
 | Conferir registros | Não | Não | Sim | Não definido | Não definido | Sim |
+| Consultar autorizações de eventos | Sim | Sim | Sim | Não definido | Não definido | Sim |
+| Criar, alterar ou cancelar autorizações de eventos | Não | Não | Não | Não definido | Não definido | Sim |
 | Gerenciar pessoas e veículos | Conforme necessidade | Conforme necessidade | Conforme validação | Não definido | Conforme fluxo | Sim |
 | Gerenciar usuários e perfis | Não | Não | Não definido | Não | Não | Sim |
 | Exportar registros | Não definido | Não definido | Conforme autorização | Não definido | Não definido | Conforme autorização |

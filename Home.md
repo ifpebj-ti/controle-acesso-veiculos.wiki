@@ -13,15 +13,17 @@ na organização dos registros e na segurança do campus.
 
 Esta wiki centraliza toda a documentação do projeto integrador: visão, requisitos, arquitetura, segurança, operação, testes e status das sprints.
 
-> **Estado em 23/09/2026:** o MVP técnico está integrado na `main`, com frontend,
+> **Estado em 24/09/2026:** o MVP técnico está integrado na `main`, com frontend,
 > API .NET 10, PostgreSQL, 15 migrations e fluxos autenticados para acesso geral,
 > frota, motoristas, eventos, resumo diário, contas e auditoria. A autenticação
 > possui access token curto, renovação por cookie protegido, rotação, revogação,
 > CSRF e logout. O ciclo de contas agora gera credenciais temporárias aleatórias,
 > expiráveis e de uso único, obriga o titular a criar sua senha permanente antes
 > das operações e permite redefinição administrativa auditada com revogação das
-> sessões anteriores. A matriz de perfis continua aplicada no servidor. A suíte
-> validada na integração reúne 232 testes de backend e 354 de frontend, além das
+> sessões anteriores. A matriz de perfis continua aplicada no servidor: somente
+> o Administrador mantém autorizações de eventos, enquanto os quatro perfis
+> preservam a consulta necessária. A suíte validada na integração reúne 235
+> testes de backend e 356 de frontend, além das
 > verificações de acessibilidade e dos checks de CI.
 >
 > A cadeia de entrega constrói e analisa imagens de backend e frontend para

@@ -1,5 +1,16 @@
 # Status do Projeto
 
+> **Matriz de eventos alinhada — 24 de setembro de 2026:** a Issue #270 e o PR
+> #280 restringiram a criação, alteração e o cancelamento de autorizações de
+> eventos ao perfil Administrador. Porteiro, Vigilante e Setor de Transporte
+> continuam consultando eventos; a interface remove ações enganosas e posiciona
+> a consulta do Transporte em Supervisão, enquanto a API permanece como
+> autoridade e rejeita mutações diretas com HTTP 403. A validação integrada
+> aprovou 235 testes de backend e 356 de frontend, além de Compose, CodeQL,
+> Dependency Review e imagens AMD64/ARM64. Essa integração não representa
+> liberação para produção. Pedestres e bicicletas permanecem como evolução
+> futura, fora do núcleo veicular atual.
+>
 > **Credenciais temporárias e primeiro acesso — 23 de setembro de 2026:** as
 > Issues #258, #260 e #261 foram integradas pelo PR #259. O servidor gera uma
 > credencial temporária aleatória, expirável e de uso único, devolvida somente
@@ -157,6 +168,8 @@
 > recarga após uma mutação persistida. Os 73 testes frontend e os checks de
 > frontend, containers e dependências foram aprovados. Testes manuais e
 > homologação institucional permanecem pendentes.
+> Essa era a matriz daquele incremento e foi substituída pela decisão da Issue
+> #270, integrada pelo PR #280 em 24 de setembro de 2026.
 >
 > **Catálogo de motoristas no frontend — 7 de setembro de 2026:** a Issue #141
 > e o PR #142 conectaram a tela de motoristas institucionais ao catálogo ativo da
@@ -300,8 +313,8 @@
 - Raíssa Beatriz Marinho dos Santos.
 
 **Cliente inicial:** Eurico Lopes — Setor de Transporte  
-**Data de referência:** 23 de setembro de 2026<br>
-**Versão do documento:** 0.40<br>
+**Data de referência:** 24 de setembro de 2026<br>
+**Versão do documento:** 0.41<br>
 **Status geral:** Fluxos geral e institucional, catálogos, autorização básica de eventos, resumo operacional, administração de contas, primeiro acesso obrigatório e consulta da auditoria integrados no frontend; produto ainda não validado nem pronto para operação real<br>
 
 ---
@@ -328,7 +341,7 @@ Já existem documentos estruturados sobre:
 - Organização da Wiki.
 - Acompanhamento das atividades no GitHub.
 
-Já estão implementados o monorepo, o frontend funcional, o backend .NET 10, o domínio e a persistência, o PostgreSQL 16 no Compose, 15 migrations, Docker/CI endurecidos, autenticação com sessão renovável integrada, credencial temporária de uso único, troca obrigatória no primeiro acesso, redefinição administrativa auditada, consulta administrativa da auditoria, controles transversais, os fluxos geral e institucional, as autorizações de eventos, o resumo operacional diário e a exportação OpenTelemetry opcional. Entradas podem consumir placa específica ou cota por tipo, com validação de vigência e concorrência no PostgreSQL. A matriz do MVP permite ao Transporte supervisionar e consultar o histórico geral sem operar ou corrigir registros. O resumo por data institucional agrega movimentos, registros herdados do dia anterior e acessos vinculados a eventos sem expor pessoas ou veículos. A validação integrada mais recente aprovou 232 testes de backend e 354 de frontend.
+Já estão implementados o monorepo, o frontend funcional, o backend .NET 10, o domínio e a persistência, o PostgreSQL 16 no Compose, 15 migrations, Docker/CI endurecidos, autenticação com sessão renovável integrada, credencial temporária de uso único, troca obrigatória no primeiro acesso, redefinição administrativa auditada, consulta administrativa da auditoria, controles transversais, os fluxos geral e institucional, as autorizações de eventos, o resumo operacional diário e a exportação OpenTelemetry opcional. Entradas podem consumir placa específica ou cota por tipo, com validação de vigência e concorrência no PostgreSQL. A matriz do MVP permite ao Transporte supervisionar e consultar o histórico geral sem operar ou corrigir registros; nos eventos, somente Administrador cria, altera ou cancela, enquanto os quatro perfis consultam. O resumo por data institucional agrega movimentos, registros herdados do dia anterior e acessos vinculados a eventos sem expor pessoas ou veículos. A validação integrada mais recente aprovou 235 testes de backend e 356 de frontend.
 
 A administração de contas, a consulta somente leitura da trilha de auditoria, a renovação transparente da sessão e o primeiro acesso obrigatório estão integrados no frontend. Permanecem pendentes correções de placa, condutor ou horários, correções institucionais, o canal institucional de entrega e recuperação de credenciais, ambiente de homologação, deploy, backup protegido de produção e plataforma externa de monitoramento. O ambiente local já possui dump lógico, restauração completa em banco isolado e verificação contínua no GitHub Actions; a API já oferece sinais OTLP, mas ainda não possui collector, painéis ou alertas. Isso não substitui as decisões institucionais das Issues #30, #162 e #220; por isso, o sistema não está pronto para uso real na portaria.
 
@@ -918,6 +931,7 @@ O estado das issues deve ser confirmado diretamente no GitHub antes de encerrar 
 | #169 | Estado do MVP e limpeza do scaffold do frontend | Concluída e integrada pelo PR #170 |
 | #171 | Atualização da Wiki após o PR #170 | Concluída nesta atualização |
 | #173 | Atualização da Wiki após o PR #168 | Concluída nesta atualização |
+| #270 | Manutenção de eventos exclusiva do Administrador | Concluída e integrada pelo PR #280 |
 
 ---
 

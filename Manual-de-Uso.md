@@ -2,9 +2,9 @@
 
 **Projeto:** Controle de Acesso de Veículos  
 **Instituição:** Instituto Federal de Pernambuco — Campus Belo Jardim  
-**Versão:** 2.2<br>
+**Versão:** 2.3<br>
 **Status:** Fluxos geral e institucional, catálogos, autorizações de eventos, resumo operacional, administração de contas, primeiro acesso obrigatório e consulta da auditoria integrados no frontend para desenvolvimento e QA; produto ainda não liberado para operação real<br>
-**Data de referência:** 23 de setembro de 2026<br>
+**Data de referência:** 24 de setembro de 2026<br>
 
 ---
 
@@ -27,7 +27,7 @@ Os perfis abaixo são preliminares e dependem de validação institucional:
 | Porteiro | Registrar e consultar entradas e saídas durante o atendimento |
 | Vigilante | Assumir integralmente a operação da portaria durante a ausência do Porteiro |
 | Setor de Transporte | Supervisionar a portaria, consultar históricos e gerenciar frota e motoristas |
-| Administrador autorizado | Gerenciar usuários e configurações permitidas |
+| Administrador autorizado | Gerenciar usuários, autorizações de eventos e configurações permitidas |
 
 Permissões definitivas não devem ser inferidas deste manual. Elas serão documentadas após a validação dos papéis e da política de acesso.
 
@@ -87,13 +87,13 @@ Este incremento foi incorporado pela [Issue #141](https://github.com/ifpebj-ti/c
 
 ### 3.4. Autorizações de eventos
 
-O caminho `/eventos` consulta `GET /event-authorizations` com filtros por período, nome e situação e apresenta resultados paginados. Os quatro perfis autenticados podem consultar as autorizações. Porteiro e Vigilante permanecem em modo de conferência; Setor de Transporte e Administrador podem criar, editar e cancelar conforme a autorização aplicada pelo servidor.
+O caminho `/eventos` consulta `GET /event-authorizations` com filtros por período, nome e situação e apresenta resultados paginados. Os quatro perfis autenticados podem consultar as autorizações. Porteiro, Vigilante e Setor de Transporte permanecem em modo de consulta; somente Administrador pode criar, editar e cancelar conforme a autorização aplicada pelo servidor. Para o Setor de Transporte, a tela aparece em Supervisão e não apresenta ações de manutenção.
 
 A interface distingue a vigência do evento, a quantidade prevista, as entradas já registradas e a quantidade restante. Cada regra representa uma placa específica, que corresponde a exatamente um veículo, ou uma cota por tipo com a quantidade permitida pelo contrato atual. O cancelamento é lógico, exige confirmação e preserva o histórico. A tela não registra uma entrada diretamente nem trata a autorização antecipada como abertura automática do portão.
 
 Carregamento, resposta vazia, falha e acesso negado possuem apresentações distintas. Um período inválido é informado junto aos dois campos, não consulta a API e não remove o último resultado válido. Se uma criação, alteração ou cancelamento for persistido e somente a atualização da lista falhar, a mensagem diferencia os dois resultados; “Tentar novamente” repete apenas a consulta, sem repetir a mutação. Erros gerais de uma regra e erros específicos são associados semanticamente aos controles para tecnologias assistivas.
 
-Este incremento foi incorporado pela [Issue #148](https://github.com/ifpebj-ti/controle-acesso-veiculos/issues/148) e pelo [PR #149](https://github.com/ifpebj-ti/controle-acesso-veiculos/pull/149). Reativação de eventos cancelados não é oferecida porque esse contrato não existe na API. Validação em navegador real, tecnologias assistivas e homologação institucional permanecem pendentes.
+Este incremento foi incorporado pela [Issue #148](https://github.com/ifpebj-ti/controle-acesso-veiculos/issues/148) e pelo [PR #149](https://github.com/ifpebj-ti/controle-acesso-veiculos/pull/149). A matriz de manutenção foi restringida posteriormente pela [Issue #270](https://github.com/ifpebj-ti/controle-acesso-veiculos/issues/270) e pelo [PR #280](https://github.com/ifpebj-ti/controle-acesso-veiculos/pull/280). Reativação de eventos cancelados não é oferecida porque esse contrato não existe na API. A validação institucional e a liberação para uso real continuam separadas da integração técnica.
 
 ### 3.5. Utilizações de veículos institucionais
 
@@ -340,3 +340,4 @@ Cada fluxo somente deverá ser marcado como disponível quando:
 | 2.0 | 08/09/2026 | Documentada a consulta administrativa da auditoria integrada pela Issue #161 e pelo PR #164 |
 | 2.1 | 09/09/2026 | Documentado o fluxo consecutivo de entradas gerais incorporado pela Issue #167 e pelo PR #168 |
 | 2.2 | 23/09/2026 | Documentados credencial temporária, primeiro acesso obrigatório e redefinição administrativa integrados pelo PR #259 |
+| 2.3 | 24/09/2026 | Registrada a manutenção de autorizações de eventos exclusiva do Administrador após a Issue #270 e o PR #280 |

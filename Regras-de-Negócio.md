@@ -765,7 +765,8 @@ O Setor de Transporte poderá, conforme validação:
 - Conferir registros.
 - Consultar históricos.
 - Consultar o histórico geral em modo somente leitura.
-- Gerenciar autorizações.
+- Gerenciar os catálogos autorizados de frota e motoristas.
+- Consultar autorizações de eventos em modo somente leitura.
 - Consultar motoristas e viagens.
 
 ### RN-076 — Setor de Segurança
@@ -784,7 +785,7 @@ O SEGAI poderá consultar ou gerenciar informações relacionadas aos veículos 
 
 **Classificação:** Proposta.
 
-O administrador poderá gerenciar usuários, perfis, configurações e parâmetros do sistema.
+O administrador poderá gerenciar usuários, perfis, configurações e parâmetros do sistema. A decisão institucional registrada em setembro de 2026 reserva ao perfil Administrador a criação, alteração e o cancelamento de autorizações de eventos.
 
 ### RN-079 — Menor privilégio
 
