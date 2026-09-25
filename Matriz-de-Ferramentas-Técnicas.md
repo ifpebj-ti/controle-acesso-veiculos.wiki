@@ -71,49 +71,49 @@ Este documento diferencia ferramentas confirmadas, implementadas, propostas, pen
 | Área | Ferramenta | Finalidade | Situação |
 |---|---|---|---|
 | Runtime backend | .NET 10 SDK | Criar, restaurar, compilar e executar a API | Implementado e validado localmente |
-| API backend | ASP.NET Core Web API | Expor endpoints e organizar a camada HTTP | Estrutura inicial criada |
-| Linguagem backend | C# | Implementar regras, casos de uso e persistência | Implementado na estrutura inicial |
-| Arquitetura backend | Clean Architecture adaptada | Separar Domain, Application, Infrastructure e API | Estrutura inicial criada |
+| API backend | ASP.NET Core Web API | Expor endpoints e organizar a camada HTTP | Implementado e testado |
+| Linguagem backend | C# | Implementar regras, casos de uso e persistência | Implementado |
+| Arquitetura backend | Clean Architecture adaptada | Separar Domain, Application, Infrastructure e API | Implementada nos fluxos do MVP |
 | Solução backend | `.slnx` | Organizar projetos .NET na solução | Implementada |
-| Banco de dados | PostgreSQL | Persistir dados relacionais e auditoria | Definido; integração pendente |
-| ORM | Entity Framework Core | Mapear entidades, consultas e relações | Definido; ainda não instalado/configurado |
-| Migrations | Entity Framework Core Migrations | Versionar evolução do banco | Definido; ainda não configurado |
-| Testes unitários backend | xUnit | Testar domínio, regras e casos de uso | Proposta recomendada |
+| Banco de dados | PostgreSQL | Persistir dados relacionais e auditoria | PostgreSQL 16 integrado e testado |
+| ORM | Entity Framework Core | Mapear entidades, consultas e relações | EF Core 10 implementado em Infrastructure |
+| Migrations | Entity Framework Core Migrations | Versionar evolução do banco | 16 migrations versionadas |
+| Testes unitários backend | xUnit | Testar domínio, regras e casos de uso | Implementado |
 | Assertions backend | FluentAssertions | Melhorar legibilidade de asserts | Proposta recomendada |
-| Testes de integração backend | WebApplicationFactory + PostgreSQL de teste | Testar API, EF Core e persistência | Proposta recomendada |
-| Testes de banco em container | Testcontainers for .NET | Subir PostgreSQL temporário em testes | Futuro recomendado |
-| Documentação da API | Swagger / OpenAPI | Documentar e testar endpoints da API | Proposta recomendada |
-| Validação backend | Data Annotations ou FluentValidation | Validar requisições e DTOs | Pendente de decisão |
-| Logging backend | ILogger do ASP.NET Core | Registrar logs técnicos da aplicação | Proposta recomendada |
+| Testes de integração backend | WebApplicationFactory + PostgreSQL de teste | Testar API, EF Core e persistência | Implementado |
+| Testes de banco em container | Testcontainers for .NET | Subir PostgreSQL temporário em testes | Implementado |
+| Documentação da API | OpenAPI e exemplos HTTP | Documentar e testar endpoints da API | Implementado para desenvolvimento |
+| Validação backend | Validação explícita na Application e nos endpoints | Validar requisições e comandos | Implementado por caso de uso |
+| Logging backend | ILogger do ASP.NET Core | Registrar logs técnicos da aplicação | Implementado com minimização e correlation ID |
 | Frontend | React + TypeScript + Vite + Tailwind CSS | Construir a interface web | Implementado e validado localmente |
 | Ferramenta de build frontend | Vite | Executar desenvolvimento e gerar build | Implementada e validada localmente |
 | Estilização frontend | Tailwind CSS 4 + `@tailwindcss/vite` | Criar interface responsiva e componentes customizados | Implementada e validada localmente |
 | Gerenciador de dependências frontend | npm | Instalar dependências e executar scripts | Implementado |
-| Cliente HTTP frontend | Axios | Comunicar frontend com backend | Proposta recomendada |
-| Roteamento frontend | React Router | Organizar páginas e rotas | Proposta recomendada |
-| Formulários frontend | React Hook Form | Gerenciar formulários e validações | Proposta recomendada |
-| Validação frontend | Zod | Validar formulários e dados no frontend | Proposta recomendada |
-| Testes unitários frontend | Vitest | Testar componentes e utilitários React | Proposta recomendada |
-| Testes de interface frontend | Testing Library | Testar interação com componentes React | Proposta recomendada |
+| Cliente HTTP frontend | Axios | Comunicar frontend com backend | Implementado |
+| Roteamento frontend | React Router | Organizar páginas e rotas | Implementado |
+| Formulários frontend | React Hook Form | Gerenciar formulários e validações | Implementado |
+| Validação frontend | Zod | Validar formulários e dados no frontend | Implementado |
+| Testes unitários frontend | Vitest | Testar componentes e utilitários React | Implementado |
+| Testes de interface frontend | Testing Library | Testar interação com componentes React | Implementado com axe-core |
 | Testes ponta a ponta | Playwright | Testar fluxos completos no navegador | Futuro recomendado |
 | Lint frontend | ESLint | Analisar padrões e problemas no código | Implementado e validado localmente |
-| Formatação frontend | Prettier | Padronizar formatação de código | Proposta recomendada |
-| Lint backend | `dotnet format` ou analyzers .NET | Analisar formatação e regras de código C# | Pendente de discussão |
-| Formatação backend | `dotnet format` | Padronizar formatação de C# | Proposta recomendada |
+| Formatação frontend | Prettier | Padronizar formatação de código | Implementado |
+| Lint backend | analyzers .NET e `dotnet format` | Analisar formatação e regras de código C# | Implementado na validação |
+| Formatação backend | `dotnet format` | Padronizar formatação de C# | Implementado na validação |
 | Padronização global | EditorConfig | Padronizar estilos e indentação no monorepo | Implementado |
-| Containerização | Docker | Empacotar aplicação e dependências | Estrutura inicial criada |
-| Orquestração local | Docker Compose | Subir frontend, backend e PostgreSQL | Estrutura inicial criada; execução integrada pendente de validação |
+| Containerização | Docker | Empacotar aplicação e dependências | Implementada e analisada para AMD64/ARM64 |
+| Orquestração local | Docker Compose | Subir frontend, backend e PostgreSQL | Implementada e validada por smoke test |
 | CI/CD | GitHub Actions | Automatizar lint, build e testes | Implementado e validado no Pull Request |
-| Dependências | Dependabot | Alertar sobre dependências vulneráveis | Proposta recomendada |
-| Segredos | GitHub Secret Scanning | Identificar credenciais expostas | Proposta recomendada |
+| Dependências | Dependabot e Dependency Review | Alertar e impedir novas dependências vulneráveis | Implementado |
+| Segredos | GitHub Secret Scanning e revisão | Identificar credenciais expostas | Habilitado conforme os recursos do repositório; revisão continua obrigatória |
 | Análise de imagens | Trivy | Analisar vulnerabilidades de imagens Docker por arquitetura | Implementado na CI |
 | DAST passiva | OWASP ZAP Baseline Scan | Observar a superfície HTTP em execução sem ataque ativo | Implementado na CI; fluxos autenticados e pentest permanecem pendentes |
 | Teste de carga | k6 | Executar testes básicos de carga | Futuro recomendado |
 | Proxy reverso | Caddy ou Nginx | Encaminhar tráfego e configurar HTTPS | Pendente de discussão |
 | HTTPS | Let's Encrypt ou equivalente | Proteger acesso à aplicação | Futuro |
 | Infraestrutura | Oracle Cloud Infrastructure | Hospedar a aplicação em VM Linux | Futuro |
-| Monitoramento | A definir | Acompanhar logs, métricas e traces | Pendente |
-| Backup | `pg_dump` ou equivalente | Gerar backup do PostgreSQL | Futuro recomendado |
+| Monitoramento | OpenTelemetry + plataforma futura | Acompanhar logs, métricas e traces | Instrumentação implementada; operação externa pendente |
+| Backup | `pg_dump` e restauração isolada | Gerar e validar backup do PostgreSQL | Ensaio local e CI implementados; armazenamento externo pendente |
 
 ---
 

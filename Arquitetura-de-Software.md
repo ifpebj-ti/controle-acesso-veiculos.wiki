@@ -498,7 +498,7 @@ flowchart TB
 
 **Responsabilidade:** controlar identidade e permissões dos usuários.
 
-**Estado atual:** ainda não implementado.
+**Estado atual:** autenticação renovável, contas individuais, credenciais temporárias, revogação e autorização por políticas implementadas; homologação institucional pendente.
 
 **Responsabilidades previstas:**
 
@@ -513,7 +513,7 @@ flowchart TB
 
 **Responsabilidade:** manter cadastros de pessoas e veículos ligados ao fluxo veicular.
 
-**Estado atual:** ainda não implementado.
+**Estado atual:** cadastro mínimo, normalização, vínculo e busca de recorrentes implementados nos fluxos do MVP.
 
 **Responsabilidades previstas:**
 
@@ -528,7 +528,7 @@ flowchart TB
 
 **Responsabilidade:** controlar entradas, saídas, acessos abertos e situações relacionadas ao fluxo geral de veículos.
 
-**Estado atual:** ainda não implementado.
+**Estado atual:** entrada, saída normal, acessos abertos, histórico, correção descritiva e encerramento excepcional implementados.
 
 **Responsabilidades previstas:**
 
@@ -544,7 +544,7 @@ flowchart TB
 
 **Responsabilidade:** controlar o uso de veículos institucionais, incluindo saída, retorno, motorista, quilometragem e itinerário.
 
-**Estado atual:** ainda não implementado.
+**Estado atual:** frota, motoristas autorizados, saída, retorno, histórico e quilometragem implementados.
 
 **Responsabilidades previstas:**
 
@@ -562,7 +562,7 @@ flowchart TB
 
 **Responsabilidade:** permitir consultas operacionais e apoiar a conferência do Setor de Transporte.
 
-**Estado atual:** ainda não implementado.
+**Estado atual:** consultas operacionais e históricas implementadas conforme as permissões atuais; relatórios e exportação segura permanecem na Issue #272.
 
 **Responsabilidades previstas:**
 
@@ -580,7 +580,7 @@ flowchart TB
 
 **Responsabilidade:** registrar operações relevantes realizadas por usuários autorizados.
 
-**Estado atual:** ainda não implementado.
+**Estado atual:** auditoria transacional implementada nos casos de uso relevantes do MVP e consulta restrita ao Administrador; cobertura de novos fluxos deve ser revisada continuamente.
 
 **Responsabilidades previstas:**
 
@@ -597,7 +597,7 @@ flowchart TB
 
 **Tecnologias previstas:** Entity Framework Core e PostgreSQL.
 
-**Estado atual:** projeto Infrastructure criado; EF Core, `DbContext`, repositórios e migrations ainda não configurados.
+**Estado atual:** EF Core, `DbContext`, configurações Fluent API, stores transacionais e 16 migrations implementados em Infrastructure.
 
 **Responsabilidades previstas:**
 
@@ -614,7 +614,7 @@ flowchart TB
 
 **Tecnologia:** PostgreSQL.
 
-**Estado atual:** definido; não integrado à aplicação.
+**Estado atual:** PostgreSQL 16 integrado à aplicação, com schema `dbo`, constraints, índices e migrations versionadas.
 
 **Entidades preliminares:**
 
@@ -665,7 +665,7 @@ sequenceDiagram
 - O registro permanece aberto até a saída, salvo fluxo excepcional validado.
 - O sistema aplica somente os campos obrigatórios aprovados para a categoria.
 
-**Situação:** Backend implementado na Issue #47; frontend e validação com o cliente pendentes.
+**Situação:** Backend e frontend integrados; hipóteses operacionais permanecem revisáveis na homologação.
 
 ### 6.2. Registro de saída geral
 
@@ -708,7 +708,7 @@ sequenceDiagram
 - Uma saída duplicada deve ser impedida ou sinalizada.
 - Caso não exista entrada correspondente, o comportamento deve seguir procedimento ainda pendente de validação.
 
-**Situação:** Backend implementado na Issue #47; frontend e validação com o cliente pendentes.
+**Situação:** Backend e frontend integrados; encerramento excepcional auditado foi acrescentado pela Issue #271.
 
 ### 6.3. Saída e retorno de veículo institucional
 
@@ -749,7 +749,7 @@ sequenceDiagram
 - Quilometragem de entrada inferior à de saída deve ser sinalizada e somente tratada por correção autorizada.
 - O vínculo com `RegistroAcesso` pode existir, mas é opcional no modelo atual.
 
-**Situação:** Backend implementado na Issue #53; frontend e validação com o cliente pendentes.
+**Situação:** Backend e frontend integrados; regras institucionais finais permanecem em homologação.
 
 ### 6.4. Consulta e conferência
 
@@ -782,7 +782,7 @@ sequenceDiagram
 - O Setor de Transporte consegue pesquisar por placa, veículo, condutor, motorista e período.
 - Registros históricos são recuperados sem consulta manual aos arquivos físicos.
 
-**Situação:** Fluxo documentado; implementação pendente.
+**Situação:** Consultas gerais e institucionais implementadas; relatórios e exportação segura permanecem na Issue #272.
 
 ### 6.5. Correção rastreável
 
@@ -816,7 +816,7 @@ sequenceDiagram
 - O valor anterior permanece disponível na auditoria.
 - A alteração pode ser conferida posteriormente.
 
-**Situação:** Fluxo documentado; implementação pendente.
+**Situação:** Correção descritiva do acesso geral implementada e auditada; correções de identidade, horários e fluxo institucional dependem de escopo próprio.
 
 ### 6.6. Contingência
 
@@ -1098,7 +1098,7 @@ Vigilância e Setor de Transporte. Consulte
 
 **Decisão:** Organizar a solução como monólito modular, com camadas API, Application, Domain e Infrastructure.
 
-**Situação:** Estrutura inicial implementada no backend; funcionalidades ainda não implementadas.
+**Situação:** Camadas implementadas e exercitadas pelos fluxos do MVP, mantendo dependências no sentido `API → Application → Domain` e detalhes em Infrastructure.
 
 **Consequências:** Exige disciplina na separação entre camadas e deve evitar complexidade artificial, como CQRS ou microserviços sem necessidade.
 
@@ -1110,7 +1110,7 @@ Vigilância e Setor de Transporte. Consulte
 
 **Decisão:** Utilizar PostgreSQL como banco relacional e Entity Framework Core como ORM e ferramenta de migrations.
 
-**Situação:** PostgreSQL foi definido; EF Core e integração ainda não foram configurados.
+**Situação:** PostgreSQL 16 e EF Core 10 integrados, com 13 entidades e 16 migrations versionadas.
 
 ### ADR-004 — Utilizar ASP.NET Core Web API com C# e .NET 10
 
@@ -1174,7 +1174,7 @@ Vigilância e Setor de Transporte. Consulte
 
 **Decisão:** Utilizar GitHub Actions para lint, build, testes e etapas futuras de containerização e deploy.
 
-**Situação:** Workflows iniciais criados e validados; pipeline ainda será ampliada conforme o código evoluir.
+**Situação:** Workflows de build, testes, análise, recuperação, containers, ZAP, SBOM, proveniência e publicação no GHCR implementados; deploy institucional pendente.
 
 ### ADR-010 — Utilizar Docker e Docker Compose
 
@@ -1184,7 +1184,7 @@ Vigilância e Setor de Transporte. Consulte
 
 **Decisão:** Utilizar Docker para empacotamento e Docker Compose para ambiente local, quando os serviços estiverem configurados.
 
-**Situação:** Estrutura inicial criada; imagens e serviços ainda precisam ser validados.
+**Situação:** Imagens e Compose local validados na CI; Compose versionado para consumir imagens do GHCR implementado, sem deploy institucional.
 
 ### ADR-011 — Utilizar monorepo
 

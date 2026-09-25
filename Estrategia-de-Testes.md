@@ -56,7 +56,7 @@ Este documento define a estratégia preliminar de testes para o sistema de Contr
 
 O objetivo é orientar como o projeto deverá verificar a qualidade do sistema antes, durante e após a implementação do MVP, considerando os fluxos de entrada e saída de veículos, os veículos institucionais, as consultas, as permissões, a auditoria, a segurança, a privacidade e a contingência.
 
-A estratégia distingue o que já existe — testes de domínio e CI na `main`, além da suíte ampliada em revisão — do planejamento ainda não implementado, como homologação, carga, segurança e testes dos futuros casos de uso.
+A estratégia distingue o que já existe — 245 testes de backend, 378 de frontend e barreiras de CI na baseline de 24/09/2026 — do planejamento ainda não implementado, como homologação institucional, carga e testes dos futuros casos de uso.
 
 A baseline acadêmica foi preservada, mas as tabelas de estado desta versão prevalecem quando houver divergência com o planejamento original.
 
