@@ -14,7 +14,7 @@ na organização dos registros e na segurança do campus.
 Esta wiki centraliza toda a documentação do projeto integrador: visão, requisitos, arquitetura, segurança, operação, testes e status das sprints.
 
 > **Estado em 24/09/2026:** o MVP técnico está integrado na `main`, com frontend,
-> API .NET 10, PostgreSQL, 15 migrations e fluxos autenticados para acesso geral,
+> API .NET 10, PostgreSQL, 16 migrations e fluxos autenticados para acesso geral,
 > frota, motoristas, eventos, resumo diário, contas e auditoria. A autenticação
 > possui access token curto, renovação por cookie protegido, rotação, revogação,
 > CSRF e logout. O ciclo de contas agora gera credenciais temporárias aleatórias,
@@ -22,8 +22,10 @@ Esta wiki centraliza toda a documentação do projeto integrador: visão, requis
 > das operações e permite redefinição administrativa auditada com revogação das
 > sessões anteriores. A matriz de perfis continua aplicada no servidor: somente
 > o Administrador mantém autorizações de eventos, enquanto os quatro perfis
-> preservam a consulta necessária. A suíte validada na integração reúne 235
-> testes de backend e 356 de frontend, além das
+> preservam a consulta necessária. O encerramento excepcional permite regularizar
+> uma saída não registrada sem inventar horário e mantém motivo, responsável e
+> auditoria. A suíte validada na integração reúne 245 testes de backend e 378 de
+> frontend, além das
 > verificações de acessibilidade e dos checks de CI.
 >
 > A cadeia de entrega constrói e analisa imagens de backend e frontend para
@@ -46,6 +48,10 @@ Esta wiki centraliza toda a documentação do projeto integrador: visão, requis
 > deploy institucional também continuam pendentes. Consulte o
 > [Status do Projeto](Status-do-Projeto) para distinguir entregas concluídas,
 > hipóteses em validação e itens planejados.
+
+> A [matriz de evidências da Unidade 1](Status-do-Projeto#evidências-da-unidade-1)
+> relaciona cada entrega acadêmica ao documento, código ou workflow que permite
+> verificá-la.
 
 ---
 
@@ -86,7 +92,7 @@ Esta wiki centraliza toda a documentação do projeto integrador: visão, requis
 
 ### Segurança
 
-- [Modelagem de Ameaças](Modelagem-de-Ameacas)
+- [Modelagem de Ameaças](Modelagem-de-Ameaças)
 - [Guia de Boas Práticas de Desenvolvimento Seguro](Guia-de-Boas-Praticas-de-Desenvolvimento-Seguro)
 - [Segurança e Privacidade](Seguranca-e-Privacidade)
 
