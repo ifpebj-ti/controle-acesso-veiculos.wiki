@@ -15,9 +15,11 @@
 
 **Cliente inicial:** Eurico Lopes — Setor de Transporte
 
-**Status do documento:** Versão preliminar
+**Versão:** 0.2
 
-**Última atualização:** Agosto de 2026
+**Status do documento:** Visão consolidada do problema e do recorte veicular; requisitos detalhados e regras institucionais continuam rastreados no backlog
+
+**Última atualização:** 24 de setembro de 2026
 
 ## 2. Contexto
 
@@ -944,16 +946,20 @@ Este documento foi elaborado a partir de:
 
 ## 25. Status e validação
 
-Este documento representa uma visão preliminar e consolidada do projeto.
+Este documento representa a visão consolidada do problema, dos interessados e do
+recorte veicular. O estado implementado e as versões canônicas dos documentos
+estão em [Status do Projeto](Status-do-Projeto); requisitos e decisões ainda
+revisáveis permanecem em [Requisitos e Backlog](Requisitos-e-Backlog) e nas
+Issues do repositório.
 
 As informações relacionadas ao processo atual foram ampliadas após reuniões com o Setor de Transporte, conversas com profissionais da portaria e análise dos sete formulários recebidos.
 
-As informações ainda dependem:
+As informações detalhadas ainda dependem:
 
 - Da validação formal das regras institucionais.
 - Da definição das permissões dos usuários.
-- Da confirmação do escopo com o cliente.
-- Da priorização do primeiro incremento.
+- Da homologação formal dos fluxos com os quatro perfis.
+- Da priorização dos incrementos posteriores ao MVP.
 - Da confirmação da necessidade de cada campo.
 - Da definição do tratamento dos dados pessoais.
 - Da validação dos requisitos com os responsáveis.
@@ -966,4 +972,6 @@ As informações deste documento não devem ser consideradas requisitos definiti
 - Transformadas em requisitos com critérios de aceite.
 - Aprovadas pela equipe e pelos professores responsáveis.
 
-O documento deverá ser atualizado após novas reuniões, validação dos formulários, definição do MVP e aprovação dos requisitos.
+O documento deverá ser atualizado quando novas decisões alterarem a visão do
+produto; mudanças operacionais menores devem permanecer nos requisitos e nas
+issues, evitando transformar esta página em histórico de implementação.

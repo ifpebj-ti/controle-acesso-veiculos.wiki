@@ -6,14 +6,14 @@
 **Equipe:** José Ernandes Gonçalves Costa; Raíssa Beatriz Marinho dos Santos  
 **Cliente inicial:** Eurico Lopes — Setor de Transporte  
 **Versão:** 1.6<br>
-**Status:** Preliminar — pendente de validação pela equipe, pelos professores, pelo Setor de Transporte e pelos responsáveis institucionais                         
+**Status:** Controles técnicos do MVP implementados; validações institucionais, infraestrutura e operação de produção pendentes<br>
 **Data de referência:** 24 de setembro de 2026<br>
 **Documentos relacionados:** MVP e Fluxo Digital v0.1; Arquitetura de Software — arc42 v0.1; Modelo de Dados v0.3; Regras de Negócio v0.1; Requisitos e Backlog v0.3  
 
 ---
 
 > **Baseline de segurança — atualizada em 24/09/2026:** a modelagem STRIDE e o guia seguro foram
-> publicados como documentos complementares. Consulte [Modelagem de Ameaças](Modelagem-de-Ameacas)
+> publicados como documentos complementares. Consulte [Modelagem de Ameaças](Modelagem-de-Ameaças)
 > e [Guia de Boas Práticas de Desenvolvimento Seguro](Guia-de-Boas-Praticas-de-Desenvolvimento-Seguro).
 > A fonte versionada foi integrada pelo PR #32. JWT, contas individuais,
 > bloqueio de login, rate limiting, autorização preliminar e identificação do ator nos fluxos
@@ -978,8 +978,8 @@ Este documento poderá ser considerado validado quando:
 ## 22. Status, validação e próximas etapas
 
 **Documento:** Segurança e Privacidade  
-**Versão:** 1.5<br>
-**Status:** Preliminar — pendente de validação pela equipe, pelos professores e pelos responsáveis pelo processo  
+**Versão:** 1.6<br>
+**Status:** Controles técnicos do MVP implementados; validações institucionais, infraestrutura e operação de produção pendentes<br>
 **Núcleo considerado:** Formulários nº 01 e nº 02  
 **MVP:** Preliminar  
 **Stack tecnológica:** React, ASP.NET Core/.NET 10, EF Core e PostgreSQL

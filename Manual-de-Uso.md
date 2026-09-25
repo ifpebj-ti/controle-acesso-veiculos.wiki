@@ -291,7 +291,7 @@ O conteúdo deverá seguir o [MVP e Fluxo Digital](MVP-e-Fluxo-Digital), os [Req
 - Não corrigir ou excluir registros de forma a apagar o histórico operacional.
 - Comunicar incidentes e indisponibilidades pelo processo institucional que vier a ser definido.
 
-Consulte também [Segurança e Privacidade](Seguranca-e-Privacidade), [Modelagem de Ameaças](Modelagem-de-Ameacas) e o [Guia de Boas Práticas de Desenvolvimento Seguro](Guia-de-Boas-Praticas-de-Desenvolvimento-Seguro).
+Consulte também [Segurança e Privacidade](Seguranca-e-Privacidade), [Modelagem de Ameaças](Modelagem-de-Ameaças) e o [Guia de Boas Práticas de Desenvolvimento Seguro](Guia-de-Boas-Praticas-de-Desenvolvimento-Seguro).
 
 ---
 

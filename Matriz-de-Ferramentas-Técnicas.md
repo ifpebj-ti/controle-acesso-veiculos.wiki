@@ -897,15 +897,15 @@ Depois da implementação inicial do MVP, a equipe deverá planejar:
 
 **Documento:** Matriz de Ferramentas Técnicas  
 **Versão:** 0.3  
-**Status:** Parcialmente implementado e validado localmente  
+**Status:** Ferramentas de desenvolvimento, teste e cadeia de entrega implementadas; implantação institucional pendente<br>
 **Stack principal:** Definida pela equipe e orientadora  
 **Ferramentas complementares:** Parcialmente definidas ou pendentes  
-**Código:** Estrutura inicial do monorepo criada  
-**Backend:** Estrutura Clean Architecture criada e compilada  
-**Frontend:** React, Vite, TypeScript, Tailwind CSS 4 e ESLint configurados e validados  
-**Banco:** PostgreSQL definido; ainda não integrado à aplicação  
-**Containers:** Dockerfiles e Docker Compose iniciais criados; execução integrada pendente  
-**Pipeline:** GitHub Actions criada e validada com checks aprovados  
+**Código:** Monorepo e fluxos veiculares do MVP integrados<br>
+**Backend:** Clean Architecture adaptada, API .NET 10 e 245 testes na baseline atual<br>
+**Frontend:** React, Vite, TypeScript, Tailwind CSS 4, ESLint e 378 testes na baseline atual<br>
+**Banco:** PostgreSQL 16 integrado por EF Core com 16 migrations<br>
+**Containers:** Dockerfiles, Compose local, smoke test e Compose versionado para imagens do GHCR implementados<br>
+**Pipeline:** GitHub Actions com build, testes, CodeQL, Dependency Review, Trivy, ZAP, SBOM, proveniência e publicação multi-arquitetura<br>
 **Deploy:** Ainda não realizado  
 
 ### Principais decisões e situação atual
@@ -913,14 +913,14 @@ Depois da implementação inicial do MVP, a equipe deverá planejar:
 - Backend estruturado com .NET 10, ASP.NET Core Web API e Clean Architecture adaptada.
 - Solução backend criada no formato `.slnx`.
 - Restore, build e execução inicial de testes do backend validados localmente.
-- Banco de dados definido como PostgreSQL; schema, migrations e integração via Entity Framework Core ainda serão implementados.
+- Banco PostgreSQL, schema `dbo`, migrations e integração via Entity Framework Core implementados.
 - Frontend criado com React, TypeScript, Vite e Tailwind CSS 4.
 - Tailwind CSS configurado com o plugin oficial `@tailwindcss/vite`.
 - Lint e build do frontend validados localmente.
-- Docker Compose, Dockerfiles e workflows do GitHub Actions criados.
+- Docker Compose, Dockerfiles e workflows do GitHub Actions criados e validados na CI.
 - Workflow de backend ajustado para utilizar `ControleAcessoVeiculos.slnx`.
 - GitHub Actions validado com checks de backend e frontend aprovados no Pull Request da estrutura inicial.
-- 164 testes automatizados de Domain, Application, API e PostgreSQL real estão
-  integrados à CI; testes de interface permanecem dependentes das telas.
+- 245 testes automatizados de Domain, Application, API e PostgreSQL real e 378
+  testes de frontend estão integrados à baseline técnica de 24/09/2026.
 - Imagens OCI são publicadas no GHCR; ambiente OCI, proxy reverso, monitoramento,
   backup protegido e deploy permanecem fora do escopo implementado.

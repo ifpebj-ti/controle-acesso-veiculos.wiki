@@ -1,11 +1,12 @@
 # Requisitos e Backlog
 
-> **Baseline de implementação — 30/08/2026:** autenticação, provisionamento de
-> contas, os fluxos geral e institucional, as autorizações básicas de eventos, com manutenção controlada e consumo concorrente de cotas, e o resumo operacional diário estão na `main`. Os requisitos
-> continuam preliminares até validação com o cliente. Documento pessoal e
-> detalhes do veículo permanecem opcionais. Correções descritivas dos acessos gerais estão implementadas; correções de identidade, horários ou usos institucionais,
-> auditoria dos demais casos de uso e telas estão pendentes.
-> Rastreabilidade: Issues #29, #47, #51, #53, #55, #57, #59, #61, #63, #65 e #86; PRs #45, #46, #48, #52, #54, #56, #58, #60, #62, #64, #66 e #87.
+> **Baseline vigente — 24/09/2026 (versão 0.4):** o MVP técnico veicular está
+> integrado na `main`, incluindo autenticação renovável, contas, fluxos geral e
+> institucional, eventos, resumo diário, auditoria, correção descritiva e
+> encerramento excepcional. Documento pessoal e detalhes do veículo permanecem
+> opcionais por minimização. O backlog vivo e suas decisões posteriores estão nas
+> Issues; a homologação formal permanece na Issue #162. Consulte
+> [Status do Projeto](Status-do-Projeto) para a evidência canônica.
 
 ## 1. Objetivo
 
@@ -927,34 +928,30 @@ Uma tarefa será considerada concluída quando:
 
 **Documento:** Requisitos e Backlog.
 
-**Versão:** 0.3.
+**Versão:** 0.4.
 
-**Status:** Requisitos preliminares atualizados após feedback positivo da apresentação.
+**Status:** Requisitos sincronizados com o MVP técnico; decisões institucionais e incrementos posteriores permanecem no backlog.
 
 **Formulários analisados:** 7 de 7.
 
 **Foco inicial:** Formulários nº 01 e nº 02.
 
-**MVP:** Definido preliminarmente; validação detalhada pendente.
+**MVP:** Implementado tecnicamente; homologação observada pendente na Issue #162.
 
 **Feedback do cliente:** Favorável à continuidade e à digitalização com melhoria do processo atual.
 
-**Validação formal dos requisitos:** Pendente.
+**Validação formal dos requisitos:** Parcial; feedback favorável registrado, com homologação detalhada pendente.
 
-**Arquitetura:** Ainda pendente.
+**Arquitetura:** Implementada e documentada em arc42.
 
-**Implementação:** Ainda não iniciada.
+**Implementação:** MVP técnico integrado na `main`; produção institucional não iniciada.
 
 Este documento deverá ser atualizado após:
 
-- Confirmação do MVP.
-- Validação com o Setor de Transporte.
-- Validação com a portaria.
+- Homologação observada dos quatro perfis.
+- Decisões institucionais que alterem o MVP.
 - Definição dos campos obrigatórios.
-- Revisão do Modelo de Dados.
-- Definição da arquitetura.
-- Escolha da stack.
-- Criação dos critérios de aceite definitivos.
+- Aprovação dos critérios de aceite que ainda carregam `needs-validation`.
 
 **Responsáveis pela documentação:**
 

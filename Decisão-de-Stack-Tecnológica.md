@@ -6,7 +6,7 @@
 **Equipe:** José Ernandes Gonçalves Costa; Raíssa Beatriz Marinho dos Santos  
 **Cliente inicial:** Eurico Lopes — Setor de Transporte  
 **Versão:** 0.5<br>
-**Status:** Stack, persistência, segurança inicial, fluxos geral e institucional e catálogos iniciais de frota e motoristas implementados; entrega e operação em evolução<br>
+**Status:** Stack, persistência, segurança e fluxos técnicos do MVP implementados; implantação institucional pendente<br>
 **Data de referência:** 29 de agosto de 2026<br>
 **Issue relacionada:** #14 — Documentar decisão de stack tecnológica  
 **Issues relacionadas à implementação:** #16 — Estruturar monorepo inicial  
@@ -784,8 +784,8 @@ A implementação inicial exige manter sincronizados:
 ## 16. Status, validação e próximas etapas
 
 **Documento:** Decisão de Stack Tecnológica  
-**Versão:** 0.4<br>
-**Status:** Stack principal e persistência inicial implementadas; entrega e operação em evolução<br>
+**Versão:** 0.5<br>
+**Status:** Stack, persistência, segurança e fluxos técnicos do MVP implementados; implantação institucional pendente<br>
 **Issue relacionada:** #14 — Documentar decisão de stack tecnológica  
 **Issue de implementação:** #16 — Estruturar monorepo inicial  
 
@@ -802,7 +802,7 @@ A implementação inicial exige manter sincronizados:
 | Dockerfiles | Frontend e backend criados; endurecimento e scans implementados (#25) |
 | Docker Compose | Frontend, backend e PostgreSQL configurados |
 | GitHub Actions | Criado e validado |
-| Testes de domínio | 20 testes integrados à `main` |
-| Testes ampliados | 8 de Application e 32 de integração com API/PostgreSQL na `main` |
+| Testes de domínio | 60 testes integrados à `main` |
+| Testes ampliados | 58 de Application, 127 de integração e 378 de frontend na baseline de 24/09/2026 |
 | Deploy | Ainda não realizado |
 | OCI | Ainda não configurada |

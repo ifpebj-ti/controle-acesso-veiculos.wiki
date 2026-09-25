@@ -6,7 +6,7 @@
 **Equipe:** José Ernandes Gonçalves Costa; Raíssa Beatriz Marinho dos Santos  
 **Cliente inicial:** Eurico Lopes — Setor de Transporte  
 **Versão do documento:** 1.2<br>
-**Status:** Modelo físico, fluxos geral e institucional, consultas históricas, catálogos, vínculo operacional de eventos e projeção agregada diária implementados; validação do MVP ainda pendente<br>
+**Status:** Modelo físico e 16 migrations implementados; homologação funcional e produção institucional pendentes<br>
 **Data de referência:** 30 de agosto de 2026<br>
 **Issue relacionada:** #10 — Modelar entidades de dados  
 **Documentos relacionados:** MVP e Fluxo Digital; Requisitos e Backlog; Regras de Negócio; Arquitetura de Software — arc42; Segurança e Privacidade; Estratégia de Testes; Guia de Execução, Configuração, Deploy e Operação; Decisão de Stack Tecnológica<br>
@@ -17,7 +17,7 @@
 > não são o contrato físico atual nem devem ser executadas. O estado físico
 > autoritativo está na seção 3.2 e nas migrations versionadas no repositório.
 
-> **Baseline física atual:** 13 migrations estão na `main`. As migrations
+> **Baseline física atual:** 16 migrations estão na `main`. As migrations
 > `PreventDuplicateOpenVehicleAccess` e
 > `PreventDuplicateOpenInstitutionalVehicleUsage` adicionam índices únicos
 > parciais que permitem somente um registro aberto por veículo em cada fluxo.
@@ -1005,11 +1005,11 @@ O feedback recebido provocou as seguintes decisões de modelagem:
 
 ---
 
-## 21. Status, validação e próximas etapas
+## 21. Status vigente, validação e próximas etapas
 
 **Documento:** Modelo de Dados — Controle de Acesso de Veículos  
-**Versão:** 0.9<br>
-**Status:** Modelo físico inicial implementado; validação funcional e institucional pendente<br>
+**Versão:** 1.2<br>
+**Status:** Modelo físico e 16 migrations implementados; homologação funcional e produção institucional pendentes<br>
 **Formulários considerados:** 7 de 7  
 **Núcleo do MVP:** Formulários nº 01 e nº 02  
 **Feedback do cliente:** Favorável à digitalização e à melhoria do processo atual  

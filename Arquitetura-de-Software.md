@@ -16,7 +16,7 @@
 ---
 
 > **Baseline arquitetural — atualizada em 14/09/2026:** as quatro camadas do backend, o
-> frontend funcional, PostgreSQL via EF Core, 13 migrations, containers, CI,
+> frontend funcional, PostgreSQL via EF Core, 16 migrations, containers, CI,
 > autenticação e sessões renováveis no servidor, provisionamento de contas, os fluxos geral e institucional, a autorização de eventos e o resumo operacional diário estão
 > na `main`. O fluxo segue `API → Application → Domain`, com persistência em
 > Infrastructure, transação e restrição concorrente no PostgreSQL. O consumo de
@@ -29,7 +29,7 @@
 > auditoria e renovação segura da sessão no frontend também estão integrados.
 > Correções de identidade/tempo, homologação e produção ainda não estão prontas.
 > As fronteiras de confiança e riscos
-> da arquitetura agora estão detalhados em [Modelagem de Ameaças](Modelagem-de-Ameacas).
+> da arquitetura agora estão detalhados em [Modelagem de Ameaças](Modelagem-de-Ameaças).
 > O arc42 completo abaixo permanece como documento arquitetural principal.
 
 ---
@@ -1142,9 +1142,9 @@ Vigilância e Setor de Transporte. Consulte
 
 **Decisão:** Utilizar React com TypeScript, Vite e Tailwind CSS 4.
 
-**Situação:** Estrutura inicial do frontend criada; telas e fluxos ainda não implementados.
+**Situação:** Frontend funcional integrado à API para os fluxos veiculares do MVP, com testes automatizados e validações de acessibilidade.
 
-**Consequências:** A organização interna de componentes, estado, cliente HTTP e validação de formulários ainda precisa ser definida.
+**Consequências:** Componentes, estado, cliente HTTP e validação de formulários estão organizados por features; evolução visual e novos fluxos devem preservar contratos e acessibilidade.
 
 ### ADR-007 — Não tornar RG ou CPF obrigatório antes da validação
 
@@ -1361,26 +1361,26 @@ Vigilância e Setor de Transporte. Consulte
 
 ---
 
-## 13. Status, validação e próximas etapas
+## 13. Status vigente, validação e próximas etapas
 
 **Documento:** Arquitetura de Software — arc42  
-**Versão:** 1.8<br>
-**Status:** Arquitetura base e persistência implementadas; validação acadêmica e evolução funcional pendentes<br>
+**Versão:** 1.9<br>
+**Status:** Arquitetura e fluxos técnicos do MVP implementados; homologação e produção institucional pendentes<br>
 **Núcleo considerado:** Formulários nº 01 e nº 02  
 **MVP:** Preliminar  
 **Stack:** React, TypeScript, Vite, Tailwind CSS 4, ASP.NET Core Web API, C#, .NET 10, PostgreSQL, Entity Framework Core, Docker, Docker Compose, GitHub Actions e OCI futura  
 **Monorepo:** Estrutura inicial criada  
 **Backend:** Domínio, persistência, segurança inicial, fluxos geral e institucional e manutenção controlada dos catálogos de frota e motoristas implementados; demais casos de uso pendentes<br>
-**Frontend:** Estrutura inicial criada; telas e fluxos ainda não implementados  
+**Frontend:** Telas e fluxos veiculares do MVP integrados à API, com testes de acessibilidade<br>
 **PostgreSQL:** Serviço local configurado e modelo inicial versionado<br>
-**EF Core:** DbContext, configurações Fluent API e dez migrations implementados<br>
+**EF Core:** DbContext, configurações Fluent API e 16 migrations implementados<br>
 **Docker:** Dockerfiles e Compose configurados; endurecimento adicional rastreado na Issue #25<br>
 **CI/CD:** Workflows de aplicação, containers, dependências e recuperação local do PostgreSQL criados e validados; pipeline ainda será ampliada<br>
 **Rate limiting:** Janela fixa por usuário/IP e política de login implementadas; proxy confiável e controle distribuído pendentes<br>
 **OCI:** Direcionamento definido; VM, rede e deploy ainda não configurados  
 **Autenticação:** JWT, contas individuais, ciclo administrativo, validação imediata de conta/perfil e autorização preliminar implementados<br>
 **Auditoria:** Autenticação, criação e estado de contas, fluxos geral e institucional e catálogos auditados de forma transacional; atores humanos e origem de sistema são distinguidos<br>
-**Implementação de negócio:** Fluxos geral e institucional, consultas históricas, manutenção controlada dos catálogos de frota e motoristas e correção descritiva do acesso geral implementados; demais correções operacionais pendentes<br>
+**Implementação de negócio:** Fluxos geral e institucional, consultas históricas, catálogos, eventos, resumo diário, correção descritiva e encerramento excepcional implementados; decisões pós-MVP permanecem no backlog<br>
 
 ### 13.1. Principais decisões documentadas
 
@@ -1403,11 +1403,7 @@ Vigilância e Setor de Transporte. Consulte
 
 - Validar a arquitetura com os professores.
 - Confirmar compatibilidade do .NET 10 com os requisitos da disciplina.
-- Definir autenticação e autorização.
-- Criar telas funcionais no frontend.
-- Definir cliente HTTP e validação de formulários.
-- Criar endpoints do primeiro incremento.
-- Endurecer Dockerfiles, Compose e pipeline na Issue #25.
+- Homologar autenticação, autorização e fluxos com os quatro perfis.
 - Ampliar os testes automatizados junto de cada novo fluxo.
 - Validar a proposta de contingência com os usuários reais.
 - Definir infraestrutura OCI.
@@ -1415,12 +1411,12 @@ Vigilância e Setor de Transporte. Consulte
 
 ### 13.3. Próxima etapa recomendada
 
-A estruturação do monorepo (#16), a persistência inicial (#20) e o alinhamento do modelo (#23) foram concluídos. As próximas entregas técnicas devem seguir issues menores e revisáveis:
+A estruturação do monorepo (#16), a persistência inicial (#20), o alinhamento do
+modelo (#23) e os fluxos veiculares do MVP foram concluídos. As próximas entregas
+devem seguir issues menores e revisáveis:
 
-1. Validar o fluxo geral, as categorias e a matriz de perfis com o cliente.
-2. Integrar o frontend com a API operacional.
-3. Concluir auditoria e os controles transversais restantes na Issue #31.
-4. Evoluir o ensaio de backup/restauração concluído na Issue #67 somente após definir a infraestrutura real; autorização de motoristas, consultas históricas, manutenção da frota e correção descritiva foram concluídas nas Issues #57, #59, #61, #63 e #65.
-5. Homologar retenção, backup e contingência na Issue #30 antes de implementar a reconciliação da Issue #100.
-6. Criar casos de uso e endpoints do primeiro incremento em issues próprias.
-7. Integrar as telas do frontend somente após definir contratos e critérios de aceite.
+1. Homologar os quatro perfis e as hipóteses de interface na Issue #162.
+2. Decidir identificador institucional, recuperação, inatividade e exceções nas Issues #220 e #266–#275.
+3. Evoluir o ensaio de backup/restauração somente após definir a infraestrutura real.
+4. Homologar retenção, backup e contingência na Issue #30 antes da reconciliação da Issue #100.
+5. Preparar implantação somente com TLS, segredos, monitoramento e responsabilidades definidos.
