@@ -145,7 +145,7 @@ residuais e responsáveis na fonte versionada.
 - proveniência SLSA v1 assinada e verificável por nome, digest, repositório, workflow e branch para cada manifesto publicado na `main`;
 - um SBOM SPDX 2.3 por arquitetura é gerado pelo Trivy, validado e atestado no digest do manifesto final;
 - stack de PostgreSQL, API e frontend iniciada com credenciais, portas e volume descartáveis na CI, com readiness obrigatório antes da publicação;
-- baseline DAST passiva com OWASP ZAP 2.17.0 fixado por digest, executada somente contra a stack descartável, com política explícita de `PASS`, `WARN` e `FAIL` e relatórios preservados por 14 dias;
+- baseline DAST passiva com OWASP ZAP 2.17.0 fixado por digest, executada somente contra a stack descartável, com política explícita de `PASS`, `WARN` e `FAIL`, relatórios temporários preservados por 14 dias e uma [amostra histórica sanitizada versionada](https://github.com/ifpebj-ti/controle-acesso-veiculos/tree/main/docs/security/evidence/zap-baseline-2026-09-16);
 - 254 testes de backend e 431 testes de frontend validados na baseline de 28/09/2026, incluindo PostgreSQL real, navegador, teclado, reflow e leitor de tela;
 - auditoria de dependências NuGet nas Issues #23 e #24.
 

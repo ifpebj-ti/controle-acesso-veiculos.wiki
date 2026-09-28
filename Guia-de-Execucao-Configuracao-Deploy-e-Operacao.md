@@ -45,6 +45,15 @@ saudáveis, o scanner acessa somente `http://frontend:8080` dentro da rede
 descartável do Compose, executa spider tradicional e análise passiva e preserva
 relatórios HTML, JSON e Markdown por 14 dias.
 
+Uma [amostra sanitizada e versionada dos relatórios](https://github.com/ifpebj-ti/controle-acesso-veiculos/tree/main/docs/security/evidence/zap-baseline-2026-09-16)
+preserva a evidência histórica da execução bem-sucedida
+[`35054736853`](https://github.com/ifpebj-ti/controle-acesso-veiculos/actions/runs/35054736853),
+realizada em 16 de setembro de 2026 sobre o commit `e7d6f37`. Naquela execução,
+o baseline registrou 0 alertas altos, 0 médios, 1 baixo e 3 informativos. Esses
+resultados descrevem apenas aquela análise passiva, não autenticada e restrita à
+superfície pública da stack descartável; não representam o estado atual, um
+teste autenticado, um pentest ou aprovação para produção.
+
 A imagem oficial ZAP 2.17.0 está fixada por digest e executa sem capacidades
 Linux adicionais. A política versionada em
 `infrastructure/security/zap-baseline.conf` reprova achados classificados como
