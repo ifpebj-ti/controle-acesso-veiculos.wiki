@@ -5,14 +5,14 @@
 **Disciplina:** Projeto Integrador — Práticas Reais de Software e Segurança  
 **Equipe:** José Ernandes Gonçalves Costa; Raíssa Beatriz Marinho dos Santos  
 **Cliente inicial:** Eurico Lopes — Setor de Transporte  
-**Versão:** 1.6<br>
+**Versão:** 1.7<br>
 **Status:** Controles técnicos do MVP implementados; validações institucionais, infraestrutura e operação de produção pendentes<br>
-**Data de referência:** 24 de setembro de 2026<br>
+**Data de referência:** 28 de setembro de 2026<br>
 **Documentos relacionados:** MVP e Fluxo Digital v0.1; Arquitetura de Software — arc42 v0.1; Modelo de Dados v0.3; Regras de Negócio v0.1; Requisitos e Backlog v0.3  
 
 ---
 
-> **Baseline de segurança — atualizada em 24/09/2026:** a modelagem STRIDE e o guia seguro foram
+> **Baseline de segurança — atualizada em 28/09/2026:** a modelagem STRIDE e o guia seguro foram
 > publicados como documentos complementares. Consulte [Modelagem de Ameaças](Modelagem-de-Ameaças)
 > e [Guia de Boas Práticas de Desenvolvimento Seguro](Guia-de-Boas-Praticas-de-Desenvolvimento-Seguro).
 > A fonte versionada foi integrada pelo PR #32. JWT, contas individuais,
@@ -31,7 +31,10 @@
 > bloqueio de frames, proteção contra MIME sniffing, política de referência e
 > permissões mínimas, verificados pela CI. O frontend integra restauração,
 > renovação transparente, logout e coordenação entre abas sem persistir ou
-> compartilhar tokens. O ciclo de contas usa credencial temporária aleatória,
+> compartilhar tokens. Após 15 minutos sem atividade humana, a interface encerra
+> o acesso local; o servidor também impõe limite absoluto de 12 horas. Requisições
+> automáticas, renovação e sincronização entre abas não prolongam a atividade.
+> O ciclo de contas usa credencial temporária aleatória,
 > expirável e de uso único, troca obrigatória antes das operações e redefinição
 > administrativa auditada com revogação de sessões. O Administrador não escolhe
 > nem conhece a senha permanente do titular. HTTPS, persistência protegida das chaves
@@ -978,14 +981,14 @@ Este documento poderá ser considerado validado quando:
 ## 22. Status, validação e próximas etapas
 
 **Documento:** Segurança e Privacidade  
-**Versão:** 1.6<br>
+**Versão:** 1.7<br>
 **Status:** Controles técnicos do MVP implementados; validações institucionais, infraestrutura e operação de produção pendentes<br>
 **Núcleo considerado:** Formulários nº 01 e nº 02  
 **MVP:** Preliminar  
 **Stack tecnológica:** React, ASP.NET Core/.NET 10, EF Core e PostgreSQL
 **Infraestrutura:** Pendente de confirmação  
-**Implementação:** Fundação técnica, autenticação, sessão renovável, credenciais temporárias, troca obrigatória e ciclo administrativo de contas com auditoria transacional, autorização preliminar, controles HTTP e rate limiting implementados; validações institucionais e produção pendentes
-**Issues relacionadas:** #11, #258, #260, #261 e #279
+**Implementação:** Fundação técnica, autenticação, sessão renovável com encerramento por inatividade humana, credenciais temporárias, troca obrigatória e ciclo administrativo de contas com auditoria transacional, autorização preliminar, controles HTTP e rate limiting implementados; validações institucionais e produção pendentes
+**Issues relacionadas:** #11, #258, #260, #261, #268 e #279
 
 ### Principais decisões documentadas
 

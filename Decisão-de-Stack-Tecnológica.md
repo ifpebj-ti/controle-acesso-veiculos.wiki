@@ -803,6 +803,6 @@ A implementação inicial exige manter sincronizados:
 | Docker Compose | Frontend, backend e PostgreSQL configurados |
 | GitHub Actions | Criado e validado |
 | Testes de domínio | 60 testes integrados à `main` |
-| Testes ampliados | 58 de Application, 127 de integração e 378 de frontend na baseline de 24/09/2026 |
+| Testes ampliados | 254 de backend e 431 de frontend na baseline de 28/09/2026 |
 | Deploy | Ainda não realizado |
 | OCI | Ainda não configurada |

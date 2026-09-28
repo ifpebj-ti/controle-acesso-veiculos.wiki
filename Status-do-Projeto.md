@@ -1,8 +1,8 @@
 # Status do Projeto
 
-**Versão do documento:** 1.0<br>
-**Data de referência:** 24 de setembro de 2026<br>
-**Baseline de código:** `main` no merge do [PR #283](https://github.com/ifpebj-ti/controle-acesso-veiculos/pull/283)<br>
+**Versão do documento:** 1.1<br>
+**Data de referência:** 28 de setembro de 2026<br>
+**Baseline de código:** `main` no merge do [PR #295](https://github.com/ifpebj-ti/controle-acesso-veiculos/pull/295)<br>
 **Situação:** MVP técnico integrado; homologação institucional e implantação em produção permanecem pendentes
 
 Esta página é a referência canônica do estado atual. Os documentos detalhados
@@ -26,6 +26,11 @@ protegido, com rotação, revogação, proteção CSRF, logout, credencial tempo
 expirável e troca obrigatória no primeiro acesso. A autorização é aplicada pela
 API; esconder um botão no frontend não concede nem remove permissão.
 
+No dispositivo compartilhado da portaria, somente interação humana válida
+renova a atividade local. A interface encerra a sessão após 15 minutos de
+inatividade e o servidor mantém o limite absoluto de 12 horas, sem permitir que
+polling, renovação em segundo plano ou sincronização entre abas prolonguem o uso.
+
 A aplicação ainda **não está liberada para produção institucional**. A
 homologação observada dos quatro perfis, as regras finais de identidade e
 recuperação de acesso, a política de retenção, o backup externo, a contingência,
@@ -35,8 +40,8 @@ o HTTPS e a operação monitorada continuam registrados como pendências.
 
 | Área | Evidência atual | Situação |
 |---|---|---|
-| Backend | .NET 10, Clean Architecture adaptada e 245 testes automatizados | Implementado e validado na CI |
-| Frontend | React, TypeScript, Vite, acessibilidade automatizada e 378 testes | Implementado e validado na CI |
+| Backend | .NET 10, Clean Architecture adaptada e 254 testes automatizados | Implementado e validado na CI |
+| Frontend | React, TypeScript, Vite, acessibilidade automatizada e 431 testes | Implementado e validado na CI |
 | Banco | PostgreSQL 16, 13 entidades e 16 migrations versionadas | Implementado; produção pendente |
 | Segurança | STRIDE, autenticação renovável, RBAC no servidor, auditoria, rate limiting, CodeQL, Dependency Review, Trivy, SBOM, proveniência e ZAP passivo | Controles técnicos implementados; risco operacional residual documentado |
 | Containers | Imagens de backend e frontend para AMD64 e ARM64, smoke test e publicação no GHCR | Cadeia técnica implementada |
@@ -109,11 +114,11 @@ versão anterior, ele registra a evolução e não substitui esta relação.
 | [Modelo de Dados](Modelo-de-Dados) | 1.2 | Modelo físico e histórico conceitual separados |
 | [Decisão de Stack Tecnológica](Decisão-de-Stack-Tecnológica) | 0.5 | Stack implementada; implantação institucional pendente |
 | [Matriz de Ferramentas Técnicas](Matriz-de-Ferramentas-Técnicas) | 0.3 | Ferramentas técnicas e cadeia de entrega documentadas |
-| [Segurança e Privacidade](Seguranca-e-Privacidade) | 1.6 | Controles técnicos e riscos residuais documentados |
+| [Segurança e Privacidade](Seguranca-e-Privacidade) | 1.7 | Controles técnicos e riscos residuais documentados |
 | [Modelagem de Ameaças](Modelagem-de-Ameaças) | 3.3 | STRIDE sincronizado com os fluxos e a cadeia de entrega |
 | [Guia de Boas Práticas de Desenvolvimento Seguro](Guia-de-Boas-Praticas-de-Desenvolvimento-Seguro) | 1.0 | Baseline segura de desenvolvimento |
 | [Estratégia de Testes](Estrategia-de-Testes) | 0.30 | Suítes e barreiras da CI documentadas |
-| [Guia de Execução, Configuração, Deploy e Operação](Guia-de-Execucao-Configuracao-Deploy-e-Operacao) | 0.23 | Local, CI e release documentados; produção pendente |
+| [Guia de Execução, Configuração, Deploy e Operação](Guia-de-Execucao-Configuracao-Deploy-e-Operacao) | 0.24 | Local, CI e release documentados; produção pendente |
 | [Manual de Uso](Manual-de-Uso) | 2.3 | Uso do MVP técnico; não autoriza operação real |
 | [Retenção, Backup e Continuidade](Retencao-Backup-e-Continuidade) | contínuo | Proposta e ensaio local; decisão institucional pendente |
 | [Observabilidade](Observabilidade) | contínuo | Instrumentação disponível; operação externa pendente |
@@ -135,7 +140,7 @@ versão anterior, ele registra a evolução e não substitui esta relação.
 |---|---|---|
 | Modelagem de Ameaças | [Documento STRIDE](Modelagem-de-Ameaças), [fonte revisável](https://github.com/ifpebj-ti/controle-acesso-veiculos/blob/main/docs/security/threat-model.md) e [modelo Threat Dragon](https://github.com/ifpebj-ti/controle-acesso-veiculos/blob/main/docs/security/controle-acesso-veiculos-threat-model.json) | Atendido |
 | Guia de Boas Práticas de Desenvolvimento Seguro | [Guia na Wiki](Guia-de-Boas-Praticas-de-Desenvolvimento-Seguro) e [fonte revisável](https://github.com/ifpebj-ti/controle-acesso-veiculos/blob/main/docs/security/secure-development-guide.md) | Atendido |
-| Zero vulnerabilidades críticas aferidas pelo Dependabot | [Dependabot](https://github.com/ifpebj-ti/controle-acesso-veiculos/security/dependabot) e [Dependency Review](https://github.com/ifpebj-ti/controle-acesso-veiculos/actions/workflows/dependency-review.yml) | Atendido: 0 alertas críticos abertos em 24/09/2026; evidência deve ser conferida novamente na entrega |
+| Zero vulnerabilidades críticas aferidas pelo Dependabot | [Dependabot](https://github.com/ifpebj-ti/controle-acesso-veiculos/security/dependabot) e [Dependency Review](https://github.com/ifpebj-ti/controle-acesso-veiculos/actions/workflows/dependency-review.yml) | Atendido: 0 alertas críticos abertos em 28/09/2026; evidência deve ser conferida novamente na entrega |
 
 ### Infraestrutura
 
@@ -149,12 +154,14 @@ versão anterior, ele registra a evolução e não substitui esta relação.
 técnicos solicitados para a Unidade 1 estão atendidos. Essa conclusão não equivale
 a homologação operacional nem a autorização de produção.
 
+A versão detalhada e revisável desta matriz está no repositório em
+[`docs/validation/unit-1-readiness.md`](https://github.com/ifpebj-ti/controle-acesso-veiculos/blob/main/docs/validation/unit-1-readiness.md).
+
 ## Pendências que não invalidam a Unidade 1
 
 - [Issue #162](https://github.com/ifpebj-ti/controle-acesso-veiculos/issues/162): homologação observada dos quatro perfis;
 - [Issue #220](https://github.com/ifpebj-ti/controle-acesso-veiculos/issues/220): canal e responsabilidade institucional para recuperação de acesso;
 - [Issues #266 e #267](https://github.com/ifpebj-ti/controle-acesso-veiculos/issues/266): identificador institucional no backend e no frontend;
-- [Issue #268](https://github.com/ifpebj-ti/controle-acesso-veiculos/issues/268): bloqueio por inatividade no tablet compartilhado;
 - [Issue #269](https://github.com/ifpebj-ti/controle-acesso-veiculos/issues/269): acesso excepcional após o fechamento da portaria;
 - [Issue #272](https://github.com/ifpebj-ti/controle-acesso-veiculos/issues/272): relatórios e exportação segura;
 - [Issue #274](https://github.com/ifpebj-ti/controle-acesso-veiculos/issues/274): correção supervisionada pelo Setor de Transporte;

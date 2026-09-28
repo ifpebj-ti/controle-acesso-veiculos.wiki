@@ -13,7 +13,7 @@ na organização dos registros e na segurança do campus.
 
 Esta wiki centraliza toda a documentação do projeto integrador: visão, requisitos, arquitetura, segurança, operação, testes e status das sprints.
 
-> **Estado em 24/09/2026:** o MVP técnico está integrado na `main`, com frontend,
+> **Estado em 28/09/2026:** o MVP técnico está integrado na `main`, com frontend,
 > API .NET 10, PostgreSQL, 16 migrations e fluxos autenticados para acesso geral,
 > frota, motoristas, eventos, resumo diário, contas e auditoria. A autenticação
 > possui access token curto, renovação por cookie protegido, rotação, revogação,
@@ -24,8 +24,10 @@ Esta wiki centraliza toda a documentação do projeto integrador: visão, requis
 > o Administrador mantém autorizações de eventos, enquanto os quatro perfis
 > preservam a consulta necessária. O encerramento excepcional permite regularizar
 > uma saída não registrada sem inventar horário e mantém motivo, responsável e
-> auditoria. A suíte validada na integração reúne 245 testes de backend e 378 de
-> frontend, além das
+> auditoria. A sessão do tablet é encerrada após 15 minutos sem atividade humana
+> ou ao atingir o limite absoluto de 12 horas; eventos técnicos em segundo plano
+> não prolongam o acesso. A suíte validada na integração reúne 254 testes de
+> backend e 431 de frontend, além das
 > verificações de acessibilidade e dos checks de CI.
 >
 > A cadeia de entrega constrói e analisa imagens de backend e frontend para

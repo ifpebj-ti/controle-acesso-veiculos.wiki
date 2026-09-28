@@ -1,6 +1,6 @@
 # Requisitos e Backlog
 
-> **Baseline vigente — 24/09/2026 (versão 0.4):** o MVP técnico veicular está
+> **Baseline vigente — 28/09/2026 (versão 0.4):** o MVP técnico veicular está
 > integrado na `main`, incluindo autenticação renovável, contas, fluxos geral e
 > institucional, eventos, resumo diário, auditoria, correção descritiva e
 > encerramento excepcional. Documento pessoal e detalhes do veículo permanecem

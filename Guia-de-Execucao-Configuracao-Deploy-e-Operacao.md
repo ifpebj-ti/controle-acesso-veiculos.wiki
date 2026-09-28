@@ -5,18 +5,19 @@
 **Disciplina:** Projeto Integrador — Práticas Reais de Software e Segurança  
 **Equipe:** José Ernandes Gonçalves Costa; Raíssa Beatriz Marinho dos Santos  
 **Cliente inicial:** Eurico Lopes — Setor de Transporte  
-**Versão:** 0.23<br>
+**Versão:** 0.24<br>
 **Status:** Execução local, containers, release técnica no GHCR e baseline DAST passiva documentados; deploy e operação de produção pendentes<br>
-**Data de referência:** 21 de setembro de 2026<br>
+**Data de referência:** 28 de setembro de 2026<br>
 **Issue relacionada:** #13 — Criar guia de execução, configuração, deploy e operação  
 **Documentos relacionados:** MVP e Fluxo Digital v0.1; Requisitos e Backlog v0.3; Modelo de Dados v0.3; Arquitetura de Software — arc42 v0.2; Segurança e Privacidade v0.1; Estratégia de Testes v0.2; Decisão de Stack Tecnológica v0.2  
 
 ---
 
-## Estado técnico consolidado — 21 de setembro de 2026
+## Estado técnico consolidado — 28 de setembro de 2026
 
-A `main` utiliza 13 migrations e possui 201 testes automatizados no backend,
-sendo 105 de integração com PostgreSQL real via Testcontainers. A aplicação
+A `main` utiliza 16 migrations e possui 254 testes automatizados no backend,
+incluindo integração com PostgreSQL real via Testcontainers, além de 431 testes
+automatizados no frontend. A aplicação
 local integrada possui frontend funcional, API e PostgreSQL em containers. O
 endpoint demonstrativo `/weatherforecast` foi removido; validações técnicas
 devem utilizar os health checks e endpoints reais do produto.
@@ -25,7 +26,10 @@ O backend implementa access token curto e sessão renovável no servidor por
 refresh token opaco em cookie `HttpOnly`, com rotação, revogação, CSRF e logout.
 O frontend integra esse ciclo sem persistir tokens no armazenamento do navegador,
 restaura sessões válidas, limita cada repetição após renovação e coordena o
-encerramento entre abas. O Nginx aplica CSP e
+encerramento entre abas. A atividade humana renova o período local; após 15
+minutos sem interação a interface encerra a sessão, enquanto o servidor mantém
+o limite absoluto de 12 horas. Processos em segundo plano não reiniciam esses
+limites. O Nginx aplica CSP e
 cabeçalhos defensivos no ambiente local, mas isso não substitui HTTPS, gestão de
 segredos e validação no ambiente institucional.
 
@@ -205,6 +209,11 @@ digest, não apenas pela tag. A [GitHub Release](https://github.com/ifpebj-ti/co
 registra as limitações conhecidas. A versão é adequada a demonstração e
 avaliação técnica; não autoriza uso institucional em produção.
 
+O GHCR também exibe versões técnicas `sha-<commit>`, tags por arquitetura e
+artefatos de atestação identificados por digest. Isso é esperado e preserva a
+rastreabilidade de cada build da `main`; para executar a release, use `0.2.0`
+nos dois serviços ou o digest imutável publicado nas notas da versão.
+
 ## Proveniência verificável das imagens — 31 de agosto de 2026
 
 A Issue #104, concluída pela PR #105, adicionou atestações de proveniência SLSA
@@ -299,7 +308,7 @@ dotnet build src/backend/ControleAcessoVeiculos.slnx --no-restore
 dotnet test src/backend/ControleAcessoVeiculos.slnx --no-build --no-restore
 ```
 
-Os 105 testes de integração — dentro da suíte atual de 201 testes de backend — exigem Docker
+Os testes de integração da suíte atual de 254 testes de backend exigem Docker
 disponível, criam PostgreSQL 16 isolado e removem o container automaticamente. A
 CI publica TRX e Cobertura.
 Instruções operacionais atuais e comandos de migration também estão no README.
@@ -405,7 +414,7 @@ Já foram produzidos documentos relacionados a:
 - Estratégia de Testes.
 - Decisão de Stack Tecnológica.
 
-A implementação inclui o monorepo, frontend funcional, backend .NET 10, modelo de domínio, persistência PostgreSQL, containers, CI, 201 testes de backend, 299 testes de frontend, autenticação com sessão renovável integrada, ciclo administrativo de contas e consulta restrita da auditoria, controles HTTP, rate limiting e os fluxos geral e institucional. O produto ainda não está disponível para operação real.
+A implementação inclui o monorepo, frontend funcional, backend .NET 10, modelo de domínio, persistência PostgreSQL, containers, CI, 254 testes de backend, 431 testes de frontend, autenticação com sessão renovável e encerramento por inatividade humana, ciclo administrativo de contas e consulta restrita da auditoria, controles HTTP, rate limiting e os fluxos geral e institucional. O produto ainda não está disponível para operação real.
 
 ### 4.2. Decisões técnicas registradas
 
@@ -446,7 +455,7 @@ A implementação inclui o monorepo, frontend funcional, backend .NET 10, modelo
 | Pipeline | Workflows de aplicação, containers, dependências e recuperação do PostgreSQL implementados |
 | Lint | ESLint configurado no frontend |
 | Build | Backend e frontend configurados na CI |
-| Testes automatizados | 201 testes de backend na `main`, incluindo 105 com PostgreSQL via Testcontainers, além de 299 testes de frontend |
+| Testes automatizados | 254 testes de backend na `main`, incluindo PostgreSQL via Testcontainers, além de 431 testes de frontend |
 | Cobertura de testes | Coleta e artefato implementados; meta não definida |
 | Monitoramento | Instrumentação OpenTelemetry opt-in implementada; collector, painéis e alertas pendentes |
 | Backup | Dump/restauração local verificáveis; armazenamento protegido de produção pendente |
@@ -1834,7 +1843,7 @@ O MVP não deve depender da catraca para operar o controle de veículos.
 ## 22. Status, validação e próximas etapas
 
 **Documento:** Guia de Execução, Configuração, Deploy e Operação  
-**Versão:** 0.23<br>
+**Versão:** 0.24<br>
 **Status:** Execução local e containers documentados; deploy e operação de produção pendentes<br>
 **Issue relacionada:** #13 — Criar guia de execução, configuração, deploy e operação  
 
@@ -1867,7 +1876,7 @@ O MVP não deve depender da catraca para operar o controle de veículos.
 
 - Código: backend e frontend do MVP integrados nos fluxos geral, institucional, eventos, resumo, auditoria e contas; homologação pendente.
 - Banco: PostgreSQL integrado ao backend.
-- Migrations: Treze migrations versionadas.
+- Migrations: Dezesseis migrations versionadas.
 - Ambiente local: Configurado e documentado.
 - Homologação: Ainda não existe ou não foi confirmada.
 - Produção: Ainda não definida.
@@ -1875,7 +1884,7 @@ O MVP não deve depender da catraca para operar o controle de veículos.
 - Pipeline: Workflows de código, containers, dependências e recuperação do PostgreSQL implementados.
 - Lint e formatação: ESLint configurado no frontend e `dotnet format --verify-no-changes` aplicado ao backend na validação local.
 - Build: Backend e frontend configurados na CI.
-- Testes automatizados: 201 testes de backend na `main`, sendo 105 de integração com PostgreSQL, além de 299 testes de frontend.
+- Testes automatizados: 254 testes de backend na `main`, incluindo integração com PostgreSQL, além de 431 testes de frontend.
 - Cobertura real: Artefato publicado pela CI; meta não definida.
 - Monitoramento: Instrumentação OpenTelemetry opt-in implementada; collector, painéis e alertas pendentes.
 - Backup: Dump lógico e restauração isolada configurados para desenvolvimento; backup protegido de produção pendente.
