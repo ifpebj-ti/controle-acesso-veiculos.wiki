@@ -5,7 +5,7 @@
 **Disciplina:** Projeto Integrador — Práticas Reais de Software e Segurança  
 **Equipe:** José Ernandes Gonçalves Costa; Raíssa Beatriz Marinho dos Santos  
 **Cliente inicial:** Eurico Lopes — Setor de Transporte  
-**Versão:** 0.25<br>
+**Versão:** 0.26<br>
 **Status:** Execução local, containers, release técnica no GHCR e baseline DAST passiva documentados; deploy e operação de produção pendentes<br>
 **Data de referência:** 29 de setembro de 2026<br>
 **Issue relacionada:** #13 — Criar guia de execução, configuração, deploy e operação  
@@ -1631,11 +1631,12 @@ O workflow `CI - Database recovery` já testa com dados fictícios:
 - Limpeza dos recursos temporários.
 
 A CI não valida o tempo real de recuperação nem a política de acesso ao
-armazenamento. Frequência, retenção, criptografia, controle de acesso, RPO, RTO e
-ensaios na infraestrutura real continuam na Issue #30. Para homologação, a
-proposta inicial é backup diário, retenção de 30 dias, RPO de até 24 horas, RTO de
-até 4 horas e exercício trimestral. Esses valores ainda não constituem política
-institucional.
+armazenamento. O PR #313 definiu backup lógico diário, janela móvel de 35 dias,
+RPO-alvo de uma hora, RTO-alvo de quatro horas e exercício trimestral. O dump
+atual entrega apenas RPO técnico de até 24 horas. Object Storage privado, Vault,
+instance principal, separação IAM e restauração externa continuam pendentes na
+Issue #311; WAL/PITR permanece na Issue #312. O primeiro exercício institucional
+está previsto para a segunda unidade.
 
 Consulte [Retenção, Backup e Continuidade](Retencao-Backup-e-Continuidade) para a
 matriz de decisões e os critérios de encerramento.
@@ -1856,7 +1857,7 @@ O MVP não deve depender da catraca para operar o controle de veículos.
 ## 22. Status, validação e próximas etapas
 
 **Documento:** Guia de Execução, Configuração, Deploy e Operação  
-**Versão:** 0.25<br>
+**Versão:** 0.26<br>
 **Status:** Execução local e containers documentados; deploy e operação de produção pendentes<br>
 **Issue relacionada:** #13 — Criar guia de execução, configuração, deploy e operação  
 
@@ -2000,11 +2001,17 @@ O MVP não deve depender da catraca para operar o controle de veículos.
 - Registrados manifesto SHA-256, validação anterior à restauração e teste negativo de adulteração da Issue #308 e do PR #309.
 - Mantidas como pendentes autenticidade, criptografia, armazenamento externo, RPO, RTO e validação institucional da Issue #30.
 
+### Principais alterações da versão 0.26
+
+- Registradas as decisões de retenção e continuidade incorporadas pelo PR #313.
+- Separada a capacidade atual de RPO de 24 horas da meta de uma hora por WAL/PITR.
+- Vinculados o backup protegido na OCI e a recuperação pontual às Issues #311 e #312.
+
 ### Próximas etapas
 
 1. Validar o documento com os professores.
 2. Validar perfis, categorias, campos e comportamento da sessão com os usuários na Issue #162.
 3. Revisar auditoria e controles transversais durante a homologação integrada.
-4. Homologar retenção, backup protegido de produção, recuperação operacional e contingência na Issue #30.
+4. Provisionar o backup protegido e o PITR das Issues #311 e #312 e exercitar recuperação e contingência na Issue #30.
 5. Planejar homologação antes de qualquer produção.
 6. Definir ambiente, HTTPS, segredos e operação antes de qualquer deploy institucional.

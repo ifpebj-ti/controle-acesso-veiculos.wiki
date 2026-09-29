@@ -5,7 +5,7 @@
 **Disciplina:** Projeto Integrador — Práticas Reais de Software e Segurança  
 **Equipe:** José Ernandes Gonçalves Costa; Raíssa Beatriz Marinho dos Santos  
 **Cliente inicial:** Eurico Lopes — Setor de Transporte  
-**Versão:** 1.9<br>
+**Versão:** 2.0<br>
 **Status:** Controles técnicos do MVP implementados; validações institucionais, infraestrutura e operação de produção pendentes<br>
 **Data de referência:** 29 de setembro de 2026<br>
 **Documentos relacionados:** MVP e Fluxo Digital v0.1; Arquitetura de Software — arc42 v0.1; Modelo de Dados v0.3; Regras de Negócio v0.1; Requisitos e Backlog v0.3  
@@ -611,47 +611,44 @@ ao PostgreSQL e restauração isolada. A CI exercita o caminho válido e rejeita
 cópia adulterada.
 
 O checksum detecta corrupção enquanto o manifesto permanece íntegro, mas não
-autentica a origem e não protege a confidencialidade. Assinatura, criptografia,
-armazenamento externo e controle de acesso continuam decisões de produção.
+autentica a origem e não protege a confidencialidade. O PR #313 aprovou como
+direção Object Storage privado, chave gerenciada no OCI Vault, instance principal,
+MFA e grupos IAM separados para upload, recuperação, chaves e auditoria.
 
-A estratégia deve definir futuramente:
+Backups usarão janela móvel de 35 dias, alerta de ausência ou falha e exercício
+trimestral. Desenvolvedores e orientadores terão autorização por IAM/Vault; não
+receberão nem compartilharão arquivos de chave. O provisionamento e a restauração
+externa permanecem na Issue #311.
 
-- Frequência dos backups.
-- Local de armazenamento.
-- Proteção do acesso aos backups.
-- Retenção de cópias.
-- Responsável pela verificação.
-- Procedimento de restauração.
-- Testes periódicos de recuperação.
-
-Para homologação, propõe-se backup diário, criptografado e externo ao host do
-banco, com janela móvel de 30 dias e exercício trimestral. Destino, chaves,
-acessos, monitoramento e responsáveis continuam pendentes.
-
-**Classificação:** Ensaio local implementado; produção proposta e pendente.
+**Classificação:** Ensaio local implementado; arquitetura de produção aprovada e
+ainda não provisionada.
 
 ### 13.2. Recuperação
 
 Em caso de falha de banco de dados, servidor, exclusão indevida ou incidente, a equipe deve possuir procedimento documentado para recuperar os dados a partir de cópia válida.
 
-O procedimento técnico de produção depende da infraestrutura, que ainda não foi
-definida. A proposta inicial usa RPO de até 24 horas e RTO de até 4 horas no
-período com suporte disponível; ambos precisam de aprovação institucional.
+O RPO-alvo de produção é de até uma hora e o RTO-alvo é de até quatro horas no
+período com suporte. O dump diário atual entrega apenas RPO técnico de até 24
+horas. A Issue #312 implementará e provará WAL/PITR; o primeiro exercício real
+está previsto para a segunda unidade.
 
-**Classificação:** Proposta.
+**Classificação:** Metas aprovadas; capacidade de produção e tempos ainda não
+comprovados.
 
 ### 13.3. Retenção
 
-Foi informado que os formulários físicos permanecem arquivados por cinco anos.
+O responsável pelo processo definiu cinco anos para acessos, usos, eventos,
+auditorias e formulários físicos reconciliados. Pessoas, veículos e a identidade
+mínima das contas permanecem enquanto forem necessários a registros retidos.
+Logs técnicos usam 90 dias e backups usam 35 dias, porque backup não substitui
+arquivo histórico.
 
-Ainda não foi confirmado se esse prazo decorre de norma institucional, obrigação administrativa ou prática interna.
+Cinco anos constituem decisão operacional, não interpretação jurídica. A
+referência arquivística ou de proteção de dados ainda deve confirmar o
+enquadramento antes do descarte automático.
 
-O prazo de retenção digital não deve ser definido automaticamente a partir do
-prazo físico. Como hipótese de trabalho, propõem-se 24 meses para acessos, usos,
-eventos e auditorias relacionados e 30 dias para logs técnicos e backups. A
-instituição precisa validar finalidade, prazo e responsáveis.
-
-**Classificação:** Informado e pendente.
+**Classificação:** Direção operacional aprovada; revisão arquivística e expurgo
+seguro pendentes.
 
 ### 13.4. Descarte e anonimização
 
@@ -988,7 +985,7 @@ Este documento poderá ser considerado validado quando:
 ## 22. Status, validação e próximas etapas
 
 **Documento:** Segurança e Privacidade  
-**Versão:** 1.7<br>
+**Versão:** 2.0<br>
 **Status:** Controles técnicos do MVP implementados; validações institucionais, infraestrutura e operação de produção pendentes<br>
 **Núcleo considerado:** Formulários nº 01 e nº 02  
 **MVP:** Preliminar  
@@ -1010,14 +1007,16 @@ Este documento poderá ser considerado validado quando:
 - Não permitir alteração silenciosa de registros importantes.
 - Restringir exportações e consultas de dados pessoais.
 - Não depender de catraca, câmera, sensor ou reconhecimento de placas no MVP.
-- Prever backup, recuperação e contingência; proposta documentada, ainda dependente de infraestrutura e validação.
+- Aplicar retenção de cinco anos aos registros operacionais e ao papel reconciliado, 90 dias aos logs e 35 dias aos backups.
+- Proteger backups por Object Storage privado, Vault, instance principal, MFA e separação IAM, ainda pendentes de provisionamento.
 
 ## Pendências antes do encerramento
 
 - Validar necessidade de RG ou CPF.
 - Definir matriz final de perfis e permissões.
 - Observar a entrega direta da credencial temporária e definir o identificador principal das contas.
-- Homologar retenção digital, backup e recuperação.
+- Confirmar o enquadramento arquivístico e implementar descarte seguro.
+- Provisionar backup e PITR nas Issues #311 e #312 e exercitar a recuperação na segunda unidade.
 - Homologar a contingência operacional e então implementar a reconciliação da Issue #100.
 - Confirmar infraestrutura e ambiente de implantação.
 - Validar diretrizes com equipe, professores e responsáveis pelo processo.

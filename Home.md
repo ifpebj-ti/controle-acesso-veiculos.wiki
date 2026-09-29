@@ -31,7 +31,10 @@ Esta wiki centraliza toda a documentação do projeto integrador: visão, requis
 > verificações de acessibilidade e dos checks de CI.
 > O ensaio local de recuperação gera manifesto SHA-256 para cada dump, verifica
 > sua integridade antes da restauração isolada e rejeita cópias adulteradas na
-> CI. Isso não substitui backup externo criptografado nem política institucional.
+> CI. O PR #313 definiu cinco anos para registros e papel, 90 dias para logs,
+> 35 dias para backups, RPO-alvo de uma hora e RTO-alvo de quatro horas. Object
+> Storage privado, Vault, instance principal e separação IAM estão aprovados no
+> desenho, mas ainda precisam ser provisionados e exercitados.
 >
 > A cadeia de entrega constrói e analisa imagens de backend e frontend para
 > `linux/amd64` e `linux/arm64`, publica manifestos no GHCR e associa proveniência
@@ -48,8 +51,9 @@ Esta wiki centraliza toda a documentação do projeto integrador: visão, requis
 > produção. A recuperação de acesso do MVP foi definida na Issue #220: dois
 > Administradores funcionais entregam diretamente ao titular a credencial
 > temporária gerada pelo servidor. A homologação observada desse procedimento e
-> dos quatro perfis permanece na Issue #162, enquanto retenção, backup externo e
-> contingência permanecem na Issue #30.
+> dos quatro perfis permanece na Issue #162. A Issue #30 continua aberta para a
+> revisão arquivística, backup externo, PITR e exercício de contingência; as
+> implementações estão rastreadas nas Issues #311 e #312.
 > HTTPS, segredos, monitoramento operado e
 > deploy institucional também continuam pendentes. Consulte o
 > [Status do Projeto](Status-do-Projeto) para distinguir entregas concluídas,

@@ -1,8 +1,8 @@
 # Status do Projeto
 
-**Versão do documento:** 1.3<br>
+**Versão do documento:** 1.4<br>
 **Data de referência:** 29 de setembro de 2026<br>
-**Baseline de código:** `main` no merge do [PR #309](https://github.com/ifpebj-ti/controle-acesso-veiculos/pull/309)<br>
+**Baseline de código:** `main` no merge do [PR #313](https://github.com/ifpebj-ti/controle-acesso-veiculos/pull/313)<br>
 **Situação:** MVP técnico integrado; homologação institucional e implantação em produção permanecem pendentes
 
 Esta página é a referência canônica do estado atual. Os documentos detalhados
@@ -32,9 +32,10 @@ inatividade e o servidor mantém o limite absoluto de 12 horas, sem permitir que
 polling, renovação em segundo plano ou sincronização entre abas prolonguem o uso.
 
 A aplicação ainda **não está liberada para produção institucional**. A
-homologação observada dos quatro perfis, as regras finais de identidade,
-a política de retenção, o backup externo, a contingência,
-o HTTPS e a operação monitorada continuam registrados como pendências.
+homologação observada dos quatro perfis, as regras finais de identidade, o
+provisionamento do backup externo, o exercício de contingência, o HTTPS e a
+operação monitorada continuam registrados como pendências. Retenção, papéis e
+metas de continuidade já possuem direção operacional no PR #313.
 
 ## Estado confirmado na `main`
 
@@ -45,6 +46,7 @@ o HTTPS e a operação monitorada continuam registrados como pendências.
 | Banco | PostgreSQL 16, 13 entidades e 16 migrations versionadas | Implementado; produção pendente |
 | Segurança | STRIDE, autenticação renovável, RBAC no servidor, auditoria, rate limiting, CodeQL, Dependency Review, Trivy, SBOM, proveniência e ZAP passivo | Controles técnicos implementados; risco operacional residual documentado |
 | Recuperação de dados | Dump custom, manifesto SHA-256, restauração isolada e rejeição de adulteração na CI | Ensaio técnico implementado; backup protegido de produção pendente |
+| Continuidade | Cinco anos para registros/papel, 90 dias para logs, 35 dias para backups, RPO-alvo de 1 hora e RTO-alvo de 4 horas | Direção aprovada; OCI, PITR e exercício pendentes nas Issues #311 e #312 |
 | Containers | Imagens de backend e frontend para AMD64 e ARM64, smoke test e publicação no GHCR | Cadeia técnica implementada |
 | Execução versionada | Compose de produção consome imagens versionadas do GHCR sem recompilar no servidor | Implementado; ainda não implantado institucionalmente |
 | Release | [`v0.2.0`](https://github.com/ifpebj-ti/controle-acesso-veiculos/releases/tag/v0.2.0) com imagens, SBOM e proveniência verificáveis | Release técnica, não produção |
@@ -111,17 +113,17 @@ versão anterior, ele registra a evolução e não substitui esta relação.
 | [MVP e Fluxo Digital](MVP-e-Fluxo-Digital) | 0.1 | Recorte inicial preservado como baseline de produto |
 | [Regras de Negócio](Regras-de-Negócio) | 0.2 | Regras preliminares e rastreáveis |
 | [Análise de Concorrência](Analise-de-Concorrencia) | 0.4 | Pesquisa revisada; não cria requisito sem validação |
-| [Arquitetura de Software — arc42](Arquitetura-de-Software) | 1.9 | Arquitetura implementada e evolução de produção pendente |
+| [Arquitetura de Software — arc42](Arquitetura-de-Software) | 2.2 | Arquitetura implementada e evolução de produção pendente |
 | [Modelo de Dados](Modelo-de-Dados) | 1.2 | Modelo físico e histórico conceitual separados |
 | [Decisão de Stack Tecnológica](Decisão-de-Stack-Tecnológica) | 0.5 | Stack implementada; implantação institucional pendente |
 | [Matriz de Ferramentas Técnicas](Matriz-de-Ferramentas-Técnicas) | 0.3 | Ferramentas técnicas e cadeia de entrega documentadas |
-| [Segurança e Privacidade](Seguranca-e-Privacidade) | 1.7 | Controles técnicos e riscos residuais documentados |
-| [Modelagem de Ameaças](Modelagem-de-Ameaças) | 3.3 | STRIDE sincronizado com os fluxos e a cadeia de entrega |
-| [Guia de Boas Práticas de Desenvolvimento Seguro](Guia-de-Boas-Praticas-de-Desenvolvimento-Seguro) | 1.0 | Baseline segura de desenvolvimento |
-| [Estratégia de Testes](Estrategia-de-Testes) | 0.30 | Suítes e barreiras da CI documentadas |
-| [Guia de Execução, Configuração, Deploy e Operação](Guia-de-Execucao-Configuracao-Deploy-e-Operacao) | 0.24 | Local, CI e release documentados; produção pendente |
+| [Segurança e Privacidade](Seguranca-e-Privacidade) | 2.0 | Controles técnicos, continuidade aprovada e riscos residuais documentados |
+| [Modelagem de Ameaças](Modelagem-de-Ameaças) | 3.6 | STRIDE sincronizado com os fluxos e o desenho OCI aprovado |
+| [Guia de Boas Práticas de Desenvolvimento Seguro](Guia-de-Boas-Praticas-de-Desenvolvimento-Seguro) | 1.1 | Baseline segura de desenvolvimento |
+| [Estratégia de Testes](Estrategia-de-Testes) | 0.31 | Suítes e barreiras da CI documentadas |
+| [Guia de Execução, Configuração, Deploy e Operação](Guia-de-Execucao-Configuracao-Deploy-e-Operacao) | 0.26 | Local, CI, release e direção de continuidade documentados; produção pendente |
 | [Manual de Uso](Manual-de-Uso) | 2.3 | Uso do MVP técnico; não autoriza operação real |
-| [Retenção, Backup e Continuidade](Retencao-Backup-e-Continuidade) | contínuo | Proposta e ensaio local; decisão institucional pendente |
+| [Retenção, Backup e Continuidade](Retencao-Backup-e-Continuidade) | contínuo | Direção operacional aprovada; provisionamento e exercício pendentes |
 | [Observabilidade](Observabilidade) | contínuo | Instrumentação disponível; operação externa pendente |
 
 ## Evidências da Unidade 1
@@ -181,10 +183,10 @@ Antes de uso real ainda será necessário, no mínimo:
 
 1. homologar os fluxos e permissões com representantes dos quatro perfis;
 2. definir ambiente, domínio, TLS, segredos e responsabilidades operacionais;
-3. aprovar retenção, backup externo, restauração, RPO, RTO e contingência;
+3. provisionar backup externo, PITR e monitoramento conforme as decisões aprovadas;
 4. operar logs, métricas, alertas e resposta a incidentes;
 5. aplicar migrations de forma controlada, com backup e rollback revisados;
-6. exercitar recuperação e contingência com os responsáveis;
+6. exercitar recuperação e contingência na segunda unidade com os responsáveis;
 7. registrar aceite institucional e critérios de suporte.
 
 O arquivo `infrastructure/docker/docker-compose.production.yml` melhora a

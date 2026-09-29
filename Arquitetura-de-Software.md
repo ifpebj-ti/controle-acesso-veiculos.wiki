@@ -5,7 +5,7 @@
 **Disciplina:** Projeto Integrador — Práticas Reais de Software e Segurança  
 **Equipe:** José Ernandes Gonçalves Costa; Raíssa Beatriz Marinho dos Santos  
 **Cliente inicial:** Eurico Lopes — Setor de Transporte  
-**Versão:** 2.1<br>
+**Versão:** 2.2<br>
 **Status:** Arquitetura, fluxos funcionais do MVP e controles técnicos principais implementados; homologação e implantação institucional permanecem em evolução<br>
 **Data de referência:** 29 de setembro de 2026<br>
 **Estrutura documental:** arc42 adaptado ao escopo do projeto  
@@ -1053,25 +1053,27 @@ uma cópia adulterada é rejeitada. O procedimento não permite restaurar sobre 
 banco operacional por padrão e o checksum não substitui autenticidade ou
 criptografia.
 
-A proposta da Issue #30 adota inicialmente backup diário, janela móvel de 30
-dias, RPO de até 24 horas, RTO de até 4 horas e exercício trimestral de
-restauração. Esses valores orientam a homologação; armazenamento externo
-criptografado, responsáveis e recuperação na infraestrutura real ainda precisam
-ser aprovados e implementados.
+O PR #313 aprovou backup lógico diário como caminho adicional, janela móvel de
+35 dias, RPO-alvo de uma hora, RTO-alvo de quatro horas e exercício trimestral.
+O dump atual entrega apenas RPO técnico de até 24 horas. A Issue #311 provisionará
+Object Storage privado, Vault, instance principal, MFA e separação IAM; a Issue
+#312 implementará WAL/PITR. O desenho está aprovado, mas ainda não foi implantado
+nem exercitado.
 
 ### 8.10. Retenção de dados
 
-A proposta inicial considera 24 meses para acessos, usos, eventos e auditorias
-relacionados, 30 dias para logs técnicos e 30 dias para backups. Esses prazos não
-herdam automaticamente os cinco anos do papel e deverão ser aprovados pela
-instituição antes da implantação definitiva.
+A decisão operacional usa cinco anos para acessos, usos, eventos, auditorias e
+formulários físicos reconciliados, 90 dias para logs técnicos e 35 dias para
+backups. Pessoas, veículos e identidade mínima permanecem enquanto necessários
+a registros retidos. A referência arquivística ou de proteção de dados ainda
+deve confirmar o enquadramento antes do descarte automático.
 
 ### 8.11. Contingência
 
 O sistema deverá prever procedimentos para indisponibilidade de rede,
 dispositivo, aplicação ou banco. A proposta usa formulário numerado com dados
 mínimos, comunicação do incidente, digitação e conferência por pessoas distintas
-e descarte controlado após a reconciliação.
+e guarda restrita do papel por cinco anos após a reconciliação.
 
 Os endpoints atuais registram horário e ator do servidor e não devem ser usados
 para recriar ocorrências antigas. A Issue #100 rastreia um fluxo autenticado,
@@ -1210,6 +1212,25 @@ Vigilância e Setor de Transporte. Consulte
 **Situação:** Infraestrutura ainda não criada ou configurada.
 
 **Consequências:** A equipe deverá estudar rede, firewall, IAM, SSH, containers, backup e custos antes do deploy.
+
+### ADR-013 — Separar arquivo histórico de backup protegido na OCI
+
+**Status:** Direção aceita; provisionamento e exercício pendentes.
+
+**Contexto:** O histórico operacional precisa permanecer por cinco anos, mas
+backups existem para recuperação e ampliam exposição e custo quando retidos sem
+necessidade.
+
+**Decisão:** Reter registros e papel reconciliado por cinco anos, logs por 90
+dias e backups por 35 dias. Proteger as cópias em Object Storage privado com
+Vault, instance principal, MFA e grupos IAM separados. Adotar RPO-alvo de uma
+hora por WAL/PITR e RTO-alvo de quatro horas.
+
+**Situação:** ADR 0002 e PR #313 incorporados; Issues #311 e #312 abertas.
+
+**Consequências:** Regras de retenção imutável devem ser testadas antes do
+bloqueio; chaves não são compartilhadas como arquivos; produção depende do
+exercício de recuperação e contingência da segunda unidade.
 
 ---
 
@@ -1367,7 +1388,7 @@ Vigilância e Setor de Transporte. Consulte
 ## 13. Status vigente, validação e próximas etapas
 
 **Documento:** Arquitetura de Software — arc42  
-**Versão:** 2.1<br>
+**Versão:** 2.2<br>
 **Status:** Arquitetura e fluxos técnicos do MVP implementados; homologação e produção institucional pendentes<br>
 **Núcleo considerado:** Formulários nº 01 e nº 02  
 **MVP:** Preliminar  
