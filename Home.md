@@ -29,6 +29,9 @@ Esta wiki centraliza toda a documentação do projeto integrador: visão, requis
 > não prolongam o acesso. A suíte validada na integração reúne 254 testes de
 > backend e 432 de frontend, além das
 > verificações de acessibilidade e dos checks de CI.
+> O ensaio local de recuperação gera manifesto SHA-256 para cada dump, verifica
+> sua integridade antes da restauração isolada e rejeita cópias adulteradas na
+> CI. Isso não substitui backup externo criptografado nem política institucional.
 >
 > A cadeia de entrega constrói e analisa imagens de backend e frontend para
 > `linux/amd64` e `linux/arm64`, publica manifestos no GHCR e associa proveniência

@@ -5,7 +5,7 @@
 **Disciplina:** Projeto Integrador — Práticas Reais de Software e Segurança  
 **Equipe:** José Ernandes Gonçalves Costa; Raíssa Beatriz Marinho dos Santos  
 **Cliente inicial:** Eurico Lopes — Setor de Transporte  
-**Versão:** 2.0<br>
+**Versão:** 2.1<br>
 **Status:** Arquitetura, fluxos funcionais do MVP e controles técnicos principais implementados; homologação e implantação institucional permanecem em evolução<br>
 **Data de referência:** 29 de setembro de 2026<br>
 **Estrutura documental:** arc42 adaptado ao escopo do projeto  
@@ -1046,9 +1046,12 @@ operacional ainda precisam ser definidos com a infraestrutura real. Consulte
 
 ### 8.9. Backup e recuperação
 
-O sistema possui um ensaio local reproduzível de backup lógico e restauração em
-banco isolado, validado também pela CI na Issue #67. Ele não permite restaurar
-sobre o banco operacional por padrão.
+O sistema possui um ensaio local reproduzível de backup lógico, manifesto
+SHA-256 e restauração em banco isolado, validado também pela CI nas Issues #67 e
+#308. Nome, tamanho e hash são conferidos antes de copiar o dump ao PostgreSQL, e
+uma cópia adulterada é rejeitada. O procedimento não permite restaurar sobre o
+banco operacional por padrão e o checksum não substitui autenticidade ou
+criptografia.
 
 A proposta da Issue #30 adota inicialmente backup diário, janela móvel de 30
 dias, RPO de até 24 horas, RTO de até 4 horas e exercício trimestral de
@@ -1364,7 +1367,7 @@ Vigilância e Setor de Transporte. Consulte
 ## 13. Status vigente, validação e próximas etapas
 
 **Documento:** Arquitetura de Software — arc42  
-**Versão:** 2.0<br>
+**Versão:** 2.1<br>
 **Status:** Arquitetura e fluxos técnicos do MVP implementados; homologação e produção institucional pendentes<br>
 **Núcleo considerado:** Formulários nº 01 e nº 02  
 **MVP:** Preliminar  

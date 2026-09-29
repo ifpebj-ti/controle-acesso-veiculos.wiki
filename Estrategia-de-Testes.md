@@ -5,15 +5,15 @@
 **Disciplina:** Projeto Integrador — Práticas Reais de Software e Segurança  
 **Equipe:** José Ernandes Gonçalves Costa; Raíssa Beatriz Marinho dos Santos  
 **Cliente inicial:** Eurico Lopes — Setor de Transporte  
-**Versão:** 0.30<br>
+**Versão:** 0.31<br>
 **Status:** Suítes automatizadas de backend e frontend implementadas; carga, testes ponta a ponta e homologação pendentes<br>
-**Data de referência:** 9 de setembro de 2026<br>
+**Data de referência:** 29 de setembro de 2026<br>
 **Documentos relacionados:** MVP e Fluxo Digital v0.1; Requisitos e Backlog v0.3; Regras de Negócio v0.1; Modelo de Dados v0.3; Arquitetura de Software — arc42 v0.2; Segurança e Privacidade v0.1; Decisão de Stack Tecnológica v0.2; Guia de Execução, Configuração, Deploy e Operação v0.2  
 **Issue relacionada:** #12 — Criar estratégia de testes  
 
 ---
 
-## Baseline de testes — 9 de setembro de 2026
+## Baseline de testes — 29 de setembro de 2026
 
 Esta atualização complementa o planejamento detalhado abaixo e deve prevalecer
 quando houver divergência de status. O conteúdo acadêmico e a estratégia completa
@@ -21,8 +21,8 @@ foram preservados para revisão da equipe.
 
 Estado atual:
 
-- 193 testes de backend estão integrados à `main`: 52 de Domain, 40 de Application e 101 de integração, além de 273 testes de frontend;
-- 273 testes frontend estão integrados à `main`, cobrindo fluxos
+- 254 testes de backend estão integrados à `main`, incluindo integração com PostgreSQL real;
+- 432 testes frontend em 44 arquivos estão integrados à `main`, cobrindo fluxos
   críticos, estados de consulta, navegação por perfil e regressões de
   acessibilidade;
 - a CI do frontend executa ESLint, Vitest com Testing Library e auditoria
@@ -56,7 +56,7 @@ Este documento define a estratégia preliminar de testes para o sistema de Contr
 
 O objetivo é orientar como o projeto deverá verificar a qualidade do sistema antes, durante e após a implementação do MVP, considerando os fluxos de entrada e saída de veículos, os veículos institucionais, as consultas, as permissões, a auditoria, a segurança, a privacidade e a contingência.
 
-A estratégia distingue o que já existe — 254 testes de backend, 431 de frontend e barreiras de CI na baseline de 28/09/2026 — do planejamento ainda não implementado, como homologação institucional, carga e testes dos futuros casos de uso.
+A estratégia distingue o que já existe — 254 testes de backend, 432 de frontend e barreiras de CI na baseline de 29/09/2026 — do planejamento ainda não implementado, como homologação institucional, carga e testes dos futuros casos de uso.
 
 A baseline acadêmica foi preservada, mas as tabelas de estado desta versão prevalecem quando houver divergência com o planejamento original.
 
@@ -174,7 +174,7 @@ Não fazem parte dos testes obrigatórios do primeiro incremento:
 | Proxy reverso | Pendente |
 | HTTPS | Pendente |
 | Logs, métricas e traces | Pendentes |
-| Backup e recuperação | Dump e restauração isolada verificados localmente e na CI; produção pendente |
+| Backup e recuperação | Dump, manifesto SHA-256, rejeição de adulteração e restauração isolada verificados na CI; produção pendente |
 
 ### 4.4. Ferramentas de teste
 
@@ -960,7 +960,7 @@ Pull Requests devem incluir:
 
 ### 19.3. Pipeline
 
-A pipeline existente executa restore, build e testes do backend, publica TRX/cobertura, executa lint, testes e build do frontend, constrói e analisa imagens e comprova backup/restauração do PostgreSQL em banco isolado. A evolução deve considerar progressivamente:
+A pipeline existente executa restore, build e testes do backend, publica TRX/cobertura, executa lint, testes e build do frontend, constrói e analisa imagens e comprova manifesto, rejeição de adulteração e backup/restauração do PostgreSQL em banco isolado. A evolução deve considerar progressivamente:
 
 ```text
 Configuração do .NET e frontend
@@ -1106,7 +1106,7 @@ As evidências esperadas durante a implementação incluem:
 ## 23. Status, validação e próximas etapas
 
 **Documento:** Estratégia de Testes  
-**Versão:** 0.30<br>
+**Versão:** 0.31<br>
 **Status:** Suítes backend e frontend e barreiras descartáveis de banco, containers e demonstração implementadas; carga, ponta a ponta e homologação pendentes<br>
 **Núcleo considerado:** Formulários nº 01 e nº 02  
 **MVP:** Preliminar  
@@ -1127,9 +1127,9 @@ As evidências esperadas durante a implementação incluem:
 ### Estado atual
 
 - Ferramentas de teste backend: xUnit, Testcontainers e `WebApplicationFactory` implementados.
-- Testes na `main`: 193 testes de backend — 52 de Domain, 40 de Application e 101 de integração — além de 273 testes de frontend.
-- Testes frontend na `main`: 273 testes com Vitest, Testing Library e axe-core.
-- Pipeline: Workflows de backend, frontend, containers, recuperação e dados de demonstração implementados.
+- Testes na `main`: 254 testes de backend, incluindo integração com PostgreSQL real, além de 432 testes de frontend.
+- Testes frontend na `main`: 432 testes em 44 arquivos com Vitest, Testing Library e axe-core.
+- Pipeline: Workflows de backend, frontend, containers, recuperação com manifesto SHA-256 e dados de demonstração implementados.
 - Cobertura: coletada como Cobertura pela CI, sem meta percentual aprovada.
 - Ambiente de homologação: Ainda não existe ou não foi confirmado.
 - Testes de carga: Futuros.
@@ -1285,6 +1285,12 @@ As evidências esperadas durante a implementação incluem:
   anúncio acessível e retorno do foco à placa.
 - Mantida separada a validação técnica da homologação institucional dos quatro
   perfis na Issue #162.
+
+### Principais alterações da versão 0.31
+
+- Atualizada a baseline para 254 testes de backend e 432 testes frontend em 44 arquivos.
+- Registrados o manifesto SHA-256, sua validação antes da restauração e o teste negativo de adulteração da Issue #308 e do PR #309.
+- Mantidos como pendentes autenticidade, criptografia, armazenamento externo e exercício institucional da Issue #30.
 
 ### Próximas etapas
 

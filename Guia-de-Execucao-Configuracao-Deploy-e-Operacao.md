@@ -5,18 +5,18 @@
 **Disciplina:** Projeto Integrador — Práticas Reais de Software e Segurança  
 **Equipe:** José Ernandes Gonçalves Costa; Raíssa Beatriz Marinho dos Santos  
 **Cliente inicial:** Eurico Lopes — Setor de Transporte  
-**Versão:** 0.24<br>
+**Versão:** 0.25<br>
 **Status:** Execução local, containers, release técnica no GHCR e baseline DAST passiva documentados; deploy e operação de produção pendentes<br>
-**Data de referência:** 28 de setembro de 2026<br>
+**Data de referência:** 29 de setembro de 2026<br>
 **Issue relacionada:** #13 — Criar guia de execução, configuração, deploy e operação  
 **Documentos relacionados:** MVP e Fluxo Digital v0.1; Requisitos e Backlog v0.3; Modelo de Dados v0.3; Arquitetura de Software — arc42 v0.2; Segurança e Privacidade v0.1; Estratégia de Testes v0.2; Decisão de Stack Tecnológica v0.2  
 
 ---
 
-## Estado técnico consolidado — 28 de setembro de 2026
+## Estado técnico consolidado — 29 de setembro de 2026
 
 A `main` utiliza 16 migrations e possui 254 testes automatizados no backend,
-incluindo integração com PostgreSQL real via Testcontainers, além de 431 testes
+incluindo integração com PostgreSQL real via Testcontainers, além de 432 testes
 automatizados no frontend. A aplicação
 local integrada possui frontend funcional, API e PostgreSQL em containers. O
 endpoint demonstrativo `/weatherforecast` foi removido; validações técnicas
@@ -336,7 +336,7 @@ Este documento apresenta as instruções disponíveis e o planejamento de execu�
 
 O objetivo é orientar a equipe sobre como o ambiente de desenvolvimento deverá ser organizado, como a aplicação deverá ser configurada, como o código deverá ser versionado, como as alterações deverão passar por revisão, como a conteinerização e a pipeline deverão ser planejadas e como a solução poderá ser operada após a implementação.
 
-O desenvolvimento local, o banco, os containers e os workflows iniciais já possuem configuração no repositório. O PostgreSQL possui backup lógico e restauração isolada verificáveis localmente e na CI. Homologação, produção, deploy, monitoramento e backup externo protegido ainda não existem; instruções dessas áreas permanecem como planejamento e usam placeholders explícitos.
+O desenvolvimento local, o banco, os containers e os workflows iniciais já possuem configuração no repositório. O PostgreSQL possui backup lógico, manifesto SHA-256, rejeição de adulteração e restauração isolada verificáveis localmente e na CI. Homologação, produção, deploy, monitoramento e backup externo protegido ainda não existem; instruções dessas áreas permanecem como planejamento e usam placeholders explícitos.
 
 O documento separa explicitamente:
 
@@ -423,7 +423,7 @@ Já foram produzidos documentos relacionados a:
 - Estratégia de Testes.
 - Decisão de Stack Tecnológica.
 
-A implementação inclui o monorepo, frontend funcional, backend .NET 10, modelo de domínio, persistência PostgreSQL, containers, CI, 254 testes de backend, 431 testes de frontend, autenticação com sessão renovável e encerramento por inatividade humana, ciclo administrativo de contas e consulta restrita da auditoria, controles HTTP, rate limiting e os fluxos geral e institucional. O produto ainda não está disponível para operação real.
+A implementação inclui o monorepo, frontend funcional, backend .NET 10, modelo de domínio, persistência PostgreSQL, containers, CI, 254 testes de backend, 432 testes de frontend, autenticação com sessão renovável e encerramento por inatividade humana, ciclo administrativo de contas e consulta restrita da auditoria, controles HTTP, rate limiting e os fluxos geral e institucional. O produto ainda não está disponível para operação real.
 
 ### 4.2. Decisões técnicas registradas
 
@@ -443,7 +443,7 @@ A implementação inclui o monorepo, frontend funcional, backend .NET 10, modelo
 | Segurança | Rate limiting | Global por usuário/IP e específico para login; calibração distribuída pendente |
 | Infraestrutura | Proxy reverso e HTTPS | Pendentes |
 | Operação | Logs, métricas e traces | Pendentes |
-| Operação | Backup e recuperação | Ensaio local implementado; política e infraestrutura de produção pendentes |
+| Operação | Backup e recuperação | Dump, manifesto e restauração isolada implementados; política e infraestrutura de produção pendentes |
 
 ### 4.3. Estado técnico atual
 
@@ -464,10 +464,10 @@ A implementação inclui o monorepo, frontend funcional, backend .NET 10, modelo
 | Pipeline | Workflows de aplicação, containers, dependências e recuperação do PostgreSQL implementados |
 | Lint | ESLint configurado no frontend |
 | Build | Backend e frontend configurados na CI |
-| Testes automatizados | 254 testes de backend na `main`, incluindo PostgreSQL via Testcontainers, além de 431 testes de frontend |
+| Testes automatizados | 254 testes de backend na `main`, incluindo PostgreSQL via Testcontainers, além de 432 testes de frontend |
 | Cobertura de testes | Coleta e artefato implementados; meta não definida |
 | Monitoramento | Instrumentação OpenTelemetry opt-in implementada; collector, painéis e alertas pendentes |
-| Backup | Dump/restauração local verificáveis; armazenamento protegido de produção pendente |
+| Backup | Dump, manifesto SHA-256 e restauração local verificáveis; armazenamento protegido de produção pendente |
 | Deploy | Não realizado |
 
 ### 4.4. Princípio de continuidade
@@ -1590,10 +1590,12 @@ centralizados, alertas e painéis continuam pendentes. Consulte
 
 O ambiente local possui `Backup-PostgreSql.ps1`, que cria dump lógico no formato
 custom do PostgreSQL sem incluir credenciais no comando ou no artefato. Os dumps
-ficam em `infrastructure/database/backups/`, diretório ignorado pelo Git.
+ficam em `infrastructure/database/backups/`, diretório ignorado pelo Git. Cada
+dump recebe um manifesto JSON com nome, tamanho, horário UTC e SHA-256.
 
-Esse procedimento é um ensaio técnico da Issue #67. A aplicação ainda deverá
-possuir estratégia institucional após a definição final da infraestrutura.
+Esse procedimento é um ensaio técnico iniciado na Issue #67 e fortalecido pela
+Issue #308 e pelo PR #309. A aplicação ainda deverá possuir estratégia
+institucional após a definição final da infraestrutura.
 
 A estratégia deverá definir:
 
@@ -1609,9 +1611,9 @@ A estratégia deverá definir:
 
 ### 18.2. Recuperação
 
-`Test-PostgreSqlRestore.ps1` restaura o dump em banco temporário isolado, confirma
-as tabelas essenciais e remove os recursos ao terminar. Ele não aceita um banco
-operacional como destino.
+`Test-PostgreSqlRestore.ps1` verifica o manifesto antes de copiar o dump ao
+container, restaura em banco temporário isolado, confirma as tabelas essenciais
+e remove os recursos ao terminar. Ele não aceita um banco operacional como destino.
 
 O procedimento destrutivo de recuperação real dependerá da infraestrutura escolhida, da estratégia de PostgreSQL e da política de backup aprovada.
 
@@ -1622,16 +1624,18 @@ O procedimento destrutivo de recuperação real dependerá da infraestrutura esc
 O workflow `CI - Database recovery` já testa com dados fictícios:
 
 - Criação do backup.
-- Validação da cópia.
+- Geração e validação do manifesto SHA-256.
+- Rejeição de uma cópia adulterada.
 - Restauração em ambiente seguro.
-- Integridade dos dados restaurados.
-- Tempo necessário para recuperação.
-- Restrição de acesso aos arquivos de backup.
+- Conferência das tabelas essenciais restauradas.
+- Limpeza dos recursos temporários.
 
-Frequência, retenção, criptografia, controle de acesso, RPO, RTO e ensaios na
-infraestrutura real continuam na Issue #30. Para homologação, a proposta inicial
-é backup diário, retenção de 30 dias, RPO de até 24 horas, RTO de até 4 horas e
-exercício trimestral. Esses valores ainda não constituem política institucional.
+A CI não valida o tempo real de recuperação nem a política de acesso ao
+armazenamento. Frequência, retenção, criptografia, controle de acesso, RPO, RTO e
+ensaios na infraestrutura real continuam na Issue #30. Para homologação, a
+proposta inicial é backup diário, retenção de 30 dias, RPO de até 24 horas, RTO de
+até 4 horas e exercício trimestral. Esses valores ainda não constituem política
+institucional.
 
 Consulte [Retenção, Backup e Continuidade](Retencao-Backup-e-Continuidade) para a
 matriz de decisões e os critérios de encerramento.
@@ -1852,7 +1856,7 @@ O MVP não deve depender da catraca para operar o controle de veículos.
 ## 22. Status, validação e próximas etapas
 
 **Documento:** Guia de Execução, Configuração, Deploy e Operação  
-**Versão:** 0.24<br>
+**Versão:** 0.25<br>
 **Status:** Execução local e containers documentados; deploy e operação de produção pendentes<br>
 **Issue relacionada:** #13 — Criar guia de execução, configuração, deploy e operação  
 
@@ -1893,10 +1897,10 @@ O MVP não deve depender da catraca para operar o controle de veículos.
 - Pipeline: Workflows de código, containers, dependências e recuperação do PostgreSQL implementados.
 - Lint e formatação: ESLint configurado no frontend e `dotnet format --verify-no-changes` aplicado ao backend na validação local.
 - Build: Backend e frontend configurados na CI.
-- Testes automatizados: 254 testes de backend na `main`, incluindo integração com PostgreSQL, além de 431 testes de frontend.
+- Testes automatizados: 254 testes de backend na `main`, incluindo integração com PostgreSQL, além de 432 testes de frontend.
 - Cobertura real: Artefato publicado pela CI; meta não definida.
 - Monitoramento: Instrumentação OpenTelemetry opt-in implementada; collector, painéis e alertas pendentes.
-- Backup: Dump lógico e restauração isolada configurados para desenvolvimento; backup protegido de produção pendente.
+- Backup: Dump lógico, manifesto SHA-256 e restauração isolada configurados para desenvolvimento; backup protegido de produção pendente.
 - Deploy: Ainda não realizado.
 
 ### Principais alterações da versão 0.2
@@ -1989,6 +1993,12 @@ O MVP não deve depender da catraca para operar o controle de veículos.
 - Registrado o workflow `CI - Demo data` da Issue #112 e PR #113.
 - Documentados isolamento, credenciais efêmeras, migrations, repetição e limpeza obrigatória.
 - Mantida a homologação com usuários como etapa manual e institucional.
+
+### Principais alterações da versão 0.25
+
+- Atualizada a baseline para 254 testes de backend e 432 testes de frontend.
+- Registrados manifesto SHA-256, validação anterior à restauração e teste negativo de adulteração da Issue #308 e do PR #309.
+- Mantidas como pendentes autenticidade, criptografia, armazenamento externo, RPO, RTO e validação institucional da Issue #30.
 
 ### Próximas etapas
 

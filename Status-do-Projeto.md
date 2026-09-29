@@ -1,8 +1,8 @@
 # Status do Projeto
 
-**Versão do documento:** 1.2<br>
+**Versão do documento:** 1.3<br>
 **Data de referência:** 29 de setembro de 2026<br>
-**Baseline de código:** `main` no merge do [PR #304](https://github.com/ifpebj-ti/controle-acesso-veiculos/pull/304)<br>
+**Baseline de código:** `main` no merge do [PR #309](https://github.com/ifpebj-ti/controle-acesso-veiculos/pull/309)<br>
 **Situação:** MVP técnico integrado; homologação institucional e implantação em produção permanecem pendentes
 
 Esta página é a referência canônica do estado atual. Os documentos detalhados
@@ -44,6 +44,7 @@ o HTTPS e a operação monitorada continuam registrados como pendências.
 | Frontend | React, TypeScript, Vite, acessibilidade automatizada e 432 testes | Implementado e validado na CI |
 | Banco | PostgreSQL 16, 13 entidades e 16 migrations versionadas | Implementado; produção pendente |
 | Segurança | STRIDE, autenticação renovável, RBAC no servidor, auditoria, rate limiting, CodeQL, Dependency Review, Trivy, SBOM, proveniência e ZAP passivo | Controles técnicos implementados; risco operacional residual documentado |
+| Recuperação de dados | Dump custom, manifesto SHA-256, restauração isolada e rejeição de adulteração na CI | Ensaio técnico implementado; backup protegido de produção pendente |
 | Containers | Imagens de backend e frontend para AMD64 e ARM64, smoke test e publicação no GHCR | Cadeia técnica implementada |
 | Execução versionada | Compose de produção consome imagens versionadas do GHCR sem recompilar no servidor | Implementado; ainda não implantado institucionalmente |
 | Release | [`v0.2.0`](https://github.com/ifpebj-ti/controle-acesso-veiculos/releases/tag/v0.2.0) com imagens, SBOM e proveniência verificáveis | Release técnica, não produção |

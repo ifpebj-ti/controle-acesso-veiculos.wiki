@@ -2,13 +2,14 @@
 
 ## Estado
 
-> **Proposta para homologação — 31/08/2026.** A Issue
+> **Proposta para homologação — atualizada em 29/09/2026.** A Issue
 > [#30](https://github.com/ifpebj-ti/controle-acesso-veiculos/issues/30)
 > continua aberta. Prazos, responsáveis, RPO, RTO, infraestrutura de produção e
 > contingência ainda precisam ser validados pelo IFPE — Campus Belo Jardim.
 
 Esta página resume a proposta integrada pelo PR
-[#98](https://github.com/ifpebj-ti/controle-acesso-veiculos/pull/98). O documento
+[#98](https://github.com/ifpebj-ti/controle-acesso-veiculos/pull/98) e o controle
+de integridade incorporado pelo [PR #309](https://github.com/ifpebj-ti/controle-acesso-veiculos/pull/309). O documento
 versionado no repositório é a fonte técnica:
 
 - [plano completo](https://github.com/ifpebj-ti/controle-acesso-veiculos/blob/main/docs/operations/data-retention-and-continuity.md);
@@ -19,15 +20,20 @@ versionado no repositório é a fonte técnica:
 
 - dump lógico do PostgreSQL em formato custom;
 - senha não incorporada ao dump nem à linha de comando;
+- manifesto JSON com nome, tamanho, horário UTC e SHA-256 do dump;
+- validação do manifesto antes de copiar o arquivo ao PostgreSQL;
 - validação da estrutura do arquivo;
 - restauração integral em banco temporário isolado;
 - conferência de tabelas essenciais;
+- rejeição automatizada de uma cópia adulterada;
 - remoção do banco e do arquivo temporários;
 - repetição automatizada com dados fictícios pelo workflow `CI - Database recovery`.
 
 Esse ensaio reduz o risco de gerar uma cópia inválida, mas não é backup de
-produção. Ainda faltam armazenamento externo, criptografia, agendamento,
-monitoramento, responsáveis e exercício na infraestrutura real.
+produção. O SHA-256 detecta corrupção enquanto o manifesto permanece íntegro,
+mas não autentica a origem se ambos forem substituídos. Ainda faltam armazenamento
+externo, criptografia, assinatura, agendamento, monitoramento, responsáveis e
+exercício na infraestrutura real.
 
 ## Dados e finalidades considerados
 

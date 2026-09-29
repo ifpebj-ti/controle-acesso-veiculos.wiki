@@ -5,7 +5,7 @@
 **Disciplina:** Projeto Integrador — Práticas Reais de Software e Segurança  
 **Equipe:** José Ernandes Gonçalves Costa; Raíssa Beatriz Marinho dos Santos  
 **Cliente inicial:** Eurico Lopes — Setor de Transporte  
-**Versão:** 1.8<br>
+**Versão:** 1.9<br>
 **Status:** Controles técnicos do MVP implementados; validações institucionais, infraestrutura e operação de produção pendentes<br>
 **Data de referência:** 29 de setembro de 2026<br>
 **Documentos relacionados:** MVP e Fluxo Digital v0.1; Arquitetura de Software — arc42 v0.1; Modelo de Dados v0.3; Regras de Negócio v0.1; Requisitos e Backlog v0.3  
@@ -606,8 +606,13 @@ necessários antes de uma implantação horizontal.
 
 O sistema deve possuir uma estratégia de backup para preservar cadastros,
 registros de acesso, viagens institucionais, usuários, perfis e auditoria. O
-ambiente local já comprova dump lógico e restauração isolada, também exercitados
-na CI.
+ambiente local já comprova dump lógico, manifesto SHA-256, verificação anterior
+ao PostgreSQL e restauração isolada. A CI exercita o caminho válido e rejeita uma
+cópia adulterada.
+
+O checksum detecta corrupção enquanto o manifesto permanece íntegro, mas não
+autentica a origem e não protege a confidencialidade. Assinatura, criptografia,
+armazenamento externo e controle de acesso continuam decisões de produção.
 
 A estratégia deve definir futuramente:
 

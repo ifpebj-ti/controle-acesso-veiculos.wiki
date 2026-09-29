@@ -4,9 +4,9 @@
 
 **Escopo:** produto, frontend, backend, banco, CI/CD, containers e operação
 
-**Status:** versão 3.4 integrada e sincronizada com os fluxos operacionais, encerramento excepcional auditado, consulta restrita da auditoria, atores humanos e de sistema, credenciais temporárias com troca obrigatória, recuperação administrativa definida, ciclo administrativo de contas, renovação segura de sessão, recuperação local, proposta de continuidade, observabilidade OTLP, rate limiting, publicação multi-arquitetura no GHCR com proveniência e SBOM verificáveis e baseline DAST passiva com OWASP ZAP
+**Status:** versão 3.5 integrada e sincronizada com os fluxos operacionais, encerramento excepcional auditado, consulta restrita da auditoria, atores humanos e de sistema, credenciais temporárias com troca obrigatória, recuperação administrativa definida, ciclo administrativo de contas, renovação segura de sessão, recuperação local com manifesto SHA-256, proposta de continuidade, observabilidade OTLP, rate limiting, publicação multi-arquitetura no GHCR com proveniência e SBOM verificáveis e baseline DAST passiva com OWASP ZAP
 
-**Issues:** [#26](https://github.com/ifpebj-ti/controle-acesso-veiculos/issues/26), [#30](https://github.com/ifpebj-ti/controle-acesso-veiculos/issues/30), [#90](https://github.com/ifpebj-ti/controle-acesso-veiculos/issues/90), [#100](https://github.com/ifpebj-ti/controle-acesso-veiculos/issues/100), [#102](https://github.com/ifpebj-ti/controle-acesso-veiculos/issues/102), [#104](https://github.com/ifpebj-ti/controle-acesso-veiculos/issues/104), [#106](https://github.com/ifpebj-ti/controle-acesso-veiculos/issues/106), [#190](https://github.com/ifpebj-ti/controle-acesso-veiculos/issues/190), [#191](https://github.com/ifpebj-ti/controle-acesso-veiculos/issues/191), [#218](https://github.com/ifpebj-ti/controle-acesso-veiculos/issues/218), [#220](https://github.com/ifpebj-ti/controle-acesso-veiculos/issues/220), [#227](https://github.com/ifpebj-ti/controle-acesso-veiculos/issues/227), [#258](https://github.com/ifpebj-ti/controle-acesso-veiculos/issues/258), [#260](https://github.com/ifpebj-ti/controle-acesso-veiculos/issues/260), [#261](https://github.com/ifpebj-ti/controle-acesso-veiculos/issues/261), [#268](https://github.com/ifpebj-ti/controle-acesso-veiculos/issues/268) e [#271](https://github.com/ifpebj-ti/controle-acesso-veiculos/issues/271)
+**Issues:** [#26](https://github.com/ifpebj-ti/controle-acesso-veiculos/issues/26), [#30](https://github.com/ifpebj-ti/controle-acesso-veiculos/issues/30), [#90](https://github.com/ifpebj-ti/controle-acesso-veiculos/issues/90), [#100](https://github.com/ifpebj-ti/controle-acesso-veiculos/issues/100), [#102](https://github.com/ifpebj-ti/controle-acesso-veiculos/issues/102), [#104](https://github.com/ifpebj-ti/controle-acesso-veiculos/issues/104), [#106](https://github.com/ifpebj-ti/controle-acesso-veiculos/issues/106), [#190](https://github.com/ifpebj-ti/controle-acesso-veiculos/issues/190), [#191](https://github.com/ifpebj-ti/controle-acesso-veiculos/issues/191), [#218](https://github.com/ifpebj-ti/controle-acesso-veiculos/issues/218), [#220](https://github.com/ifpebj-ti/controle-acesso-veiculos/issues/220), [#227](https://github.com/ifpebj-ti/controle-acesso-veiculos/issues/227), [#258](https://github.com/ifpebj-ti/controle-acesso-veiculos/issues/258), [#260](https://github.com/ifpebj-ti/controle-acesso-veiculos/issues/260), [#261](https://github.com/ifpebj-ti/controle-acesso-veiculos/issues/261), [#268](https://github.com/ifpebj-ti/controle-acesso-veiculos/issues/268), [#271](https://github.com/ifpebj-ti/controle-acesso-veiculos/issues/271) e [#308](https://github.com/ifpebj-ti/controle-acesso-veiculos/issues/308)
 
 ## Objetivo
 
@@ -82,7 +82,7 @@ flowchart LR
 | B2 — navegador para API | Contratos operacionais, sessão renovável e primeiro acesso obrigatório integrados; access token e credencial temporária somente em memória, refresh token opaco em cookie protegido, CSRF, repetição limitada e coordenação entre abas; dois Administradores funcionais e entrega direta ao titular definidos para recuperação; HTTPS e matriz final pendentes |
 | B3 — API para PostgreSQL | Implementado localmente |
 | B4 — aplicação para auditoria | Eventos relevantes são gravados transacionalmente; consulta paginada da trilha restrita a Administrador |
-| B5 — banco para backup | Dump e restauração isolada implementados no desenvolvimento; proteção externa pendente |
+| B5 — banco para backup | Dump, manifesto SHA-256 e restauração isolada implementados no desenvolvimento; autenticidade e proteção externa pendentes |
 | B6 — repositório para CI/registry | CI valida Pull Requests sem publicação, incluindo build, scan e SBOM por arquitetura; executa smoke test e baseline DAST passiva com OWASP ZAP em stack descartável e, na `main`, publica imagens AMD64/ARM64 verificadas, cria o manifesto final e atesta proveniência e os dois SBOMs por digest com permissões restritas ao job; o registro de armazenamento do artefato usa `artifact-metadata: write` somente nesse job |
 | B7 — registry para OCI | Não implementado |
 
@@ -99,7 +99,7 @@ flowchart LR
 | TM-11 | DoS | Payload ou volume de requisições esgota API ou banco | Médio | Payload de 1 MiB, paginação e rate limiting por usuário/IP nas Issues #49, #59, #63 e #69; carga e controle distribuído pendentes |
 | TM-12 | DoS | Falha de rede, API ou banco interrompe a portaria | Alto | Issues #25, #30, #92, #100 e #102; inicialização integrada e sinais OTLP configurados, mas collector, alertas, homologação e reconciliação segura permanecem pendentes |
 | TM-13 | Elevation | Usuário executa operação acima do perfil, corrige registro ou consulta histórico indevido | Alto | Issues #29, #59, #63 e #65 |
-| TM-15 | Disclosure | Backup desprotegido expõe histórico | Alto | Diretório fora do Git na Issue #67; cópia externa criptografada, acesso e retenção propostos na Issue #30, ainda sem infraestrutura aprovada |
+| TM-15 | Disclosure | Backup desprotegido expõe histórico | Alto | Diretório fora do Git e manifesto SHA-256 nas Issues #67 e #308; autenticidade, cópia externa criptografada, acesso e retenção propostos na Issue #30, ainda sem infraestrutura aprovada |
 | TM-16 | Disclosure | Retenção mantém dado sem finalidade | Alto | Prazos iniciais documentados na Issue #30; finalidade e aprovação institucional pendentes |
 | TM-17 | Tampering | Migration causa perda ou transformação inválida | Alto | Testes de migration e restauração local nas Issues #23 e #67; processo de produção na #30 |
 | TM-18 | Repudiation | Operação persiste sem trilha de auditoria | Alto | Mitigado para autenticação, fluxos geral e institucional e catálogos da frota e de motoristas nas Issues #31, #51, #53, #55, #57, #61 e #71; demais operações pendentes |
@@ -137,7 +137,9 @@ residuais e responsáveis na fonte versionada.
 - placa e identificação institucional normalizadas, com unicidade garantida no PostgreSQL;
 - dados de testes fictícios;
 - `.env` ignorado e exemplos sem credenciais reais;
-- dump lógico local fora do Git e restauração completa em banco temporário isolado, verificados também pela CI;
+- dump lógico local fora do Git, acompanhado por manifesto SHA-256, restaurado em
+  banco temporário isolado e testado também com adulteração na CI; o checksum não
+  substitui autenticidade, criptografia ou armazenamento protegido;
 - branch protegida, PRs e CI;
 - imagens AMD64 e ARM64 de backend e frontend reconstruídas e analisadas separadamente antes da publicação no GHCR após integração na `main`, com tags imutáveis por commit e arquitetura e credencial efêmera de privilégio mínimo;
 - manifesto final validado para conter exatamente `linux/amd64` e `linux/arm64`, publicado com tag por commit e tag móvel `main` somente depois da aprovação de todas as variantes;

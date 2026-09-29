@@ -1,6 +1,6 @@
 # Guia de Boas Práticas de Desenvolvimento Seguro
 
-**Status:** versão 1.0 integrada pelo [PR #32](https://github.com/ifpebj-ti/controle-acesso-veiculos/pull/32)
+**Status:** versão 1.1 sincronizada com os controles vigentes até o [PR #309](https://github.com/ifpebj-ti/controle-acesso-veiculos/pull/309)
 
 **Issue:** [#26](https://github.com/ifpebj-ti/controle-acesso-veiculos/issues/26)
 
@@ -74,6 +74,16 @@ A implementação pertence à Issue #29.
 - não editar migration já aplicada em ambiente compartilhado;
 - testar banco limpo, upgrade, downgrade e novo upgrade;
 - exigir backup antes de mudança de risco.
+
+## Backup e recuperação
+
+- tratar todo dump como dado confidencial;
+- manter dump e manifesto fora do Git e de canais pessoais;
+- verificar nome, tamanho e SHA-256 antes da restauração;
+- não tratar checksum como assinatura ou prova de origem;
+- restaurar somente em banco isolado por padrão;
+- manter criptografia, armazenamento protegido, acesso, retenção e responsáveis
+  como decisões explícitas da Issue #30.
 
 ## Logs e auditoria
 
