@@ -1,8 +1,8 @@
 # Status do Projeto
 
-**Versão do documento:** 1.1<br>
-**Data de referência:** 28 de setembro de 2026<br>
-**Baseline de código:** `main` no merge do [PR #295](https://github.com/ifpebj-ti/controle-acesso-veiculos/pull/295)<br>
+**Versão do documento:** 1.2<br>
+**Data de referência:** 29 de setembro de 2026<br>
+**Baseline de código:** `main` no merge do [PR #304](https://github.com/ifpebj-ti/controle-acesso-veiculos/pull/304)<br>
 **Situação:** MVP técnico integrado; homologação institucional e implantação em produção permanecem pendentes
 
 Esta página é a referência canônica do estado atual. Os documentos detalhados
@@ -32,8 +32,8 @@ inatividade e o servidor mantém o limite absoluto de 12 horas, sem permitir que
 polling, renovação em segundo plano ou sincronização entre abas prolonguem o uso.
 
 A aplicação ainda **não está liberada para produção institucional**. A
-homologação observada dos quatro perfis, as regras finais de identidade e
-recuperação de acesso, a política de retenção, o backup externo, a contingência,
+homologação observada dos quatro perfis, as regras finais de identidade,
+a política de retenção, o backup externo, a contingência,
 o HTTPS e a operação monitorada continuam registrados como pendências.
 
 ## Estado confirmado na `main`
@@ -41,7 +41,7 @@ o HTTPS e a operação monitorada continuam registrados como pendências.
 | Área | Evidência atual | Situação |
 |---|---|---|
 | Backend | .NET 10, Clean Architecture adaptada e 254 testes automatizados | Implementado e validado na CI |
-| Frontend | React, TypeScript, Vite, acessibilidade automatizada e 431 testes | Implementado e validado na CI |
+| Frontend | React, TypeScript, Vite, acessibilidade automatizada e 432 testes | Implementado e validado na CI |
 | Banco | PostgreSQL 16, 13 entidades e 16 migrations versionadas | Implementado; produção pendente |
 | Segurança | STRIDE, autenticação renovável, RBAC no servidor, auditoria, rate limiting, CodeQL, Dependency Review, Trivy, SBOM, proveniência e ZAP passivo | Controles técnicos implementados; risco operacional residual documentado |
 | Containers | Imagens de backend e frontend para AMD64 e ARM64, smoke test e publicação no GHCR | Cadeia técnica implementada |
@@ -94,7 +94,7 @@ usado como conta compartilhada da operação cotidiana.
 | Implementado | Existe na `main` e possui evidência técnica | fluxos do MVP, autenticação, migrations, CI e containers |
 | Confirmado institucionalmente | Decisão registrada a partir das conversas com os responsáveis | foco inicial em veículos; Vigilante substitui o Porteiro; Transporte supervisiona o processo |
 | Hipótese em validação | Solução reversível levada ao usuário para avaliação | nomes de categorias, opções rápidas e organização de algumas telas |
-| Pendente institucional | Exige responsável, regra ou infraestrutura do IFPE | retenção, backup externo, contingência, recuperação de conta e ambiente final |
+| Pendente institucional | Exige responsável, regra ou infraestrutura do IFPE | identidade institucional, retenção, backup externo, contingência e ambiente final |
 | Futuro | Não pertence ao MVP atual | pedestres, bicicletas, câmera, LPR, catraca e automação física |
 
 ## Documentos canônicos
@@ -160,7 +160,6 @@ A versão detalhada e revisável desta matriz está no repositório em
 ## Pendências que não invalidam a Unidade 1
 
 - [Issue #162](https://github.com/ifpebj-ti/controle-acesso-veiculos/issues/162): homologação observada dos quatro perfis;
-- [Issue #220](https://github.com/ifpebj-ti/controle-acesso-veiculos/issues/220): canal e responsabilidade institucional para recuperação de acesso;
 - [Issues #266 e #267](https://github.com/ifpebj-ti/controle-acesso-veiculos/issues/266): identificador institucional no backend e no frontend;
 - [Issue #269](https://github.com/ifpebj-ti/controle-acesso-veiculos/issues/269): acesso excepcional após o fechamento da portaria;
 - [Issue #272](https://github.com/ifpebj-ti/controle-acesso-veiculos/issues/272): relatórios e exportação segura;

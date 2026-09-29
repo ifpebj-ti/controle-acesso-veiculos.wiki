@@ -13,7 +13,7 @@ na organização dos registros e na segurança do campus.
 
 Esta wiki centraliza toda a documentação do projeto integrador: visão, requisitos, arquitetura, segurança, operação, testes e status das sprints.
 
-> **Estado em 28/09/2026:** o MVP técnico está integrado na `main`, com frontend,
+> **Estado em 29/09/2026:** o MVP técnico está integrado na `main`, com frontend,
 > API .NET 10, PostgreSQL, 16 migrations e fluxos autenticados para acesso geral,
 > frota, motoristas, eventos, resumo diário, contas e auditoria. A autenticação
 > possui access token curto, renovação por cookie protegido, rotação, revogação,
@@ -27,7 +27,7 @@ Esta wiki centraliza toda a documentação do projeto integrador: visão, requis
 > auditoria. A sessão do tablet é encerrada após 15 minutos sem atividade humana
 > ou ao atingir o limite absoluto de 12 horas; eventos técnicos em segundo plano
 > não prolongam o acesso. A suíte validada na integração reúne 254 testes de
-> backend e 431 de frontend, além das
+> backend e 432 de frontend, além das
 > verificações de acessibilidade e dos checks de CI.
 >
 > A cadeia de entrega constrói e analisa imagens de backend e frontend para
@@ -42,10 +42,11 @@ Esta wiki centraliza toda a documentação do projeto integrador: visão, requis
 > do SonarQube Cloud.
 >
 > Integração técnica não significa aprovação institucional ou prontidão para
-> produção. A homologação observada com os quatro perfis permanece na Issue #162,
-> e o canal definitivo de entrega e recuperação de credenciais permanece na
-> Issue #220, enquanto retenção, backup externo e contingência permanecem na
-> Issue #30.
+> produção. A recuperação de acesso do MVP foi definida na Issue #220: dois
+> Administradores funcionais entregam diretamente ao titular a credencial
+> temporária gerada pelo servidor. A homologação observada desse procedimento e
+> dos quatro perfis permanece na Issue #162, enquanto retenção, backup externo e
+> contingência permanecem na Issue #30.
 > HTTPS, segredos, monitoramento operado e
 > deploy institucional também continuam pendentes. Consulte o
 > [Status do Projeto](Status-do-Projeto) para distinguir entregas concluídas,

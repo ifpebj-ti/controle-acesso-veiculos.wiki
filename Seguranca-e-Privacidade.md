@@ -5,14 +5,14 @@
 **Disciplina:** Projeto Integrador — Práticas Reais de Software e Segurança  
 **Equipe:** José Ernandes Gonçalves Costa; Raíssa Beatriz Marinho dos Santos  
 **Cliente inicial:** Eurico Lopes — Setor de Transporte  
-**Versão:** 1.7<br>
+**Versão:** 1.8<br>
 **Status:** Controles técnicos do MVP implementados; validações institucionais, infraestrutura e operação de produção pendentes<br>
-**Data de referência:** 28 de setembro de 2026<br>
+**Data de referência:** 29 de setembro de 2026<br>
 **Documentos relacionados:** MVP e Fluxo Digital v0.1; Arquitetura de Software — arc42 v0.1; Modelo de Dados v0.3; Regras de Negócio v0.1; Requisitos e Backlog v0.3  
 
 ---
 
-> **Baseline de segurança — atualizada em 28/09/2026:** a modelagem STRIDE e o guia seguro foram
+> **Baseline de segurança — atualizada em 29/09/2026:** a modelagem STRIDE e o guia seguro foram
 > publicados como documentos complementares. Consulte [Modelagem de Ameaças](Modelagem-de-Ameaças)
 > e [Guia de Boas Práticas de Desenvolvimento Seguro](Guia-de-Boas-Praticas-de-Desenvolvimento-Seguro).
 > A fonte versionada foi integrada pelo PR #32. JWT, contas individuais,
@@ -37,8 +37,9 @@
 > O ciclo de contas usa credencial temporária aleatória,
 > expirável e de uso único, troca obrigatória antes das operações e redefinição
 > administrativa auditada com revogação de sessões. O Administrador não escolhe
-> nem conhece a senha permanente do titular. HTTPS, persistência protegida das chaves
-> antifalsificação, canal institucional de entrega e recuperação, matriz final, aprovação da retenção,
+> nem conhece a senha permanente do titular. Dois Administradores funcionais e a
+> entrega direta da credencial temporária ao titular foram definidos para o MVP.
+> HTTPS, persistência protegida das chaves antifalsificação, matriz final, aprovação da retenção,
 > backup protegido de produção e implantação institucional permanecem
 > pendentes. A proposta de continuidade está em
 > [Retenção, Backup e Continuidade](Retencao-Backup-e-Continuidade).
@@ -313,15 +314,16 @@ incrementa a versão, revoga sessões e grava auditoria transacional sem senha,
 hash ou token. Porteiro, Vigilante e Setor de Transporte não recebem essa
 permissão.
 
-Ainda precisa ser definido:
+A decisão institucional registrada na Issue #220 definiu dois Administradores
+funcionais como responsáveis pela redefinição e a entrega direta da credencial
+temporária ao titular. Ainda precisa ser definido ou observado:
 
-- Qual setor e quais pessoas exercerão institucionalmente a redefinição administrativa já restrita ao perfil Administrador.
-- Qual canal confiável será usado para entregar e recuperar o acesso.
+- Como o procedimento de entrega direta funciona no ambiente real e se a validade padrão de 30 minutos precisa de ajuste.
 - Como encerrar uma sessão específica sem revogar todas as sessões da conta.
 - Se tentativas inválidas adicionais podem ser registradas com segurança sem permitir enumeração de contas.
 - Se haverá autenticação institucional integrada no futuro.
 
-**Classificação:** Ciclo técnico de sessão, credencial temporária, troca obrigatória e redefinição administrativa implementados e integrados; canal de recuperação, autenticação institucional e política operacional final permanecem pendentes nas Issues #162 e #220.
+**Classificação:** Ciclo técnico de sessão, credencial temporária, troca obrigatória e redefinição administrativa implementados e integrados; responsáveis e entrega direta definidos para o MVP; autenticação institucional e observação operacional permanecem na Issue #162.
 
 ---
 
@@ -1009,7 +1011,7 @@ Este documento poderá ser considerado validado quando:
 
 - Validar necessidade de RG ou CPF.
 - Definir matriz final de perfis e permissões.
-- Definir canal de entrega, responsável institucional pela recuperação e identificador principal das contas.
+- Observar a entrega direta da credencial temporária e definir o identificador principal das contas.
 - Homologar retenção digital, backup e recuperação.
 - Homologar a contingência operacional e então implementar a reconciliação da Issue #100.
 - Confirmar infraestrutura e ambiente de implantação.

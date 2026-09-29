@@ -5,9 +5,9 @@
 **Disciplina:** Projeto Integrador — Práticas Reais de Software e Segurança  
 **Equipe:** José Ernandes Gonçalves Costa; Raíssa Beatriz Marinho dos Santos  
 **Cliente inicial:** Eurico Lopes — Setor de Transporte  
-**Versão:** 1.9<br>
+**Versão:** 2.0<br>
 **Status:** Arquitetura, fluxos funcionais do MVP e controles técnicos principais implementados; homologação e implantação institucional permanecem em evolução<br>
-**Data de referência:** 14 de setembro de 2026<br>
+**Data de referência:** 29 de setembro de 2026<br>
 **Estrutura documental:** arc42 adaptado ao escopo do projeto  
 **Issue relacionada:** #9 — Definir arquitetura inicial  
 **Issue de implementação:** #16 — Estruturar monorepo inicial  
@@ -1364,7 +1364,7 @@ Vigilância e Setor de Transporte. Consulte
 ## 13. Status vigente, validação e próximas etapas
 
 **Documento:** Arquitetura de Software — arc42  
-**Versão:** 1.9<br>
+**Versão:** 2.0<br>
 **Status:** Arquitetura e fluxos técnicos do MVP implementados; homologação e produção institucional pendentes<br>
 **Núcleo considerado:** Formulários nº 01 e nº 02  
 **MVP:** Preliminar  
@@ -1416,7 +1416,7 @@ modelo (#23) e os fluxos veiculares do MVP foram concluídos. As próximas entre
 devem seguir issues menores e revisáveis:
 
 1. Homologar os quatro perfis e as hipóteses de interface na Issue #162.
-2. Decidir identificador institucional, recuperação, inatividade e exceções nas Issues #220 e #266–#275.
+2. Decidir identificador institucional e exceções nas Issues #266–#275; a recuperação segura do MVP foi concluída na Issue #220.
 3. Evoluir o ensaio de backup/restauração somente após definir a infraestrutura real.
 4. Homologar retenção, backup e contingência na Issue #30 antes da reconciliação da Issue #100.
 5. Preparar implantação somente com TLS, segredos, monitoramento e responsabilidades definidos.

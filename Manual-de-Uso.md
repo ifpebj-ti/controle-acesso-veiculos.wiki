@@ -2,9 +2,9 @@
 
 **Projeto:** Controle de Acesso de Veículos  
 **Instituição:** Instituto Federal de Pernambuco — Campus Belo Jardim  
-**Versão:** 2.3<br>
+**Versão:** 2.4<br>
 **Status:** Fluxos geral e institucional, catálogos, autorizações de eventos, resumo operacional, administração de contas, primeiro acesso obrigatório e consulta da auditoria integrados no frontend para desenvolvimento e QA; produto ainda não liberado para operação real<br>
-**Data de referência:** 24 de setembro de 2026<br>
+**Data de referência:** 29 de setembro de 2026<br>
 
 ---
 
@@ -125,7 +125,7 @@ No primeiro uso da credencial temporária, a conta entra em uma sessão restrita
 
 O Administrador pode gerar uma nova credencial temporária para outra conta ativa, informando um motivo categorizado. A redefinição invalida a credencial anterior, incrementa a versão de segurança, revoga sessões existentes e produz auditoria transacional sem guardar o segredo. A API ainda não permite alterar nome, e-mail ou perfil de uma conta existente. A criação inicial foi incorporada pela [Issue #158](https://github.com/ifpebj-ti/controle-acesso-veiculos/issues/158) e pelo [PR #159](https://github.com/ifpebj-ti/controle-acesso-veiculos/pull/159); o ciclo seguro atual foi integrado pelas Issues #258, #260 e #261 e pelo [PR #259](https://github.com/ifpebj-ti/controle-acesso-veiculos/pull/259).
 
-O canal definitivo para entregar a credencial, o responsável institucional pela recuperação e o identificador principal da conta continuam pendentes nas [Issues #162](https://github.com/ifpebj-ti/controle-acesso-veiculos/issues/162) e [#220](https://github.com/ifpebj-ti/controle-acesso-veiculos/issues/220). Não se deve copiar a credencial para planilhas, issues, capturas ou mensageria não aprovada.
+A decisão institucional registrada na [Issue #220](https://github.com/ifpebj-ti/controle-acesso-veiculos/issues/220) atribui o provisionamento e a recuperação a dois Administradores funcionais. A credencial temporária deve ser entregue diretamente ao titular e não pode ser copiada para planilhas, issues, capturas ou mensageria não aprovada. A observação desse procedimento no ambiente real permanece na [Issue #162](https://github.com/ifpebj-ti/controle-acesso-veiculos/issues/162), e o identificador principal da conta continua separado nas Issues #266 e #267.
 
 ### 3.8. Trilha de auditoria
 
@@ -341,3 +341,4 @@ Cada fluxo somente deverá ser marcado como disponível quando:
 | 2.1 | 09/09/2026 | Documentado o fluxo consecutivo de entradas gerais incorporado pela Issue #167 e pelo PR #168 |
 | 2.2 | 23/09/2026 | Documentados credencial temporária, primeiro acesso obrigatório e redefinição administrativa integrados pelo PR #259 |
 | 2.3 | 24/09/2026 | Registrada a manutenção de autorizações de eventos exclusiva do Administrador após a Issue #270 e o PR #280 |
+| 2.4 | 29/09/2026 | Registrados dois Administradores funcionais e entrega direta da credencial temporária conforme a Issue #220 e o PR #304 |
