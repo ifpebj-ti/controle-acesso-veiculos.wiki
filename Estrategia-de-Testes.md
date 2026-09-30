@@ -5,9 +5,9 @@
 **Disciplina:** Projeto Integrador — Práticas Reais de Software e Segurança  
 **Equipe:** José Ernandes Gonçalves Costa; Raíssa Beatriz Marinho dos Santos  
 **Cliente inicial:** Eurico Lopes — Setor de Transporte  
-**Versão:** 0.31<br>
+**Versão:** 0.32<br>
 **Status:** Suítes automatizadas de backend e frontend implementadas; carga, testes ponta a ponta e homologação pendentes<br>
-**Data de referência:** 29 de setembro de 2026<br>
+**Data de referência:** 30 de setembro de 2026<br>
 **Documentos relacionados:** MVP e Fluxo Digital v0.1; Requisitos e Backlog v0.3; Regras de Negócio v0.1; Modelo de Dados v0.3; Arquitetura de Software — arc42 v0.2; Segurança e Privacidade v0.1; Decisão de Stack Tecnológica v0.2; Guia de Execução, Configuração, Deploy e Operação v0.2  
 **Issue relacionada:** #12 — Criar estratégia de testes  
 
@@ -37,8 +37,9 @@ Estado atual:
 - o workflow `CI - Demo data` aplica migrations, provisiona uma conta
   administrativa e executa duas vezes os cenários fictícios do MVP em API e
   PostgreSQL descartáveis, exigindo resultado observável idêntico;
-- os 60 testes de aplicação propagam o cancelamento do xUnit v3 conforme a
-  Issue #352; o lote de integração permanece acompanhado pela Issue #353;
+- os 60 testes de aplicação e os 136 testes de integração propagam o token de
+  cancelamento do xUnit v3; não permanecem diagnósticos nem supressões
+  `xUnit1051` nos projetos de teste do backend;
 - dados e credenciais de testes são exclusivamente fictícios.
 
 Ferramentas confirmadas: .NET 10, xUnit v3, Microsoft Testing Platform,
@@ -49,7 +50,7 @@ Metas de cobertura, testes dos futuros casos de uso, testes end-to-end, carga,
 segurança e homologação continuam como evolução. O percentual de cobertura não
 deve ser usado isoladamente como medida de qualidade.
 
-**Rastreabilidade:** Issues #23, #24, #29, #47, #49, #51, #53, #55, #57, #59, #61, #63, #65, #69, #71, #86 e #112; PRs #27, #28, #45, #46, #48, #50, #52, #54, #56, #58, #60, #62, #64, #66, #70, #72, #87 e #113.
+**Rastreabilidade:** Issues #23, #24, #29, #47, #49, #51, #53, #55, #57, #59, #61, #63, #65, #69, #71, #86, #112, #347, #353 e #357–#360; PRs #27, #28, #45, #46, #48, #50, #52, #54, #56, #58, #60, #62, #64, #66, #70, #72, #87, #113 e #361–#364.
 
 ---
 
@@ -1110,7 +1111,7 @@ As evidências esperadas durante a implementação incluem:
 ## 23. Status, validação e próximas etapas
 
 **Documento:** Estratégia de Testes  
-**Versão:** 0.31<br>
+**Versão:** 0.32<br>
 **Status:** Suítes backend e frontend e barreiras descartáveis de banco, containers e demonstração implementadas; carga, ponta a ponta e homologação pendentes<br>
 **Núcleo considerado:** Formulários nº 01 e nº 02  
 **MVP:** Preliminar  
