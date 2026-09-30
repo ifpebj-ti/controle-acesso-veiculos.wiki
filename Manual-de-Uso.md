@@ -172,6 +172,24 @@ Depois da homologação, o sistema deve ser a fonte principal. Papel fica dispon
 somente para contingência e deve ser reconciliado posteriormente; dupla digitação
 permanente não faz parte do processo recomendado.
 
+### 3.11. Documentação interativa da API
+
+Ao executar a API localmente com o ambiente `Development`, desenvolvedores e QA
+podem consultar o contrato em `http://localhost:5118/openapi/v1.json` e abrir a
+Swagger UI em `http://localhost:5118/swagger`. Para uma verificação manual de
+endpoint protegido, use exclusivamente uma conta fictícia local, execute
+`POST /auth/login`, copie apenas o `accessToken` retornado e informe-o em
+**Authorize**. Não publique nem compartilhe senha, token ou cookie.
+
+A interface não persiste a autorização e não é publicada fora de
+`Development`. Ela auxilia o estudo do contrato e o diagnóstico manual, mas não
+substitui testes automatizados, o frontend, a autorização aplicada pelo servidor
+ou a homologação com os perfis institucionais. Os fluxos de renovação e logout
+dependem também de cookie protegido e CSRF e devem ser exercitados pelo frontend
+ou pelos testes de integração. Implementado pela
+[Issue #368](https://github.com/ifpebj-ti/controle-acesso-veiculos/issues/368) e
+pelo [PR #369](https://github.com/ifpebj-ti/controle-acesso-veiculos/pull/369).
+
 Administrador pode consultar `GET /audits` para revisar a trilha por período,
 ação, entidade, registro e ator. Sem período, são usados os últimos 30 dias; o
 intervalo máximo é de 90 dias. `systemOnly=true` mostra somente eventos de sistema.

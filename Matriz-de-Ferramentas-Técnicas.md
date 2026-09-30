@@ -300,7 +300,11 @@ Swagger / OpenAPI
 - Não expor Swagger publicamente em produção sem decisão e proteção adequadas.
 - Não expor exemplos com senhas, tokens ou dados pessoais reais.
 
-**Situação:** Proposta recomendada.
+**Situação:** Implementado em `Development` pelo PR #369. O documento nativo
+fica em `/openapi/v1.json` e a interface em `/swagger`. Operações protegidas
+indicam Bearer JWT, operações anônimas permanecem sem requisito incorreto e a
+autorização não é persistida pelo navegador. Swagger e OpenAPI não são
+publicados em produção.
 
 ### 4.8. Validação de DTOs
 

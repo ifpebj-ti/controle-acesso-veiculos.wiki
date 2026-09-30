@@ -30,9 +30,13 @@ Esta wiki centraliza toda a documentação do projeto integrador: visão, requis
 > persiste em armazenamento compartilhável, é criptografado com certificado X.509
 > externo e sobrevive à substituição da API; o provisionamento definitivo desse
 > armazenamento e dos segredos na OCI permanece pendente. A suíte validada na
-> integração reúne 258 testes de
+> integração reúne 261 testes de
 > backend e 432 de frontend, além das
 > verificações de acessibilidade e dos checks de CI.
+> Para desenvolvimento e QA, a API também publica o contrato em
+> `/openapi/v1.json` e a interface Swagger em `/swagger`, ambos restritos ao
+> ambiente `Development`; essa exploração manual não substitui testes
+> automatizados, autorização no servidor ou homologação institucional.
 > O ensaio local de recuperação gera manifesto SHA-256 para cada dump, verifica
 > sua integridade antes da restauração isolada e rejeita cópias adulteradas na
 > CI. O PR #313 definiu cinco anos para registros e papel, 90 dias para logs,
