@@ -26,7 +26,7 @@ Esta wiki centraliza toda a documentação do projeto integrador: visão, requis
 > uma saída não registrada sem inventar horário e mantém motivo, responsável e
 > auditoria. A sessão do tablet é encerrada após 15 minutos sem atividade humana
 > ou ao atingir o limite absoluto de 12 horas; eventos técnicos em segundo plano
-> não prolongam o acesso. A suíte validada na integração reúne 254 testes de
+> não prolongam o acesso. A suíte validada na integração reúne 256 testes de
 > backend e 432 de frontend, além das
 > verificações de acessibilidade e dos checks de CI.
 > O ensaio local de recuperação gera manifesto SHA-256 para cada dump, verifica

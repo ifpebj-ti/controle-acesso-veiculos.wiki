@@ -13,7 +13,7 @@
 
 ---
 
-## Baseline de testes — 29 de setembro de 2026
+## Baseline de testes — 30 de setembro de 2026
 
 Esta atualização complementa o planejamento detalhado abaixo e deve prevalecer
 quando houver divergência de status. O conteúdo acadêmico e a estratégia completa
@@ -21,7 +21,7 @@ foram preservados para revisão da equipe.
 
 Estado atual:
 
-- 254 testes de backend estão integrados à `main`, incluindo integração com PostgreSQL real;
+- 256 testes de backend estão integrados à `main`, incluindo integração com PostgreSQL real;
 - 432 testes frontend em 44 arquivos estão integrados à `main`, cobrindo fluxos
   críticos, estados de consulta, navegação por perfil e regressões de
   acessibilidade;
@@ -37,10 +37,13 @@ Estado atual:
 - o workflow `CI - Demo data` aplica migrations, provisiona uma conta
   administrativa e executa duas vezes os cenários fictícios do MVP em API e
   PostgreSQL descartáveis, exigindo resultado observável idêntico;
+- os 60 testes de aplicação propagam o cancelamento do xUnit v3 conforme a
+  Issue #352; o lote de integração permanece acompanhado pela Issue #353;
 - dados e credenciais de testes são exclusivamente fictícios.
 
-Ferramentas confirmadas: .NET 10, xUnit, `WebApplicationFactory`, EF Core 10,
-PostgreSQL 16, Testcontainers.PostgreSql 4.14 e coverlet.collector.
+Ferramentas confirmadas: .NET 10, xUnit v3, Microsoft Testing Platform,
+`WebApplicationFactory`, EF Core 10, PostgreSQL 16,
+Testcontainers.PostgreSql 4.14 e as extensões oficiais de TRX e cobertura.
 
 Metas de cobertura, testes dos futuros casos de uso, testes end-to-end, carga,
 segurança e homologação continuam como evolução. O percentual de cobertura não
@@ -56,7 +59,7 @@ Este documento define a estratégia preliminar de testes para o sistema de Contr
 
 O objetivo é orientar como o projeto deverá verificar a qualidade do sistema antes, durante e após a implementação do MVP, considerando os fluxos de entrada e saída de veículos, os veículos institucionais, as consultas, as permissões, a auditoria, a segurança, a privacidade e a contingência.
 
-A estratégia distingue o que já existe — 254 testes de backend, 432 de frontend e barreiras de CI na baseline de 29/09/2026 — do planejamento ainda não implementado, como homologação institucional, carga e testes dos futuros casos de uso.
+A estratégia distingue o que já existe — 256 testes de backend, 432 de frontend e barreiras de CI na baseline de 30/09/2026 — do planejamento ainda não implementado, como homologação institucional, carga e testes dos futuros casos de uso.
 
 A baseline acadêmica foi preservada, mas as tabelas de estado desta versão prevalecem quando houver divergência com o planejamento original.
 
@@ -180,8 +183,8 @@ Não fazem parte dos testes obrigatórios do primeiro incremento:
 
 | Área | Direcionamento | Situação |
 |---|---|---|
-| Testes backend | xUnit | Implementado |
-| Testes de integração | xUnit, Testcontainers.PostgreSql e PostgreSQL 16 | Implementado |
+| Testes backend | xUnit v3 e Microsoft Testing Platform | Implementado |
+| Testes de integração | xUnit v3, Testcontainers.PostgreSql e PostgreSQL 16 | Implementado |
 | Testes de API | `WebApplicationFactory` | Implementado |
 | Testes frontend | Vitest, Testing Library e axe-core | Implementado para os fluxos críticos atuais |
 | Testes de interface ponta a ponta | Ferramenta a definir | Pendente |
@@ -1127,8 +1130,8 @@ As evidências esperadas durante a implementação incluem:
 
 ### Estado atual
 
-- Ferramentas de teste backend: xUnit, Testcontainers e `WebApplicationFactory` implementados.
-- Testes na `main`: 254 testes de backend, incluindo integração com PostgreSQL real, além de 432 testes de frontend.
+- Ferramentas de teste backend: xUnit v3, Microsoft Testing Platform, Testcontainers e `WebApplicationFactory` implementados.
+- Testes na `main`: 256 testes de backend, incluindo integração com PostgreSQL real, além de 432 testes de frontend.
 - Testes frontend na `main`: 432 testes em 44 arquivos com Vitest, Testing Library e axe-core.
 - Pipeline: Workflows de backend, frontend, containers, recuperação com manifesto SHA-256 e dados de demonstração implementados.
 - Cobertura: coletada como Cobertura pela CI, sem meta percentual aprovada.

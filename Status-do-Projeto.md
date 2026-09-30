@@ -41,7 +41,7 @@ metas de continuidade já possuem direção operacional no PR #313.
 
 | Área | Evidência atual | Situação |
 |---|---|---|
-| Backend | .NET 10, Clean Architecture adaptada e 254 testes automatizados | Implementado e validado na CI |
+| Backend | .NET 10, Clean Architecture adaptada e 256 testes automatizados | Implementado e validado na CI |
 | Frontend | React, TypeScript, Vite, acessibilidade automatizada e 432 testes | Implementado e validado na CI |
 | Banco | PostgreSQL 16, 13 entidades e 16 migrations versionadas | Implementado; produção pendente |
 | Segurança | STRIDE, autenticação renovável, RBAC no servidor, auditoria, rate limiting, CodeQL, Dependency Review, Trivy, SBOM, proveniência, ZAP passivo, Push Protection e correções automáticas do Dependabot | Controles técnicos implementados; risco operacional residual documentado |

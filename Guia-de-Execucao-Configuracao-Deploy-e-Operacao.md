@@ -7,15 +7,15 @@
 **Cliente inicial:** Eurico Lopes — Setor de Transporte  
 **Versão:** 0.27<br>
 **Status:** Execução local, containers, release técnica no GHCR e baseline DAST passiva documentados; deploy e operação de produção pendentes<br>
-**Data de referência:** 29 de setembro de 2026<br>
+**Data de referência:** 30 de setembro de 2026<br>
 **Issue relacionada:** #13 — Criar guia de execução, configuração, deploy e operação  
 **Documentos relacionados:** MVP e Fluxo Digital v0.1; Requisitos e Backlog v0.3; Modelo de Dados v0.3; Arquitetura de Software — arc42 v0.2; Segurança e Privacidade v0.1; Estratégia de Testes v0.2; Decisão de Stack Tecnológica v0.2  
 
 ---
 
-## Estado técnico consolidado — 29 de setembro de 2026
+## Estado técnico consolidado — 30 de setembro de 2026
 
-A `main` utiliza 16 migrations e possui 254 testes automatizados no backend,
+A `main` utiliza 16 migrations e possui 256 testes automatizados no backend,
 incluindo integração com PostgreSQL real via Testcontainers, além de 432 testes
 automatizados no frontend. A aplicação
 local integrada possui frontend funcional, API e PostgreSQL em containers. O
@@ -367,7 +367,7 @@ dotnet build src/backend/ControleAcessoVeiculos.slnx --no-restore
 dotnet test src/backend/ControleAcessoVeiculos.slnx --no-build --no-restore
 ```
 
-Os testes de integração da suíte atual de 254 testes de backend exigem Docker
+Os testes de integração da suíte atual de 256 testes de backend exigem Docker
 disponível, criam PostgreSQL 16 isolado e removem o container automaticamente. A
 CI publica TRX e Cobertura.
 Instruções operacionais atuais e comandos de migration também estão no README.
@@ -473,7 +473,7 @@ Já foram produzidos documentos relacionados a:
 - Estratégia de Testes.
 - Decisão de Stack Tecnológica.
 
-A implementação inclui o monorepo, frontend funcional, backend .NET 10, modelo de domínio, persistência PostgreSQL, containers, CI, 254 testes de backend, 432 testes de frontend, autenticação com sessão renovável e encerramento por inatividade humana, ciclo administrativo de contas e consulta restrita da auditoria, controles HTTP, rate limiting e os fluxos geral e institucional. O produto ainda não está disponível para operação real.
+A implementação inclui o monorepo, frontend funcional, backend .NET 10, modelo de domínio, persistência PostgreSQL, containers, CI, 256 testes de backend, 432 testes de frontend, autenticação com sessão renovável e encerramento por inatividade humana, ciclo administrativo de contas e consulta restrita da auditoria, controles HTTP, rate limiting e os fluxos geral e institucional. O produto ainda não está disponível para operação real.
 
 ### 4.2. Decisões técnicas registradas
 
@@ -514,7 +514,7 @@ A implementação inclui o monorepo, frontend funcional, backend .NET 10, modelo
 | Pipeline | Workflows de aplicação, containers, dependências e recuperação do PostgreSQL implementados |
 | Lint | ESLint configurado no frontend |
 | Build | Backend e frontend configurados na CI |
-| Testes automatizados | 254 testes de backend na `main`, incluindo PostgreSQL via Testcontainers, além de 432 testes de frontend |
+| Testes automatizados | 256 testes de backend na `main`, incluindo PostgreSQL via Testcontainers, além de 432 testes de frontend |
 | Cobertura de testes | Coleta e artefato implementados; meta não definida |
 | Monitoramento | Instrumentação OpenTelemetry opt-in implementada; collector, painéis e alertas pendentes |
 | Backup | Dump, manifesto SHA-256 e restauração local verificáveis; armazenamento protegido de produção pendente |
@@ -562,7 +562,7 @@ Para contribuir com a implementação, cada integrante deverá possuir:
 | Versão do .NET do projeto | .NET 10 | Implementada |
 | Target framework | `net10.0` | Implementado |
 | IDE ou editor backend | A definir pela equipe | Pendente |
-| Ferramenta de testes backend | xUnit e ferramentas complementares | Preliminar |
+| Ferramenta de testes backend | xUnit v3 e Microsoft Testing Platform | Implementado |
 | ORM | Entity Framework Core | Confirmado como direcionamento técnico |
 | Banco | PostgreSQL | Confirmado pela equipe |
 
@@ -1948,7 +1948,7 @@ O MVP não deve depender da catraca para operar o controle de veículos.
 - Pipeline: Workflows de código, containers, dependências e recuperação do PostgreSQL implementados.
 - Lint e formatação: ESLint configurado no frontend e `dotnet format --verify-no-changes` aplicado ao backend na validação local.
 - Build: Backend e frontend configurados na CI.
-- Testes automatizados: 254 testes de backend na `main`, incluindo integração com PostgreSQL, além de 432 testes de frontend.
+- Testes automatizados: 256 testes de backend na `main`, incluindo integração com PostgreSQL, além de 432 testes de frontend.
 - Cobertura real: Artefato publicado pela CI; meta não definida.
 - Monitoramento: Instrumentação OpenTelemetry opt-in implementada; collector, painéis e alertas pendentes.
 - Backup: Dump lógico, manifesto SHA-256 e restauração isolada configurados para desenvolvimento; backup protegido de produção pendente.
