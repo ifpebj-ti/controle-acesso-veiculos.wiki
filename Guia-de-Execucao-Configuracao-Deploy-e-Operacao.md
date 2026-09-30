@@ -138,6 +138,21 @@ ghcr.io/ifpebj-ti/controle-acesso-veiculos-backend
 ghcr.io/ifpebj-ti/controle-acesso-veiculos-frontend
 ```
 
+### Manutenção de caches e imagens-base — 30 de setembro de 2026
+
+Quando uma Pull Request é encerrada, o workflow de manutenção remove somente os
+caches associados à referência efêmera `refs/pull/<número>/merge`. Os caches da
+`main` e de outras referências não são atingidos. Isso reduz armazenamento
+obsoleto sem transformar a limpeza em uma operação ampla sobre o repositório.
+
+Os builds de validação e release consultam as tags atuais das imagens-base antes
+de reutilizar o cache do BuildKit. Se uma correção Ubuntu já estiver disponível,
+mas a imagem oficial do runtime .NET ainda não tiver sido reconstruída, a etapa
+final do backend atualiza somente `openssl` e `libssl3t64` e remove os metadados
+do APT. O Trivy continua bloqueando vulnerabilidades altas corrigíveis; nenhuma
+exceção foi criada para contornar o scan. Essa política fortalece a cadeia de
+entrega, mas não substitui atualização de versões, revisão nem monitoramento.
+
 ### Publicação multi-arquitetura verificada — 15 de setembro de 2026
 
 A Issue #218, concluída pelo PR #224, passou a validar e publicar backend e

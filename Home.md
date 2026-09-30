@@ -13,7 +13,7 @@ na organização dos registros e na segurança do campus.
 
 Esta wiki centraliza toda a documentação do projeto integrador: visão, requisitos, arquitetura, segurança, operação, testes e status das sprints.
 
-> **Estado em 29/09/2026:** o MVP técnico está integrado na `main`, com frontend,
+> **Estado em 30/09/2026:** o MVP técnico está integrado na `main`, com frontend,
 > API .NET 10, PostgreSQL, 16 migrations e fluxos autenticados para acesso geral,
 > frota, motoristas, eventos, resumo diário, contas e auditoria. A autenticação
 > possui access token curto, renovação por cookie protegido, rotação, revogação,
@@ -45,6 +45,10 @@ Esta wiki centraliza toda a documentação do projeto integrador: visão, requis
 > Pushes comuns na `main` continuam sendo validados, mas somente tags de release
 > revisadas publicam novas imagens nos packages principais. Desde a Issue #325,
 > as atestações não são duplicadas como versões OCI `sha256-...` no GHCR.
+> Caches efêmeros de Pull Requests encerrados são removidos automaticamente, e
+> os builds consultam as imagens-base atuais antes de reutilizar cache. O backend
+> também aplica correções OpenSSL já publicadas quando a base oficial ainda não
+> foi reconstruída, mantendo o bloqueio do Trivy para falhas altas corrigíveis.
 > O ZAP cobre somente a superfície pública e não substitui teste
 > autenticado ou pentest. Por decisão arquitetural registrada na Issue #219, o
 > projeto usa GitHub Code Quality e os controles nativos existentes, sem depender
