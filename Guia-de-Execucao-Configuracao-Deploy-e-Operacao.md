@@ -5,7 +5,7 @@
 **Disciplina:** Projeto Integrador — Práticas Reais de Software e Segurança  
 **Equipe:** José Ernandes Gonçalves Costa; Raíssa Beatriz Marinho dos Santos  
 **Cliente inicial:** Eurico Lopes — Setor de Transporte  
-**Versão:** 0.26<br>
+**Versão:** 0.27<br>
 **Status:** Execução local, containers, release técnica no GHCR e baseline DAST passiva documentados; deploy e operação de produção pendentes<br>
 **Data de referência:** 29 de setembro de 2026<br>
 **Issue relacionada:** #13 — Criar guia de execução, configuração, deploy e operação  
@@ -126,9 +126,10 @@ para pré-requisitos, proteções e limpeza.
 
 A Issue #90, concluída pela PR #91, adicionou publicação automática no GitHub
 Container Registry. O workflow mantém build e scan sem publicação em Pull
-Requests. Somente após push na `main`, um job separado recebe `packages: write`,
-reconstrói as imagens, executa novamente o Trivy e autentica com o
-`GITHUB_TOKEN` efêmero para realizar o push.
+Requests. A política foi endurecida pela Issue #318: pushes na `main` também são
+apenas validação, e somente tags Git revisadas no formato `vMAJOR.MINOR.PATCH`
+liberam um job com `packages: write`. Esse job reconstrói as imagens, executa
+novamente o Trivy e autentica com o `GITHUB_TOKEN` efêmero para realizar o push.
 
 Imagens disponíveis:
 
@@ -145,27 +146,28 @@ analisada e recebe um SBOM SPDX 2.3 antes do envio. O workflow rejeita toda
 vulnerabilidade crítica, inclusive sem correção publicada; vulnerabilidades
 altas são sempre reportadas e bloqueiam a publicação quando possuem correção.
 
-Somente depois da aprovação das quatro variantes e do smoke test integrado, a
-`main` publica tags imutáveis por arquitetura, cria um manifesto com exatamente
-as duas plataformas e atualiza as tags `sha-<commit>` e `main`. Pull Requests
-continuam sem permissão de publicação.
+Somente depois da aprovação das quatro variantes e do smoke test integrado, uma
+tag de release publica referências imutáveis por arquitetura, cria um manifesto
+com exatamente as duas plataformas, associa as atestações e aplica a versão
+semântica ao mesmo digest. Pull Requests e pushes comuns na `main` continuam sem
+permissão de publicação.
 
 Inspeção do manifesto:
 
 ```bash
 docker buildx imagetools inspect \
-  ghcr.io/ifpebj-ti/controle-acesso-veiculos-backend:main
+  ghcr.io/ifpebj-ti/controle-acesso-veiculos-backend:0.3.0
 
 docker buildx imagetools inspect \
-  ghcr.io/ifpebj-ti/controle-acesso-veiculos-frontend:main
+  ghcr.io/ifpebj-ti/controle-acesso-veiculos-frontend:0.3.0
 ```
 
-Na execução pós-merge `35022984248`, associada ao commit `5c278ec`, foram
+Na execução de release `36647783284`, associada ao commit `be49b67`, foram
 verificados externamente:
 
 ```text
-backend  sha256:0330de81d39df05ab05de8e5f17ed640ea6c291e133ecb783301cfdb2fb69d62
-frontend sha256:4b803dddbda442ac9a3ee7ef39879d635770404fda88222048e53404a89fe84a
+backend  sha256:5c620d3c6609144c8cc0f53c1505dd3c2414d206aa29d69f96b6ab64b24d31b0
+frontend sha256:cd9ed896b47327a6ca71f191284e71988411ffc608b3d1e634d1a9df01b8ddc1
 ```
 
 Cada digest final possui uma atestação SLSA de proveniência e duas atestações
@@ -173,18 +175,19 @@ SPDX 2.3, uma para cada arquitetura. Scan, SBOM e proveniência reduzem riscos d
 cadeia de entrega, mas não substituem política de admissão, monitoramento,
 segredos, HTTPS ou homologação do ambiente institucional.
 
-As tags `sha-<commit>` identificam uma revisão específica e `main` acompanha a
-integração mais recente. Para o merge da PR #91, foram confirmadas no registry:
+As tags `sha-<commit>` identificam a revisão exata de uma release. Tags antigas
+de `main` permanecem como histórico, mas não são atualizadas pela política atual.
+Para `v0.3.0`, as referências imutáveis são:
 
 ```text
-backend  sha-182b9990dbd831ae3f7dcd681d504ce752a67128
-frontend sha-182b9990dbd831ae3f7dcd681d504ce752a67128
+backend  sha-be49b67734a1db7d2d36525e41e892ddcd8c3247
+frontend sha-be49b67734a1db7d2d36525e41e892ddcd8c3247
 ```
 
 Exemplo:
 
 ```bash
-docker pull ghcr.io/ifpebj-ti/controle-acesso-veiculos-backend:sha-182b9990dbd831ae3f7dcd681d504ce752a67128
+docker pull ghcr.io/ifpebj-ti/controle-acesso-veiculos-backend:sha-be49b67734a1db7d2d36525e41e892ddcd8c3247
 ```
 
 Pacotes privados exigem autenticação com `read:packages`. A visibilidade pública
@@ -192,7 +195,32 @@ deve ser decidida e configurada por um responsável da organização. Registry n
 é ambiente de execução: HTTPS institucional, observabilidade, backups protegidos,
 promoção, rollback e deploy continuam pendentes.
 
-### Release técnica 0.2.0 — 21 de setembro de 2026
+### Release técnica atual 0.3.0 — 29 de setembro de 2026
+
+A tag anotada `v0.3.0` aponta para o commit revisado `be49b67`. A execução
+[`36647783284`](https://github.com/ifpebj-ti/controle-acesso-veiculos/actions/runs/36647783284)
+validou os containers, o smoke test e o ZAP antes de publicar as quatro variantes,
+os manifests, a proveniência e dois SBOMs por imagem. Para consumo operacional:
+
+```bash
+docker pull ghcr.io/ifpebj-ti/controle-acesso-veiculos-backend:0.3.0
+docker pull ghcr.io/ifpebj-ti/controle-acesso-veiculos-frontend:0.3.0
+```
+
+Os aliases semânticos resolvem para estes manifests com exatamente
+`linux/amd64` e `linux/arm64`:
+
+```text
+backend  sha256:5c620d3c6609144c8cc0f53c1505dd3c2414d206aa29d69f96b6ab64b24d31b0
+frontend sha256:cd9ed896b47327a6ca71f191284e71988411ffc608b3d1e634d1a9df01b8ddc1
+```
+
+Os packages principais recebem novas imagens somente a partir de tags SemVer
+revisadas. Pushes na `main` executam validação, mas não publicam snapshots. A
+[GitHub Release](https://github.com/ifpebj-ti/controle-acesso-veiculos/releases/tag/v0.3.0)
+é adequada a demonstração e avaliação técnica; não autoriza produção institucional.
+
+### Release técnica histórica 0.2.0 — 21 de setembro de 2026
 
 A primeira release técnica versionada foi publicada a partir da tag anotada
 `v0.2.0`, no commit de `main` `149c3c4`. As imagens podem ser obtidas por uma tag
@@ -220,8 +248,8 @@ avaliação técnica; não autoriza uso institucional em produção.
 
 O GHCR também exibe versões técnicas `sha-<commit>`, tags por arquitetura e
 artefatos de atestação identificados por digest. Isso é esperado e preserva a
-rastreabilidade de cada build da `main`; para executar a release, use `0.2.0`
-nos dois serviços ou o digest imutável publicado nas notas da versão.
+rastreabilidade dos artefatos publicados; para executar uma release, use a mesma
+versão semântica nos dois serviços ou os digests imutáveis das notas da versão.
 
 ## Proveniência verificável das imagens — 31 de agosto de 2026
 
@@ -229,49 +257,51 @@ A Issue #104, concluída pela PR #105, adicionou atestações de proveniência S
 v1 para cada imagem publicada. O job resolve o digest imutável depois do push,
 valida seu formato e solicita uma atestação vinculada ao nome e ao digest. As
 permissões `attestations: write` e `id-token: write` existem apenas no job de
-publicação da `main`. Depois do PR #231, somente o job que monta e atesta o
+publicação da release. Depois do PR #231, somente o job que monta e atesta o
 manifesto também recebe `artifact-metadata: write`, permissão utilizada pela
 action oficial para registrar onde a imagem atestada está armazenada. Jobs de
 Pull Request, build, scan e publicação por arquitetura não recebem essa
-capacidade.
+capacidade. Desde a Issue #318, somente tags SemVer revisadas publicam e atestam
+os manifests principais; pushes na `main` permanecem apenas como validação.
 
 Verificação recomendada, exigindo também o workflow assinante e a origem:
 
 ```bash
 gh attestation verify \
-  oci://ghcr.io/ifpebj-ti/controle-acesso-veiculos-backend:main \
+  oci://ghcr.io/ifpebj-ti/controle-acesso-veiculos-backend:0.3.0 \
   --repo ifpebj-ti/controle-acesso-veiculos \
   --signer-workflow ifpebj-ti/controle-acesso-veiculos/.github/workflows/ci-containers.yml \
-  --source-ref refs/heads/main
+  --source-ref refs/tags/v0.3.0
 
 gh attestation verify \
-  oci://ghcr.io/ifpebj-ti/controle-acesso-veiculos-frontend:main \
+  oci://ghcr.io/ifpebj-ti/controle-acesso-veiculos-frontend:0.3.0 \
   --repo ifpebj-ti/controle-acesso-veiculos \
   --signer-workflow ifpebj-ti/controle-acesso-veiculos/.github/workflows/ci-containers.yml \
-  --source-ref refs/heads/main
+  --source-ref refs/tags/v0.3.0
 ```
 
-Na validação pós-merge do commit `4287e57`, backend e frontend apresentaram uma
-atestação válida cada, emitida para `refs/heads/main`. Isso comprova origem e
-integridade, mas não substitui scan, SBOM, política de admissão ou deploy.
+Na validação da release `v0.3.0`, backend e frontend apresentaram proveniência
+válida emitida para `refs/tags/v0.3.0`. Isso comprova origem e integridade, mas
+não substitui scan, SBOM, política de admissão ou deploy.
 
 ## SBOM atestado das imagens — 31 de agosto de 2026
 
 A Issue #106, concluída pela PR #107, faz o Trivy gerar e validar um documento
-SPDX 2.3 para backend e frontend durante Pull Requests. Na `main`, o documento é
-gerado novamente e `actions/attest` o vincula ao mesmo nome e digest imutável da
-imagem publicada. Arquivo vazio, versão inesperada, inventário sem pacotes ou
-tamanho superior a 16 MiB fazem o workflow falhar.
+SPDX 2.3 para backend e frontend durante Pull Requests. Na tag de release, o
+documento é gerado novamente para cada arquitetura e `actions/attest` vincula os
+dois SBOMs ao mesmo nome e digest imutável do manifesto. Arquivo vazio, versão
+inesperada, inventário sem pacotes ou tamanho superior a 16 MiB fazem o workflow
+falhar.
 
 Verificação e extração do SBOM:
 
 ```bash
 gh attestation verify \
-  oci://ghcr.io/ifpebj-ti/controle-acesso-veiculos-backend:main \
+  oci://ghcr.io/ifpebj-ti/controle-acesso-veiculos-backend:0.3.0 \
   --repo ifpebj-ti/controle-acesso-veiculos \
   --signer-workflow ifpebj-ti/controle-acesso-veiculos/.github/workflows/ci-containers.yml \
-  --source-ref refs/heads/main \
-  --predicate-type https://spdx.dev/Document/v2.3 \
+  --source-ref refs/tags/v0.3.0 \
+  --predicate-type https://spdx.dev/Document \
   --format json \
   --jq '.[].verificationResult.statement.predicate' \
   > backend.spdx.json
@@ -847,7 +877,7 @@ security: restringir acesso à correção de registros
 
 O projeto utiliza tags Git anotadas, GitHub Releases e `CHANGELOG.md` para
 incrementos relevantes e versões demonstráveis. A primeira versão publicada é
-`v0.2.0`.
+`v0.2.0`, e a versão técnica atual é `v0.3.0`.
 
 A convenção segue Semantic Versioning no formato:
 
@@ -855,17 +885,17 @@ A convenção segue Semantic Versioning no formato:
 v<MAJOR>.<MINOR>.<PATCH>
 ```
 
-Exemplo publicado:
+Exemplo atual:
 
 ```text
-v0.2.0
+v0.3.0
 ```
 
 Não deve ser criada release antes de existir um incremento implementado, testado
 e demonstrável. A publicação das tags semânticas de container ocorre somente
 depois da validação do commit marcado e não substitui aprovação de produção.
 
-**Classificação:** Implementado e verificado na release técnica `v0.2.0`.
+**Classificação:** Implementado e verificado na release técnica `v0.3.0`.
 
 ---
 
@@ -2006,6 +2036,12 @@ O MVP não deve depender da catraca para operar o controle de veículos.
 - Registradas as decisões de retenção e continuidade incorporadas pelo PR #313.
 - Separada a capacidade atual de RPO de 24 horas da meta de uma hora por WAL/PITR.
 - Vinculados o backup protegido na OCI e a recuperação pontual às Issues #311 e #312.
+
+### Principais alterações da versão 0.27
+
+- Registrada a release técnica `v0.3.0` e seus manifests AMD64/ARM64 verificados.
+- Atualizado o exemplo de verificação de proveniência para o canal de release.
+- Documentado que a `main` valida containers sem publicar snapshots nos packages principais.
 
 ### Próximas etapas
 

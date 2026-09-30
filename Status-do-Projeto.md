@@ -1,8 +1,8 @@
 # Status do Projeto
 
-**Versão do documento:** 1.4<br>
+**Versão do documento:** 1.5<br>
 **Data de referência:** 29 de setembro de 2026<br>
-**Baseline de código:** `main` no merge do [PR #313](https://github.com/ifpebj-ti/controle-acesso-veiculos/pull/313)<br>
+**Baseline de código:** tag anotada [`v0.3.0`](https://github.com/ifpebj-ti/controle-acesso-veiculos/releases/tag/v0.3.0) no commit `be49b67`<br>
 **Situação:** MVP técnico integrado; homologação institucional e implantação em produção permanecem pendentes
 
 Esta página é a referência canônica do estado atual. Os documentos detalhados
@@ -49,7 +49,7 @@ metas de continuidade já possuem direção operacional no PR #313.
 | Continuidade | Cinco anos para registros/papel, 90 dias para logs, 35 dias para backups, RPO-alvo de 1 hora e RTO-alvo de 4 horas | Direção aprovada; OCI, PITR e exercício pendentes nas Issues #311 e #312 |
 | Containers | Imagens de backend e frontend para AMD64 e ARM64, smoke test e publicação no GHCR | Cadeia técnica implementada |
 | Execução versionada | Compose de produção consome imagens versionadas do GHCR sem recompilar no servidor | Implementado; ainda não implantado institucionalmente |
-| Release | [`v0.2.0`](https://github.com/ifpebj-ti/controle-acesso-veiculos/releases/tag/v0.2.0) com imagens, SBOM e proveniência verificáveis | Release técnica, não produção |
+| Release | [`v0.3.0`](https://github.com/ifpebj-ti/controle-acesso-veiculos/releases/tag/v0.3.0) com imagens AMD64/ARM64, SBOM e proveniência verificáveis | Release técnica, não produção |
 | Homologação | Roteiro e ambiente de demonstração disponíveis | Validação formal pendente na [Issue #162](https://github.com/ifpebj-ti/controle-acesso-veiculos/issues/162) |
 
 ## Fluxos do MVP
@@ -121,7 +121,7 @@ versão anterior, ele registra a evolução e não substitui esta relação.
 | [Modelagem de Ameaças](Modelagem-de-Ameaças) | 3.6 | STRIDE sincronizado com os fluxos e o desenho OCI aprovado |
 | [Guia de Boas Práticas de Desenvolvimento Seguro](Guia-de-Boas-Praticas-de-Desenvolvimento-Seguro) | 1.1 | Baseline segura de desenvolvimento |
 | [Estratégia de Testes](Estrategia-de-Testes) | 0.31 | Suítes e barreiras da CI documentadas |
-| [Guia de Execução, Configuração, Deploy e Operação](Guia-de-Execucao-Configuracao-Deploy-e-Operacao) | 0.26 | Local, CI, release e direção de continuidade documentados; produção pendente |
+| [Guia de Execução, Configuração, Deploy e Operação](Guia-de-Execucao-Configuracao-Deploy-e-Operacao) | 0.27 | Local, CI, release e direção de continuidade documentados; produção pendente |
 | [Manual de Uso](Manual-de-Uso) | 2.3 | Uso do MVP técnico; não autoriza operação real |
 | [Retenção, Backup e Continuidade](Retencao-Backup-e-Continuidade) | contínuo | Direção operacional aprovada; provisionamento e exercício pendentes |
 | [Observabilidade](Observabilidade) | contínuo | Instrumentação disponível; operação externa pendente |
@@ -203,6 +203,7 @@ essas decisões nem constitui um deploy realizado.
 | 13–16 de setembro | Sessão renovável, observabilidade, recuperação local e baseline passiva do OWASP ZAP |
 | 21 de setembro | Release técnica `v0.2.0`, credenciais temporárias e troca obrigatória no primeiro acesso |
 | 24 de setembro | Compose versionado de produção e encerramento excepcional auditado integrados à `main` |
+| 29 de setembro | Release técnica `v0.3.0`, publicação GHCR somente por release e documentação da Unidade 1 consolidadas |
 
 O detalhamento histórico permanece verificável no
 [histórico da Wiki](https://github.com/ifpebj-ti/controle-acesso-veiculos.wiki.git),
