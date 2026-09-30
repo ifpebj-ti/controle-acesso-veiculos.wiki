@@ -1,6 +1,6 @@
 # Status do Projeto
 
-**Versão do documento:** 1.6<br>
+**Versão do documento:** 1.7<br>
 **Data de referência:** 30 de setembro de 2026<br>
 **Baseline de código:** tag anotada [`v0.3.0`](https://github.com/ifpebj-ti/controle-acesso-veiculos/releases/tag/v0.3.0) no commit `be49b67`<br>
 **Situação:** MVP técnico integrado; homologação institucional e implantação em produção permanecem pendentes
@@ -44,7 +44,8 @@ metas de continuidade já possuem direção operacional no PR #313.
 | Backend | .NET 10, Clean Architecture adaptada e 254 testes automatizados | Implementado e validado na CI |
 | Frontend | React, TypeScript, Vite, acessibilidade automatizada e 432 testes | Implementado e validado na CI |
 | Banco | PostgreSQL 16, 13 entidades e 16 migrations versionadas | Implementado; produção pendente |
-| Segurança | STRIDE, autenticação renovável, RBAC no servidor, auditoria, rate limiting, CodeQL, Dependency Review, Trivy, SBOM, proveniência e ZAP passivo | Controles técnicos implementados; risco operacional residual documentado |
+| Segurança | STRIDE, autenticação renovável, RBAC no servidor, auditoria, rate limiting, CodeQL, Dependency Review, Trivy, SBOM, proveniência, ZAP passivo, Push Protection e correções automáticas do Dependabot | Controles técnicos implementados; risco operacional residual documentado |
+| Governança do repositório | `SECURITY.md`, `CONTRIBUTING.md`, CODEOWNERS, revisão obrigatória por área, invalidação de aprovação obsoleta, resolução de conversas e actions fixadas por SHA | Implementado; não substitui governança operacional do ambiente institucional |
 | Recuperação de dados | Dump custom, manifesto SHA-256, restauração isolada e rejeição de adulteração na CI | Ensaio técnico implementado; backup protegido de produção pendente |
 | Continuidade | Cinco anos para registros/papel, 90 dias para logs, 35 dias para backups, RPO-alvo de 1 hora e RTO-alvo de 4 horas | Direção aprovada; OCI, PITR e exercício pendentes nas Issues #311 e #312 |
 | Containers | Imagens de backend e frontend para AMD64 e ARM64, smoke test e publicação no GHCR | Cadeia técnica implementada |
@@ -84,7 +85,7 @@ metas de continuidade já possuem direção operacional no PR #313.
 |---|---|
 | Porteiro | Opera os fluxos gerais e institucionais da portaria e consulta as informações necessárias ao atendimento |
 | Vigilante | Possui o mesmo fluxo operacional do Porteiro quando o substitui |
-| Setor de Transporte | Supervisiona, consulta históricos e mantém frota e motoristas; ampliações de correção dependem da Issue #274 |
+| Setor de Transporte | Supervisiona, consulta históricos, corrige campos descritivos com justificativa e auditoria e mantém frota e motoristas; a interface dessa correção permanece na Issue #274 |
 | Administrador | Gerencia contas, autorizações de eventos e operações técnicas excepcionais permitidas pela API |
 
 A matriz continua revisável durante a homologação. O Administrador não deve ser
@@ -166,7 +167,7 @@ A versão detalhada e revisável desta matriz está no repositório em
 - [Issues #266 e #267](https://github.com/ifpebj-ti/controle-acesso-veiculos/issues/266): identificador institucional no backend e no frontend;
 - [Issue #269](https://github.com/ifpebj-ti/controle-acesso-veiculos/issues/269): acesso excepcional após o fechamento da portaria;
 - [Issue #272](https://github.com/ifpebj-ti/controle-acesso-veiculos/issues/272): relatórios e exportação segura;
-- [Issue #274](https://github.com/ifpebj-ti/controle-acesso-veiculos/issues/274): correção supervisionada pelo Setor de Transporte;
+- [Issue #274](https://github.com/ifpebj-ti/controle-acesso-veiculos/issues/274): integrar no frontend e validar a correção supervisionada pelo Setor de Transporte; a política do backend foi entregue pela Issue #341;
 - [Issue #275](https://github.com/ifpebj-ti/controle-acesso-veiculos/issues/275): estudantes autorizados a conduzir;
 - [Issue #30](https://github.com/ifpebj-ti/controle-acesso-veiculos/issues/30): retenção, backup externo, recuperação e contingência;
 - [Issue #100](https://github.com/ifpebj-ti/controle-acesso-veiculos/issues/100): reconciliação posterior à contingência;

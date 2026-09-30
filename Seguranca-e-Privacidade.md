@@ -335,7 +335,7 @@ temporária ao titular. Ainda precisa ser definido ou observado:
 |---|---|---|
 | Porteiro | Registrar entrada, registrar saída e consultar dados operacionais necessários | Confirmado para o MVP |
 | Vigilante | Operar integralmente a portaria durante a cobertura e realizar correção descritiva | Confirmado para o MVP |
-| Setor de Transporte | Supervisionar e consultar históricos geral e institucional; gerir frota e motoristas | Confirmado para o MVP |
+| Setor de Transporte | Supervisionar e consultar históricos; corrigir campos descritivos com justificativa e auditoria; gerir frota e motoristas | Confirmado no backend; interface pendente na #274 |
 | Setor de Segurança | Consultar informações relacionadas a atividades, restrições e ocorrências, se aprovadas | Preliminar |
 | SEGAI | Consultar ou gerenciar dados de veículos de residentes, se esse fluxo for aprovado | Preliminar |
 | Administrador | Gerenciar contas, perfis, autorizações de eventos, parâmetros e configurações técnicas | Confirmado para a manutenção de eventos; demais responsabilidades em validação |
@@ -349,7 +349,7 @@ temporária ao titular. Ainda precisa ser definido ou observado:
 | Registrar veículo institucional | Conforme validação | Conforme validação | Sim, conforme validação | Não definido | Não definido | Sim |
 | Consultar registros operacionais | Sim | Sim | Sim | Conforme necessidade | Conforme necessidade | Sim |
 | Consultar histórico | Conforme necessidade | Conforme necessidade | Sim | Conforme necessidade | Conforme necessidade | Sim |
-| Corrigir registros | Não | Sim, campos descritivos | Não | Não definido | Não definido | Sim, conforme política |
+| Corrigir registros | Sim, campos descritivos | Sim, campos descritivos | Sim, campos descritivos e de forma supervisionada | Não definido | Não definido | Sim, conforme política |
 | Conferir registros | Não | Não | Sim | Não definido | Não definido | Sim |
 | Consultar autorizações de eventos | Sim | Sim | Sim | Não definido | Não definido | Sim |
 | Criar, alterar ou cancelar autorizações de eventos | Não | Não | Não | Não definido | Não definido | Sim |
@@ -366,7 +366,10 @@ A autorização deve ser concedida conforme a necessidade operacional do usuári
 Exemplos:
 
 - O porteiro não deve possuir acesso administrativo sem necessidade.
-- O Setor de Transporte não deve alterar registros sem que a regra de correção esteja aprovada.
+- O Setor de Transporte pode corrigir somente os campos descritivos aprovados,
+  sempre com justificativa e auditoria; entrada, saída, encerramento excepcional,
+  identidade, placa, horários, situação e autoria original permanecem fora dessa
+  permissão.
 - RG ou CPF, se aprovados, não devem ficar visíveis para todos os perfis.
 - A exportação de dados deve ser limitada a usuários autorizados.
 - Usuários inativos não devem realizar operações.

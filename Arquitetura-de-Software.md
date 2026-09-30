@@ -245,7 +245,7 @@ flowchart LR
 | Motorista institucional | É associado à viagem institucional | Confirmado |
 | Porteiro | Cria e encerra registros operacionais conforme permissão | Preliminar |
 | Vigilante | Dá continuidade a registros e consulta veículos presentes conforme permissão | Preliminar |
-| Setor de Transporte | Consulta os históricos geral e institucional sem operar ou corrigir acessos gerais | Confirmado para o MVP |
+| Setor de Transporte | Consulta os históricos geral e institucional e realiza correção descritiva supervisionada, sem operar entradas, saídas ou encerramentos excepcionais | Confirmado para o MVP no backend; interface pendente na #274 |
 | Setor de Segurança | Pode fornecer informações externas sobre eventos e restrições | Informado |
 | SEGAI | Pode participar de fluxo futuro relacionado a residentes | Informado |
 | Administrador | Gerencia contas, perfis e parâmetros técnicos | Proposta |

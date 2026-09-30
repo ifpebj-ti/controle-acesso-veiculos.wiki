@@ -604,11 +604,12 @@ A estratégia recomendada é priorizar testes unitários e de integração, mant
 |---|---|---|---|
 | CT-PER-01 | Porteiro registra entrada | Operação permitida conforme perfil aprovado | Integração |
 | CT-PER-02 | Porteiro tenta alterar perfil de usuário | Operação bloqueada | Segurança |
-| CT-PER-03 | Setor de Transporte consulta histórico geral | Leitura permitida sem conceder entrada, saída ou correção | Implementado na #80 |
+| CT-PER-03 | Setor de Transporte consulta histórico geral | Leitura permitida sem conceder entrada, saída ou encerramento excepcional | Implementado na #80 e preservado na #341 |
 | CT-PER-04 | Usuário sem permissão tenta corrigir registro | Operação bloqueada | Segurança |
 | CT-PER-05 | Usuário sem permissão tenta exportar dados | Operação bloqueada | Segurança |
 | CT-PER-06 | Administrador consulta auditoria | Filtros, paginação, ator humano/sistema e não exposição validados | Implementado na #78 |
 | CT-PER-07 | Usuário tenta acessar dados pessoais restritos | Sistema limita visualização conforme política | Pendente |
+| CT-PER-08 | Setor de Transporte corrige descrição com justificativa | Somente os campos descritivos mudam; fatos, autoria original e auditoria são preservados | Backend implementado na #341; interface pendente na #274 |
 
 ---
 
