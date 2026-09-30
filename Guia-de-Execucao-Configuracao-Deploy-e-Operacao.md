@@ -5,7 +5,7 @@
 **Disciplina:** Projeto Integrador — Práticas Reais de Software e Segurança  
 **Equipe:** José Ernandes Gonçalves Costa; Raíssa Beatriz Marinho dos Santos  
 **Cliente inicial:** Eurico Lopes — Setor de Transporte  
-**Versão:** 0.27<br>
+**Versão:** 0.28<br>
 **Status:** Execução local, containers, release técnica no GHCR e baseline DAST passiva documentados; deploy e operação de produção pendentes<br>
 **Data de referência:** 30 de setembro de 2026<br>
 **Issue relacionada:** #13 — Criar guia de execução, configuração, deploy e operação  
@@ -15,7 +15,7 @@
 
 ## Estado técnico consolidado — 30 de setembro de 2026
 
-A `main` utiliza 16 migrations e possui 256 testes automatizados no backend,
+A `main` utiliza 16 migrations e possui 258 testes automatizados no backend,
 incluindo integração com PostgreSQL real via Testcontainers, além de 432 testes
 automatizados no frontend. A aplicação
 local integrada possui frontend funcional, API e PostgreSQL em containers. O
@@ -32,6 +32,14 @@ o limite absoluto de 12 horas. Processos em segundo plano não reiniciam esses
 limites. O Nginx aplica CSP e
 cabeçalhos defensivos no ambiente local, mas isso não substitui HTTPS, gestão de
 segredos e validação no ambiente institucional.
+
+O key ring do ASP.NET Core Data Protection é persistido em volume durável
+compartilhável e seus XML são protegidos por certificado X.509 externo. O
+Compose local monta certificado e senha como segredos somente leitura; o Compose
+de produção exige volume externo e falha de forma fechada sem a configuração. O
+ensaio automatizado substitui o contêiner da API e confirma que um token
+antifalsificação anterior continua válido. Na OCI, o volume compartilhado e o
+serviço de segredos ainda precisam ser provisionados pela Issue #311.
 
 Produção, backup externo protegido, collector, alertas, retenção, RPO, RTO e
 contingência continuam pendentes. As seções datadas abaixo preservam o histórico

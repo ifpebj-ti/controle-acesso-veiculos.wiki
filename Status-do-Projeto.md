@@ -26,6 +26,11 @@ protegido, com rotação, revogação, proteção CSRF, logout, credencial tempo
 expirável e troca obrigatória no primeiro acesso. A autorização é aplicada pela
 API; esconder um botão no frontend não concede nem remove permissão.
 
+As chaves que protegem cookies e tokens antifalsificação persistem em um key ring
+durável compartilhável, criptografado com certificado X.509 externo. A
+substituição do contêiner foi validada tecnicamente; a infraestrutura equivalente
+na OCI ainda não foi provisionada.
+
 No dispositivo compartilhado da portaria, somente interação humana válida
 renova a atividade local. A interface encerra a sessão após 15 minutos de
 inatividade e o servidor mantém o limite absoluto de 12 horas, sem permitir que
@@ -41,10 +46,10 @@ metas de continuidade já possuem direção operacional no PR #313.
 
 | Área | Evidência atual | Situação |
 |---|---|---|
-| Backend | .NET 10, Clean Architecture adaptada e 256 testes automatizados | Implementado e validado na CI |
+| Backend | .NET 10, Clean Architecture adaptada e 258 testes automatizados | Implementado e validado na CI |
 | Frontend | React, TypeScript, Vite, acessibilidade automatizada e 432 testes | Implementado e validado na CI |
 | Banco | PostgreSQL 16, 13 entidades e 16 migrations versionadas | Implementado; produção pendente |
-| Segurança | STRIDE, autenticação renovável, RBAC no servidor, auditoria, rate limiting, CodeQL, Dependency Review, Trivy, SBOM, proveniência, ZAP passivo, Push Protection e correções automáticas do Dependabot | Controles técnicos implementados; risco operacional residual documentado |
+| Segurança | STRIDE, autenticação renovável, key ring persistente protegido por X.509, RBAC no servidor, auditoria, rate limiting, CodeQL, Dependency Review, Trivy, SBOM, proveniência, ZAP passivo, Push Protection e correções automáticas do Dependabot | Controles técnicos implementados; provisionamento de produção e risco operacional residual documentados |
 | Governança do repositório | `SECURITY.md`, `CONTRIBUTING.md`, CODEOWNERS para roteamento por área, revisão obrigatória por pares, invalidação de aprovação obsoleta, resolução de conversas e actions fixadas por SHA | Implementado; não substitui governança operacional do ambiente institucional |
 | Recuperação de dados | Dump custom, manifesto SHA-256, restauração isolada e rejeição de adulteração na CI | Ensaio técnico implementado; backup protegido de produção pendente |
 | Continuidade | Cinco anos para registros/papel, 90 dias para logs, 35 dias para backups, RPO-alvo de 1 hora e RTO-alvo de 4 horas | Direção aprovada; OCI, PITR e exercício pendentes nas Issues #311 e #312 |

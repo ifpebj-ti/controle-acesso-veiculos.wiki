@@ -954,7 +954,7 @@ O sistema deverá exigir autenticação para operações internas.
 
 Cada usuário deverá possuir uma conta associada a uma pessoa e a um perfil. A senha deverá ser armazenada somente como hash.
 
-O backend usa `PasswordHasher` do ASP.NET Core Identity, JWT curto e sessão renovável controlada pelo servidor. O frontend mantém o access token somente em memória, restaura e renova a sessão por cookie opaco `HttpOnly`, aplica proteção CSRF e coordena renovação e encerramento entre abas. Os tempos e a política operacional final ainda precisam de validação institucional.
+O backend usa `PasswordHasher` do ASP.NET Core Identity, JWT curto e sessão renovável controlada pelo servidor. O frontend mantém o access token somente em memória, restaura e renova a sessão por cookie opaco `HttpOnly`, aplica proteção CSRF e coordena renovação e encerramento entre abas. O key ring do ASP.NET Core Data Protection fica em armazenamento durável compartilhável, com discriminador estável e XML protegido por certificado X.509 fornecido externamente; uma configuração incompleta falha de forma fechada em produção. Os tempos e a política operacional final ainda precisam de validação institucional, e o armazenamento compartilhado e o serviço de segredos ainda precisam ser provisionados na OCI.
 
 **Situação:** Implementada e integrada tecnicamente; validação institucional dos tempos permanece pendente.
 
