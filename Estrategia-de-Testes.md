@@ -1111,7 +1111,7 @@ As evidências esperadas durante a implementação incluem:
 ## 23. Status, validação e próximas etapas
 
 **Documento:** Estratégia de Testes  
-**Versão:** 0.31<br>
+**Versão:** 0.32<br>
 **Status:** Suítes backend e frontend e barreiras descartáveis de banco, containers e demonstração implementadas; carga, ponta a ponta e homologação pendentes<br>
 **Núcleo considerado:** Formulários nº 01 e nº 02  
 **MVP:** Preliminar  
