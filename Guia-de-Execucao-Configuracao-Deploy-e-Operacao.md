@@ -148,9 +148,9 @@ altas são sempre reportadas e bloqueiam a publicação quando possuem correçã
 
 Somente depois da aprovação das quatro variantes e do smoke test integrado, uma
 tag de release publica referências imutáveis por arquitetura, cria um manifesto
-com exatamente as duas plataformas, associa as atestações e aplica a versão
-semântica ao mesmo digest. Pull Requests e pushes comuns na `main` continuam sem
-permissão de publicação.
+com exatamente as duas plataformas, registra as atestações no GitHub Artifact
+Attestations e aplica a versão semântica ao mesmo digest. Pull Requests e pushes
+comuns na `main` continuam sem permissão de publicação.
 
 Inspeção do manifesto:
 
@@ -171,9 +171,10 @@ frontend sha256:cd9ed896b47327a6ca71f191284e71988411ffc608b3d1e634d1a9df01b8ddc1
 ```
 
 Cada digest final possui uma atestação SLSA de proveniência e duas atestações
-SPDX 2.3, uma para cada arquitetura. Scan, SBOM e proveniência reduzem riscos da
-cadeia de entrega, mas não substituem política de admissão, monitoramento,
-segredos, HTTPS ou homologação do ambiente institucional.
+SPDX 2.3, uma para cada arquitetura, mantidas no serviço GitHub Artifact
+Attestations. Scan, SBOM e proveniência reduzem riscos da cadeia de entrega, mas
+não substituem política de admissão, monitoramento, segredos, HTTPS ou homologação
+do ambiente institucional.
 
 As tags `sha-<commit>` identificam a revisão exata de uma release. Tags antigas
 de `main` permanecem como histórico, mas não são atualizadas pela política atual.
@@ -200,7 +201,8 @@ promoção, rollback e deploy continuam pendentes.
 A tag anotada `v0.3.0` aponta para o commit revisado `be49b67`. A execução
 [`36647783284`](https://github.com/ifpebj-ti/controle-acesso-veiculos/actions/runs/36647783284)
 validou os containers, o smoke test e o ZAP antes de publicar as quatro variantes,
-os manifests, a proveniência e dois SBOMs por imagem. Para consumo operacional:
+os manifests e as tags no GHCR e registrar a proveniência e dois SBOMs por imagem
+no GitHub Artifact Attestations. Para consumo operacional:
 
 ```bash
 docker pull ghcr.io/ifpebj-ti/controle-acesso-veiculos-backend:0.3.0
@@ -246,10 +248,11 @@ digest, não apenas pela tag. A [GitHub Release](https://github.com/ifpebj-ti/co
 registra as limitações conhecidas. A versão é adequada a demonstração e
 avaliação técnica; não autoriza uso institucional em produção.
 
-O GHCR também exibe versões técnicas `sha-<commit>`, tags por arquitetura e
-artefatos de atestação identificados por digest. Isso é esperado e preserva a
-rastreabilidade dos artefatos publicados; para executar uma release, use a mesma
-versão semântica nos dois serviços ou os digests imutáveis das notas da versão.
+O GHCR também mantém referências técnicas `sha-<commit>` e tags por arquitetura
+das imagens efetivamente analisadas. As atestações assinadas permanecem no
+GitHub Artifact Attestations e não criam versões OCI `sha256-...` nos packages.
+Para executar uma release, use a mesma versão semântica nos dois serviços ou os
+digests imutáveis das notas da versão.
 
 ## Proveniência verificável das imagens — 31 de agosto de 2026
 
@@ -262,7 +265,9 @@ manifesto também recebe `artifact-metadata: write`, permissão utilizada pela
 action oficial para registrar onde a imagem atestada está armazenada. Jobs de
 Pull Request, build, scan e publicação por arquitetura não recebem essa
 capacidade. Desde a Issue #318, somente tags SemVer revisadas publicam e atestam
-os manifests principais; pushes na `main` permanecem apenas como validação.
+os manifests principais; pushes na `main` permanecem apenas como validação. A
+Issue #325 manteve essas evidências no serviço GitHub Artifact Attestations e
+removeu sua duplicação como referrers OCI no GHCR.
 
 Verificação recomendada, exigindo também o workflow assinante e a origem:
 

@@ -83,7 +83,7 @@ flowchart LR
 | B3 — API para PostgreSQL | Implementado localmente |
 | B4 — aplicação para auditoria | Eventos relevantes são gravados transacionalmente; consulta paginada da trilha restrita a Administrador |
 | B5 — banco para backup | Dump, manifesto SHA-256 e restauração isolada implementados localmente; Object Storage privado, Vault, instance principal e retenção imutável aprovados no desenho e pendentes na Issue #311 |
-| B6 — repositório para CI/registry | CI valida Pull Requests sem publicação, incluindo build, scan e SBOM por arquitetura; executa smoke test e baseline DAST passiva com OWASP ZAP em stack descartável e, na `main`, publica imagens AMD64/ARM64 verificadas, cria o manifesto final e atesta proveniência e os dois SBOMs por digest com permissões restritas ao job; o registro de armazenamento do artefato usa `artifact-metadata: write` somente nesse job |
+| B6 — repositório para CI/registry | CI valida Pull Requests e `main` sem publicação, incluindo build, scan e SBOM por arquitetura; executa smoke test e baseline DAST passiva com OWASP ZAP em stack descartável; uma tag SemVer revisada publica imagens AMD64/ARM64 no GHCR, cria o manifesto final e registra proveniência e os dois SBOMs por digest no GitHub Artifact Attestations com permissões restritas ao job |
 | B7 — registry para OCI | Não implementado |
 
 ## Riscos prioritários
@@ -141,11 +141,11 @@ residuais e responsáveis na fonte versionada.
   banco temporário isolado e testado também com adulteração na CI; o checksum não
   substitui autenticidade, criptografia ou armazenamento protegido;
 - branch protegida, PRs e CI;
-- imagens AMD64 e ARM64 de backend e frontend reconstruídas e analisadas separadamente antes da publicação no GHCR após integração na `main`, com tags imutáveis por commit e arquitetura e credencial efêmera de privilégio mínimo;
-- manifesto final validado para conter exatamente `linux/amd64` e `linux/arm64`, publicado com tag por commit e tag móvel `main` somente depois da aprovação de todas as variantes;
+- imagens AMD64 e ARM64 de backend e frontend reconstruídas e analisadas separadamente antes da publicação no GHCR por uma tag de release revisada, com tags imutáveis por commit e arquitetura e credencial efêmera de privilégio mínimo;
+- manifesto final validado para conter exatamente `linux/amd64` e `linux/arm64`, publicado com tag por commit e versão SemVer imutável somente depois da aprovação de todas as variantes;
 - toda vulnerabilidade crítica bloqueia a publicação, mesmo sem correção disponível; vulnerabilidades altas são sempre reportadas e bloqueiam quando existe correção;
-- proveniência SLSA v1 assinada e verificável por nome, digest, repositório, workflow e branch para cada manifesto publicado na `main`;
-- um SBOM SPDX 2.3 por arquitetura é gerado pelo Trivy, validado e atestado no digest do manifesto final;
+- proveniência SLSA v1 assinada e verificável por nome, digest, repositório, workflow e tag para cada manifesto de release;
+- um SBOM SPDX 2.3 por arquitetura é gerado pelo Trivy, validado e registrado no GitHub Artifact Attestations para o digest do manifesto final, sem cópia OCI no GHCR;
 - stack de PostgreSQL, API e frontend iniciada com credenciais, portas e volume descartáveis na CI, com readiness obrigatório antes da publicação;
 - baseline DAST passiva com OWASP ZAP 2.17.0 fixado por digest, executada somente contra a stack descartável, com política explícita de `PASS`, `WARN` e `FAIL`, relatórios temporários preservados por 14 dias e uma [amostra histórica sanitizada versionada](https://github.com/ifpebj-ti/controle-acesso-veiculos/tree/main/docs/security/evidence/zap-baseline-2026-09-16);
 - 254 testes de backend e 432 testes de frontend validados na baseline de 29/09/2026, incluindo PostgreSQL real, navegador, teclado, reflow e leitor de tela;

@@ -1,13 +1,12 @@
 # Matriz de Ferramentas Técnicas
 
-> **Baseline técnica — 31/08/2026:** GitHub Actions executa formatação/lint,
+> **Baseline técnica — 30/09/2026:** GitHub Actions executa formatação/lint,
 > builds, testes, cobertura, Dependency Review, build de containers, Trivy e
 > ensaio de recuperação do PostgreSQL. A stack de PostgreSQL, API e frontend
 > também é iniciada em um projeto Compose descartável e precisa passar por
-> readiness antes da publicação. Após push na `main`, as imagens verificadas são
-> publicadas no GHCR com tags `sha-<commit>` e `main`. Pull Requests não recebem
-> permissão de escrita em packages. Rastreabilidade: Issues #90 e #92; PRs #91 e
-> #93.
+> readiness. Pull Requests e pushes na `main` validam sem publicar. Somente tags
+> SemVer revisadas publicam imagens no GHCR; proveniência e SBOM assinados ficam
+> no GitHub Artifact Attestations. Rastreabilidade: Issues #90, #92, #318 e #325.
 > As seções históricas abaixo permanecem para registrar a evolução acadêmica;
 > quando houver divergência de estado, esta baseline prevalece.
 
@@ -629,7 +628,9 @@ GitHub Actions
 - Frontend executa instalação travada, lint e build.
 - Dependency Review bloqueia novas dependências de severidade alta ou crítica.
 - Containers de backend e frontend são construídos e analisados pelo Trivy.
-- Push na `main` reconstrói e analisa as imagens antes da publicação no GHCR.
+- Pull Requests e `main` reconstroem e analisam imagens sem publicar no GHCR.
+- Tags SemVer revisadas repetem as validações e publicam a release multi-arquitetura.
+- Proveniência e SBOM assinados ficam no GitHub Artifact Attestations, sem versões OCI auxiliares no GHCR.
 - Recuperação do PostgreSQL é ensaiada em banco isolado pela CI.
 
 ### 8.2. Pipeline atual
@@ -646,14 +647,15 @@ Build das imagens de backend e frontend
 Trivy HIGH/CRITICAL
     ↓
 Pull Request: encerra sem credencial de package
-main: novo build e scan → GHCR (`sha-<commit>` e `main`)
+main: encerra depois de build, scan, smoke test e ZAP, sem publicação
+tag vMAJOR.MINOR.PATCH: repete validações → GHCR (`MAJOR.MINOR.PATCH` e `sha-<commit>`)
+    ↓
+GitHub Artifact Attestations: proveniência + SBOMs assinados
 ```
 
 ### 8.3. Evoluções previstas
 
 ```text
-SBOM, assinatura e atestação de proveniência
-    ↓
 Promoção controlada e deploy futuro
 ```
 

@@ -37,13 +37,14 @@ Esta wiki centraliza toda a documentação do projeto integrador: visão, requis
 > desenho, mas ainda precisam ser provisionados e exercitados.
 >
 > A cadeia de entrega constrói e analisa imagens de backend e frontend para
-> `linux/amd64` e `linux/arm64`, publica manifestos no GHCR e associa proveniência
-> e SBOMs por arquitetura. A [release técnica `v0.3.0`](https://github.com/ifpebj-ti/controle-acesso-veiculos/releases/tag/v0.3.0)
+> `linux/amd64` e `linux/arm64`, publica manifestos no GHCR e registra proveniência
+> e SBOMs assinados no GitHub Artifact Attestations. A [release técnica `v0.3.0`](https://github.com/ifpebj-ti/controle-acesso-veiculos/releases/tag/v0.3.0)
 > foi publicada a partir do commit `be49b67`, com tags semânticas verificadas no
 > GHCR, smoke test integrado e baseline passiva do OWASP ZAP aprovados na
 > [execução `36647783284`](https://github.com/ifpebj-ti/controle-acesso-veiculos/actions/runs/36647783284).
 > Pushes comuns na `main` continuam sendo validados, mas somente tags de release
-> revisadas publicam novas imagens nos packages principais.
+> revisadas publicam novas imagens nos packages principais. Desde a Issue #325,
+> as atestações não são duplicadas como versões OCI `sha256-...` no GHCR.
 > O ZAP cobre somente a superfície pública e não substitui teste
 > autenticado ou pentest. Por decisão arquitetural registrada na Issue #219, o
 > projeto usa GitHub Code Quality e os controles nativos existentes, sem depender

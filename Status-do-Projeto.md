@@ -1,7 +1,7 @@
 # Status do Projeto
 
-**Versão do documento:** 1.5<br>
-**Data de referência:** 29 de setembro de 2026<br>
+**Versão do documento:** 1.6<br>
+**Data de referência:** 30 de setembro de 2026<br>
 **Baseline de código:** tag anotada [`v0.3.0`](https://github.com/ifpebj-ti/controle-acesso-veiculos/releases/tag/v0.3.0) no commit `be49b67`<br>
 **Situação:** MVP técnico integrado; homologação institucional e implantação em produção permanecem pendentes
 
@@ -49,7 +49,7 @@ metas de continuidade já possuem direção operacional no PR #313.
 | Continuidade | Cinco anos para registros/papel, 90 dias para logs, 35 dias para backups, RPO-alvo de 1 hora e RTO-alvo de 4 horas | Direção aprovada; OCI, PITR e exercício pendentes nas Issues #311 e #312 |
 | Containers | Imagens de backend e frontend para AMD64 e ARM64, smoke test e publicação no GHCR | Cadeia técnica implementada |
 | Execução versionada | Compose de produção consome imagens versionadas do GHCR sem recompilar no servidor | Implementado; ainda não implantado institucionalmente |
-| Release | [`v0.3.0`](https://github.com/ifpebj-ti/controle-acesso-veiculos/releases/tag/v0.3.0) com imagens AMD64/ARM64, SBOM e proveniência verificáveis | Release técnica, não produção |
+| Release | [`v0.3.0`](https://github.com/ifpebj-ti/controle-acesso-veiculos/releases/tag/v0.3.0) com imagens AMD64/ARM64 no GHCR e SBOM/proveniência verificáveis no GitHub Artifact Attestations | Release técnica, não produção |
 | Homologação | Roteiro e ambiente de demonstração disponíveis | Validação formal pendente na [Issue #162](https://github.com/ifpebj-ti/controle-acesso-veiculos/issues/162) |
 
 ## Fluxos do MVP
@@ -204,6 +204,7 @@ essas decisões nem constitui um deploy realizado.
 | 21 de setembro | Release técnica `v0.2.0`, credenciais temporárias e troca obrigatória no primeiro acesso |
 | 24 de setembro | Compose versionado de produção e encerramento excepcional auditado integrados à `main` |
 | 29 de setembro | Release técnica `v0.3.0`, publicação GHCR somente por release e documentação da Unidade 1 consolidadas |
+| 30 de setembro | Packages limpos de referrers OCI auxiliares; imagens SemVer preservadas e atestações mantidas no serviço do GitHub |
 
 O detalhamento histórico permanece verificável no
 [histórico da Wiki](https://github.com/ifpebj-ti/controle-acesso-veiculos.wiki.git),
