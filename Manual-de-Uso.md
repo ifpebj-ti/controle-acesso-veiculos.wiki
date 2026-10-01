@@ -254,7 +254,13 @@ irregularidades.
 
 ### 3.11. Persistência
 
-O esquema PostgreSQL é criado por migrations do Entity Framework Core. Quinze migrations estão versionadas, incluindo ciclo de sessão, versão de credencial, troca autenticada e credenciais temporárias. O resumo diário consulta as tabelas existentes e não exige migration ou tabela de fechamento. API e frontend já integram os fluxos gerais, institucionais, eventos, resumo, contas e auditoria; a operação real ainda depende de homologação, infraestrutura e decisões institucionais.
+O esquema PostgreSQL é criado por migrations do Entity Framework Core. Dezesseis
+migrations estão versionadas, incluindo ciclo de sessão, versão de credencial,
+troca autenticada, credenciais temporárias e encerramento excepcional. O resumo
+diário consulta as tabelas existentes e não exige migration ou tabela de
+fechamento. API e frontend já integram os fluxos gerais, institucionais, eventos,
+resumo, contas e auditoria; a operação real ainda depende de homologação,
+infraestrutura e decisões institucionais.
 
 ### 3.12. Dados fictícios para demonstração
 

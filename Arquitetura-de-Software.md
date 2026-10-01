@@ -350,7 +350,10 @@ Infrastructure — EF Core
 PostgreSQL
 ```
 
-A estrutura inicial do backend já foi criada com os projetos `API`, `Application`, `Domain` e `Infrastructure`. A estrutura interna detalhada do frontend será criada em issue específica.
+A estrutura do backend utiliza os projetos `API`, `Application`, `Domain` e
+`Infrastructure`. O frontend React também está estruturado por componentes,
+funcionalidades, páginas, serviços, tipos e testes, conforme o código integrado
+à `main`.
 
 ### 4.2. Justificativa
 

@@ -623,10 +623,12 @@ Build
 
 - Checks de backend aprovados.
 - Checks de frontend aprovados.
-- Cobertura ainda não medida.
+- Cobertura coletada na CI, sem meta percentual aprovada.
 - 262 testes de Domain, Application, API e PostgreSQL integrados à `main`.
-- Build de imagens ainda não automatizado no CI.
-- Deploy ainda não configurado.
+- Build, scan e publicação multi-arquitetura das imagens versionadas automatizados
+  na CI para tags de release revisadas.
+- Compose para consumo das imagens publicadas implementado; implantação
+  institucional na OCI ainda não realizada.
 
 ---
 
