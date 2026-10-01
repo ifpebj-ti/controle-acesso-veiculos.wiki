@@ -18,7 +18,8 @@ A fonte técnica versionada é composta por:
 - [plano completo](https://github.com/ifpebj-ti/controle-acesso-veiculos/blob/main/docs/operations/data-retention-and-continuity.md);
 - [ADR 0002 — retenção e backup protegido na OCI](https://github.com/ifpebj-ti/controle-acesso-veiculos/blob/main/docs/architecture/decisions/0002-data-retention-and-oci-backup.md);
 - [formulário de contingência](https://github.com/ifpebj-ti/controle-acesso-veiculos/blob/main/docs/operations/contingency-record-template.md);
-- [procedimento local de backup e restauração](https://github.com/ifpebj-ti/controle-acesso-veiculos/tree/main/infrastructure/database).
+- [procedimento local de backup e restauração](https://github.com/ifpebj-ti/controle-acesso-veiculos/tree/main/infrastructure/database);
+- [baseline Terraform e publicador do backup protegido](https://github.com/ifpebj-ti/controle-acesso-veiculos/tree/main/infrastructure/oci/backup).
 
 ## O que já foi comprovado
 
@@ -74,7 +75,7 @@ hora.
 ## Desenho aprovado para a OCI
 
 A [Issue #311](https://github.com/ifpebj-ti/controle-acesso-veiculos/issues/311)
-implementará:
+possui agora uma baseline reproduzível na `main` que define:
 
 - bucket privado do OCI Object Storage em compartimento dedicado;
 - criptografia com chave gerenciada no OCI Vault;
@@ -88,8 +89,11 @@ implementará:
 
 Desenvolvedores e orientadores não compartilharão arquivos de chave. Custódia
 significa autorização controlada pelo IAM e Vault, com revisão de acessos nas
-trocas de equipe. A OCI ainda não foi provisionada, portanto esses controles são
-arquitetura aprovada e não funcionalidade disponível.
+trocas de equipe. O Terraform, os testes estáticos e o publicador por instance
+principal foram incorporados pelo PR #381, mas a OCI ainda não foi provisionada.
+Portanto, a configuração é implementação revisável no repositório; bucket,
+Vault, IAM, retenção, alarme e restauração externa ainda não são controles
+operacionais comprovados.
 
 ## Contingência e papel
 

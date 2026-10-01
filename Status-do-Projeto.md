@@ -1,7 +1,7 @@
 # Status do Projeto
 
-**Versão do documento:** 1.7<br>
-**Data de referência:** 30 de setembro de 2026<br>
+**Versão do documento:** 1.8<br>
+**Data de referência:** 1º de outubro de 2026<br>
 **Baseline de código:** tag anotada [`v0.3.0`](https://github.com/ifpebj-ti/controle-acesso-veiculos/releases/tag/v0.3.0) no commit `be49b67`<br>
 **Situação:** MVP técnico integrado; homologação institucional e implantação em produção permanecem pendentes
 
@@ -40,7 +40,9 @@ A aplicação ainda **não está liberada para produção institucional**. A
 homologação observada dos quatro perfis, as regras finais de identidade, o
 provisionamento do backup externo, o exercício de contingência, o HTTPS e a
 operação monitorada continuam registrados como pendências. Retenção, papéis e
-metas de continuidade já possuem direção operacional no PR #313.
+metas de continuidade já possuem direção operacional no PR #313. O PR #389
+acrescentou um protocolo versionado para treinamento, observação paralela e
+piloto controlado, sem autorizar dados reais ou substituição das planilhas.
 
 ## Estado confirmado na `main`
 
@@ -51,13 +53,13 @@ metas de continuidade já possuem direção operacional no PR #313.
 | Banco | PostgreSQL 16, 13 entidades e 16 migrations versionadas | Implementado; produção pendente |
 | Segurança | STRIDE, autenticação renovável, key ring persistente protegido por X.509, RBAC no servidor, auditoria, rate limiting, CodeQL, Dependency Review, Trivy, SBOM, proveniência, ZAP passivo, Push Protection e correções automáticas do Dependabot | Controles técnicos implementados; provisionamento de produção e risco operacional residual documentados |
 | Governança do repositório | `SECURITY.md`, `CONTRIBUTING.md`, CODEOWNERS para roteamento por área, revisão obrigatória por pares, invalidação de aprovação obsoleta, resolução de conversas e actions fixadas por SHA | Implementado; não substitui governança operacional do ambiente institucional |
-| Recuperação de dados | Dump custom, manifesto SHA-256, restauração isolada e rejeição de adulteração na CI | Ensaio técnico implementado; backup protegido de produção pendente |
+| Recuperação de dados | Dump custom, manifesto SHA-256, restauração isolada, rejeição de adulteração e baseline Terraform para bucket privado, Vault, IAM e alerta | Ensaio e configuração reproduzível implementados; recursos OCI e restauração externa ainda não comprovados |
 | Continuidade | Cinco anos para registros/papel, 90 dias para logs, 35 dias para backups, RPO-alvo de 1 hora e RTO-alvo de 4 horas | Direção aprovada; OCI, PITR e exercício pendentes nas Issues #311 e #312 |
 | Containers | Imagens de backend e frontend para AMD64 e ARM64, smoke test e publicação no GHCR | Cadeia técnica implementada |
 | Execução versionada | Compose de produção consome imagens versionadas do GHCR sem recompilar no servidor | Implementado; ainda não implantado institucionalmente |
 | Documentação da API | OpenAPI nativo e Swagger UI com Bearer JWT, identificadores, resumos e agrupamentos verificados, restritos a `Development` | Implementado para desenvolvimento e QA; indisponível em produção |
 | Release | [`v0.3.0`](https://github.com/ifpebj-ti/controle-acesso-veiculos/releases/tag/v0.3.0) com imagens AMD64/ARM64 no GHCR e SBOM/proveniência verificáveis no GitHub Artifact Attestations | Release técnica, não produção |
-| Homologação | Roteiro e ambiente de demonstração disponíveis | Validação formal pendente na [Issue #162](https://github.com/ifpebj-ti/controle-acesso-veiculos/issues/162) |
+| Homologação e piloto | Roteiro dos quatro perfis e [protocolo acompanhado](https://github.com/ifpebj-ti/controle-acesso-veiculos/blob/main/docs/validation/guided-operational-pilot.md) disponíveis | Sessão observada, infraestrutura OCI e autorização de cada fase permanecem pendentes nas Issues [#162](https://github.com/ifpebj-ti/controle-acesso-veiculos/issues/162), [#382](https://github.com/ifpebj-ti/controle-acesso-veiculos/issues/382) e [#388](https://github.com/ifpebj-ti/controle-acesso-veiculos/issues/388) |
 
 ## Fluxos do MVP
 
@@ -176,6 +178,7 @@ A versão detalhada e revisável desta matriz está no repositório em
 - [Issue #274](https://github.com/ifpebj-ti/controle-acesso-veiculos/issues/274): integrar no frontend e validar a correção supervisionada pelo Setor de Transporte; a política do backend foi entregue pela Issue #341;
 - [Issue #275](https://github.com/ifpebj-ti/controle-acesso-veiculos/issues/275): estudantes autorizados a conduzir;
 - [Issue #30](https://github.com/ifpebj-ti/controle-acesso-veiculos/issues/30): retenção, backup externo, recuperação e contingência;
+- [Issue #382](https://github.com/ifpebj-ti/controle-acesso-veiculos/issues/382): ambiente econômico e seguro de homologação na OCI;
 - [Issue #100](https://github.com/ifpebj-ti/controle-acesso-veiculos/issues/100): reconciliação posterior à contingência;
 - [Issue #121](https://github.com/ifpebj-ti/controle-acesso-veiculos/issues/121): sincronização do Figma após homologação.
 
@@ -196,6 +199,12 @@ Antes de uso real ainda será necessário, no mínimo:
 6. exercitar recuperação e contingência na segunda unidade com os responsáveis;
 7. registrar aceite institucional e critérios de suporte.
 
+O [runbook do piloto acompanhado](https://github.com/ifpebj-ti/controle-acesso-veiculos/blob/main/docs/validation/guided-operational-pilot.md)
+define quatro etapas após a preparação: treinamento com dados fictícios,
+observação paralela, piloto operacional controlado e encerramento. A etapa com
+dados operacionais reais só pode começar após autorização institucional e
+comprovação de infraestrutura, backup, contingência e suporte.
+
 O arquivo `infrastructure/docker/docker-compose.production.yml` melhora a
 reprodutibilidade ao consumir imagens versionadas do GHCR. Ele não substitui
 essas decisões nem constitui um deploy realizado.
@@ -212,6 +221,7 @@ essas decisões nem constitui um deploy realizado.
 | 24 de setembro | Compose versionado de produção e encerramento excepcional auditado integrados à `main` |
 | 29 de setembro | Release técnica `v0.3.0`, publicação GHCR somente por release e documentação da Unidade 1 consolidadas |
 | 30 de setembro | Packages limpos de referrers OCI auxiliares; imagens SemVer preservadas e atestações mantidas no serviço do GitHub |
+| 1º de outubro | Baseline reproduzível de backup protegido na OCI e protocolo de piloto operacional acompanhado incorporados à `main`; provisionamento e execução permanecem pendentes |
 
 O detalhamento histórico permanece verificável no
 [histórico da Wiki](https://github.com/ifpebj-ti/controle-acesso-veiculos.wiki.git),
@@ -220,11 +230,12 @@ e nos [pull requests incorporados](https://github.com/ifpebj-ti/controle-acesso-
 
 ## Próximos passos recomendados
 
-1. concluir a homologação manual da Issue #162 e registrar somente evidências observadas;
-2. priorizar as decisões institucionais das Issues #266–#275;
-3. sincronizar o Figma apenas depois dos fluxos aprovados;
-4. fechar a política de continuidade antes da reconciliação offline;
-5. preparar ambiente institucional somente depois de definir segurança, operação e responsáveis.
+1. concluir o treinamento e a homologação manual da Issue #162 com evidências sanitizadas;
+2. revisar custo e provisionar o ambiente somente pelos gates das Issues #382 e #311;
+3. executar o piloto em fases conforme a Issue #388, sem antecipar dados reais;
+4. priorizar as decisões institucionais das Issues #266–#275;
+5. fechar a política de continuidade antes da reconciliação offline;
+6. sincronizar o Figma apenas depois dos fluxos aprovados.
 
 Esta página deve ser atualizada após mudanças relevantes na `main`. Percentuais
 de progresso, quando utilizados em apresentações, são estimativas e devem trazer

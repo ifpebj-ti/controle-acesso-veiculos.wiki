@@ -13,7 +13,7 @@ na organização dos registros e na segurança do campus.
 
 Esta wiki centraliza toda a documentação do projeto integrador: visão, requisitos, arquitetura, segurança, operação, testes e status das sprints.
 
-> **Estado em 30/09/2026:** o MVP técnico está integrado na `main`, com frontend,
+> **Estado em 01/10/2026:** o MVP técnico está integrado na `main`, com frontend,
 > API .NET 10, PostgreSQL, 16 migrations e fluxos autenticados para acesso geral,
 > frota, motoristas, eventos, resumo diário, contas e auditoria. A autenticação
 > possui access token curto, renovação por cookie protegido, rotação, revogação,
@@ -42,7 +42,10 @@ Esta wiki centraliza toda a documentação do projeto integrador: visão, requis
 > CI. O PR #313 definiu cinco anos para registros e papel, 90 dias para logs,
 > 35 dias para backups, RPO-alvo de uma hora e RTO-alvo de quatro horas. Object
 > Storage privado, Vault, instance principal e separação IAM estão aprovados no
-> desenho, mas ainda precisam ser provisionados e exercitados.
+> desenho. O PR #381 incorporou uma baseline Terraform revisável e um publicador
+> por instance principal, com bucket privado, criptografia gerenciada, retenção,
+> papéis IAM separados e alerta de ausência. Esses recursos ainda não foram
+> provisionados nem exercitados na tenancy institucional.
 >
 > A cadeia de entrega constrói e analisa imagens de backend e frontend para
 > `linux/amd64` e `linux/arm64`, publica manifestos no GHCR e registra proveniência
@@ -69,6 +72,11 @@ Esta wiki centraliza toda a documentação do projeto integrador: visão, requis
 > dos quatro perfis permanece na Issue #162. A Issue #30 continua aberta para a
 > revisão arquivística, backup externo, PITR e exercício de contingência; as
 > implementações estão rastreadas nas Issues #311 e #312.
+> O [protocolo de piloto acompanhado](https://github.com/ifpebj-ti/controle-acesso-veiculos/blob/main/docs/validation/guided-operational-pilot.md),
+> incorporado pelo PR #389, separa treinamento com usuários reais, observação em
+> paralelo, piloto operacional controlado e produção. Ele não autoriza dados
+> reais nem substituição das planilhas: o avanço depende dos gates das Issues
+> #30, #162, #311, #382 e #388.
 > HTTPS, segredos, monitoramento operado e
 > deploy institucional também continuam pendentes. Consulte o
 > [Status do Projeto](Status-do-Projeto) para distinguir entregas concluídas,
@@ -131,3 +139,4 @@ Esta wiki centraliza toda a documentação do projeto integrador: visão, requis
 ### Qualidade
 
 - [Estratégia de Testes](Estrategia-de-Testes)
+- [Piloto operacional acompanhado — runbook versionado](https://github.com/ifpebj-ti/controle-acesso-veiculos/blob/main/docs/validation/guided-operational-pilot.md)
