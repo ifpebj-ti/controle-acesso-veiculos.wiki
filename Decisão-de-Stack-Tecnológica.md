@@ -624,7 +624,7 @@ Build
 - Checks de backend aprovados.
 - Checks de frontend aprovados.
 - Cobertura ainda não medida.
-- 108 testes de Domain, Application, API e PostgreSQL integrados à `main`.
+- 262 testes de Domain, Application, API e PostgreSQL integrados à `main`.
 - Build de imagens ainda não automatizado no CI.
 - Deploy ainda não configurado.
 
@@ -773,7 +773,7 @@ A implementação inicial exige manter sincronizados:
 |---|---|
 | Arquitetura de Software — arc42 | Registrar monorepo, camadas backend, estrutura frontend, CI e Docker Compose |
 | Matriz de Ferramentas Técnicas | Registrar ferramentas implementadas, validadas e pendentes |
-| Estratégia de Testes | Registrar os 108 testes integrados e a evolução por risco |
+| Estratégia de Testes | Registrar os 262 testes integrados e a evolução por risco |
 | Guia de Execução, Configuração, Deploy e Operação | Registrar comandos reais para .NET 10, Vite e Tailwind CSS 4 |
 | Segurança e Privacidade | Registrar `.gitignore`, Apache 2.0, proteção de segredos e CI inicial |
 | README do repositório | Registrar estrutura real e instruções locais atualizadas |

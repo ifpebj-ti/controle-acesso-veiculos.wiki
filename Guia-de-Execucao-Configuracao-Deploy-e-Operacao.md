@@ -375,7 +375,7 @@ dotnet build src/backend/ControleAcessoVeiculos.slnx --no-restore
 dotnet test src/backend/ControleAcessoVeiculos.slnx --no-build --no-restore
 ```
 
-Os testes de integração da suíte atual de 256 testes de backend exigem Docker
+Os testes de integração da suíte atual de 262 testes de backend exigem Docker
 disponível, criam PostgreSQL 16 isolado e removem o container automaticamente. A
 CI publica TRX e Cobertura.
 Instruções operacionais atuais e comandos de migration também estão no README.
@@ -481,7 +481,7 @@ Já foram produzidos documentos relacionados a:
 - Estratégia de Testes.
 - Decisão de Stack Tecnológica.
 
-A implementação inclui o monorepo, frontend funcional, backend .NET 10, modelo de domínio, persistência PostgreSQL, containers, CI, 256 testes de backend, 432 testes de frontend, autenticação com sessão renovável e encerramento por inatividade humana, ciclo administrativo de contas e consulta restrita da auditoria, controles HTTP, rate limiting e os fluxos geral e institucional. O produto ainda não está disponível para operação real.
+A implementação inclui o monorepo, frontend funcional, backend .NET 10, modelo de domínio, persistência PostgreSQL, containers, CI, 262 testes de backend, 432 testes de frontend, autenticação com sessão renovável e encerramento por inatividade humana, ciclo administrativo de contas e consulta restrita da auditoria, controles HTTP, rate limiting e os fluxos geral e institucional. O produto ainda não está disponível para operação real.
 
 ### 4.2. Decisões técnicas registradas
 
@@ -522,7 +522,7 @@ A implementação inclui o monorepo, frontend funcional, backend .NET 10, modelo
 | Pipeline | Workflows de aplicação, containers, dependências e recuperação do PostgreSQL implementados |
 | Lint | ESLint configurado no frontend |
 | Build | Backend e frontend configurados na CI |
-| Testes automatizados | 256 testes de backend na `main`, incluindo PostgreSQL via Testcontainers, além de 432 testes de frontend |
+| Testes automatizados | 262 testes de backend na `main`, incluindo PostgreSQL via Testcontainers, além de 432 testes de frontend |
 | Cobertura de testes | Coleta e artefato implementados; meta não definida |
 | Monitoramento | Instrumentação OpenTelemetry opt-in implementada; collector, painéis e alertas pendentes |
 | Backup | Dump, manifesto SHA-256 e restauração local verificáveis; armazenamento protegido de produção pendente |
@@ -1956,7 +1956,7 @@ O MVP não deve depender da catraca para operar o controle de veículos.
 - Pipeline: Workflows de código, containers, dependências e recuperação do PostgreSQL implementados.
 - Lint e formatação: ESLint configurado no frontend e `dotnet format --verify-no-changes` aplicado ao backend na validação local.
 - Build: Backend e frontend configurados na CI.
-- Testes automatizados: 256 testes de backend na `main`, incluindo integração com PostgreSQL, além de 432 testes de frontend.
+- Testes automatizados: 262 testes de backend na `main`, incluindo integração com PostgreSQL, além de 432 testes de frontend.
 - Cobertura real: Artefato publicado pela CI; meta não definida.
 - Monitoramento: Instrumentação OpenTelemetry opt-in implementada; collector, painéis e alertas pendentes.
 - Backup: Dump lógico, manifesto SHA-256 e restauração isolada configurados para desenvolvimento; backup protegido de produção pendente.

@@ -46,7 +46,7 @@ metas de continuidade já possuem direção operacional no PR #313.
 
 | Área | Evidência atual | Situação |
 |---|---|---|
-| Backend | .NET 10, Clean Architecture adaptada e 261 testes automatizados | Implementado e validado na CI |
+| Backend | .NET 10, Clean Architecture adaptada e 262 testes automatizados | Implementado e validado na CI |
 | Frontend | React, TypeScript, Vite, acessibilidade automatizada e 432 testes | Implementado e validado na CI |
 | Banco | PostgreSQL 16, 13 entidades e 16 migrations versionadas | Implementado; produção pendente |
 | Segurança | STRIDE, autenticação renovável, key ring persistente protegido por X.509, RBAC no servidor, auditoria, rate limiting, CodeQL, Dependency Review, Trivy, SBOM, proveniência, ZAP passivo, Push Protection e correções automáticas do Dependabot | Controles técnicos implementados; provisionamento de produção e risco operacional residual documentados |
@@ -55,7 +55,7 @@ metas de continuidade já possuem direção operacional no PR #313.
 | Continuidade | Cinco anos para registros/papel, 90 dias para logs, 35 dias para backups, RPO-alvo de 1 hora e RTO-alvo de 4 horas | Direção aprovada; OCI, PITR e exercício pendentes nas Issues #311 e #312 |
 | Containers | Imagens de backend e frontend para AMD64 e ARM64, smoke test e publicação no GHCR | Cadeia técnica implementada |
 | Execução versionada | Compose de produção consome imagens versionadas do GHCR sem recompilar no servidor | Implementado; ainda não implantado institucionalmente |
-| Documentação da API | OpenAPI nativo e Swagger UI com Bearer JWT, restritos a `Development` | Implementado para desenvolvimento e QA; indisponível em produção |
+| Documentação da API | OpenAPI nativo e Swagger UI com Bearer JWT, identificadores, resumos e agrupamentos verificados, restritos a `Development` | Implementado para desenvolvimento e QA; indisponível em produção |
 | Release | [`v0.3.0`](https://github.com/ifpebj-ti/controle-acesso-veiculos/releases/tag/v0.3.0) com imagens AMD64/ARM64 no GHCR e SBOM/proveniência verificáveis no GitHub Artifact Attestations | Release técnica, não produção |
 | Homologação | Roteiro e ambiente de demonstração disponíveis | Validação formal pendente na [Issue #162](https://github.com/ifpebj-ti/controle-acesso-veiculos/issues/162) |
 

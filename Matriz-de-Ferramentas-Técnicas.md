@@ -907,7 +907,7 @@ Depois da implementação inicial do MVP, a equipe deverá planejar:
 **Stack principal:** Definida pela equipe e orientadora  
 **Ferramentas complementares:** Parcialmente definidas ou pendentes  
 **Código:** Monorepo e fluxos veiculares do MVP integrados<br>
-**Backend:** Clean Architecture adaptada, API .NET 10 e 256 testes na baseline atual<br>
+**Backend:** Clean Architecture adaptada, API .NET 10 e 262 testes na baseline atual<br>
 **Frontend:** React, Vite, TypeScript, Tailwind CSS 4, ESLint e 432 testes na baseline atual<br>
 **Banco:** PostgreSQL 16 integrado por EF Core com 16 migrations<br>
 **Containers:** Dockerfiles, Compose local, smoke test e Compose versionado para imagens do GHCR implementados<br>
@@ -926,7 +926,7 @@ Depois da implementação inicial do MVP, a equipe deverá planejar:
 - Docker Compose, Dockerfiles e workflows do GitHub Actions criados e validados na CI.
 - Workflow de backend ajustado para utilizar `ControleAcessoVeiculos.slnx`.
 - GitHub Actions validado com checks de backend e frontend aprovados no Pull Request da estrutura inicial.
-- 256 testes automatizados de Domain, Application, API e PostgreSQL real e 432
+- 262 testes automatizados de Domain, Application, API e PostgreSQL real e 432
   testes de frontend estão integrados à baseline técnica de 30/09/2026.
 - Imagens OCI são publicadas no GHCR; ambiente OCI, proxy reverso, monitoramento,
   backup protegido e deploy permanecem fora do escopo implementado.

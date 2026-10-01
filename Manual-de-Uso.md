@@ -186,9 +186,14 @@ A interface não persiste a autorização e não é publicada fora de
 substitui testes automatizados, o frontend, a autorização aplicada pelo servidor
 ou a homologação com os perfis institucionais. Os fluxos de renovação e logout
 dependem também de cookie protegido e CSRF e devem ser exercitados pelo frontend
-ou pelos testes de integração. Implementado pela
+ou pelos testes de integração. Cada operação publicada possui identificador
+único, resumo em português e agrupamento funcional verificados automaticamente.
+A interface foi implementada pela
 [Issue #368](https://github.com/ifpebj-ti/controle-acesso-veiculos/issues/368) e
-pelo [PR #369](https://github.com/ifpebj-ti/controle-acesso-veiculos/pull/369).
+pelo [PR #369](https://github.com/ifpebj-ti/controle-acesso-veiculos/pull/369); os
+metadados autodescritivos foram concluídos pela
+[Issue #375](https://github.com/ifpebj-ti/controle-acesso-veiculos/issues/375) e
+pelo [PR #376](https://github.com/ifpebj-ti/controle-acesso-veiculos/pull/376).
 
 Administrador pode consultar `GET /audits` para revisar a trilha por período,
 ação, entidade, registro e ator. Sem período, são usados os últimos 30 dias; o

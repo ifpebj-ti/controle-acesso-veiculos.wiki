@@ -30,7 +30,7 @@ Esta wiki centraliza toda a documentação do projeto integrador: visão, requis
 > persiste em armazenamento compartilhável, é criptografado com certificado X.509
 > externo e sobrevive à substituição da API; o provisionamento definitivo desse
 > armazenamento e dos segredos na OCI permanece pendente. A suíte validada na
-> integração reúne 261 testes de
+> integração reúne 262 testes de
 > backend e 432 de frontend, além das
 > verificações de acessibilidade e dos checks de CI.
 > Para desenvolvimento e QA, a API também publica o contrato em
