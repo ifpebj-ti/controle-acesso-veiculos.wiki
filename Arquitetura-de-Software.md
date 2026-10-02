@@ -5,7 +5,7 @@
 **Disciplina:** Projeto Integrador — Práticas Reais de Software e Segurança  
 **Equipe:** José Ernandes Gonçalves Costa; Raíssa Beatriz Marinho dos Santos  
 **Cliente inicial:** Eurico Lopes — Setor de Transporte  
-**Versão:** 2.2<br>
+**Versão:** 2.3<br>
 **Status:** Arquitetura, fluxos funcionais do MVP e controles técnicos principais implementados; homologação e implantação institucional permanecem em evolução<br>
 **Data de referência:** 29 de setembro de 2026<br>
 **Estrutura documental:** arc42 adaptado ao escopo do projeto  
@@ -386,7 +386,7 @@ A arquitetura em camadas e o monólito modular são recomendados porque:
 | Exclusão lógica | Preserva rastreabilidade de cadastros e registros | Proposta |
 | Docker e Docker Compose | Permitem ambientes reproduzíveis | Estrutura inicial criada |
 | GitHub Actions | Automatiza qualidade e entrega | Implementado e validado |
-| VM Linux na OCI | Permite implantação futura | Confirmada; não implementada |
+| VM Linux na OCI | Permite implantação futura | Topologia de homologação proposta na ADR 0004; não provisionada |
 | Contingência documentada | Evita dependência absoluta da rede ou automação física | Pendente |
 
 ### 4.4. Decisões ainda não tomadas
@@ -401,8 +401,8 @@ A arquitetura ainda não define:
 - Proxy reverso.
 - Ferramentas de logs, métricas e traces.
 - Estratégia final de backup.
-- Topologia definitiva da OCI.
-- Ambiente de homologação.
+- Topologia definitiva de produção e eventual alta disponibilidade na OCI.
+- Provisionamento e parâmetros finais do ambiente de homologação.
 - Domínio.
 - Certificado HTTPS.
 - Configuração final do banco em produção.
@@ -1235,6 +1235,29 @@ hora por WAL/PITR e RTO-alvo de quatro horas.
 bloqueio; chaves não são compartilhadas como arquivos; produção depende do
 exercício de recuperação e contingência da segunda unidade.
 
+### ADR-014 — Adotar homologação OCI progressiva e econômica
+
+**Status:** Proposta; depende do preflight da tenancy e da revisão de custo.
+
+**Contexto:** A segunda unidade prevê um piloto acompanhado, enquanto o crédito,
+a vigência, a região, os limites e a capacidade efetiva da conta OCI ainda
+precisam ser conferidos.
+
+**Decisão:** Começar com uma implantação reversível de nó único. Somente HTTPS
+fica público; frontend, API e PostgreSQL permanecem organizados pelo Compose
+versionado, sem publicar backend, banco, Docker ou interfaces administrativas.
+O acesso administrativo deve ser temporário, individual e auditável. Imagens
+versionadas são baixadas do GHCR sem build no host, e segredos não entram em Git,
+imagem, Terraform ou `cloud-init`.
+
+**Situação:** ADR 0004 e PR #392 incorporados. A Issue #382 permanece aberta para
+preflight, revisão do plano, provisionamento, DNS, HTTPS e operação. Nenhum
+recurso OCI foi criado e Arm ou benefícios gratuitos não são garantidos.
+
+**Consequências:** O piloto reduz custo e complexidade, mas aceita uma VM como
+ponto único de falha. Load balancer, serviços gerenciados e alta disponibilidade
+só serão adotados se medições, orçamento e capacidade operacional justificarem.
+
 ---
 
 ## 10. Requisitos de qualidade
@@ -1321,7 +1344,7 @@ exercício de recuperação e contingência da segunda unidade.
 | Volume de acessos não medido | Metas de desempenho inadequadas | Levantar horários de pico | Pendente |
 | Curva de aprendizado de .NET 10, React e Docker | Atraso no primeiro incremento | Manter escopo pequeno e dividir responsabilidades | Preliminar |
 | Persistência ainda sem uso por casos de negócio | O esquema existe, mas não há operação funcional completa | Integrar casos de uso e endpoints em issues específicas | Pendente |
-| OCI ainda não implantada | Deploy e operação não demonstráveis | Planejar VM e rede depois do MVP local | Futuro |
+| OCI ainda não implantada | Deploy e operação não demonstráveis | Executar o preflight e revisar o plano da Issue #382 antes de qualquer `apply` | Futuro |
 
 ### 11.2. Dívida técnica prevista
 
@@ -1391,7 +1414,7 @@ exercício de recuperação e contingência da segunda unidade.
 ## 13. Status vigente, validação e próximas etapas
 
 **Documento:** Arquitetura de Software — arc42  
-**Versão:** 2.2<br>
+**Versão:** 2.3<br>
 **Status:** Arquitetura e fluxos técnicos do MVP implementados; homologação e produção institucional pendentes<br>
 **Núcleo considerado:** Formulários nº 01 e nº 02  
 **MVP:** Preliminar  
@@ -1404,7 +1427,7 @@ exercício de recuperação e contingência da segunda unidade.
 **Docker:** Dockerfiles e Compose configurados; endurecimento adicional rastreado na Issue #25<br>
 **CI/CD:** Workflows de aplicação, containers, dependências e recuperação local do PostgreSQL criados e validados; pipeline ainda será ampliada<br>
 **Rate limiting:** Janela fixa por usuário/IP e política de login implementadas; proxy confiável e controle distribuído pendentes<br>
-**OCI:** Direcionamento definido; VM, rede e deploy ainda não configurados  
+**OCI:** Topologia econômica de homologação proposta na ADR 0004; preflight, VM, rede e deploy ainda não executados<br>
 **Autenticação:** JWT, contas individuais, ciclo administrativo, validação imediata de conta/perfil e autorização preliminar implementados<br>
 **Auditoria:** Autenticação, criação e estado de contas, fluxos geral e institucional e catálogos auditados de forma transacional; atores humanos e origem de sistema são distinguidos<br>
 **Implementação de negócio:** Fluxos geral e institucional, consultas históricas, catálogos, eventos, resumo diário, correção descritiva e encerramento excepcional implementados; decisões pós-MVP permanecem no backlog<br>
@@ -1421,6 +1444,7 @@ exercício de recuperação e contingência da segunda unidade.
 - Docker e Docker Compose.
 - GitHub Actions.
 - VM Linux na OCI como infraestrutura futura.
+- Homologação OCI progressiva, de nó único, com somente HTTPS público e gate de custo.
 - Monorepo.
 - Separação entre fluxo geral e fluxo institucional.
 - Não obrigatoriedade de RG/CPF antes da validação.
@@ -1433,7 +1457,7 @@ exercício de recuperação e contingência da segunda unidade.
 - Homologar autenticação, autorização e fluxos com os quatro perfis.
 - Ampliar os testes automatizados junto de cada novo fluxo.
 - Validar a proposta de contingência com os usuários reais.
-- Definir infraestrutura OCI.
+- Conferir a tenancy e revisar o plano da infraestrutura OCI na Issue #382.
 - Definir backup protegido e recuperação operacional de produção.
 
 ### 13.3. Próxima etapa recomendada

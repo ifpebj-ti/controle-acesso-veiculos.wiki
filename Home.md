@@ -13,7 +13,7 @@ na organização dos registros e na segurança do campus.
 
 Esta wiki centraliza toda a documentação do projeto integrador: visão, requisitos, arquitetura, segurança, operação, testes e status das sprints.
 
-> **Estado em 01/10/2026:** o MVP técnico está integrado na `main`, com frontend,
+> **Estado em 02/10/2026:** o MVP técnico está integrado na `main`, com frontend,
 > API .NET 10, PostgreSQL, 16 migrations e fluxos autenticados para acesso geral,
 > frota, motoristas, eventos, resumo diário, contas e auditoria. A autenticação
 > possui access token curto, renovação por cookie protegido, rotação, revogação,
@@ -46,6 +46,16 @@ Esta wiki centraliza toda a documentação do projeto integrador: visão, requis
 > por instance principal, com bucket privado, criptografia gerenciada, retenção,
 > papéis IAM separados e alerta de ausência. Esses recursos ainda não foram
 > provisionados nem exercitados na tenancy institucional.
+> A [ADR 0004](https://github.com/ifpebj-ti/controle-acesso-veiculos/blob/main/docs/architecture/decisions/0004-oci-homologation-topology.md),
+> incorporada pelo [PR #392](https://github.com/ifpebj-ti/controle-acesso-veiculos/pull/392),
+> propõe para o primeiro piloto uma implantação reversível de nó único, com
+> somente HTTPS público e administração temporária e auditável. PostgreSQL,
+> backend, Docker e interfaces internas não serão publicados. Nenhum recurso foi
+> criado: saldo, validade, região, capacidade, DNS, custos e responsáveis ainda
+> precisam ser conferidos no preflight da
+> [Issue #382](https://github.com/ifpebj-ti/controle-acesso-veiculos/issues/382).
+> Arm e benefícios gratuitos são candidatos sujeitos à conta e à região, não
+> garantias de disponibilidade ou custo zero.
 >
 > A cadeia de entrega constrói e analisa imagens de backend e frontend para
 > `linux/amd64` e `linux/arm64`, publica manifestos no GHCR e registra proveniência

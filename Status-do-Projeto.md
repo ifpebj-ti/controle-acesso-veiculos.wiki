@@ -1,7 +1,7 @@
 # Status do Projeto
 
-**Versão do documento:** 1.8<br>
-**Data de referência:** 1º de outubro de 2026<br>
+**Versão do documento:** 1.9<br>
+**Data de referência:** 2 de outubro de 2026<br>
 **Baseline de código:** tag anotada [`v0.3.0`](https://github.com/ifpebj-ti/controle-acesso-veiculos/releases/tag/v0.3.0) no commit `be49b67`<br>
 **Situação:** MVP técnico integrado; homologação institucional e implantação em produção permanecem pendentes
 
@@ -44,6 +44,13 @@ metas de continuidade já possuem direção operacional no PR #313. O PR #389
 acrescentou um protocolo versionado para treinamento, observação paralela e
 piloto controlado, sem autorizar dados reais ou substituição das planilhas.
 
+A ADR 0004, incorporada pelo PR #392, propõe uma topologia econômica e
+reversível para a primeira homologação na OCI: um nó, entrada pública somente
+por HTTPS e serviços internos não publicados. Ela não representa deploy. A
+Issue #382 ainda exige conferir a tenancy, revisar custos, DNS, capacidade,
+permissões e responsáveis antes de qualquer `terraform plan` conectado ou
+`apply` autorizado.
+
 ## Estado confirmado na `main`
 
 | Área | Evidência atual | Situação |
@@ -57,6 +64,7 @@ piloto controlado, sem autorizar dados reais ou substituição das planilhas.
 | Continuidade | Cinco anos para registros/papel, 90 dias para logs, 35 dias para backups, RPO-alvo de 1 hora e RTO-alvo de 4 horas | Direção aprovada; OCI, PITR e exercício pendentes nas Issues #311 e #312 |
 | Containers | Imagens de backend e frontend para AMD64 e ARM64, smoke test e publicação no GHCR | Cadeia técnica implementada |
 | Execução versionada | Compose de produção consome imagens versionadas do GHCR sem recompilar no servidor | Implementado; ainda não implantado institucionalmente |
+| Topologia OCI | [ADR 0004](https://github.com/ifpebj-ti/controle-acesso-veiculos/blob/main/docs/architecture/decisions/0004-oci-homologation-topology.md) propõe nó único, somente HTTPS público e acesso administrativo temporário | Direção proposta e revisável; preflight, provisionamento e custos pendentes na Issue #382 |
 | Documentação da API | OpenAPI nativo e Swagger UI com Bearer JWT, identificadores, resumos e agrupamentos verificados, restritos a `Development` | Implementado para desenvolvimento e QA; indisponível em produção |
 | Release | [`v0.3.0`](https://github.com/ifpebj-ti/controle-acesso-veiculos/releases/tag/v0.3.0) com imagens AMD64/ARM64 no GHCR e SBOM/proveniência verificáveis no GitHub Artifact Attestations | Release técnica, não produção |
 | Homologação e piloto | Roteiro dos quatro perfis e [protocolo acompanhado](https://github.com/ifpebj-ti/controle-acesso-veiculos/blob/main/docs/validation/guided-operational-pilot.md) disponíveis | Sessão observada, infraestrutura OCI e autorização de cada fase permanecem pendentes nas Issues [#162](https://github.com/ifpebj-ti/controle-acesso-veiculos/issues/162), [#382](https://github.com/ifpebj-ti/controle-acesso-veiculos/issues/382) e [#388](https://github.com/ifpebj-ti/controle-acesso-veiculos/issues/388) |
@@ -122,7 +130,7 @@ versão anterior, ele registra a evolução e não substitui esta relação.
 | [MVP e Fluxo Digital](MVP-e-Fluxo-Digital) | 0.1 | Recorte inicial preservado como baseline de produto |
 | [Regras de Negócio](Regras-de-Negócio) | 0.2 | Regras preliminares e rastreáveis |
 | [Análise de Concorrência](Analise-de-Concorrencia) | 0.4 | Pesquisa revisada; não cria requisito sem validação |
-| [Arquitetura de Software — arc42](Arquitetura-de-Software) | 2.2 | Arquitetura implementada e evolução de produção pendente |
+| [Arquitetura de Software — arc42](Arquitetura-de-Software) | 2.3 | Arquitetura implementada, topologia de homologação proposta e produção pendente |
 | [Modelo de Dados](Modelo-de-Dados) | 1.2 | Modelo físico e histórico conceitual separados |
 | [Decisão de Stack Tecnológica](Decisão-de-Stack-Tecnológica) | 0.5 | Stack implementada; implantação institucional pendente |
 | [Matriz de Ferramentas Técnicas](Matriz-de-Ferramentas-Técnicas) | 0.3 | Ferramentas técnicas e cadeia de entrega documentadas |
@@ -222,6 +230,7 @@ essas decisões nem constitui um deploy realizado.
 | 29 de setembro | Release técnica `v0.3.0`, publicação GHCR somente por release e documentação da Unidade 1 consolidadas |
 | 30 de setembro | Packages limpos de referrers OCI auxiliares; imagens SemVer preservadas e atestações mantidas no serviço do GitHub |
 | 1º de outubro | Baseline reproduzível de backup protegido na OCI e protocolo de piloto operacional acompanhado incorporados à `main`; provisionamento e execução permanecem pendentes |
+| 2 de outubro | ADR 0004 incorporada pelo PR #392 com topologia proposta, alternativas e gate de preflight para a homologação OCI; nenhum recurso criado |
 
 O detalhamento histórico permanece verificável no
 [histórico da Wiki](https://github.com/ifpebj-ti/controle-acesso-veiculos.wiki.git),
@@ -231,11 +240,12 @@ e nos [pull requests incorporados](https://github.com/ifpebj-ti/controle-acesso-
 ## Próximos passos recomendados
 
 1. concluir o treinamento e a homologação manual da Issue #162 com evidências sanitizadas;
-2. revisar custo e provisionar o ambiente somente pelos gates das Issues #382 e #311;
-3. executar o piloto em fases conforme a Issue #388, sem antecipar dados reais;
-4. priorizar as decisões institucionais das Issues #266–#275;
-5. fechar a política de continuidade antes da reconciliação offline;
-6. sincronizar o Figma apenas depois dos fluxos aprovados.
+2. executar o preflight de conta, região, custo, DNS e responsáveis da Issue #382 sem publicar identificadores ou credenciais;
+3. revisar o plano Terraform e provisionar somente após autorização explícita e pelos gates das Issues #382 e #311;
+4. executar o piloto em fases conforme a Issue #388, sem antecipar dados reais;
+5. priorizar as decisões institucionais das Issues #266–#275;
+6. fechar a política de continuidade antes da reconciliação offline;
+7. sincronizar o Figma apenas depois dos fluxos aprovados.
 
 Esta página deve ser atualizada após mudanças relevantes na `main`. Percentuais
 de progresso, quando utilizados em apresentações, são estimativas e devem trazer
