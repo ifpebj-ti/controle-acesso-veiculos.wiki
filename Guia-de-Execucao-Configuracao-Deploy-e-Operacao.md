@@ -5,7 +5,7 @@
 **Disciplina:** Projeto Integrador — Práticas Reais de Software e Segurança  
 **Equipe:** José Ernandes Gonçalves Costa; Raíssa Beatriz Marinho dos Santos  
 **Cliente inicial:** Eurico Lopes — Setor de Transporte  
-**Versão:** 0.28<br>
+**Versão:** 0.29<br>
 **Status:** Execução local, containers, release técnica no GHCR e baseline DAST passiva documentados; deploy e operação de produção pendentes<br>
 **Data de referência:** 30 de setembro de 2026<br>
 **Issue relacionada:** #13 — Criar guia de execução, configuração, deploy e operação  
@@ -1493,7 +1493,24 @@ A implantação futura deverá avaliar:
 - Monitoramento.
 - Custos e limites.
 
-A topologia definitiva ainda não foi definida.
+A [ADR 0004](https://github.com/ifpebj-ti/controle-acesso-veiculos/blob/main/docs/architecture/decisions/0004-oci-homologation-topology.md)
+propõe para a primeira homologação um nó único reversível, com somente HTTPS
+público e PostgreSQL, backend, Docker e interfaces administrativas restritos à
+rede interna. Essa proposta não define a topologia definitiva de produção.
+
+Antes de conectar o Terraform à tenancy, deve ser executado o
+[preflight da homologação OCI](https://github.com/ifpebj-ti/controle-acesso-veiculos/blob/main/docs/operations/oci-homologation-preflight.md).
+O processo possui três gates separados:
+
+1. consulta somente leitura da conta, região, limites, orçamento, DNS e responsáveis;
+2. revisão humana de um `terraform plan` sem provisionamento;
+3. `terraform apply` somente após autorização explícita e registro da decisão.
+
+O preflight deve resultar em **apto para planejar**, **bloqueado** ou
+**revisar arquitetura**. Na data desta versão, o roteiro está documentado, mas
+a execução, o plano e o provisionamento permanecem pendentes na Issue #382.
+Nenhum identificador sensível, credencial, recurso ou custo deve ser publicado
+como evidência.
 
 **Classificação:** Preliminar.
 
@@ -1915,7 +1932,7 @@ O MVP não deve depender da catraca para operar o controle de veículos.
 ## 22. Status, validação e próximas etapas
 
 **Documento:** Guia de Execução, Configuração, Deploy e Operação  
-**Versão:** 0.26<br>
+**Versão:** 0.29<br>
 **Status:** Execução local e containers documentados; deploy e operação de produção pendentes<br>
 **Issue relacionada:** #13 — Criar guia de execução, configuração, deploy e operação  
 
@@ -2070,6 +2087,12 @@ O MVP não deve depender da catraca para operar o controle de veículos.
 - Registrada a release técnica `v0.3.0` e seus manifests AMD64/ARM64 verificados.
 - Atualizado o exemplo de verificação de proveniência para o canal de release.
 - Documentado que a `main` valida containers sem publicar snapshots nos packages principais.
+
+### Principais alterações da versão 0.29
+
+- Vinculado o roteiro versionado de preflight da homologação OCI incorporado pelo PR #395.
+- Separadas a consulta somente leitura, a revisão do `terraform plan` e a autorização de `terraform apply`.
+- Preservado como pendente o provisionamento real e evitadas afirmações não verificadas sobre capacidade ou custo.
 
 ### Próximas etapas
 

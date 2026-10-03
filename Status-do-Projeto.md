@@ -1,7 +1,7 @@
 # Status do Projeto
 
-**Versão do documento:** 1.9<br>
-**Data de referência:** 2 de outubro de 2026<br>
+**Versão do documento:** 1.10<br>
+**Data de referência:** 3 de outubro de 2026<br>
 **Baseline de código:** tag anotada [`v0.3.0`](https://github.com/ifpebj-ti/controle-acesso-veiculos/releases/tag/v0.3.0) no commit `be49b67`<br>
 **Situação:** MVP técnico integrado; homologação institucional e implantação em produção permanecem pendentes
 
@@ -51,6 +51,13 @@ Issue #382 ainda exige conferir a tenancy, revisar custos, DNS, capacidade,
 permissões e responsáveis antes de qualquer `terraform plan` conectado ou
 `apply` autorizado.
 
+O [preflight da homologação OCI](https://github.com/ifpebj-ti/controle-acesso-veiculos/blob/main/docs/operations/oci-homologation-preflight.md),
+incorporado pelo PR #395, tornou essa verificação reproduzível e sanitizada. Ele
+separa consulta somente leitura, revisão do `terraform plan` e autorização de
+`terraform apply`, com três resultados possíveis: apto para planejar, bloqueado
+ou necessidade de revisar a arquitetura. O roteiro ainda não foi executado e
+não comprova capacidade, custo ou provisionamento.
+
 ## Estado confirmado na `main`
 
 | Área | Evidência atual | Situação |
@@ -64,7 +71,7 @@ permissões e responsáveis antes de qualquer `terraform plan` conectado ou
 | Continuidade | Cinco anos para registros/papel, 90 dias para logs, 35 dias para backups, RPO-alvo de 1 hora e RTO-alvo de 4 horas | Direção aprovada; OCI, PITR e exercício pendentes nas Issues #311 e #312 |
 | Containers | Imagens de backend e frontend para AMD64 e ARM64, smoke test e publicação no GHCR | Cadeia técnica implementada |
 | Execução versionada | Compose de produção consome imagens versionadas do GHCR sem recompilar no servidor | Implementado; ainda não implantado institucionalmente |
-| Topologia OCI | [ADR 0004](https://github.com/ifpebj-ti/controle-acesso-veiculos/blob/main/docs/architecture/decisions/0004-oci-homologation-topology.md) propõe nó único, somente HTTPS público e acesso administrativo temporário | Direção proposta e revisável; preflight, provisionamento e custos pendentes na Issue #382 |
+| Topologia OCI | [ADR 0004](https://github.com/ifpebj-ti/controle-acesso-veiculos/blob/main/docs/architecture/decisions/0004-oci-homologation-topology.md) propõe nó único; o [preflight](https://github.com/ifpebj-ti/controle-acesso-veiculos/blob/main/docs/operations/oci-homologation-preflight.md) define a verificação anterior ao plano | Direção e roteiro versionados; execução do preflight, provisionamento e custos pendentes na Issue #382 |
 | Documentação da API | OpenAPI nativo e Swagger UI com Bearer JWT, identificadores, resumos e agrupamentos verificados, restritos a `Development` | Implementado para desenvolvimento e QA; indisponível em produção |
 | Release | [`v0.3.0`](https://github.com/ifpebj-ti/controle-acesso-veiculos/releases/tag/v0.3.0) com imagens AMD64/ARM64 no GHCR e SBOM/proveniência verificáveis no GitHub Artifact Attestations | Release técnica, não produção |
 | Homologação e piloto | Roteiro dos quatro perfis e [protocolo acompanhado](https://github.com/ifpebj-ti/controle-acesso-veiculos/blob/main/docs/validation/guided-operational-pilot.md) disponíveis | Sessão observada, infraestrutura OCI e autorização de cada fase permanecem pendentes nas Issues [#162](https://github.com/ifpebj-ti/controle-acesso-veiculos/issues/162), [#382](https://github.com/ifpebj-ti/controle-acesso-veiculos/issues/382) e [#388](https://github.com/ifpebj-ti/controle-acesso-veiculos/issues/388) |
@@ -138,7 +145,7 @@ versão anterior, ele registra a evolução e não substitui esta relação.
 | [Modelagem de Ameaças](Modelagem-de-Ameaças) | 3.6 | STRIDE sincronizado com os fluxos e o desenho OCI aprovado |
 | [Guia de Boas Práticas de Desenvolvimento Seguro](Guia-de-Boas-Praticas-de-Desenvolvimento-Seguro) | 1.1 | Baseline segura de desenvolvimento |
 | [Estratégia de Testes](Estrategia-de-Testes) | 0.31 | Suítes e barreiras da CI documentadas |
-| [Guia de Execução, Configuração, Deploy e Operação](Guia-de-Execucao-Configuracao-Deploy-e-Operacao) | 0.27 | Local, CI, release e direção de continuidade documentados; produção pendente |
+| [Guia de Execução, Configuração, Deploy e Operação](Guia-de-Execucao-Configuracao-Deploy-e-Operacao) | 0.29 | Local, CI, release, preflight OCI e direção de continuidade documentados; produção pendente |
 | [Manual de Uso](Manual-de-Uso) | 2.3 | Uso do MVP técnico; não autoriza operação real |
 | [Retenção, Backup e Continuidade](Retencao-Backup-e-Continuidade) | contínuo | Direção operacional aprovada; provisionamento e exercício pendentes |
 | [Observabilidade](Observabilidade) | contínuo | Instrumentação disponível; operação externa pendente |
@@ -231,6 +238,7 @@ essas decisões nem constitui um deploy realizado.
 | 30 de setembro | Packages limpos de referrers OCI auxiliares; imagens SemVer preservadas e atestações mantidas no serviço do GitHub |
 | 1º de outubro | Baseline reproduzível de backup protegido na OCI e protocolo de piloto operacional acompanhado incorporados à `main`; provisionamento e execução permanecem pendentes |
 | 2 de outubro | ADR 0004 incorporada pelo PR #392 com topologia proposta, alternativas e gate de preflight para a homologação OCI; nenhum recurso criado |
+| 3 de outubro | Roteiro de preflight OCI incorporado pelo PR #395, separando consulta somente leitura, revisão do plano e aplicação autorizada; execução ainda pendente |
 
 O detalhamento histórico permanece verificável no
 [histórico da Wiki](https://github.com/ifpebj-ti/controle-acesso-veiculos.wiki.git),
@@ -240,7 +248,7 @@ e nos [pull requests incorporados](https://github.com/ifpebj-ti/controle-acesso-
 ## Próximos passos recomendados
 
 1. concluir o treinamento e a homologação manual da Issue #162 com evidências sanitizadas;
-2. executar o preflight de conta, região, custo, DNS e responsáveis da Issue #382 sem publicar identificadores ou credenciais;
+2. executar o [preflight de conta, região, custo, DNS e responsáveis](https://github.com/ifpebj-ti/controle-acesso-veiculos/blob/main/docs/operations/oci-homologation-preflight.md) da Issue #382 sem publicar identificadores ou credenciais;
 3. revisar o plano Terraform e provisionar somente após autorização explícita e pelos gates das Issues #382 e #311;
 4. executar o piloto em fases conforme a Issue #388, sem antecipar dados reais;
 5. priorizar as decisões institucionais das Issues #266–#275;

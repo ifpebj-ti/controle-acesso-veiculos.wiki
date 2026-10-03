@@ -13,7 +13,7 @@ na organização dos registros e na segurança do campus.
 
 Esta wiki centraliza toda a documentação do projeto integrador: visão, requisitos, arquitetura, segurança, operação, testes e status das sprints.
 
-> **Estado em 02/10/2026:** o MVP técnico está integrado na `main`, com frontend,
+> **Estado em 03/10/2026:** o MVP técnico está integrado na `main`, com frontend,
 > API .NET 10, PostgreSQL, 16 migrations e fluxos autenticados para acesso geral,
 > frota, motoristas, eventos, resumo diário, contas e auditoria. A autenticação
 > possui access token curto, renovação por cookie protegido, rotação, revogação,
@@ -56,6 +56,12 @@ Esta wiki centraliza toda a documentação do projeto integrador: visão, requis
 > [Issue #382](https://github.com/ifpebj-ti/controle-acesso-veiculos/issues/382).
 > Arm e benefícios gratuitos são candidatos sujeitos à conta e à região, não
 > garantias de disponibilidade ou custo zero.
+> O [preflight da homologação OCI](https://github.com/ifpebj-ti/controle-acesso-veiculos/blob/main/docs/operations/oci-homologation-preflight.md),
+> incorporado pelo [PR #395](https://github.com/ifpebj-ti/controle-acesso-veiculos/pull/395),
+> organiza a consulta somente leitura e separa explicitamente essa verificação
+> de `terraform plan` e `terraform apply`. O roteiro prevê os resultados
+> “apto para planejar”, “bloqueado” ou “revisar arquitetura”, mas ainda não foi
+> executado; nenhum recurso ou custo foi criado por essa documentação.
 >
 > A cadeia de entrega constrói e analisa imagens de backend e frontend para
 > `linux/amd64` e `linux/arm64`, publica manifestos no GHCR e registra proveniência
