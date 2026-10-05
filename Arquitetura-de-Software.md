@@ -5,9 +5,9 @@
 **Disciplina:** Projeto Integrador — Práticas Reais de Software e Segurança  
 **Equipe:** José Ernandes Gonçalves Costa; Raíssa Beatriz Marinho dos Santos  
 **Cliente inicial:** Eurico Lopes — Setor de Transporte  
-**Versão:** 2.3<br>
+**Versão:** 2.4<br>
 **Status:** Arquitetura, fluxos funcionais do MVP e controles técnicos principais implementados; homologação e implantação institucional permanecem em evolução<br>
-**Data de referência:** 29 de setembro de 2026<br>
+**Data de referência:** 5 de outubro de 2026<br>
 **Estrutura documental:** arc42 adaptado ao escopo do projeto  
 **Issue relacionada:** #9 — Definir arquitetura inicial  
 **Issue de implementação:** #16 — Estruturar monorepo inicial  
@@ -15,7 +15,7 @@
 
 ---
 
-> **Baseline arquitetural — atualizada em 14/09/2026:** as quatro camadas do backend, o
+> **Baseline arquitetural — atualizada em 05/10/2026:** as quatro camadas do backend, o
 > frontend funcional, PostgreSQL via EF Core, 16 migrations, containers, CI,
 > autenticação e sessões renováveis no servidor, provisionamento de contas, os fluxos geral e institucional, a autorização de eventos e o resumo operacional diário estão
 > na `main`. O fluxo segue `API → Application → Domain`, com persistência em
@@ -465,7 +465,12 @@ flowchart TB
 
 **Tecnologias:** React, TypeScript, Vite e Tailwind CSS 4.
 
-**Estado atual:** frontend funcional organizado por páginas, features, componentes, serviços e contratos; refinamentos e homologação permanecem em evolução.
+**Estado atual:** frontend funcional organizado por páginas, features, componentes,
+serviços e contratos. As rotas autenticadas são carregadas sob demanda, e o
+[contrato de tokens semânticos](https://github.com/ifpebj-ti/controle-acesso-veiculos/blob/main/docs/development/frontend-design-tokens.md)
+separa a paleta institucional das funções de interface. Valores claros e escuros
+possuem testes de contraste, mas o tema escuro ainda não é ativado pela aplicação.
+Migrações visuais incrementais e homologação permanecem em evolução.
 
 **Responsabilidades previstas:**
 
@@ -1152,7 +1157,11 @@ Vigilância e Setor de Transporte. Consulte
 
 **Situação:** Frontend funcional integrado à API para os fluxos veiculares do MVP, com testes automatizados e validações de acessibilidade.
 
-**Consequências:** Componentes, estado, cliente HTTP e validação de formulários estão organizados por features; evolução visual e novos fluxos devem preservar contratos e acessibilidade.
+**Consequências:** Componentes, estado, cliente HTTP e validação de formulários
+estão organizados por features. O carregamento sob demanda reduz o JavaScript
+inicial, e os tokens semânticos permitem evolução visual incremental sem acoplar
+componentes a nomes de cores; novos fluxos devem preservar contratos,
+acessibilidade, foco e estados de carregamento.
 
 ### ADR-007 — Não tornar RG ou CPF obrigatório antes da validação
 
@@ -1414,14 +1423,14 @@ só serão adotados se medições, orçamento e capacidade operacional justifica
 ## 13. Status vigente, validação e próximas etapas
 
 **Documento:** Arquitetura de Software — arc42  
-**Versão:** 2.3<br>
+**Versão:** 2.4<br>
 **Status:** Arquitetura e fluxos técnicos do MVP implementados; homologação e produção institucional pendentes<br>
 **Núcleo considerado:** Formulários nº 01 e nº 02  
 **MVP:** Preliminar  
 **Stack:** React, TypeScript, Vite, Tailwind CSS 4, ASP.NET Core Web API, C#, .NET 10, PostgreSQL, Entity Framework Core, Docker, Docker Compose, GitHub Actions e OCI futura  
 **Monorepo:** Estrutura inicial criada  
 **Backend:** Domínio, persistência, segurança inicial, fluxos geral e institucional e manutenção controlada dos catálogos de frota e motoristas implementados; demais casos de uso pendentes<br>
-**Frontend:** Telas e fluxos veiculares do MVP integrados à API, com testes de acessibilidade<br>
+**Frontend:** Telas e fluxos veiculares do MVP integrados à API, carregamento sob demanda por rota e tokens semânticos com testes de contraste; seletor de tema e homologação permanecem pendentes<br>
 **PostgreSQL:** Serviço local configurado e modelo inicial versionado<br>
 **EF Core:** DbContext, configurações Fluent API e 16 migrations implementados<br>
 **Docker:** Dockerfiles e Compose configurados; endurecimento adicional rastreado na Issue #25<br>

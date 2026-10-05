@@ -1,6 +1,6 @@
 # Status do Projeto
 
-**Versão do documento:** 1.11<br>
+**Versão do documento:** 1.12<br>
 **Data de referência:** 5 de outubro de 2026<br>
 **Baseline de código:** tag anotada [`v0.3.0`](https://github.com/ifpebj-ti/controle-acesso-veiculos/releases/tag/v0.3.0) no commit `be49b67`<br>
 **Situação:** MVP técnico integrado; homologação institucional e implantação em produção permanecem pendentes
@@ -63,7 +63,7 @@ não comprova capacidade, custo ou provisionamento.
 | Área | Evidência atual | Situação |
 |---|---|---|
 | Backend | .NET 10, Clean Architecture adaptada e 262 testes automatizados | Implementado e validado na CI |
-| Frontend | React, TypeScript, Vite, acessibilidade automatizada e 432 testes | Implementado e validado na CI |
+| Frontend | React, TypeScript, Vite, tokens semânticos, carregamento sob demanda por rota, acessibilidade automatizada e 437 testes em 45 arquivos | Fundação técnica implementada e validada na CI; migração visual e seletor de tema permanecem futuros |
 | Banco | PostgreSQL 16, 13 entidades e 16 migrations versionadas | Implementado; produção pendente |
 | Segurança | STRIDE, autenticação renovável, key ring persistente protegido por X.509, RBAC no servidor, auditoria, rate limiting, CodeQL, Dependency Review, Trivy, SBOM, proveniência, ZAP passivo, Push Protection e correções automáticas do Dependabot | Controles técnicos implementados; provisionamento de produção e risco operacional residual documentados |
 | Governança do repositório | `SECURITY.md`, `CONTRIBUTING.md`, CODEOWNERS para roteamento por área, revisão obrigatória por pares, invalidação de aprovação obsoleta, resolução de conversas e actions fixadas por SHA | Implementado; não substitui governança operacional do ambiente institucional |
@@ -137,14 +137,14 @@ versão anterior, ele registra a evolução e não substitui esta relação.
 | [MVP e Fluxo Digital](MVP-e-Fluxo-Digital) | 0.1 | Recorte inicial preservado como baseline de produto |
 | [Regras de Negócio](Regras-de-Negócio) | 0.2 | Regras preliminares e rastreáveis |
 | [Análise de Concorrência](Analise-de-Concorrencia) | 0.4 | Pesquisa revisada; não cria requisito sem validação |
-| [Arquitetura de Software — arc42](Arquitetura-de-Software) | 2.3 | Arquitetura implementada, topologia de homologação proposta e produção pendente |
+| [Arquitetura de Software — arc42](Arquitetura-de-Software) | 2.4 | Arquitetura implementada, fundação técnica do frontend e topologia de homologação documentadas; produção pendente |
 | [Modelo de Dados](Modelo-de-Dados) | 1.2 | Modelo físico e histórico conceitual separados |
 | [Decisão de Stack Tecnológica](Decisão-de-Stack-Tecnológica) | 0.5 | Stack implementada; implantação institucional pendente |
 | [Matriz de Ferramentas Técnicas](Matriz-de-Ferramentas-Técnicas) | 0.3 | Ferramentas técnicas e cadeia de entrega documentadas |
 | [Segurança e Privacidade](Seguranca-e-Privacidade) | 2.0 | Controles técnicos, continuidade aprovada e riscos residuais documentados |
 | [Modelagem de Ameaças](Modelagem-de-Ameaças) | 3.6 | STRIDE sincronizado com os fluxos e o desenho OCI aprovado |
 | [Guia de Boas Práticas de Desenvolvimento Seguro](Guia-de-Boas-Praticas-de-Desenvolvimento-Seguro) | 1.1 | Baseline segura de desenvolvimento |
-| [Estratégia de Testes](Estrategia-de-Testes) | 0.31 | Suítes e barreiras da CI documentadas |
+| [Estratégia de Testes](Estrategia-de-Testes) | 0.33 | Suítes, contraste semântico e barreiras da CI documentados |
 | [Guia de Execução, Configuração, Deploy e Operação](Guia-de-Execucao-Configuracao-Deploy-e-Operacao) | 0.29 | Local, CI, release, preflight OCI e direção de continuidade documentados; produção pendente |
 | [Manual de Uso](Manual-de-Uso) | 2.5 | Uso do MVP técnico e correção supervisionada documentados; não autoriza operação real |
 | [Retenção, Backup e Continuidade](Retencao-Backup-e-Continuidade) | contínuo | Direção operacional aprovada; provisionamento e exercício pendentes |
@@ -239,6 +239,7 @@ essas decisões nem constitui um deploy realizado.
 | 2 de outubro | ADR 0004 incorporada pelo PR #392 com topologia proposta, alternativas e gate de preflight para a homologação OCI; nenhum recurso criado |
 | 3 de outubro | Roteiro de preflight OCI incorporado pelo PR #395, separando consulta somente leitura, revisão do plano e aplicação autorizada; execução ainda pendente |
 | 3 de outubro | Correção descritiva supervisionada pelo Setor de Transporte integrada pelo PR #396, sem ampliar entrada, saída ou encerramento excepcional |
+| 5 de outubro | Lint de artefatos gerados corrigido, tokens semânticos com testes de contraste incorporados e rotas autenticadas divididas para reduzir o carregamento inicial pelos PRs #398, #408 e #399 |
 
 O detalhamento histórico permanece verificável no
 [histórico da Wiki](https://github.com/ifpebj-ti/controle-acesso-veiculos.wiki.git),
