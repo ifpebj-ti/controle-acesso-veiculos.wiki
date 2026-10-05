@@ -2,9 +2,9 @@
 
 **Projeto:** Controle de Acesso de Veículos  
 **Instituição:** Instituto Federal de Pernambuco — Campus Belo Jardim  
-**Versão:** 2.4<br>
+**Versão:** 2.5<br>
 **Status:** Fluxos geral e institucional, catálogos, autorizações de eventos, resumo operacional, administração de contas, primeiro acesso obrigatório e consulta da auditoria integrados no frontend para desenvolvimento e QA; produto ainda não liberado para operação real<br>
-**Data de referência:** 29 de setembro de 2026<br>
+**Data de referência:** 5 de outubro de 2026<br>
 
 ---
 
@@ -26,7 +26,7 @@ Os perfis abaixo são preliminares e dependem de validação institucional:
 |---|---|
 | Porteiro | Registrar e consultar entradas e saídas durante o atendimento |
 | Vigilante | Assumir integralmente a operação da portaria durante a ausência do Porteiro |
-| Setor de Transporte | Supervisionar a portaria, consultar históricos e gerenciar frota e motoristas |
+| Setor de Transporte | Supervisionar a portaria, consultar históricos, corrigir campos descritivos com justificativa e gerenciar frota e motoristas |
 | Administrador autorizado | Gerenciar usuários, autorizações de eventos e configurações permitidas |
 
 Permissões definitivas não devem ser inferidas deste manual. Elas serão documentadas após a validação dos papéis e da política de acesso.
@@ -59,7 +59,11 @@ Sua utilidade, nomenclatura e prioridade visual ainda dependem da homologação
 com os perfis operacionais na
 [Issue #162](https://github.com/ifpebj-ti/controle-acesso-veiculos/issues/162).
 
-Porteiro, Vigilante e Administrador acessam o registro e o encerramento do fluxo geral conforme a política atual da API. Setor de Transporte possui consulta ao histórico, mas não recebe operação de entrada ou saída. A restrição visual orienta a navegação; a autorização efetiva continua sendo aplicada pelo servidor.
+Porteiro, Vigilante e Administrador acessam o registro e o encerramento do fluxo
+geral conforme a política atual da API. Setor de Transporte consulta o histórico
+e pode corrigir objetivo, categoria e observação mediante justificativa, mas não
+recebe operação de entrada, saída ou encerramento excepcional. A restrição visual
+orienta a navegação; a autorização efetiva continua sendo aplicada pelo servidor.
 
 Carregamento, resposta vazia, indisponibilidade e acesso negado possuem estados distintos. Se uma consulta falhar, resultados anteriores são removidos, a quantidade não é apresentada como zero e a interface oferece “Tentar novamente”. Uma mensagem de lista vazia aparece apenas quando a API responde com sucesso sem itens.
 
@@ -161,7 +165,18 @@ POST /access-records/{id}/exit
 PUT  /access-records/{id}/correction
 ```
 
-O servidor define os horários, associa o usuário autenticado e impede dois acessos abertos para o mesmo veículo. Porteiro, Vigilante, Setor de Transporte e Administrador podem pesquisar o histórico geral por período, placa, trecho do nome do condutor, categoria ou status. Vigilante e Administrador podem corrigir objetivo, categoria e observação mediante justificativa, sem alterar placa, condutor, horários, status ou autoria original. Transporte possui somente leitura desse histórico e não registra, encerra ou corrige acessos gerais. Os exemplos executáveis estão no arquivo `ControleAcessoVeiculos.API.http` do repositório.
+O servidor define os horários, associa o usuário autenticado e impede dois
+acessos abertos para o mesmo veículo. Porteiro, Vigilante, Setor de Transporte e
+Administrador podem pesquisar o histórico geral por período, placa, trecho do
+nome do condutor, categoria ou status. Os quatro perfis podem corrigir objetivo,
+categoria e observação mediante justificativa, sem alterar placa, condutor,
+veículo, horários, status ou autoria original. Cada correção é autorizada no
+servidor e registrada na auditoria. O Setor de Transporte continua sem permissão
+para registrar entrada, saída ou encerramento excepcional. A interface desse
+perfil foi integrada pela [Issue #274](https://github.com/ifpebj-ti/controle-acesso-veiculos/issues/274)
+e pelo [PR #396](https://github.com/ifpebj-ti/controle-acesso-veiculos/pull/396).
+Os exemplos executáveis estão no arquivo `ControleAcessoVeiculos.API.http` do
+repositório.
 
 Os dois Porteiros se revezam em jornadas informadas de 12 horas. Quando não há
 Porteiro, o Vigilante utiliza sua própria conta e executa integralmente o fluxo da
@@ -341,7 +356,7 @@ Cada fluxo somente deverá ser marcado como disponível quando:
 ## 7. Pendências
 
 - Validar os perfis e permissões com os responsáveis.
-- Validar a política de correção e implementar as demais telas operacionais do MVP.
+- Validar com os usuários a experiência da correção supervisionada já integrada.
 - Definir o procedimento de contingência da portaria.
 - Realizar teste de usabilidade com representantes dos perfis operacionais.
 - Substituir esta estrutura por instruções verificadas e imagens seguras à medida que cada fluxo for entregue.
@@ -371,3 +386,4 @@ Cada fluxo somente deverá ser marcado como disponível quando:
 | 2.2 | 23/09/2026 | Documentados credencial temporária, primeiro acesso obrigatório e redefinição administrativa integrados pelo PR #259 |
 | 2.3 | 24/09/2026 | Registrada a manutenção de autorizações de eventos exclusiva do Administrador após a Issue #270 e o PR #280 |
 | 2.4 | 29/09/2026 | Registrados dois Administradores funcionais e entrega direta da credencial temporária conforme a Issue #220 e o PR #304 |
+| 2.5 | 05/10/2026 | Sincronizada a correção descritiva supervisionada pelo Setor de Transporte incorporada pelo PR #396 |

@@ -1,7 +1,7 @@
 # Status do Projeto
 
-**Versão do documento:** 1.10<br>
-**Data de referência:** 3 de outubro de 2026<br>
+**Versão do documento:** 1.11<br>
+**Data de referência:** 5 de outubro de 2026<br>
 **Baseline de código:** tag anotada [`v0.3.0`](https://github.com/ifpebj-ti/controle-acesso-veiculos/releases/tag/v0.3.0) no commit `be49b67`<br>
 **Situação:** MVP técnico integrado; homologação institucional e implantação em produção permanecem pendentes
 
@@ -108,7 +108,7 @@ não comprova capacidade, custo ou provisionamento.
 |---|---|
 | Porteiro | Opera os fluxos gerais e institucionais da portaria e consulta as informações necessárias ao atendimento |
 | Vigilante | Possui o mesmo fluxo operacional do Porteiro quando o substitui |
-| Setor de Transporte | Supervisiona, consulta históricos, corrige campos descritivos com justificativa e auditoria e mantém frota e motoristas; a interface dessa correção permanece na Issue #274 |
+| Setor de Transporte | Supervisiona, consulta históricos, corrige objetivo, categoria e observação com justificativa e auditoria e mantém frota e motoristas; não registra entrada, saída ou encerramento excepcional |
 | Administrador | Gerencia contas, autorizações de eventos e operações técnicas excepcionais permitidas pela API |
 
 A matriz continua revisável durante a homologação. O Administrador não deve ser
@@ -146,7 +146,7 @@ versão anterior, ele registra a evolução e não substitui esta relação.
 | [Guia de Boas Práticas de Desenvolvimento Seguro](Guia-de-Boas-Praticas-de-Desenvolvimento-Seguro) | 1.1 | Baseline segura de desenvolvimento |
 | [Estratégia de Testes](Estrategia-de-Testes) | 0.31 | Suítes e barreiras da CI documentadas |
 | [Guia de Execução, Configuração, Deploy e Operação](Guia-de-Execucao-Configuracao-Deploy-e-Operacao) | 0.29 | Local, CI, release, preflight OCI e direção de continuidade documentados; produção pendente |
-| [Manual de Uso](Manual-de-Uso) | 2.3 | Uso do MVP técnico; não autoriza operação real |
+| [Manual de Uso](Manual-de-Uso) | 2.5 | Uso do MVP técnico e correção supervisionada documentados; não autoriza operação real |
 | [Retenção, Backup e Continuidade](Retencao-Backup-e-Continuidade) | contínuo | Direção operacional aprovada; provisionamento e exercício pendentes |
 | [Observabilidade](Observabilidade) | contínuo | Instrumentação disponível; operação externa pendente |
 
@@ -190,7 +190,6 @@ A versão detalhada e revisável desta matriz está no repositório em
 - [Issues #266 e #267](https://github.com/ifpebj-ti/controle-acesso-veiculos/issues/266): identificador institucional no backend e no frontend;
 - [Issue #269](https://github.com/ifpebj-ti/controle-acesso-veiculos/issues/269): acesso excepcional após o fechamento da portaria;
 - [Issue #272](https://github.com/ifpebj-ti/controle-acesso-veiculos/issues/272): relatórios e exportação segura;
-- [Issue #274](https://github.com/ifpebj-ti/controle-acesso-veiculos/issues/274): integrar no frontend e validar a correção supervisionada pelo Setor de Transporte; a política do backend foi entregue pela Issue #341;
 - [Issue #275](https://github.com/ifpebj-ti/controle-acesso-veiculos/issues/275): estudantes autorizados a conduzir;
 - [Issue #30](https://github.com/ifpebj-ti/controle-acesso-veiculos/issues/30): retenção, backup externo, recuperação e contingência;
 - [Issue #382](https://github.com/ifpebj-ti/controle-acesso-veiculos/issues/382): ambiente econômico e seguro de homologação na OCI;
@@ -239,6 +238,7 @@ essas decisões nem constitui um deploy realizado.
 | 1º de outubro | Baseline reproduzível de backup protegido na OCI e protocolo de piloto operacional acompanhado incorporados à `main`; provisionamento e execução permanecem pendentes |
 | 2 de outubro | ADR 0004 incorporada pelo PR #392 com topologia proposta, alternativas e gate de preflight para a homologação OCI; nenhum recurso criado |
 | 3 de outubro | Roteiro de preflight OCI incorporado pelo PR #395, separando consulta somente leitura, revisão do plano e aplicação autorizada; execução ainda pendente |
+| 3 de outubro | Correção descritiva supervisionada pelo Setor de Transporte integrada pelo PR #396, sem ampliar entrada, saída ou encerramento excepcional |
 
 O detalhamento histórico permanece verificável no
 [histórico da Wiki](https://github.com/ifpebj-ti/controle-acesso-veiculos.wiki.git),
