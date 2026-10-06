@@ -31,13 +31,17 @@ Esta wiki centraliza toda a documentação do projeto integrador: visão, requis
 > externo e sobrevive à substituição da API; o provisionamento definitivo desse
 > armazenamento e dos segredos na OCI permanece pendente. A suíte validada na
 > integração reúne 262 testes de
-> backend e 437 de frontend em 45 arquivos, além das
+> backend e 440 de frontend em 45 arquivos, além das
 > verificações de acessibilidade e dos checks de CI.
 > O frontend possui um [contrato de tokens semânticos](https://github.com/ifpebj-ti/controle-acesso-veiculos/blob/main/docs/development/frontend-design-tokens.md)
 > com regressões automatizadas de contraste para valores claros e escuros. Os
 > valores escuros são apenas uma fundação técnica: nenhum seletor de tema está
 > ativo. As páginas autenticadas passaram a ser carregadas sob demanda, reduzindo
 > o JavaScript inicial sem elevar o limite de aviso do Vite.
+> Os testes do login também protegem a estrutura semântica, a ordem de foco e a
+> ausência de escala global; em telas baixas, o conteúdo preserva os controles e
+> utiliza rolagem vertical natural. Essa correção não representa aprovação
+> institucional do desenho, cuja modernização permanece planejada.
 > Para desenvolvimento e QA, a API também publica o contrato em
 > `/openapi/v1.json` e a interface Swagger em `/swagger`, ambos restritos ao
 > ambiente `Development`; essa exploração manual não substitui testes

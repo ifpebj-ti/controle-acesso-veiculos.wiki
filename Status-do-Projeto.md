@@ -1,6 +1,6 @@
 # Status do Projeto
 
-**Versão do documento:** 1.12<br>
+**Versão do documento:** 1.13<br>
 **Data de referência:** 5 de outubro de 2026<br>
 **Baseline de código:** tag anotada [`v0.3.0`](https://github.com/ifpebj-ti/controle-acesso-veiculos/releases/tag/v0.3.0) no commit `be49b67`<br>
 **Situação:** MVP técnico integrado; homologação institucional e implantação em produção permanecem pendentes
@@ -63,7 +63,7 @@ não comprova capacidade, custo ou provisionamento.
 | Área | Evidência atual | Situação |
 |---|---|---|
 | Backend | .NET 10, Clean Architecture adaptada e 262 testes automatizados | Implementado e validado na CI |
-| Frontend | React, TypeScript, Vite, tokens semânticos, carregamento sob demanda por rota, acessibilidade automatizada e 437 testes em 45 arquivos | Fundação técnica implementada e validada na CI; migração visual e seletor de tema permanecem futuros |
+| Frontend | React, TypeScript, Vite, tokens semânticos, carregamento sob demanda por rota, acessibilidade automatizada e 440 testes em 45 arquivos | Fundação técnica implementada e validada na CI; migração visual e seletor de tema permanecem futuros |
 | Banco | PostgreSQL 16, 13 entidades e 16 migrations versionadas | Implementado; produção pendente |
 | Segurança | STRIDE, autenticação renovável, key ring persistente protegido por X.509, RBAC no servidor, auditoria, rate limiting, CodeQL, Dependency Review, Trivy, SBOM, proveniência, ZAP passivo, Push Protection e correções automáticas do Dependabot | Controles técnicos implementados; provisionamento de produção e risco operacional residual documentados |
 | Governança do repositório | `SECURITY.md`, `CONTRIBUTING.md`, CODEOWNERS para roteamento por área, revisão obrigatória por pares, invalidação de aprovação obsoleta, resolução de conversas e actions fixadas por SHA | Implementado; não substitui governança operacional do ambiente institucional |
@@ -240,6 +240,7 @@ essas decisões nem constitui um deploy realizado.
 | 3 de outubro | Roteiro de preflight OCI incorporado pelo PR #395, separando consulta somente leitura, revisão do plano e aplicação autorizada; execução ainda pendente |
 | 3 de outubro | Correção descritiva supervisionada pelo Setor de Transporte integrada pelo PR #396, sem ampliar entrada, saída ou encerramento excepcional |
 | 5 de outubro | Lint de artefatos gerados corrigido, tokens semânticos com testes de contraste incorporados e rotas autenticadas divididas para reduzir o carregamento inicial pelos PRs #398, #408 e #399 |
+| 5 de outubro | Login adaptado a telas com pouca altura pelo PR #411, preservando dimensões dos controles e usando rolagem vertical natural, sem escala global; a aprovação institucional do desenho permanece pendente |
 
 O detalhamento histórico permanece verificável no
 [histórico da Wiki](https://github.com/ifpebj-ti/controle-acesso-veiculos.wiki.git),

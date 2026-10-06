@@ -5,7 +5,7 @@
 **Disciplina:** Projeto Integrador — Práticas Reais de Software e Segurança  
 **Equipe:** José Ernandes Gonçalves Costa; Raíssa Beatriz Marinho dos Santos  
 **Cliente inicial:** Eurico Lopes — Setor de Transporte  
-**Versão:** 0.33<br>
+**Versão:** 0.34<br>
 **Status:** Suítes automatizadas de backend e frontend implementadas; carga, testes ponta a ponta e homologação pendentes<br>
 **Data de referência:** 5 de outubro de 2026<br>
 **Documentos relacionados:** MVP e Fluxo Digital v0.1; Requisitos e Backlog v0.3; Regras de Negócio v0.1; Modelo de Dados v0.3; Arquitetura de Software — arc42 v0.2; Segurança e Privacidade v0.1; Decisão de Stack Tecnológica v0.2; Guia de Execução, Configuração, Deploy e Operação v0.2  
@@ -22,9 +22,10 @@ foram preservados para revisão da equipe.
 Estado atual:
 
 - 262 testes de backend estão integrados à `main`, incluindo integração com PostgreSQL real;
-- 437 testes frontend em 45 arquivos estão integrados à `main`, cobrindo fluxos
+- 440 testes frontend em 45 arquivos estão integrados à `main`, cobrindo fluxos
   críticos, estados de consulta, navegação por perfil e regressões de
-  acessibilidade, contrato dos tokens semânticos e contraste;
+  acessibilidade, contrato dos tokens semânticos, contraste e comportamento do
+  login em telas com pouca altura sem escala global;
 - a CI do frontend executa ESLint, Vitest com Testing Library e auditoria
   automatizada com axe-core antes do build;
 - os testes de integração utilizam PostgreSQL 16 real e descartável por
@@ -60,7 +61,7 @@ Este documento define a estratégia preliminar de testes para o sistema de Contr
 
 O objetivo é orientar como o projeto deverá verificar a qualidade do sistema antes, durante e após a implementação do MVP, considerando os fluxos de entrada e saída de veículos, os veículos institucionais, as consultas, as permissões, a auditoria, a segurança, a privacidade e a contingência.
 
-A estratégia distingue o que já existe — 262 testes de backend, 437 de frontend e barreiras de CI na baseline de 05/10/2026 — do planejamento ainda não implementado, como homologação institucional, carga e testes dos futuros casos de uso.
+A estratégia distingue o que já existe — 262 testes de backend, 440 de frontend e barreiras de CI na baseline de 05/10/2026 — do planejamento ainda não implementado, como homologação institucional, carga e testes dos futuros casos de uso.
 
 A baseline acadêmica foi preservada, mas as tabelas de estado desta versão prevalecem quando houver divergência com o planejamento original.
 
@@ -1132,8 +1133,8 @@ As evidências esperadas durante a implementação incluem:
 ### Estado atual
 
 - Ferramentas de teste backend: xUnit v3, Microsoft Testing Platform, Testcontainers e `WebApplicationFactory` implementados.
-- Testes na `main`: 262 testes de backend, incluindo integração com PostgreSQL real, além de 437 testes de frontend.
-- Testes frontend na `main`: 437 testes em 45 arquivos com Vitest, Testing Library e axe-core.
+- Testes na `main`: 262 testes de backend, incluindo integração com PostgreSQL real, além de 440 testes de frontend.
+- Testes frontend na `main`: 440 testes em 45 arquivos com Vitest, Testing Library e axe-core.
 - Pipeline: Workflows de backend, frontend, containers, recuperação com manifesto SHA-256 e dados de demonstração implementados.
 - Cobertura: coletada como Cobertura pela CI, sem meta percentual aprovada.
 - Ambiente de homologação: Ainda não existe ou não foi confirmado.
@@ -1296,6 +1297,14 @@ As evidências esperadas durante a implementação incluem:
 - Atualizada a baseline para 254 testes de backend e 432 testes frontend em 44 arquivos.
 - Registrados o manifesto SHA-256, sua validação antes da restauração e o teste negativo de adulteração da Issue #308 e do PR #309.
 - Mantidos como pendentes autenticidade, criptografia, armazenamento externo e exercício institucional da Issue #30.
+
+### Principais alterações da versão 0.34
+
+- Atualizada a baseline para 440 testes frontend em 45 arquivos após o PR #411.
+- Registrada a proteção automatizada da estrutura semântica, da ordem de foco e
+  da ausência de escala global no login.
+- Mantida a aprovação institucional da modernização visual como etapa
+  separada.
 
 ### Principais alterações da versão 0.33
 
