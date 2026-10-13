@@ -13,7 +13,7 @@ na organização dos registros e na segurança do campus.
 
 Esta wiki centraliza toda a documentação do projeto integrador: visão, requisitos, arquitetura, segurança, operação, testes e status das sprints.
 
-> **Estado em 05/10/2026:** o MVP técnico está integrado na `main`, com frontend,
+> **Estado em 13/10/2026:** o MVP técnico está integrado na `main`, com frontend,
 > API .NET 10, PostgreSQL, 16 migrations e fluxos autenticados para acesso geral,
 > frota, motoristas, eventos, resumo diário, contas e auditoria. A autenticação
 > possui access token curto, renovação por cookie protegido, rotação, revogação,
@@ -31,17 +31,22 @@ Esta wiki centraliza toda a documentação do projeto integrador: visão, requis
 > externo e sobrevive à substituição da API; o provisionamento definitivo desse
 > armazenamento e dos segredos na OCI permanece pendente. A suíte validada na
 > integração reúne 262 testes de
-> backend e 440 de frontend em 45 arquivos, além das
+> backend e 495 de frontend em 48 arquivos, além das
 > verificações de acessibilidade e dos checks de CI.
 > O frontend possui um [contrato de tokens semânticos](https://github.com/ifpebj-ti/controle-acesso-veiculos/blob/main/docs/development/frontend-design-tokens.md)
 > com regressões automatizadas de contraste para valores claros e escuros. Os
 > valores escuros são apenas uma fundação técnica: nenhum seletor de tema está
 > ativo. As páginas autenticadas passaram a ser carregadas sob demanda, reduzindo
 > o JavaScript inicial sem elevar o limite de aviso do Vite.
-> Os testes do login também protegem a estrutura semântica, a ordem de foco e a
-> ausência de escala global; em telas baixas, o conteúdo preserva os controles e
-> utiliza rolagem vertical natural. Essa correção não representa aprovação
-> institucional do desenho, cuja modernização permanece planejada.
+> A modernização visual foi incorporada nas superfícies de autenticação,
+> navegação, operação, supervisão e administração pelos PRs #419, #420 e #426.
+> Ela preserva contratos, permissões e fluxos existentes, utiliza componentes e
+> tokens semânticos compartilhados e mantém acessibilidade automatizada. O tema
+> escuro ainda não foi ativado e a aceitação institucional continua separada da
+> integração técnica.
+> O resumo administrativo usa apenas agregados reais fornecidos pela API: fluxo
+> horário, categorias de acesso, tipos de veículo e série de 14 dias. Respostas
+> vazias permanecem vazias, sem números fictícios, nomes, placas ou documentos.
 > Para desenvolvimento e QA, a API também publica o contrato em
 > `/openapi/v1.json` e a interface Swagger em `/swagger`, ambos restritos ao
 > ambiente `Development`; essa exploração manual não substitui testes

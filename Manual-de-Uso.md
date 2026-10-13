@@ -2,9 +2,9 @@
 
 **Projeto:** Controle de Acesso de Veículos  
 **Instituição:** Instituto Federal de Pernambuco — Campus Belo Jardim  
-**Versão:** 2.5<br>
+**Versão:** 2.6<br>
 **Status:** Fluxos geral e institucional, catálogos, autorizações de eventos, resumo operacional, administração de contas, primeiro acesso obrigatório e consulta da auditoria integrados no frontend para desenvolvimento e QA; produto ainda não liberado para operação real<br>
-**Data de referência:** 5 de outubro de 2026<br>
+**Data de referência:** 13 de outubro de 2026<br>
 
 ---
 
@@ -67,7 +67,7 @@ orienta a navegação; a autorização efetiva continua sendo aplicada pelo serv
 
 Carregamento, resposta vazia, indisponibilidade e acesso negado possuem estados distintos. Se uma consulta falhar, resultados anteriores são removidos, a quantidade não é apresentada como zero e a interface oferece “Tentar novamente”. Uma mensagem de lista vazia aparece apenas quando a API responde com sucesso sem itens.
 
-Essas telas não devem ser usadas na operação real da portaria antes da homologação institucional, definição do ambiente e conclusão dos controles operacionais pendentes. Administração e visão geral ainda contêm partes demonstrativas claramente identificadas.
+Essas telas não devem ser usadas na operação real da portaria antes da homologação institucional, definição do ambiente e conclusão dos controles operacionais pendentes. A visão administrativa utiliza agregados reais da API e não fabrica números de demonstração quando não há registros.
 
 ### 3.2. Catálogo ativo de veículos institucionais
 
@@ -112,6 +112,13 @@ Este incremento foi incorporado pela [Issue #152](https://github.com/ifpebj-ti/c
 ### 3.6. Resumo operacional diário
 
 O caminho `/visao-geral` consulta `GET /operations/daily-summary`. Os quatro perfis autenticados podem selecionar uma data local e consultar três grupos de totais: entradas, saídas e registros gerais abertos; saídas, retornos e utilizações institucionais abertas; entradas vinculadas a eventos e quantidade de eventos com entradas.
+
+Para o Administrador, o mesmo contrato também apresenta o fluxo horário de
+entradas e saídas, a distribuição por categoria de acesso e tipo de veículo e
+uma série limitada aos 14 dias encerrados na data escolhida. Os gráficos possuem
+alternativas textuais e estados vazios; nenhum total é inventado quando a API
+retorna zero registros. Esses agregados não incluem nomes, placas, documentos
+ou identificadores dos registros.
 
 “No início” representa registros recebidos do dia anterior. “No fim” representa os registros que permanecem abertos ao final do período consultado. Esses números não classificam atraso, irregularidade, ocorrência nem fechamento formal de turno. A resposta é agregada e não contém nomes, documentos, placas, itinerários ou observações.
 
@@ -387,3 +394,4 @@ Cada fluxo somente deverá ser marcado como disponível quando:
 | 2.3 | 24/09/2026 | Registrada a manutenção de autorizações de eventos exclusiva do Administrador após a Issue #270 e o PR #280 |
 | 2.4 | 29/09/2026 | Registrados dois Administradores funcionais e entrega direta da credencial temporária conforme a Issue #220 e o PR #304 |
 | 2.5 | 05/10/2026 | Sincronizada a correção descritiva supervisionada pelo Setor de Transporte incorporada pelo PR #396 |
+| 2.6 | 13/10/2026 | Sincronizadas a modernização visual dos PRs #419, #420 e #426 e as métricas operacionais reais do PR #425 |

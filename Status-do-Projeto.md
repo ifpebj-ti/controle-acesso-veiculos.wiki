@@ -1,7 +1,7 @@
 # Status do Projeto
 
-**Versão do documento:** 1.13<br>
-**Data de referência:** 5 de outubro de 2026<br>
+**Versão do documento:** 1.14<br>
+**Data de referência:** 13 de outubro de 2026<br>
 **Baseline de código:** tag anotada [`v0.3.0`](https://github.com/ifpebj-ti/controle-acesso-veiculos/releases/tag/v0.3.0) no commit `be49b67`<br>
 **Situação:** MVP técnico integrado; homologação institucional e implantação em produção permanecem pendentes
 
@@ -20,6 +20,13 @@ Estão integrados os fluxos autenticados de entrada e saída geral, acessos em
 aberto, histórico, correção descritiva, encerramento excepcional auditado, frota,
 motoristas autorizados, utilizações institucionais, autorizações de eventos,
 resumo diário, administração de contas e consulta restrita da auditoria.
+
+As superfícies de autenticação, navegação, operação, supervisão e administração
+usam o sistema visual semântico modernizado. O painel administrativo apresenta
+somente agregados reais da API — fluxo horário, categorias de acesso, tipos de
+veículo e série de 14 dias — sem fabricar valores quando não há registros. A
+ativação de tema escuro e a aceitação institucional do desenho permanecem etapas
+separadas.
 
 A autenticação usa access token curto e renovação no servidor por cookie
 protegido, com rotação, revogação, proteção CSRF, logout, credencial temporária
@@ -63,7 +70,7 @@ não comprova capacidade, custo ou provisionamento.
 | Área | Evidência atual | Situação |
 |---|---|---|
 | Backend | .NET 10, Clean Architecture adaptada e 262 testes automatizados | Implementado e validado na CI |
-| Frontend | React, TypeScript, Vite, tokens semânticos, carregamento sob demanda por rota, acessibilidade automatizada e 440 testes em 45 arquivos | Fundação técnica implementada e validada na CI; migração visual e seletor de tema permanecem futuros |
+| Frontend | React, TypeScript, Vite, sistema visual semântico, carregamento sob demanda por rota, acessibilidade automatizada e 495 testes em 48 arquivos | Modernização das superfícies integrada e validada na CI; seletor de tema e aceitação institucional permanecem pendentes |
 | Banco | PostgreSQL 16, 13 entidades e 16 migrations versionadas | Implementado; produção pendente |
 | Segurança | STRIDE, autenticação renovável, key ring persistente protegido por X.509, RBAC no servidor, auditoria, rate limiting, CodeQL, Dependency Review, Trivy, SBOM, proveniência, ZAP passivo, Push Protection e correções automáticas do Dependabot | Controles técnicos implementados; provisionamento de produção e risco operacional residual documentados |
 | Governança do repositório | `SECURITY.md`, `CONTRIBUTING.md`, CODEOWNERS para roteamento por área, revisão obrigatória por pares, invalidação de aprovação obsoleta, resolução de conversas e actions fixadas por SHA | Implementado; não substitui governança operacional do ambiente institucional |
@@ -241,6 +248,7 @@ essas decisões nem constitui um deploy realizado.
 | 3 de outubro | Correção descritiva supervisionada pelo Setor de Transporte integrada pelo PR #396, sem ampliar entrada, saída ou encerramento excepcional |
 | 5 de outubro | Lint de artefatos gerados corrigido, tokens semânticos com testes de contraste incorporados e rotas autenticadas divididas para reduzir o carregamento inicial pelos PRs #398, #408 e #399 |
 | 5 de outubro | Login adaptado a telas com pouca altura pelo PR #411, preservando dimensões dos controles e usando rolagem vertical natural, sem escala global; a aprovação institucional do desenho permanece pendente |
+| 12–13 de outubro | Modernização de autenticação, navegação, operação, supervisão e administração incorporada pelos PRs #419, #420 e #426; agregados operacionais reais adicionados à API pelo PR #425; baseline frontend elevada a 495 testes em 48 arquivos |
 
 O detalhamento histórico permanece verificável no
 [histórico da Wiki](https://github.com/ifpebj-ti/controle-acesso-veiculos.wiki.git),
