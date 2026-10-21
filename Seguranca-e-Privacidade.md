@@ -20,9 +20,12 @@
 > geral e institucional estão implementados. O fluxo de eventos preserva a
 > leitura para os quatro perfis e restringe criação, alteração e cancelamento ao
 > Administrador, conforme a política aplicada no servidor. Ele valida estado, período,
-> placa e cota dentro da transação e serializa o consumo concorrente. A auditoria
-> registra identificadores sem copiar nome do evento, responsável, área,
-> observação ou placa. O resumo operacional diário é autorizado para os quatro
+> contato operacional, estacionamento, placa e cota dentro da transação e serializa
+> o consumo concorrente. O contato é limitado à finalidade de atendimento do
+> evento e não deve aparecer em logs ou mensagens técnicas. A auditoria registra
+> identificadores, estado operacional, presença de contato, opção controlada de
+> estacionamento e quantidades, sem copiar nome do evento, responsável, valor do
+> contato, área, observação ou placa. O resumo operacional diário é autorizado para os quatro
 > perfis do MVP e retorna somente totais agregados, limites UTC e o fuso aplicado;
 > não inclui nomes, documentos, placas, motoristas, itinerários ou observações.
 > O servidor possui access token curto, sessão renovável por refresh token opaco

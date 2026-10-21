@@ -178,7 +178,7 @@ O backend utiliza .NET 10, Entity Framework Core 10 e Npgsql. O `ControleAcessoV
 | Usuario | FKs inteiras para Pessoa e Perfil | e-mail único, hash da senha, ativo e datas |
 | RegistroAcesso | FKs para Veiculo, Pessoa, CategoriaAcesso, regra opcional de evento e usuários responsáveis | entrada/saída, objetivo, status, observação e datas |
 | UsoVeiculoInstitucional | FKs para Veiculo, motorista, RegistroAcesso opcional e usuários responsáveis | saída/retorno, quilometragem, itinerário, status e datas |
-| EventoAcesso | FKs para usuários criador e atualizador | nome, responsável, início/fim UTC, área, pernoite, observação, estado e datas |
+| EventoAcesso | FKs para usuários criador e atualizador | nome, responsável, contato operacional anulável para registros anteriores, início/fim UTC, área, estacionamento controlado, pernoite, observação, estado e datas |
 | AutorizacaoVeiculoEvento | FK para EventoAcesso | tipo normalizado, quantidade e placa normalizada opcional |
 | Auditoria | FK para Usuario e identificador inteiro do registro afetado | entidade, ação, estados anterior/posterior em `jsonb`, detalhes e data/hora |
 

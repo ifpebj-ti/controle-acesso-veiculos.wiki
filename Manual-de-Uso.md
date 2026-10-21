@@ -95,9 +95,18 @@ O caminho `/eventos` consulta `GET /event-authorizations` com filtros por perío
 
 A interface distingue a vigência do evento, a quantidade prevista, as entradas já registradas e a quantidade restante. Cada regra representa uma placa específica, que corresponde a exatamente um veículo, ou uma cota por tipo com a quantidade permitida pelo contrato atual. O cancelamento é lógico, exige confirmação e preserva o histórico. A tela não registra uma entrada diretamente nem trata a autorização antecipada como abertura automática do portão.
 
+Na criação e na edição, o Administrador informa um contato operacional do
+responsável em formato de e-mail ou telefone e escolhe uma das opções fechadas
+de estacionamento: **A definir**, **Interno** ou **Externo**. Porteiro e
+Vigilante visualizam essas informações na consulta para orientar o atendimento.
+Eventos anteriores à inclusão dos campos podem aparecer como **Contato não
+informado** e **A definir**, sem preenchimento fictício. A indicação de
+estacionamento é somente informativa: ela não libera o veículo nem substitui a
+conferência e o registro individual da entrada.
+
 Carregamento, resposta vazia, falha e acesso negado possuem apresentações distintas. Um período inválido é informado junto aos dois campos, não consulta a API e não remove o último resultado válido. Se uma criação, alteração ou cancelamento for persistido e somente a atualização da lista falhar, a mensagem diferencia os dois resultados; “Tentar novamente” repete apenas a consulta, sem repetir a mutação. Erros gerais de uma regra e erros específicos são associados semanticamente aos controles para tecnologias assistivas.
 
-Este incremento foi incorporado pela [Issue #148](https://github.com/ifpebj-ti/controle-acesso-veiculos/issues/148) e pelo [PR #149](https://github.com/ifpebj-ti/controle-acesso-veiculos/pull/149). A matriz de manutenção foi restringida posteriormente pela [Issue #270](https://github.com/ifpebj-ti/controle-acesso-veiculos/issues/270) e pelo [PR #280](https://github.com/ifpebj-ti/controle-acesso-veiculos/pull/280). Reativação de eventos cancelados não é oferecida porque esse contrato não existe na API. A validação institucional e a liberação para uso real continuam separadas da integração técnica.
+Este incremento foi incorporado pela [Issue #148](https://github.com/ifpebj-ti/controle-acesso-veiculos/issues/148) e pelo [PR #149](https://github.com/ifpebj-ti/controle-acesso-veiculos/pull/149). A matriz de manutenção foi restringida posteriormente pela [Issue #270](https://github.com/ifpebj-ti/controle-acesso-veiculos/issues/270) e pelo [PR #280](https://github.com/ifpebj-ti/controle-acesso-veiculos/pull/280). Contato e estacionamento foram integrados pela [Issue #450](https://github.com/ifpebj-ti/controle-acesso-veiculos/issues/450), pelo backend do [PR #457](https://github.com/ifpebj-ti/controle-acesso-veiculos/pull/457) e pelo frontend do [PR #459](https://github.com/ifpebj-ti/controle-acesso-veiculos/pull/459). Reativação de eventos cancelados não é oferecida porque esse contrato não existe na API. A validação institucional e a liberação para uso real continuam separadas da integração técnica.
 
 ### 3.5. Utilizações de veículos institucionais
 

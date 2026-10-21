@@ -452,13 +452,19 @@ A autorização ou registro de evento poderá conter:
 
 - Nome do evento.
 - Responsável.
+- Contato operacional do responsável, em formato de e-mail ou telefone.
 - Data.
 - Horário.
 - Local.
 - Área autorizada.
+- Estacionamento: A definir, Interno ou Externo.
 - Veículos autorizados.
 - Limite de veículos.
 - Observações.
+
+O estacionamento orienta a operação, mas não representa autorização automática
+de entrada. Eventos anteriores podem permanecer com contato ausente e
+estacionamento **A definir**, sem que o sistema invente informações.
 
 ### RN-038 — Limite de veículos
 
