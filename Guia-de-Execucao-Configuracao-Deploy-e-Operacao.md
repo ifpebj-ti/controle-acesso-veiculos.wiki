@@ -5,20 +5,20 @@
 **Disciplina:** Projeto Integrador — Práticas Reais de Software e Segurança  
 **Equipe:** José Ernandes Gonçalves Costa; Raíssa Beatriz Marinho dos Santos  
 **Cliente inicial:** Eurico Lopes — Setor de Transporte  
-**Versão:** 0.29<br>
-**Status:** Execução local, containers, release técnica no GHCR e baseline DAST passiva documentados; deploy e operação de produção pendentes<br>
-**Data de referência:** 30 de setembro de 2026<br>
+**Versão:** 0.30<br>
+**Status:** Execução local, containers, release técnica no GHCR e homologação OCI documentados; produção institucional pendente<br>
+**Data de referência:** 23 de outubro de 2026<br>
 **Issue relacionada:** #13 — Criar guia de execução, configuração, deploy e operação  
 **Documentos relacionados:** MVP e Fluxo Digital v0.1; Requisitos e Backlog v0.3; Modelo de Dados v0.3; Arquitetura de Software — arc42 v0.2; Segurança e Privacidade v0.1; Estratégia de Testes v0.2; Decisão de Stack Tecnológica v0.2  
 
 ---
 
-## Estado técnico consolidado — 30 de setembro de 2026
+## Estado técnico consolidado — 23 de outubro de 2026
 
-A `main` utiliza 16 migrations e possui 258 testes automatizados no backend,
-incluindo integração com PostgreSQL real via Testcontainers, além de 432 testes
-automatizados no frontend. A aplicação
-local integrada possui frontend funcional, API e PostgreSQL em containers. O
+A `main` utiliza 16 migrations e possui 262 testes automatizados no backend,
+incluindo integração com PostgreSQL real via Testcontainers, além de 553 testes
+automatizados em 53 arquivos do frontend. A aplicação integrada possui frontend
+funcional, API e PostgreSQL em containers no ambiente local e na homologação. O
 endpoint demonstrativo `/weatherforecast` foi removido; validações técnicas
 devem utilizar os health checks e endpoints reais do produto.
 
@@ -38,11 +38,12 @@ compartilhável e seus XML são protegidos por certificado X.509 externo. O
 Compose local monta certificado e senha como segredos somente leitura; o Compose
 de produção exige volume externo e falha de forma fechada sem a configuração. O
 ensaio automatizado substitui o contêiner da API e confirma que um token
-antifalsificação anterior continua válido. Na OCI, o volume compartilhado e o
-serviço de segredos ainda precisam ser provisionados pela Issue #311.
+antifalsificação anterior continua válido. Na homologação OCI, o armazenamento
+persistente e os segredos montados permitem operar a stack; a gestão definitiva
+por serviço de segredos e o backup externo permanecem pendentes na Issue #311.
 
-Produção, backup externo protegido, collector, alertas, retenção, RPO, RTO e
-contingência continuam pendentes. As seções datadas abaixo preservam o histórico
+Produção, backup externo protegido, collector, alertas, comprovação de RPO/RTO e
+exercício de contingência continuam pendentes. As seções datadas abaixo preservam o histórico
 dos incrementos e não devem ser interpretadas isoladamente como o estado atual.
 
 ## Baseline DAST passiva com OWASP ZAP — 16 de setembro de 2026
@@ -179,18 +180,18 @@ Inspeção do manifesto:
 
 ```bash
 docker buildx imagetools inspect \
-  ghcr.io/ifpebj-ti/controle-acesso-veiculos-backend:0.3.0
+  ghcr.io/ifpebj-ti/controle-acesso-veiculos-backend:0.4.0
 
 docker buildx imagetools inspect \
-  ghcr.io/ifpebj-ti/controle-acesso-veiculos-frontend:0.3.0
+  ghcr.io/ifpebj-ti/controle-acesso-veiculos-frontend:0.4.0
 ```
 
-Na execução de release `36647783284`, associada ao commit `be49b67`, foram
+Na execução de release `39887192955`, associada ao commit `7c0619e`, foram
 verificados externamente:
 
 ```text
-backend  sha256:5c620d3c6609144c8cc0f53c1505dd3c2414d206aa29d69f96b6ab64b24d31b0
-frontend sha256:cd9ed896b47327a6ca71f191284e71988411ffc608b3d1e634d1a9df01b8ddc1
+backend  sha256:c14ec8fe6b6c6719755924ec687b69dabbc486bdeb25d3d1cf3d87558a808c48
+frontend sha256:c39240dcff6ad9d9db157118099dc7b18ece0dcfabf59420f1838408c50ee620
 ```
 
 Cada digest final possui uma atestação SLSA de proveniência e duas atestações
@@ -201,25 +202,48 @@ do ambiente institucional.
 
 As tags `sha-<commit>` identificam a revisão exata de uma release. Tags antigas
 de `main` permanecem como histórico, mas não são atualizadas pela política atual.
-Para `v0.3.0`, as referências imutáveis são:
+Para `v0.4.0`, as referências imutáveis são:
 
 ```text
-backend  sha-be49b67734a1db7d2d36525e41e892ddcd8c3247
-frontend sha-be49b67734a1db7d2d36525e41e892ddcd8c3247
+backend  sha-7c0619e6cb1abe226b78e26a6be2f11a607facea
+frontend sha-7c0619e6cb1abe226b78e26a6be2f11a607facea
 ```
 
 Exemplo:
 
 ```bash
-docker pull ghcr.io/ifpebj-ti/controle-acesso-veiculos-backend:sha-be49b67734a1db7d2d36525e41e892ddcd8c3247
+docker pull ghcr.io/ifpebj-ti/controle-acesso-veiculos-backend:0.4.0
 ```
 
 Pacotes privados exigem autenticação com `read:packages`. A visibilidade pública
 deve ser decidida e configurada por um responsável da organização. Registry não
 é ambiente de execução: HTTPS institucional, observabilidade, backups protegidos,
-promoção, rollback e deploy continuam pendentes.
+promoção, rollback e operação continuam necessários em cada ambiente.
 
-### Release técnica atual 0.3.0 — 29 de setembro de 2026
+### Release técnica atual 0.4.0 — 23 de outubro de 2026
+
+A tag anotada `v0.4.0` aponta para o commit revisado `7c0619e`. A execução
+[`39887192955`](https://github.com/ifpebj-ti/controle-acesso-veiculos/actions/runs/39887192955)
+validou os containers, o smoke test e o ZAP antes de publicar as variantes, os
+manifests e as tags no GHCR e registrar proveniência e SBOMs no GitHub Artifact
+Attestations. Para consumo operacional:
+
+```bash
+docker pull ghcr.io/ifpebj-ti/controle-acesso-veiculos-backend:0.4.0
+docker pull ghcr.io/ifpebj-ti/controle-acesso-veiculos-frontend:0.4.0
+```
+
+Os aliases semânticos resolvem para manifests com `linux/amd64` e `linux/arm64`:
+
+```text
+backend  sha256:c14ec8fe6b6c6719755924ec687b69dabbc486bdeb25d3d1cf3d87558a808c48
+frontend sha256:c39240dcff6ad9d9db157118099dc7b18ece0dcfabf59420f1838408c50ee620
+```
+
+A release está implantada no ambiente técnico de homologação. Isso não autoriza
+produção institucional nem uso de dados reais.
+
+### Release técnica histórica 0.3.0 — 29 de setembro de 2026
 
 A tag anotada `v0.3.0` aponta para o commit revisado `be49b67`. A execução
 [`36647783284`](https://github.com/ifpebj-ti/controle-acesso-veiculos/actions/runs/36647783284)
@@ -296,20 +320,20 @@ Verificação recomendada, exigindo também o workflow assinante e a origem:
 
 ```bash
 gh attestation verify \
-  oci://ghcr.io/ifpebj-ti/controle-acesso-veiculos-backend:0.3.0 \
+  oci://ghcr.io/ifpebj-ti/controle-acesso-veiculos-backend:0.4.0 \
   --repo ifpebj-ti/controle-acesso-veiculos \
   --signer-workflow ifpebj-ti/controle-acesso-veiculos/.github/workflows/ci-containers.yml \
-  --source-ref refs/tags/v0.3.0
+  --source-ref refs/tags/v0.4.0
 
 gh attestation verify \
-  oci://ghcr.io/ifpebj-ti/controle-acesso-veiculos-frontend:0.3.0 \
+  oci://ghcr.io/ifpebj-ti/controle-acesso-veiculos-frontend:0.4.0 \
   --repo ifpebj-ti/controle-acesso-veiculos \
   --signer-workflow ifpebj-ti/controle-acesso-veiculos/.github/workflows/ci-containers.yml \
-  --source-ref refs/tags/v0.3.0
+  --source-ref refs/tags/v0.4.0
 ```
 
-Na validação da release `v0.3.0`, backend e frontend apresentaram proveniência
-válida emitida para `refs/tags/v0.3.0`. Isso comprova origem e integridade, mas
+Na validação da release `v0.4.0`, backend e frontend apresentaram proveniência
+válida emitida para `refs/tags/v0.4.0`. Isso comprova origem e integridade, mas
 não substitui scan, SBOM, política de admissão ou deploy.
 
 ## SBOM atestado das imagens — 31 de agosto de 2026
@@ -325,10 +349,10 @@ Verificação e extração do SBOM:
 
 ```bash
 gh attestation verify \
-  oci://ghcr.io/ifpebj-ti/controle-acesso-veiculos-backend:0.3.0 \
+  oci://ghcr.io/ifpebj-ti/controle-acesso-veiculos-backend:0.4.0 \
   --repo ifpebj-ti/controle-acesso-veiculos \
   --signer-workflow ifpebj-ti/controle-acesso-veiculos/.github/workflows/ci-containers.yml \
-  --source-ref refs/tags/v0.3.0 \
+  --source-ref refs/tags/v0.4.0 \
   --predicate-type https://spdx.dev/Document \
   --format json \
   --jq '.[].verificationResult.statement.predicate' \
@@ -394,7 +418,7 @@ Este documento apresenta as instruções disponíveis e o planejamento de execu�
 
 O objetivo é orientar a equipe sobre como o ambiente de desenvolvimento deverá ser organizado, como a aplicação deverá ser configurada, como o código deverá ser versionado, como as alterações deverão passar por revisão, como a conteinerização e a pipeline deverão ser planejadas e como a solução poderá ser operada após a implementação.
 
-O desenvolvimento local, o banco, os containers e os workflows iniciais já possuem configuração no repositório. O PostgreSQL possui backup lógico, manifesto SHA-256, rejeição de adulteração e restauração isolada verificáveis localmente e na CI. Homologação, produção, deploy, monitoramento e backup externo protegido ainda não existem; instruções dessas áreas permanecem como planejamento e usam placeholders explícitos.
+O desenvolvimento local, o banco, os containers, os workflows e a homologação técnica na OCI possuem configuração versionada. O PostgreSQL possui backup lógico, manifesto SHA-256, rejeição de adulteração e restauração isolada verificáveis localmente e na CI. Produção institucional, monitoramento operado, backup externo protegido e exercício de recuperação permanecem pendentes; instruções dessas áreas usam placeholders explícitos quando ainda dependem de decisão institucional.
 
 O documento separa explicitamente:
 
@@ -481,7 +505,7 @@ Já foram produzidos documentos relacionados a:
 - Estratégia de Testes.
 - Decisão de Stack Tecnológica.
 
-A implementação inclui o monorepo, frontend funcional, backend .NET 10, modelo de domínio, persistência PostgreSQL, containers, CI, 262 testes de backend, 432 testes de frontend, autenticação com sessão renovável e encerramento por inatividade humana, ciclo administrativo de contas e consulta restrita da auditoria, controles HTTP, rate limiting e os fluxos geral e institucional. O produto ainda não está disponível para operação real.
+A implementação inclui o monorepo, frontend funcional, backend .NET 10, modelo de domínio, persistência PostgreSQL, containers, CI, 262 testes de backend, 553 testes de frontend em 53 arquivos, autenticação com sessão renovável e encerramento por inatividade humana, ciclo administrativo de contas e consulta restrita da auditoria, controles HTTP, rate limiting e os fluxos geral e institucional. O produto está disponível somente em homologação técnica e ainda não está liberado para operação institucional real.
 
 ### 4.2. Decisões técnicas registradas
 
@@ -496,10 +520,10 @@ A implementação inclui o monorepo, frontend funcional, backend .NET 10, modelo
 | Arquitetura | Monólito modular | Confirmada como direcionamento arquitetural |
 | Infraestrutura | Docker e Docker Compose | Configurados e endurecidos para o estágio atual |
 | Infraestrutura | GitHub Actions | Build, testes, cobertura e scans implementados |
-| Infraestrutura | VM Linux na OCI | Confirmada como direcionamento de implantação |
+| Infraestrutura | VM Linux privada na OCI, Load Balancer HTTPS, WAF e Bastion | Provisionados para homologação técnica |
 | Segurança | Autenticação e contas individuais | Ciclo técnico de login, renovação, revogação e logout implementado; recuperação de senha e política institucional pendentes |
 | Segurança | Rate limiting | Global por usuário/IP e específico para login; calibração distribuída pendente |
-| Infraestrutura | Proxy reverso e HTTPS | Pendentes |
+| Infraestrutura | Proxy reverso e HTTPS | Implementados na homologação; hostname e certificado publicamente confiável pendentes |
 | Operação | Logs, métricas e traces | Pendentes |
 | Operação | Backup e recuperação | Dump, manifesto e restauração isolada implementados; política e infraestrutura de produção pendentes |
 
@@ -512,21 +536,21 @@ A implementação inclui o monorepo, frontend funcional, backend .NET 10, modelo
 | Target framework do backend | `net10.0` |
 | Código-fonte da aplicação | Fundação, fluxos geral e institucional e manutenção controlada dos catálogos de frota e motoristas implementados |
 | Backend | Domínio, Application, API, segurança inicial e persistência implementados |
-| Frontend | Estrutura React criada; telas funcionais pendentes |
+| Frontend | Aplicação React funcional, responsiva e integrada à API |
 | Banco de dados PostgreSQL | PostgreSQL 16 configurado |
-| Migrations | Nove migrations versionadas |
+| Migrations | Dezesseis migrations versionadas |
 | Ambiente local | Documentado no README e neste guia |
-| Ambiente de homologação | Não existe ou não foi confirmado |
+| Ambiente de homologação | Provisionado na OCI com acesso público somente pelo Load Balancer protegido pelo WAF |
 | Ambiente de produção | Não definido |
 | Containerização | Dockerfiles e Compose configurados |
 | Pipeline | Workflows de aplicação, containers, dependências e recuperação do PostgreSQL implementados |
 | Lint | ESLint configurado no frontend |
 | Build | Backend e frontend configurados na CI |
-| Testes automatizados | 262 testes de backend na `main`, incluindo PostgreSQL via Testcontainers, além de 432 testes de frontend |
+| Testes automatizados | 262 testes de backend na `main`, incluindo PostgreSQL via Testcontainers, além de 553 testes de frontend em 53 arquivos |
 | Cobertura de testes | Coleta e artefato implementados; meta não definida |
 | Monitoramento | Instrumentação OpenTelemetry opt-in implementada; collector, painéis e alertas pendentes |
 | Backup | Dump, manifesto SHA-256 e restauração local verificáveis; armazenamento protegido de produção pendente |
-| Deploy | Não realizado |
+| Deploy | Release `v0.4.0` implantada na homologação técnica; produção não realizada |
 
 ### 4.4. Princípio de continuidade
 
@@ -905,7 +929,7 @@ security: restringir acesso à correção de registros
 
 O projeto utiliza tags Git anotadas, GitHub Releases e `CHANGELOG.md` para
 incrementos relevantes e versões demonstráveis. A primeira versão publicada é
-`v0.2.0`, e a versão técnica atual é `v0.3.0`.
+`v0.2.0`, e a versão técnica atual é `v0.4.0`.
 
 A convenção segue Semantic Versioning no formato:
 
@@ -916,14 +940,14 @@ v<MAJOR>.<MINOR>.<PATCH>
 Exemplo atual:
 
 ```text
-v0.3.0
+v0.4.0
 ```
 
 Não deve ser criada release antes de existir um incremento implementado, testado
 e demonstrável. A publicação das tags semânticas de container ocorre somente
 depois da validação do commit marcado e não substitui aprovação de produção.
 
-**Classificação:** Implementado e verificado na release técnica `v0.3.0`.
+**Classificação:** Implementado e verificado na release técnica `v0.4.0`.
 
 ---
 
@@ -1394,7 +1418,7 @@ Características esperadas:
 
 ### 14.2. Homologação
 
-O ambiente de homologação deverá permitir validação integrada antes do uso real.
+O ambiente de homologação permite validação integrada antes do uso real.
 
 Características esperadas:
 
@@ -1406,9 +1430,14 @@ Características esperadas:
 - Registro de erros e pendências.
 - Possibilidade futura de teste básico de carga.
 
-O ambiente de homologação ainda não existe ou não foi confirmado.
+O ambiente técnico de homologação está provisionado na OCI com dados fictícios,
+VM Ubuntu privada, Load Balancer HTTPS protegido pelo WAF e acesso administrativo
+temporário pelo OCI Bastion. O certificado atual é temporário e não possui uma
+cadeia publicamente confiável; antes do piloto ampliado, deve ser substituído por
+hostname e certificado válidos. O ambiente não está autorizado para produção ou
+para tratamento de dados institucionais reais.
 
-**Classificação:** Futuro e pendente.
+**Classificação:** Implementado para homologação técnica; piloto observado pendente.
 
 ### 14.3. Produção
 
@@ -1437,15 +1466,17 @@ O ambiente de produção ainda não foi definido.
 
 ### 15.1. Situação atual
 
-Nenhum deploy foi realizado.
+A release técnica `v0.4.0` está implantada em homologação na OCI. A VM Ubuntu não
+possui IP público; a entrada ocorre pelo OCI Load Balancer HTTPS protegido pelo
+WAF, e a administração temporária usa OCI Bastion. PostgreSQL, backend, Docker e
+interfaces administrativas permanecem privados. A stack conteinerizada respondeu
+com frontend, API e banco saudáveis na verificação pós-implantação.
 
-Não existe VM configurada, rede configurada, domínio, proxy reverso, certificado
-ou workflow de deploy definido. As imagens de container existem no GHCR, mas não
-foram promovidas nem implantadas em um ambiente de execução.
+Ainda faltam hostname e certificado publicamente confiável, backup externo,
+PITR, monitoramento operado, teste de carga, Google OIDC e piloto formal. Portanto,
+o ambiente não equivale a produção institucional.
 
-A OCI foi identificada como infraestrutura futura, mas a VM, a VCN, as regras de rede e os serviços ainda não foram criados.
-
-**Classificação:** Confirmado.
+**Classificação:** Homologação técnica implementada; produção pendente.
 
 ### 15.2. Estratégia preliminar
 
@@ -1475,7 +1506,7 @@ Backup e monitoramento
 
 O direcionamento atual é utilizar uma VM Linux na OCI.
 
-A implantação futura deverá avaliar:
+A evolução do ambiente deverá avaliar e comprovar:
 
 - IAM e MFA.
 - Compartments.
@@ -1483,8 +1514,8 @@ A implantação futura deverá avaliar:
 - VCN.
 - Subnets.
 - Security Lists ou Network Security Groups.
-- IP público.
-- SSH.
+- entrada pública somente pelo Load Balancer.
+- administração temporária pelo Bastion, sem SSH público.
 - Firewall.
 - Docker e Docker Compose.
 - Proxy reverso.
@@ -1506,23 +1537,20 @@ O processo possui três gates separados:
 2. revisão humana de um `terraform plan` sem provisionamento;
 3. `terraform apply` somente após autorização explícita e registro da decisão.
 
-O preflight deve resultar em **apto para planejar**, **bloqueado** ou
-**revisar arquitetura**. Na data desta versão, o roteiro está documentado, mas
-a execução, o plano e o provisionamento permanecem pendentes na Issue #382.
-Nenhum identificador sensível, credencial, recurso ou custo deve ser publicado
-como evidência.
+O preflight resulta em **apto para planejar**, **bloqueado** ou **revisar
+arquitetura**. Os gates de leitura, plano e aplicação autorizada foram executados
+antes do provisionamento da homologação. Nenhum identificador sensível,
+credencial, endereço ou dado da conta deve ser publicado como evidência.
 
 **Classificação:** Preliminar.
 
 ### 15.4. Deploy de homologação
 
-O deploy em homologação deverá ocorrer antes do deploy em produção, quando houver infraestrutura.
-
-Exemplo futuro:
-
-```bash
-<COMANDO_DEPLOY_HOMOLOGACAO>
-```
+O deploy em homologação ocorre a partir de imagens SemVer do GHCR e do Compose
+versionado, sem recompilar o código no servidor. Cada promoção deve registrar a
+versão, conferir os health checks e preservar um caminho de rollback. Alterações
+na `main` não atualizam automaticamente a VM: é necessário publicar uma nova
+release e executar a promoção controlada.
 
 ### 15.5. Deploy de produção
 
@@ -1957,27 +1985,27 @@ O MVP não deve depender da catraca para operar o controle de veículos.
 - GitHub Actions.
 - VM Linux na OCI.
 - Proxy reverso: Nginx implementado no Compose; destino institucional pendente.
-- HTTPS: pendente.
+- HTTPS: ativo na homologação com certificado temporário; hostname e certificado publicamente confiável pendentes.
 - Logs estruturados, métricas e traces: base exportável implementada; operação externa pendente.
 - Backup e recuperação: ensaio local automatizado; política e infraestrutura de produção pendentes.
 
 ### Estado de implementação
 
-- Código: backend e frontend do MVP integrados nos fluxos geral, institucional, eventos, resumo, auditoria e contas; homologação pendente.
+- Código: backend e frontend do MVP integrados nos fluxos geral, institucional, eventos, resumo, auditoria e contas.
 - Banco: PostgreSQL integrado ao backend.
 - Migrations: Dezesseis migrations versionadas.
 - Ambiente local: Configurado e documentado.
-- Homologação: Ainda não existe ou não foi confirmada.
+- Homologação: Ambiente técnico provisionado na OCI; piloto observado pendente.
 - Produção: Ainda não definida.
 - Containerização: Dockerfiles e Compose configurados.
 - Pipeline: Workflows de código, containers, dependências e recuperação do PostgreSQL implementados.
 - Lint e formatação: ESLint configurado no frontend e `dotnet format --verify-no-changes` aplicado ao backend na validação local.
 - Build: Backend e frontend configurados na CI.
-- Testes automatizados: 262 testes de backend na `main`, incluindo integração com PostgreSQL, além de 432 testes de frontend.
+- Testes automatizados: 262 testes de backend na `main`, incluindo integração com PostgreSQL, além de 553 testes de frontend em 53 arquivos.
 - Cobertura real: Artefato publicado pela CI; meta não definida.
 - Monitoramento: Instrumentação OpenTelemetry opt-in implementada; collector, painéis e alertas pendentes.
 - Backup: Dump lógico, manifesto SHA-256 e restauração isolada configurados para desenvolvimento; backup protegido de produção pendente.
-- Deploy: Ainda não realizado.
+- Deploy: Release `v0.4.0` implantada na homologação; produção não realizada.
 
 ### Principais alterações da versão 0.2
 
@@ -2094,11 +2122,18 @@ O MVP não deve depender da catraca para operar o controle de veículos.
 - Separadas a consulta somente leitura, a revisão do `terraform plan` e a autorização de `terraform apply`.
 - Preservado como pendente o provisionamento real e evitadas afirmações não verificadas sobre capacidade ou custo.
 
+### Principais alterações da versão 0.30
+
+- Registrada a release técnica `v0.4.0`, seus manifests AMD64/ARM64 e a execução de release verificada.
+- Documentada a homologação OCI com VM privada, Load Balancer HTTPS, WAF, Bastion e stack conteinerizada saudável.
+- Mantidos como pendentes hostname e certificado confiáveis, backup externo, PITR, monitoramento, Google OIDC, carga, piloto observado e produção.
+- Registrado que mudanças na `main` exigem nova release e promoção controlada; não atualizam automaticamente a VM.
+
 ### Próximas etapas
 
 1. Validar o documento com os professores.
 2. Validar perfis, categorias, campos e comportamento da sessão com os usuários na Issue #162.
 3. Revisar auditoria e controles transversais durante a homologação integrada.
 4. Provisionar o backup protegido e o PITR das Issues #311 e #312 e exercitar recuperação e contingência na Issue #30.
-5. Planejar homologação antes de qualquer produção.
-6. Definir ambiente, HTTPS, segredos e operação antes de qualquer deploy institucional.
+5. Substituir o certificado temporário por hostname e certificado publicamente confiáveis.
+6. Validar backup, PITR, monitoramento, carga, atualização e rollback antes de qualquer produção institucional.

@@ -13,7 +13,7 @@ na organização dos registros e na segurança do campus.
 
 Esta wiki centraliza toda a documentação do projeto integrador: visão, requisitos, arquitetura, segurança, operação, testes e status das sprints.
 
-> **Estado em 13/10/2026:** o MVP técnico está integrado na `main`, com frontend,
+> **Estado em 23/10/2026:** o MVP técnico está integrado na `main`, com frontend,
 > API .NET 10, PostgreSQL, 16 migrations e fluxos autenticados para acesso geral,
 > frota, motoristas, eventos, resumo diário, contas e auditoria. A autenticação
 > possui access token curto, renovação por cookie protegido, rotação, revogação,
@@ -28,10 +28,10 @@ Esta wiki centraliza toda a documentação do projeto integrador: visão, requis
 > ou ao atingir o limite absoluto de 12 horas; eventos técnicos em segundo plano
 > não prolongam o acesso. O key ring que protege cookies e tokens antifalsificação
 > persiste em armazenamento compartilhável, é criptografado com certificado X.509
-> externo e sobrevive à substituição da API; o provisionamento definitivo desse
-> armazenamento e dos segredos na OCI permanece pendente. A suíte validada na
+> externo e sobrevive à substituição da API; a gestão definitiva desse
+> armazenamento e dos segredos permanece em evolução. A suíte validada na
 > integração reúne 262 testes de
-> backend e 495 de frontend em 48 arquivos, além das
+> backend e 553 de frontend em 53 arquivos, além das
 > verificações de acessibilidade e dos checks de CI.
 > O frontend possui um [contrato de tokens semânticos](https://github.com/ifpebj-ti/controle-acesso-veiculos/blob/main/docs/development/frontend-design-tokens.md)
 > com regressões automatizadas de contraste para valores claros e escuros. Os
@@ -56,33 +56,26 @@ Esta wiki centraliza toda a documentação do projeto integrador: visão, requis
 > CI. O PR #313 definiu cinco anos para registros e papel, 90 dias para logs,
 > 35 dias para backups, RPO-alvo de uma hora e RTO-alvo de quatro horas. Object
 > Storage privado, Vault, instance principal e separação IAM estão aprovados no
-> desenho. O PR #381 incorporou uma baseline Terraform revisável e um publicador
-> por instance principal, com bucket privado, criptografia gerenciada, retenção,
-> papéis IAM separados e alerta de ausência. Esses recursos ainda não foram
-> provisionados nem exercitados na tenancy institucional.
+> desenho. O PR #381 incorporou uma baseline Terraform revisável para esses
+> recursos; o provisionamento e o exercício de recuperação permanecem pendentes.
 > A [ADR 0004](https://github.com/ifpebj-ti/controle-acesso-veiculos/blob/main/docs/architecture/decisions/0004-oci-homologation-topology.md),
 > incorporada pelo [PR #392](https://github.com/ifpebj-ti/controle-acesso-veiculos/pull/392),
-> propõe para o primeiro piloto uma implantação reversível de nó único, com
-> somente HTTPS público e administração temporária e auditável. PostgreSQL,
-> backend, Docker e interfaces internas não serão publicados. Nenhum recurso foi
-> criado: saldo, validade, região, capacidade, DNS, custos e responsáveis ainda
-> precisam ser conferidos no preflight da
-> [Issue #382](https://github.com/ifpebj-ti/controle-acesso-veiculos/issues/382).
-> Arm e benefícios gratuitos são candidatos sujeitos à conta e à região, não
-> garantias de disponibilidade ou custo zero.
+> orientou a implantação reversível de homologação. O ambiente técnico está
+> provisionado com VM Ubuntu privada, acesso público somente pelo OCI Load
+> Balancer HTTPS protegido pelo WAF e administração temporária pelo OCI Bastion.
+> PostgreSQL, backend, Docker e interfaces internas não estão publicados.
 > O [preflight da homologação OCI](https://github.com/ifpebj-ti/controle-acesso-veiculos/blob/main/docs/operations/oci-homologation-preflight.md),
 > incorporado pelo [PR #395](https://github.com/ifpebj-ti/controle-acesso-veiculos/pull/395),
-> organiza a consulta somente leitura e separa explicitamente essa verificação
-> de `terraform plan` e `terraform apply`. O roteiro prevê os resultados
-> “apto para planejar”, “bloqueado” ou “revisar arquitetura”, mas ainda não foi
-> executado; nenhum recurso ou custo foi criado por essa documentação.
+> organizou a consulta somente leitura e separou essa verificação de `terraform
+> plan` e `terraform apply`. Os gates foram respeitados no provisionamento; as
+> evidências públicas não incluem endereços, OCIDs, credenciais ou dados da conta.
 >
 > A cadeia de entrega constrói e analisa imagens de backend e frontend para
 > `linux/amd64` e `linux/arm64`, publica manifestos no GHCR e registra proveniência
-> e SBOMs assinados no GitHub Artifact Attestations. A [release técnica `v0.3.0`](https://github.com/ifpebj-ti/controle-acesso-veiculos/releases/tag/v0.3.0)
-> foi publicada a partir do commit `be49b67`, com tags semânticas verificadas no
+> e SBOMs assinados no GitHub Artifact Attestations. A [release técnica `v0.4.0`](https://github.com/ifpebj-ti/controle-acesso-veiculos/releases/tag/v0.4.0)
+> foi publicada a partir do commit `7c0619e`, com tags semânticas verificadas no
 > GHCR, smoke test integrado e baseline passiva do OWASP ZAP aprovados na
-> [execução `36647783284`](https://github.com/ifpebj-ti/controle-acesso-veiculos/actions/runs/36647783284).
+> [execução `39887192955`](https://github.com/ifpebj-ti/controle-acesso-veiculos/actions/runs/39887192955).
 > Pushes comuns na `main` continuam sendo validados, mas somente tags de release
 > revisadas publicam novas imagens nos packages principais. Desde a Issue #325,
 > as atestações não são duplicadas como versões OCI `sha256-...` no GHCR.
@@ -107,8 +100,9 @@ Esta wiki centraliza toda a documentação do projeto integrador: visão, requis
 > paralelo, piloto operacional controlado e produção. Ele não autoriza dados
 > reais nem substituição das planilhas: o avanço depende dos gates das Issues
 > #30, #162, #311, #382 e #388.
-> HTTPS, segredos, monitoramento operado e
-> deploy institucional também continuam pendentes. Consulte o
+> A homologação usa certificado temporário, portanto um hostname com certificado
+> publicamente confiável, backup externo, monitoramento operado, Google OIDC e o
+> deploy institucional de produção continuam pendentes. Consulte o
 > [Status do Projeto](Status-do-Projeto) para distinguir entregas concluídas,
 > hipóteses em validação e itens planejados.
 

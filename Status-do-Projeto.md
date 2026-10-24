@@ -1,9 +1,9 @@
 # Status do Projeto
 
-**Versão do documento:** 1.14<br>
-**Data de referência:** 13 de outubro de 2026<br>
-**Baseline de código:** tag anotada [`v0.3.0`](https://github.com/ifpebj-ti/controle-acesso-veiculos/releases/tag/v0.3.0) no commit `be49b67`<br>
-**Situação:** MVP técnico integrado; homologação institucional e implantação em produção permanecem pendentes
+**Versão do documento:** 1.15<br>
+**Data de referência:** 23 de outubro de 2026<br>
+**Baseline de código:** tag anotada [`v0.4.0`](https://github.com/ifpebj-ti/controle-acesso-veiculos/releases/tag/v0.4.0) no commit `7c0619e`<br>
+**Situação:** MVP técnico integrado e implantado em homologação técnica; piloto observado e produção institucional permanecem pendentes
 
 Esta página é a referência canônica do estado atual. Os documentos detalhados
 preservam decisões e evolução acadêmica, mas, quando um trecho histórico divergir
@@ -35,8 +35,9 @@ API; esconder um botão no frontend não concede nem remove permissão.
 
 As chaves que protegem cookies e tokens antifalsificação persistem em um key ring
 durável compartilhável, criptografado com certificado X.509 externo. A
-substituição do contêiner foi validada tecnicamente; a infraestrutura equivalente
-na OCI ainda não foi provisionada.
+substituição do contêiner foi validada tecnicamente. A homologação na OCI usa
+armazenamento persistente para o key ring e segredos montados somente leitura; a
+gestão definitiva por serviço institucional de segredos permanece pendente.
 
 No dispositivo compartilhado da portaria, somente interação humana válida
 renova a atividade local. A interface encerra a sessão após 15 minutos de
@@ -45,43 +46,42 @@ polling, renovação em segundo plano ou sincronização entre abas prolonguem o
 
 A aplicação ainda **não está liberada para produção institucional**. A
 homologação observada dos quatro perfis, as regras finais de identidade, o
-provisionamento do backup externo, o exercício de contingência, o HTTPS e a
-operação monitorada continuam registrados como pendências. Retenção, papéis e
+provisionamento do backup externo, o exercício de contingência, um nome público
+com certificado confiável e a operação monitorada continuam registrados como
+pendências. Retenção, papéis e
 metas de continuidade já possuem direção operacional no PR #313. O PR #389
 acrescentou um protocolo versionado para treinamento, observação paralela e
 piloto controlado, sem autorizar dados reais ou substituição das planilhas.
 
-A ADR 0004, incorporada pelo PR #392, propõe uma topologia econômica e
-reversível para a primeira homologação na OCI: um nó, entrada pública somente
-por HTTPS e serviços internos não publicados. Ela não representa deploy. A
-Issue #382 ainda exige conferir a tenancy, revisar custos, DNS, capacidade,
-permissões e responsáveis antes de qualquer `terraform plan` conectado ou
-`apply` autorizado.
+A ADR 0004, incorporada pelo PR #392, orientou uma topologia econômica e
+reversível para a primeira homologação na OCI. O ambiente técnico foi
+provisionado com VM Ubuntu privada, entrada pública somente pelo Load Balancer
+HTTPS protegido pelo WAF e administração temporária pelo OCI Bastion. PostgreSQL,
+backend, Docker e interfaces administrativas não possuem exposição pública.
 
 O [preflight da homologação OCI](https://github.com/ifpebj-ti/controle-acesso-veiculos/blob/main/docs/operations/oci-homologation-preflight.md),
-incorporado pelo PR #395, tornou essa verificação reproduzível e sanitizada. Ele
-separa consulta somente leitura, revisão do `terraform plan` e autorização de
-`terraform apply`, com três resultados possíveis: apto para planejar, bloqueado
-ou necessidade de revisar a arquitetura. O roteiro ainda não foi executado e
-não comprova capacidade, custo ou provisionamento.
+incorporado pelo PR #395, tornou essa verificação reproduzível e sanitizada. Os
+gates de leitura, plano e aplicação autorizada foram executados antes do
+provisionamento. Evidências públicas não incluem IPs, OCIDs, credenciais nem
+identificadores da conta.
 
 ## Estado confirmado na `main`
 
 | Área | Evidência atual | Situação |
 |---|---|---|
 | Backend | .NET 10, Clean Architecture adaptada e 262 testes automatizados | Implementado e validado na CI |
-| Frontend | React, TypeScript, Vite, sistema visual semântico, carregamento sob demanda por rota, acessibilidade automatizada e 495 testes em 48 arquivos | Modernização das superfícies integrada e validada na CI; seletor de tema e aceitação institucional permanecem pendentes |
-| Banco | PostgreSQL 16, 13 entidades e 16 migrations versionadas | Implementado; produção pendente |
+| Frontend | React, TypeScript, Vite, sistema visual semântico, carregamento sob demanda por rota, acessibilidade automatizada e 553 testes em 53 arquivos | Implementado e validado na CI; aceitação institucional continua evolutiva |
+| Banco | PostgreSQL 16, 13 entidades e 16 migrations versionadas | Implementado e ativo na homologação; produção pendente |
 | Segurança | STRIDE, autenticação renovável, key ring persistente protegido por X.509, RBAC no servidor, auditoria, rate limiting, CodeQL, Dependency Review, Trivy, SBOM, proveniência, ZAP passivo, Push Protection e correções automáticas do Dependabot | Controles técnicos implementados; provisionamento de produção e risco operacional residual documentados |
 | Governança do repositório | `SECURITY.md`, `CONTRIBUTING.md`, CODEOWNERS para roteamento por área, revisão obrigatória por pares, invalidação de aprovação obsoleta, resolução de conversas e actions fixadas por SHA | Implementado; não substitui governança operacional do ambiente institucional |
 | Recuperação de dados | Dump custom, manifesto SHA-256, restauração isolada, rejeição de adulteração e baseline Terraform para bucket privado, Vault, IAM e alerta | Ensaio e configuração reproduzível implementados; recursos OCI e restauração externa ainda não comprovados |
 | Continuidade | Cinco anos para registros/papel, 90 dias para logs, 35 dias para backups, RPO-alvo de 1 hora e RTO-alvo de 4 horas | Direção aprovada; OCI, PITR e exercício pendentes nas Issues #311 e #312 |
 | Containers | Imagens de backend e frontend para AMD64 e ARM64, smoke test e publicação no GHCR | Cadeia técnica implementada |
-| Execução versionada | Compose de produção consome imagens versionadas do GHCR sem recompilar no servidor | Implementado; ainda não implantado institucionalmente |
-| Topologia OCI | [ADR 0004](https://github.com/ifpebj-ti/controle-acesso-veiculos/blob/main/docs/architecture/decisions/0004-oci-homologation-topology.md) propõe nó único; o [preflight](https://github.com/ifpebj-ti/controle-acesso-veiculos/blob/main/docs/operations/oci-homologation-preflight.md) define a verificação anterior ao plano | Direção e roteiro versionados; execução do preflight, provisionamento e custos pendentes na Issue #382 |
+| Execução versionada | Compose de produção consome imagens versionadas do GHCR sem recompilar no servidor | Implantado na homologação técnica; promoção continua manual e controlada |
+| Topologia OCI | VM Ubuntu privada, OCI Load Balancer HTTPS, WAF, OCI Bastion e serviços internos não publicados, conforme a [ADR 0004](https://github.com/ifpebj-ti/controle-acesso-veiculos/blob/main/docs/architecture/decisions/0004-oci-homologation-topology.md) | Provisionada para homologação técnica; DNS e certificado público confiável, backup externo e operação monitorada permanecem pendentes |
 | Documentação da API | OpenAPI nativo e Swagger UI com Bearer JWT, identificadores, resumos e agrupamentos verificados, restritos a `Development` | Implementado para desenvolvimento e QA; indisponível em produção |
-| Release | [`v0.3.0`](https://github.com/ifpebj-ti/controle-acesso-veiculos/releases/tag/v0.3.0) com imagens AMD64/ARM64 no GHCR e SBOM/proveniência verificáveis no GitHub Artifact Attestations | Release técnica, não produção |
-| Homologação e piloto | Roteiro dos quatro perfis e [protocolo acompanhado](https://github.com/ifpebj-ti/controle-acesso-veiculos/blob/main/docs/validation/guided-operational-pilot.md) disponíveis | Sessão observada, infraestrutura OCI e autorização de cada fase permanecem pendentes nas Issues [#162](https://github.com/ifpebj-ti/controle-acesso-veiculos/issues/162), [#382](https://github.com/ifpebj-ti/controle-acesso-veiculos/issues/382) e [#388](https://github.com/ifpebj-ti/controle-acesso-veiculos/issues/388) |
+| Release | [`v0.4.0`](https://github.com/ifpebj-ti/controle-acesso-veiculos/releases/tag/v0.4.0) com imagens AMD64/ARM64 no GHCR e SBOM/proveniência verificáveis no GitHub Artifact Attestations | Release técnica implantada em homologação, não produção |
+| Homologação e piloto | Ambiente técnico saudável, roteiro dos quatro perfis e [protocolo acompanhado](https://github.com/ifpebj-ti/controle-acesso-veiculos/blob/main/docs/validation/guided-operational-pilot.md) disponíveis | Sessão formal observada, uso de dados reais e autorização de cada fase permanecem pendentes nas Issues [#162](https://github.com/ifpebj-ti/controle-acesso-veiculos/issues/162) e [#388](https://github.com/ifpebj-ti/controle-acesso-veiculos/issues/388) |
 
 ## Fluxos do MVP
 
@@ -228,7 +228,7 @@ comprovação de infraestrutura, backup, contingência e suporte.
 
 O arquivo `infrastructure/docker/docker-compose.production.yml` melhora a
 reprodutibilidade ao consumir imagens versionadas do GHCR. Ele não substitui
-essas decisões nem constitui um deploy realizado.
+essas decisões; a implantação atual é exclusivamente de homologação técnica.
 
 ## Linha do tempo resumida
 
@@ -249,6 +249,7 @@ essas decisões nem constitui um deploy realizado.
 | 5 de outubro | Lint de artefatos gerados corrigido, tokens semânticos com testes de contraste incorporados e rotas autenticadas divididas para reduzir o carregamento inicial pelos PRs #398, #408 e #399 |
 | 5 de outubro | Login adaptado a telas com pouca altura pelo PR #411, preservando dimensões dos controles e usando rolagem vertical natural, sem escala global; a aprovação institucional do desenho permanece pendente |
 | 12–13 de outubro | Modernização de autenticação, navegação, operação, supervisão e administração incorporada pelos PRs #419, #420 e #426; agregados operacionais reais adicionados à API pelo PR #425; baseline frontend elevada a 495 testes em 48 arquivos |
+| 23 de outubro | Release técnica `v0.4.0` publicada e implantada em homologação na OCI, com VM privada, Load Balancer HTTPS, WAF, Bastion e stack conteinerizada saudável; baseline frontend elevada a 553 testes em 53 arquivos |
 
 O detalhamento histórico permanece verificável no
 [histórico da Wiki](https://github.com/ifpebj-ti/controle-acesso-veiculos.wiki.git),
@@ -257,12 +258,12 @@ e nos [pull requests incorporados](https://github.com/ifpebj-ti/controle-acesso-
 
 ## Próximos passos recomendados
 
-1. concluir o treinamento e a homologação manual da Issue #162 com evidências sanitizadas;
-2. executar o [preflight de conta, região, custo, DNS e responsáveis](https://github.com/ifpebj-ti/controle-acesso-veiculos/blob/main/docs/operations/oci-homologation-preflight.md) da Issue #382 sem publicar identificadores ou credenciais;
-3. revisar o plano Terraform e provisionar somente após autorização explícita e pelos gates das Issues #382 e #311;
+1. substituir o certificado temporário por hostname e certificado publicamente confiáveis antes do piloto ampliado;
+2. concluir o treinamento e a homologação manual da Issue #162 com evidências sanitizadas;
+3. provisionar backup externo, PITR, monitoramento e alertas e executar o exercício de recuperação;
 4. executar o piloto em fases conforme a Issue #388, sem antecipar dados reais;
-5. priorizar as decisões institucionais das Issues #266–#275;
-6. fechar a política de continuidade antes da reconciliação offline;
+5. concluir Google OIDC e a governança das contas antes de ampliar o público;
+6. validar carga, custo, capacidade e procedimento de atualização e rollback;
 7. sincronizar o Figma apenas depois dos fluxos aprovados.
 
 Esta página deve ser atualizada após mudanças relevantes na `main`. Percentuais
