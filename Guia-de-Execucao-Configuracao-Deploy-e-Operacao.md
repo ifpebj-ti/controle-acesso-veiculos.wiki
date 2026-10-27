@@ -5,15 +5,15 @@
 **Disciplina:** Projeto Integrador — Práticas Reais de Software e Segurança  
 **Equipe:** José Ernandes Gonçalves Costa; Raíssa Beatriz Marinho dos Santos  
 **Cliente inicial:** Eurico Lopes — Setor de Transporte  
-**Versão:** 0.30<br>
+**Versão:** 0.31<br>
 **Status:** Execução local, containers, release técnica no GHCR e homologação OCI documentados; produção institucional pendente<br>
-**Data de referência:** 23 de outubro de 2026<br>
+**Data de referência:** 27 de outubro de 2026<br>
 **Issue relacionada:** #13 — Criar guia de execução, configuração, deploy e operação  
 **Documentos relacionados:** MVP e Fluxo Digital v0.1; Requisitos e Backlog v0.3; Modelo de Dados v0.3; Arquitetura de Software — arc42 v0.2; Segurança e Privacidade v0.1; Estratégia de Testes v0.2; Decisão de Stack Tecnológica v0.2  
 
 ---
 
-## Estado técnico consolidado — 23 de outubro de 2026
+## Estado técnico consolidado — 27 de outubro de 2026
 
 A `main` utiliza 16 migrations e possui 262 testes automatizados no backend,
 incluindo integração com PostgreSQL real via Testcontainers, além de 553 testes
@@ -41,6 +41,17 @@ ensaio automatizado substitui o contêiner da API e confirma que um token
 antifalsificação anterior continua válido. Na homologação OCI, o armazenamento
 persistente e os segredos montados permitem operar a stack; a gestão definitiva
 por serviço de segredos e o backup externo permanecem pendentes na Issue #311.
+
+O PR #518 retirou a senha do PostgreSQL, a connection string, a chave JWT e o
+segredo Google OIDC das variáveis de ambiente do Compose de produção. Backend e
+PostgreSQL passam a consumir arquivos montados somente leitura; configuração
+direta continua disponível apenas para desenvolvimento e testes explícitos. A
+API falha de forma fechada quando o arquivo está ausente, vazio, excede o limite,
+é link simbólico ou possui metadados Unix inseguros, sem registrar seu conteúdo.
+Treze testes focados, a CI Linux e um ensaio descartável comprovaram precedência,
+ausência de vazamento, rotação e rollback. Isso reduz exposição operacional, mas
+não transforma arquivos do Compose em cofre gerenciado nem conclui a gestão
+institucional de segredos.
 
 Produção, backup externo protegido, collector, alertas, comprovação de RPO/RTO e
 exercício de contingência continuam pendentes. As seções datadas abaixo preservam o histórico

@@ -5,14 +5,14 @@
 **Disciplina:** Projeto Integrador — Práticas Reais de Software e Segurança  
 **Equipe:** José Ernandes Gonçalves Costa; Raíssa Beatriz Marinho dos Santos  
 **Cliente inicial:** Eurico Lopes — Setor de Transporte  
-**Versão:** 2.1<br>
+**Versão:** 2.2<br>
 **Status:** Controles técnicos do MVP implementados; validações institucionais, infraestrutura e operação de produção pendentes<br>
-**Data de referência:** 30 de setembro de 2026<br>
+**Data de referência:** 27 de outubro de 2026<br>
 **Documentos relacionados:** MVP e Fluxo Digital v0.1; Arquitetura de Software — arc42 v0.1; Modelo de Dados v0.3; Regras de Negócio v0.1; Requisitos e Backlog v0.3  
 
 ---
 
-> **Baseline de segurança — atualizada em 29/09/2026:** a modelagem STRIDE e o guia seguro foram
+> **Baseline de segurança — atualizada em 27/10/2026:** a modelagem STRIDE e o guia seguro foram
 > publicados como documentos complementares. Consulte [Modelagem de Ameaças](Modelagem-de-Ameaças)
 > e [Guia de Boas Práticas de Desenvolvimento Seguro](Guia-de-Boas-Praticas-de-Desenvolvimento-Seguro).
 > A fonte versionada foi integrada pelo PR #32. JWT, contas individuais,
@@ -49,6 +49,13 @@
 > desse armazenamento e dos segredos na OCI, matriz final, backup protegido de
 > produção e implantação institucional permanecem pendentes. A proposta de continuidade está em
 > [Retenção, Backup e Continuidade](Retencao-Backup-e-Continuidade).
+> O Compose de produção não injeta mais senha do PostgreSQL, connection string,
+> chave JWT ou segredo Google OIDC em variáveis de ambiente: os valores são
+> fornecidos por arquivos somente leitura, com falha fechada para ausência,
+> ambiguidade, conteúdo inválido, link simbólico e permissões Unix inseguras.
+> Testes automatizados e ensaio descartável comprovaram ausência dos valores no
+> `docker inspect` e nos logs, além de rotação e rollback. Arquivos protegidos
+> reduzem exposição, mas não equivalem a um secret manager institucional.
 
 ---
 
@@ -579,11 +586,24 @@ A estratégia de criptografia de dados sensíveis em repouso dependerá da infra
 
 ### 12.3. Segredos e configurações
 
-Senhas, chaves, tokens, strings de conexão e outros segredos não devem ser gravados no código-fonte, commits, Wiki ou arquivos públicos.
+Senhas, chaves, tokens, strings de conexão e outros segredos não devem ser
+gravados no código-fonte, commits, Wiki, imagens ou arquivos públicos.
 
-A implementação futura deve utilizar mecanismo apropriado de configuração segura para cada ambiente.
+No Compose de produção, senha do PostgreSQL, connection string, chave JWT e
+segredo Google OIDC são lidos de arquivos montados somente leitura. O backend
+rejeita configuração direta e por arquivo simultâneas, arquivos ausentes,
+vazios, excessivos, simbólicos, executáveis ou graváveis por grupo/terceiros,
+sem incluir o conteúdo em mensagens. O PostgreSQL usa o contrato oficial
+`POSTGRES_PASSWORD_FILE`. Rotação e rollback foram ensaiados com valores
+fictícios em stack descartável.
 
-**Classificação:** Proposta.
+Essa implementação não concede acesso aos arquivos por consoles públicas e não
+deve ser descrita como equivalente a OCI Vault, Docker Swarm secrets ou outro
+cofre gerenciado. A escolha institucional definitiva e sua operação continuam
+pendentes.
+
+**Classificação:** Implementado no PR #518 para o Compose versionado; gestão
+institucional definitiva pendente.
 
 ### 12.4. Dependências
 

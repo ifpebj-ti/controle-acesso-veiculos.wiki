@@ -1,7 +1,7 @@
 # Status do Projeto
 
-**Versão do documento:** 1.16<br>
-**Data de referência:** 26 de outubro de 2026<br>
+**Versão do documento:** 1.17<br>
+**Data de referência:** 27 de outubro de 2026<br>
 **Baseline de código:** tag anotada [`v0.4.0`](https://github.com/ifpebj-ti/controle-acesso-veiculos/releases/tag/v0.4.0) no commit `7c0619e`<br>
 **Situação:** MVP técnico integrado e implantado em homologação técnica; piloto observado e produção institucional permanecem pendentes
 
@@ -39,6 +39,14 @@ substituição do contêiner foi validada tecnicamente. A homologação na OCI u
 armazenamento persistente para o key ring e segredos montados somente leitura; a
 gestão definitiva por serviço institucional de segredos permanece pendente.
 
+O PR #518 removeu senha do banco, connection string, chave JWT e segredo Google
+OIDC das variáveis de ambiente dos contêineres de produção. Esses valores agora
+são lidos de arquivos somente leitura com validação de tamanho, conteúdo,
+ambiguidade, links simbólicos e permissões Unix. A CI Linux, 13 testes focados e
+um ensaio descartável validaram falha fechada, ausência de vazamento, rotação e
+rollback. A medida reduz a superfície de exposição, mas não substitui um cofre
+institucional nem autoriza produção.
+
 No dispositivo compartilhado da portaria, somente interação humana válida
 renova a atividade local. A interface encerra a sessão após 15 minutos de
 inatividade e o servidor mantém o limite absoluto de 12 horas, sem permitir que
@@ -72,7 +80,7 @@ identificadores da conta.
 | Backend | .NET 10, Clean Architecture adaptada e 262 testes automatizados | Implementado e validado na CI |
 | Frontend | React, TypeScript, Vite, sistema visual semântico, carregamento sob demanda por rota, acessibilidade automatizada e 562 testes em 54 arquivos | Implementado e validado na CI; aceitação institucional continua evolutiva |
 | Banco | PostgreSQL 16, 13 entidades e 16 migrations versionadas | Implementado e ativo na homologação; produção pendente |
-| Segurança | STRIDE, autenticação renovável, key ring persistente protegido por X.509, RBAC no servidor, auditoria, rate limiting, CodeQL, Dependency Review, Trivy, SBOM, proveniência, ZAP passivo, Push Protection e correções automáticas do Dependabot | Controles técnicos implementados; provisionamento de produção e risco operacional residual documentados |
+| Segurança | STRIDE, autenticação renovável, key ring persistente protegido por X.509, segredos de runtime por arquivos somente leitura, RBAC no servidor, auditoria, rate limiting, CodeQL, Dependency Review, Trivy, SBOM, proveniência, ZAP passivo, Push Protection e correções automáticas do Dependabot | Controles técnicos implementados; cofre institucional, provisionamento de produção e risco operacional residual permanecem pendentes |
 | Governança do repositório | `SECURITY.md`, `CONTRIBUTING.md`, CODEOWNERS para roteamento por área, revisão obrigatória por pares, invalidação de aprovação obsoleta, resolução de conversas e actions fixadas por SHA | Implementado; não substitui governança operacional do ambiente institucional |
 | Recuperação de dados | Dump custom, manifesto SHA-256, restauração isolada, rejeição de adulteração e baseline Terraform para bucket privado, Vault, IAM e alerta | Ensaio e configuração reproduzível implementados; recursos OCI e restauração externa ainda não comprovados |
 | Continuidade | Cinco anos para registros/papel, 90 dias para logs, 35 dias para backups, RPO-alvo de 1 hora e RTO-alvo de 4 horas | Direção aprovada; OCI, PITR e exercício pendentes nas Issues #311 e #312 |
@@ -275,6 +283,7 @@ essas decisões; a implantação atual é exclusivamente de homologação técni
 | 12–13 de outubro | Modernização de autenticação, navegação, operação, supervisão e administração incorporada pelos PRs #419, #420 e #426; agregados operacionais reais adicionados à API pelo PR #425; baseline frontend elevada a 495 testes em 48 arquivos |
 | 23 de outubro | Release técnica `v0.4.0` publicada e implantada em homologação na OCI, com VM privada, Load Balancer HTTPS, WAF, Bastion e stack conteinerizada saudável; baseline frontend elevada a 553 testes em 53 arquivos |
 | 26 de outubro | Hostname temporário e certificado público confiável validados; Dependabot, Code Scanning e Secret Scanning consultados sem alertas abertos; matriz da Unidade 2 atualizada para 64,7% ±5 pontos percentuais, sem contar trabalho draft como concluído |
+| 27 de outubro | PR #518 incorporado: segredos de runtime removidos das variáveis de ambiente do Compose de produção, arquivos protegidos validados em Linux e rotação/rollback ensaiados sem expor valores |
 
 O detalhamento histórico permanece verificável no
 [histórico da Wiki](https://github.com/ifpebj-ti/controle-acesso-veiculos.wiki.git),
