@@ -13,7 +13,7 @@ na organização dos registros e na segurança do campus.
 
 Esta wiki centraliza toda a documentação do projeto integrador: visão, requisitos, arquitetura, segurança, operação, testes e status das sprints.
 
-> **Estado em 23/10/2026:** o MVP técnico está integrado na `main`, com frontend,
+> **Estado em 26/10/2026:** o MVP técnico está integrado na `main`, com frontend,
 > API .NET 10, PostgreSQL, 16 migrations e fluxos autenticados para acesso geral,
 > frota, motoristas, eventos, resumo diário, contas e auditoria. A autenticação
 > possui access token curto, renovação por cookie protegido, rotação, revogação,
@@ -31,7 +31,7 @@ Esta wiki centraliza toda a documentação do projeto integrador: visão, requis
 > externo e sobrevive à substituição da API; a gestão definitiva desse
 > armazenamento e dos segredos permanece em evolução. A suíte validada na
 > integração reúne 262 testes de
-> backend e 553 de frontend em 53 arquivos, além das
+> backend e 562 de frontend em 54 arquivos, além das
 > verificações de acessibilidade e dos checks de CI.
 > O frontend possui um [contrato de tokens semânticos](https://github.com/ifpebj-ti/controle-acesso-veiculos/blob/main/docs/development/frontend-design-tokens.md)
 > com regressões automatizadas de contraste para valores claros e escuros. Os
@@ -100,9 +100,12 @@ Esta wiki centraliza toda a documentação do projeto integrador: visão, requis
 > paralelo, piloto operacional controlado e produção. Ele não autoriza dados
 > reais nem substituição das planilhas: o avanço depende dos gates das Issues
 > #30, #162, #311, #382 e #388.
-> A homologação usa certificado temporário, portanto um hostname com certificado
-> publicamente confiável, backup externo, monitoramento operado, Google OIDC e o
-> deploy institucional de produção continuam pendentes. Consulte o
+> A homologação responde por hostname temporário com certificado publicamente
+> confiável, Load Balancer HTTPS e WAF. Renovação automática do certificado,
+> backup externo, monitoramento operado, Google OIDC e o deploy institucional de
+> produção continuam pendentes. A matriz consolidada da Unidade 2 registra
+> **8 itens atendidos, 6 parciais e 3 pendentes**, equivalentes a **64,7% ±5
+> pontos percentuais** na fotografia de 26/10/2026. Consulte o
 > [Status do Projeto](Status-do-Projeto) para distinguir entregas concluídas,
 > hipóteses em validação e itens planejados.
 

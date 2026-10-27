@@ -1,7 +1,7 @@
 # Status do Projeto
 
-**Versão do documento:** 1.15<br>
-**Data de referência:** 23 de outubro de 2026<br>
+**Versão do documento:** 1.16<br>
+**Data de referência:** 26 de outubro de 2026<br>
 **Baseline de código:** tag anotada [`v0.4.0`](https://github.com/ifpebj-ti/controle-acesso-veiculos/releases/tag/v0.4.0) no commit `7c0619e`<br>
 **Situação:** MVP técnico integrado e implantado em homologação técnica; piloto observado e produção institucional permanecem pendentes
 
@@ -46,8 +46,8 @@ polling, renovação em segundo plano ou sincronização entre abas prolonguem o
 
 A aplicação ainda **não está liberada para produção institucional**. A
 homologação observada dos quatro perfis, as regras finais de identidade, o
-provisionamento do backup externo, o exercício de contingência, um nome público
-com certificado confiável e a operação monitorada continuam registrados como
+provisionamento do backup externo, o exercício de contingência, a renovação
+automática do certificado e a operação monitorada continuam registrados como
 pendências. Retenção, papéis e
 metas de continuidade já possuem direção operacional no PR #313. O PR #389
 acrescentou um protocolo versionado para treinamento, observação paralela e
@@ -70,7 +70,7 @@ identificadores da conta.
 | Área | Evidência atual | Situação |
 |---|---|---|
 | Backend | .NET 10, Clean Architecture adaptada e 262 testes automatizados | Implementado e validado na CI |
-| Frontend | React, TypeScript, Vite, sistema visual semântico, carregamento sob demanda por rota, acessibilidade automatizada e 553 testes em 53 arquivos | Implementado e validado na CI; aceitação institucional continua evolutiva |
+| Frontend | React, TypeScript, Vite, sistema visual semântico, carregamento sob demanda por rota, acessibilidade automatizada e 562 testes em 54 arquivos | Implementado e validado na CI; aceitação institucional continua evolutiva |
 | Banco | PostgreSQL 16, 13 entidades e 16 migrations versionadas | Implementado e ativo na homologação; produção pendente |
 | Segurança | STRIDE, autenticação renovável, key ring persistente protegido por X.509, RBAC no servidor, auditoria, rate limiting, CodeQL, Dependency Review, Trivy, SBOM, proveniência, ZAP passivo, Push Protection e correções automáticas do Dependabot | Controles técnicos implementados; provisionamento de produção e risco operacional residual documentados |
 | Governança do repositório | `SECURITY.md`, `CONTRIBUTING.md`, CODEOWNERS para roteamento por área, revisão obrigatória por pares, invalidação de aprovação obsoleta, resolução de conversas e actions fixadas por SHA | Implementado; não substitui governança operacional do ambiente institucional |
@@ -78,7 +78,7 @@ identificadores da conta.
 | Continuidade | Cinco anos para registros/papel, 90 dias para logs, 35 dias para backups, RPO-alvo de 1 hora e RTO-alvo de 4 horas | Direção aprovada; OCI, PITR e exercício pendentes nas Issues #311 e #312 |
 | Containers | Imagens de backend e frontend para AMD64 e ARM64, smoke test e publicação no GHCR | Cadeia técnica implementada |
 | Execução versionada | Compose de produção consome imagens versionadas do GHCR sem recompilar no servidor | Implantado na homologação técnica; promoção continua manual e controlada |
-| Topologia OCI | VM Ubuntu privada, OCI Load Balancer HTTPS, WAF, OCI Bastion e serviços internos não publicados, conforme a [ADR 0004](https://github.com/ifpebj-ti/controle-acesso-veiculos/blob/main/docs/architecture/decisions/0004-oci-homologation-topology.md) | Provisionada para homologação técnica; DNS e certificado público confiável, backup externo e operação monitorada permanecem pendentes |
+| Topologia OCI | VM Ubuntu privada, hostname temporário com certificado público confiável, OCI Load Balancer HTTPS, WAF, OCI Bastion e serviços internos não publicados, conforme a [ADR 0004](https://github.com/ifpebj-ti/controle-acesso-veiculos/blob/main/docs/architecture/decisions/0004-oci-homologation-topology.md) | Provisionada para homologação técnica; renovação automática do certificado, backup externo e operação monitorada permanecem pendentes |
 | Documentação da API | OpenAPI nativo e Swagger UI com Bearer JWT, identificadores, resumos e agrupamentos verificados, restritos a `Development` | Implementado para desenvolvimento e QA; indisponível em produção |
 | Release | [`v0.4.0`](https://github.com/ifpebj-ti/controle-acesso-veiculos/releases/tag/v0.4.0) com imagens AMD64/ARM64 no GHCR e SBOM/proveniência verificáveis no GitHub Artifact Attestations | Release técnica implantada em homologação, não produção |
 | Homologação e piloto | Ambiente técnico saudável, roteiro dos quatro perfis e [protocolo acompanhado](https://github.com/ifpebj-ti/controle-acesso-veiculos/blob/main/docs/validation/guided-operational-pilot.md) disponíveis | Sessão formal observada, uso de dados reais e autorização de cada fase permanecem pendentes nas Issues [#162](https://github.com/ifpebj-ti/controle-acesso-veiculos/issues/162) e [#388](https://github.com/ifpebj-ti/controle-acesso-veiculos/issues/388) |
@@ -174,7 +174,7 @@ versão anterior, ele registra a evolução e não substitui esta relação.
 |---|---|---|
 | Modelagem de Ameaças | [Documento STRIDE](Modelagem-de-Ameaças), [fonte revisável](https://github.com/ifpebj-ti/controle-acesso-veiculos/blob/main/docs/security/threat-model.md) e [modelo Threat Dragon](https://github.com/ifpebj-ti/controle-acesso-veiculos/blob/main/docs/security/controle-acesso-veiculos-threat-model.json) | Atendido |
 | Guia de Boas Práticas de Desenvolvimento Seguro | [Guia na Wiki](Guia-de-Boas-Praticas-de-Desenvolvimento-Seguro) e [fonte revisável](https://github.com/ifpebj-ti/controle-acesso-veiculos/blob/main/docs/security/secure-development-guide.md) | Atendido |
-| Zero vulnerabilidades críticas aferidas pelo Dependabot | [Dependabot](https://github.com/ifpebj-ti/controle-acesso-veiculos/security/dependabot) e [Dependency Review](https://github.com/ifpebj-ti/controle-acesso-veiculos/actions/workflows/dependency-review.yml) | Atendido: 0 alertas críticos abertos em 28/09/2026; evidência deve ser conferida novamente na entrega |
+| Zero vulnerabilidades críticas aferidas pelo Dependabot | [Dependabot](https://github.com/ifpebj-ti/controle-acesso-veiculos/security/dependabot) e [Dependency Review](https://github.com/ifpebj-ti/controle-acesso-veiculos/actions/workflows/dependency-review.yml) | Atendido na fotografia autenticada de 26/10/2026: 0 alertas abertos; evidência deve ser conferida novamente na entrega |
 
 ### Infraestrutura
 
@@ -190,6 +190,30 @@ a homologação operacional nem a autorização de produção.
 
 A versão detalhada e revisável desta matriz está no repositório em
 [`docs/validation/unit-1-readiness.md`](https://github.com/ifpebj-ti/controle-acesso-veiculos/blob/main/docs/validation/unit-1-readiness.md).
+
+## Evidências da Unidade 2
+
+A fotografia auditável de **26/10/2026** consolida 17 itens obrigatórios. Cada
+item recebe `1` quando atendido, `0,5` quando parcial e `0` quando pendente:
+
+- **8 atendidos:** rastreabilidade story → PR → testes → pipeline → demo; tags,
+  releases e changelog; inventário Dependabot sem alertas abertos na consulta
+  autenticada; SSL, domínio e proxy reverso; guia de segurança e privacidade; VM
+  IaaS; aplicação conteinerizada; domínio com resolução funcional;
+- **6 parciais:** estratégia de testes; manual de uso; zero bugs críticos;
+  observabilidade; cobertura de 90% no recorte crítico; software acessível e
+  utilizável antes do piloto;
+- **3 pendentes:** indicadores Maintainability/Reliability acima de Good,
+  plataforma protegida de gerenciamento de contêineres e teste de carga k6 com
+  resultados observados.
+
+O cálculo é **11 / 17 = 64,7%**, com incerteza estimada de **±5 pontos
+percentuais**. Ele mede o marco acadêmico da Unidade 2; não representa volume de
+código, aceite institucional ou prontidão para produção. Trabalho aberto ou
+draft permanece parcial ou pendente até possuir evidência incorporada.
+
+A matriz detalhada e revisável está em
+[`docs/validation/unit-2-readiness.md`](https://github.com/ifpebj-ti/controle-acesso-veiculos/blob/main/docs/validation/unit-2-readiness.md).
 
 ## Pendências que não invalidam a Unidade 1
 
@@ -250,6 +274,7 @@ essas decisões; a implantação atual é exclusivamente de homologação técni
 | 5 de outubro | Login adaptado a telas com pouca altura pelo PR #411, preservando dimensões dos controles e usando rolagem vertical natural, sem escala global; a aprovação institucional do desenho permanece pendente |
 | 12–13 de outubro | Modernização de autenticação, navegação, operação, supervisão e administração incorporada pelos PRs #419, #420 e #426; agregados operacionais reais adicionados à API pelo PR #425; baseline frontend elevada a 495 testes em 48 arquivos |
 | 23 de outubro | Release técnica `v0.4.0` publicada e implantada em homologação na OCI, com VM privada, Load Balancer HTTPS, WAF, Bastion e stack conteinerizada saudável; baseline frontend elevada a 553 testes em 53 arquivos |
+| 26 de outubro | Hostname temporário e certificado público confiável validados; Dependabot, Code Scanning e Secret Scanning consultados sem alertas abertos; matriz da Unidade 2 atualizada para 64,7% ±5 pontos percentuais, sem contar trabalho draft como concluído |
 
 O detalhamento histórico permanece verificável no
 [histórico da Wiki](https://github.com/ifpebj-ti/controle-acesso-veiculos.wiki.git),
@@ -258,7 +283,7 @@ e nos [pull requests incorporados](https://github.com/ifpebj-ti/controle-acesso-
 
 ## Próximos passos recomendados
 
-1. substituir o certificado temporário por hostname e certificado publicamente confiáveis antes do piloto ampliado;
+1. automatizar renovação, alerta e rollback do certificado público confiável;
 2. concluir o treinamento e a homologação manual da Issue #162 com evidências sanitizadas;
 3. provisionar backup externo, PITR, monitoramento e alertas e executar o exercício de recuperação;
 4. executar o piloto em fases conforme a Issue #388, sem antecipar dados reais;
