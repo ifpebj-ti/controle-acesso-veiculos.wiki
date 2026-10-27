@@ -53,6 +53,15 @@ ausência de vazamento, rotação e rollback. Isso reduz exposição operacional
 não transforma arquivos do Compose em cofre gerenciado nem conclui a gestão
 institucional de segredos.
 
+O PR #491 habilitou a VM privada a consumir apenas suas próprias execuções do
+OCI Run Command por Dynamic Group e política IAM restrita ao compartimento e à
+instância alvo. O canal foi comprovado após a propagação da identidade, mas seu
+usuário isolado `ocarun` não possui `sudo`, acesso ao Docker nem leitura dos
+arquivos protegidos. Diagnósticos não privilegiados podem usar Run Command;
+alterações da stack e dos segredos continuam exigindo operador individual em
+sessão temporária do OCI Bastion. Não se deve ampliar o usuário do agente apenas
+para tornar a manutenção mais conveniente.
+
 Produção, backup externo protegido, collector, alertas, comprovação de RPO/RTO e
 exercício de contingência continuam pendentes. As seções datadas abaixo preservam o histórico
 dos incrementos e não devem ser interpretadas isoladamente como o estado atual.

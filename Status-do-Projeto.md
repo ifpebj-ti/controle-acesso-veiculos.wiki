@@ -47,6 +47,12 @@ um ensaio descartável validaram falha fechada, ausência de vazamento, rotaçã
 rollback. A medida reduz a superfície de exposição, mas não substitui um cofre
 institucional nem autoriza produção.
 
+O PR #491 integrou a identidade gerenciada usada pelo OCI Run Command. A
+política permite somente que a instância de homologação consuma suas próprias
+execuções; o agente opera como usuário isolado sem Docker, `sudo` ou acesso aos
+arquivos protegidos. Administração da stack permanece reservada ao OCI Bastion
+com sessão curta e operador individual.
+
 No dispositivo compartilhado da portaria, somente interação humana válida
 renova a atividade local. A interface encerra a sessão após 15 minutos de
 inatividade e o servidor mantém o limite absoluto de 12 horas, sem permitir que
@@ -284,6 +290,7 @@ essas decisões; a implantação atual é exclusivamente de homologação técni
 | 23 de outubro | Release técnica `v0.4.0` publicada e implantada em homologação na OCI, com VM privada, Load Balancer HTTPS, WAF, Bastion e stack conteinerizada saudável; baseline frontend elevada a 553 testes em 53 arquivos |
 | 26 de outubro | Hostname temporário e certificado público confiável validados; Dependabot, Code Scanning e Secret Scanning consultados sem alertas abertos; matriz da Unidade 2 atualizada para 64,7% ±5 pontos percentuais, sem contar trabalho draft como concluído |
 | 27 de outubro | PR #518 incorporado: segredos de runtime removidos das variáveis de ambiente do Compose de produção, arquivos protegidos validados em Linux e rotação/rollback ensaiados sem expor valores |
+| 27 de outubro | PR #491 incorporado: OCI Run Command validado com identidade gerenciada e menor privilégio; administração de Docker e segredos preservada no canal temporário do Bastion |
 
 O detalhamento histórico permanece verificável no
 [histórico da Wiki](https://github.com/ifpebj-ti/controle-acesso-veiculos.wiki.git),
