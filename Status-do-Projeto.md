@@ -1,7 +1,7 @@
 # Status do Projeto
 
-**Versão do documento:** 1.17<br>
-**Data de referência:** 27 de outubro de 2026<br>
+**Versão do documento:** 1.18<br>
+**Data de referência:** 28 de outubro de 2026<br>
 **Baseline de código:** tag anotada [`v0.4.0`](https://github.com/ifpebj-ti/controle-acesso-veiculos/releases/tag/v0.4.0) no commit `7c0619e`<br>
 **Situação:** MVP técnico integrado e implantado em homologação técnica; piloto observado e produção institucional permanecem pendentes
 
@@ -72,6 +72,15 @@ reversível para a primeira homologação na OCI. O ambiente técnico foi
 provisionado com VM Ubuntu privada, entrada pública somente pelo Load Balancer
 HTTPS protegido pelo WAF e administração temporária pelo OCI Bastion. PostgreSQL,
 backend, Docker e interfaces administrativas não possuem exposição pública.
+
+O hostname temporário `dat.ernandescosta.me` usa certificado público confiável.
+O backend aceita somente hosts explicitamente configurados, processa o protocolo
+HTTPS encaminhado pelo proxy privado e permanece sem porta publicada. Em
+28/10/2026, readiness, login fictício, CSRF, refresh e logout foram validados de
+ponta a ponta. O callback `/signin-google` também é encaminhado ao backend, mas
+a autenticação Google continua pendente de credenciais e testes reais do
+provedor. A base do WAF está provisionada; sua homologação operacional continua
+na Issue #468.
 
 O [preflight da homologação OCI](https://github.com/ifpebj-ti/controle-acesso-veiculos/blob/main/docs/operations/oci-homologation-preflight.md),
 incorporado pelo PR #395, tornou essa verificação reproduzível e sanitizada. Os
@@ -291,6 +300,7 @@ essas decisões; a implantação atual é exclusivamente de homologação técni
 | 26 de outubro | Hostname temporário e certificado público confiável validados; Dependabot, Code Scanning e Secret Scanning consultados sem alertas abertos; matriz da Unidade 2 atualizada para 64,7% ±5 pontos percentuais, sem contar trabalho draft como concluído |
 | 27 de outubro | PR #518 incorporado: segredos de runtime removidos das variáveis de ambiente do Compose de produção, arquivos protegidos validados em Linux e rotação/rollback ensaiados sem expor valores |
 | 27 de outubro | PR #491 incorporado: OCI Run Command validado com identidade gerenciada e menor privilégio; administração de Docker e segredos preservada no canal temporário do Bastion |
+| 28 de outubro | PRs #520, #524 e #521 incorporados: hostname explícito corrigido, origem HTTPS preservada na fronteira privada e callback Google encaminhado fora do fallback da SPA; ciclo de sessão validado no domínio público com dados fictícios |
 
 O detalhamento histórico permanece verificável no
 [histórico da Wiki](https://github.com/ifpebj-ti/controle-acesso-veiculos.wiki.git),

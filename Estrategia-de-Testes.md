@@ -176,10 +176,10 @@ Não fazem parte dos testes obrigatórios do primeiro incremento:
 |---|---|
 | Docker e Docker Compose | Confirmados como direcionamento técnico |
 | GitHub Actions | Confirmado como direcionamento de CI/CD |
-| VM Linux na OCI | Confirmada como direcionamento de implantação |
-| Proxy reverso | Pendente |
-| HTTPS | Pendente |
-| Logs, métricas e traces | Pendentes |
+| VM Linux na OCI | Provisionada para homologação técnica; produção pendente |
+| Proxy reverso | Implementado e validado na homologação |
+| HTTPS | Certificado público confiável ativo; renovação automática pendente |
+| Logs, métricas e traces | Instrumentação implementada; operação externa pendente |
 | Backup e recuperação | Dump, manifesto SHA-256, rejeição de adulteração e restauração isolada verificados na CI; produção pendente |
 
 ### 4.4. Ferramentas de teste

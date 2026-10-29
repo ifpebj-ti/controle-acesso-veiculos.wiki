@@ -107,10 +107,10 @@ Este documento diferencia ferramentas confirmadas, implementadas, propostas, pen
 | Segredos | GitHub Secret Scanning e revisão | Identificar credenciais expostas | Habilitado conforme os recursos do repositório; revisão continua obrigatória |
 | Análise de imagens | Trivy | Analisar vulnerabilidades de imagens Docker por arquitetura | Implementado na CI |
 | DAST passiva | OWASP ZAP Baseline Scan | Observar a superfície HTTP em execução sem ataque ativo | Implementado na CI; fluxos autenticados e pentest permanecem pendentes |
-| Teste de carga | k6 | Executar testes básicos de carga | Futuro recomendado |
-| Proxy reverso | Caddy ou Nginx | Encaminhar tráfego e configurar HTTPS | Pendente de discussão |
-| HTTPS | Let's Encrypt ou equivalente | Proteger acesso à aplicação | Futuro |
-| Infraestrutura | Oracle Cloud Infrastructure | Hospedar a aplicação em VM Linux | Futuro |
+| Teste de carga | k6 | Executar testes básicos de carga | Baseline controlada proposta na Issue #502; volume real pendente |
+| Proxy reverso | Nginx e borda OCI | Encaminhar tráfego e preservar HTTPS | Implementado na homologação |
+| HTTPS | Certificado público confiável | Proteger acesso à aplicação | Ativo na homologação; renovação automática pendente |
+| Infraestrutura | Oracle Cloud Infrastructure | Hospedar a aplicação em VM Linux | Homologação técnica provisionada; produção pendente |
 | Monitoramento | OpenTelemetry + plataforma futura | Acompanhar logs, métricas e traces | Instrumentação implementada; operação externa pendente |
 | Backup | `pg_dump` e restauração isolada | Gerar e validar backup do PostgreSQL | Ensaio local e CI implementados; armazenamento externo pendente |
 

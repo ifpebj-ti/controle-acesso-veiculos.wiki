@@ -5,14 +5,14 @@
 **Disciplina:** Projeto Integrador — Práticas Reais de Software e Segurança  
 **Equipe:** José Ernandes Gonçalves Costa; Raíssa Beatriz Marinho dos Santos  
 **Cliente inicial:** Eurico Lopes — Setor de Transporte  
-**Versão:** 2.2<br>
+**Versão:** 2.3<br>
 **Status:** Controles técnicos do MVP implementados; validações institucionais, infraestrutura e operação de produção pendentes<br>
-**Data de referência:** 27 de outubro de 2026<br>
+**Data de referência:** 28 de outubro de 2026<br>
 **Documentos relacionados:** MVP e Fluxo Digital v0.1; Arquitetura de Software — arc42 v0.1; Modelo de Dados v0.3; Regras de Negócio v0.1; Requisitos e Backlog v0.3  
 
 ---
 
-> **Baseline de segurança — atualizada em 27/10/2026:** a modelagem STRIDE e o guia seguro foram
+> **Baseline de segurança — atualizada em 28/10/2026:** a modelagem STRIDE e o guia seguro foram
 > publicados como documentos complementares. Consulte [Modelagem de Ameaças](Modelagem-de-Ameaças)
 > e [Guia de Boas Práticas de Desenvolvimento Seguro](Guia-de-Boas-Praticas-de-Desenvolvimento-Seguro).
 > A fonte versionada foi integrada pelo PR #32. JWT, contas individuais,
@@ -45,8 +45,9 @@
 > O key ring usado pelos cookies e tokens antifalsificação agora persiste em
 > armazenamento compartilhável, usa um nome de aplicação estável e mantém os XML
 > criptografados com certificado X.509 externo; testes automatizados e um ensaio
-> de substituição do contêiner confirmam a continuidade. HTTPS, provisionamento
-> desse armazenamento e dos segredos na OCI, matriz final, backup protegido de
+> de substituição do contêiner confirmam a continuidade. HTTPS com certificado
+> público confiável está ativo na homologação; provisionamento definitivo desse
+> armazenamento e dos segredos na OCI, matriz final, backup protegido de
 > produção e implantação institucional permanecem pendentes. A proposta de continuidade está em
 > [Retenção, Backup e Continuidade](Retencao-Backup-e-Continuidade).
 > O Compose de produção não injeta mais senha do PostgreSQL, connection string,
@@ -56,6 +57,11 @@
 > Testes automatizados e ensaio descartável comprovaram ausência dos valores no
 > `docker inspect` e nos logs, além de rotação e rollback. Arquivos protegidos
 > reduzem exposição, mas não equivalem a um secret manager institucional.
+> O backend não possui porta pública, aceita somente hosts explícitos e confia
+> no protocolo encaminhado por um salto do proxy privado. O Nginx propaga apenas
+> `http` ou `https`; valores arbitrários não são encaminhados. O callback
+> `/signin-google` possui rota técnica dedicada, mas o Google OIDC permanece
+> desabilitado até a configuração e a validação do provedor real.
 
 ---
 

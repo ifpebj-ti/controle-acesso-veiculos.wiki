@@ -78,13 +78,13 @@ flowchart LR
 
 | Fronteira | Estado |
 |---|---|
-| B1 — dispositivo/rede para frontend | Local implementado; produção pendente |
-| B2 — navegador para API | Contratos operacionais, sessão renovável e primeiro acesso obrigatório integrados; access token e credencial temporária somente em memória, refresh token opaco em cookie protegido, CSRF, repetição limitada e coordenação entre abas; dois Administradores funcionais e entrega direta ao titular definidos para recuperação; HTTPS e matriz final pendentes |
+| B1 — dispositivo/rede para frontend | HTTPS com certificado público confiável implementado na homologação; produção institucional pendente |
+| B2 — navegador para API | Contratos operacionais, sessão renovável e primeiro acesso obrigatório integrados; access token e credencial temporária somente em memória, refresh token opaco em cookie protegido, CSRF, repetição limitada e coordenação entre abas; HTTPS original reconhecido por proxy privado, hostname explícito e ciclo de sessão validados na homologação; matriz final pendente |
 | B3 — API para PostgreSQL | Implementado localmente |
 | B4 — aplicação para auditoria | Eventos relevantes são gravados transacionalmente; consulta paginada da trilha restrita a Administrador |
 | B5 — banco para backup | Dump, manifesto SHA-256 e restauração isolada implementados localmente; Object Storage privado, Vault, instance principal e retenção imutável aprovados no desenho e pendentes na Issue #311 |
 | B6 — repositório para CI/registry | CI valida Pull Requests e `main` sem publicação, incluindo build, scan e SBOM por arquitetura; executa smoke test e baseline DAST passiva com OWASP ZAP em stack descartável; uma tag SemVer revisada publica imagens AMD64/ARM64 no GHCR, cria o manifesto final e registra proveniência e os dois SBOMs por digest no GitHub Artifact Attestations com permissões restritas ao job |
-| B7 — registry para OCI | Não implementado |
+| B7 — registry para OCI | Release `v0.4.0` implantada manualmente por imagens SemVer verificadas; promoção continua controlada e produção pendente |
 
 ## Riscos prioritários
 
@@ -104,7 +104,7 @@ flowchart LR
 | TM-17 | Tampering | Migration causa perda ou transformação inválida | Alto | Testes de migration e restauração local nas Issues #23 e #67; processo de produção na #30 |
 | TM-18 | Repudiation | Operação persiste sem trilha de auditoria | Alto | Mitigado para autenticação, fluxos geral e institucional e catálogos da frota e de motoristas nas Issues #31, #51, #53, #55, #57, #61 e #71; demais operações pendentes |
 | TM-19 | Disclosure | Collector falso ou mal configurado recebe telemetria | Alto | Issue #102; exportação desabilitada por padrão, endpoint sem credenciais e TLS/autenticação da infraestrutura pendentes |
-| TM-22 | Tampering / Disclosure | Conteúdo não autorizado é carregado ou a aplicação é incorporada por página externa | Médio | CSP e cabeçalhos defensivos na Issue #196; baseline DAST passiva e não autenticada na Issue #227; HTTPS, HSTS e fluxos autenticados pendentes |
+| TM-22 | Tampering / Disclosure | Conteúdo não autorizado é carregado ou a aplicação é incorporada por página externa | Médio | CSP, bloqueio de frames e cabeçalhos defensivos na Issue #196; HTTPS e HSTS validados na superfície pública; baseline DAST passiva na Issue #227; testes autenticados e produção institucional pendentes |
 | TM-25 | Tampering / DoS | Perda, divergência ou exposição do key ring invalida tokens antifalsificação ou expõe material protegido | Médio | Issue #355; armazenamento durável compartilhável, nome de aplicação estável, XML protegido por certificado X.509 externo, falha fechada e ensaio de substituição implementados; OCI Vault e armazenamento compartilhado pendentes na #311 |
 
 A matriz completa contém probabilidade, impacto, controles atuais, riscos

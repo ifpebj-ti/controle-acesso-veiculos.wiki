@@ -386,7 +386,7 @@ A arquitetura em camadas e o monólito modular são recomendados porque:
 | Exclusão lógica | Preserva rastreabilidade de cadastros e registros | Proposta |
 | Docker e Docker Compose | Permitem ambientes reproduzíveis | Estrutura inicial criada |
 | GitHub Actions | Automatiza qualidade e entrega | Implementado e validado |
-| VM Linux na OCI | Permite implantação futura | Topologia de homologação proposta na ADR 0004; não provisionada |
+| VM Linux na OCI | Hospeda a homologação técnica | Provisionada em rede privada conforme a ADR 0004; produção institucional pendente |
 | Contingência documentada | Evita dependência absoluta da rede ou automação física | Pendente |
 
 ### 4.4. Decisões ainda não tomadas
@@ -888,14 +888,14 @@ flowchart TB
 | Dispositivo da portaria | Acesso à interface | Pendente de confirmação |
 | Dispositivo do Setor de Transporte | Consulta e conferência | Pendente de confirmação |
 | Rede | Comunicação com o sistema | Pendente de confirmação |
-| VM Linux na OCI | Hospedar a aplicação futura | Direcionamento confirmado; não implementado |
-| Proxy reverso | Encaminhar requisições e suportar HTTPS | Pendente |
-| Container frontend | Executar aplicação React | Dockerfile inicial criado; validação pendente |
-| Container backend | Executar aplicação ASP.NET Core | Dockerfile inicial criado; validação pendente |
-| PostgreSQL | Persistir dados | Direcionamento confirmado; não integrado |
+| VM Linux na OCI | Hospedar a homologação técnica | Provisionada em sub-rede privada; produção institucional pendente |
+| Proxy reverso | Encaminhar requisições e preservar HTTPS | Nginx e borda HTTPS implementados na homologação; origem confiável validada |
+| Container frontend | Executar aplicação React | Imagem versionada implantada e saudável na homologação |
+| Container backend | Executar aplicação ASP.NET Core | Imagem versionada implantada e saudável na homologação |
+| PostgreSQL | Persistir dados | Integrado e saudável na rede privada da homologação |
 | Backup | Preservar dados e apoiar recuperação | Ensaio local implementado; produção pendente |
 | Rate limiting | Reduzir abuso e consumo excessivo da API | Em memória por usuário/IP; distribuição e calibração pendentes |
-| Observabilidade | Coletar logs, métricas e traces | Futuro |
+| Observabilidade | Coletar logs, métricas e traces | Base OTLP implementada; collector, alertas e operação externa pendentes |
 
 ### 7.3. Estrutura criada no monorepo
 
@@ -1427,16 +1427,16 @@ só serão adotados se medições, orçamento e capacidade operacional justifica
 **Status:** Arquitetura e fluxos técnicos do MVP implementados; homologação e produção institucional pendentes<br>
 **Núcleo considerado:** Formulários nº 01 e nº 02  
 **MVP:** Preliminar  
-**Stack:** React, TypeScript, Vite, Tailwind CSS 4, ASP.NET Core Web API, C#, .NET 10, PostgreSQL, Entity Framework Core, Docker, Docker Compose, GitHub Actions e OCI futura  
+**Stack:** React, TypeScript, Vite, Tailwind CSS 4, ASP.NET Core Web API, C#, .NET 10, PostgreSQL, Entity Framework Core, Docker, Docker Compose, GitHub Actions e homologação OCI<br>
 **Monorepo:** Estrutura inicial criada  
 **Backend:** Domínio, persistência, segurança inicial, fluxos geral e institucional e manutenção controlada dos catálogos de frota e motoristas implementados; demais casos de uso pendentes<br>
 **Frontend:** Telas e fluxos veiculares do MVP integrados à API, carregamento sob demanda por rota e tokens semânticos com testes de contraste; seletor de tema e homologação permanecem pendentes<br>
 **PostgreSQL:** Serviço local configurado e modelo inicial versionado<br>
 **EF Core:** DbContext, configurações Fluent API e 16 migrations implementados<br>
-**Docker:** Dockerfiles e Compose configurados; endurecimento adicional rastreado na Issue #25<br>
+**Docker:** Dockerfiles, Compose local e Compose versionado de homologação configurados e validados; produção institucional pendente<br>
 **CI/CD:** Workflows de aplicação, containers, dependências e recuperação local do PostgreSQL criados e validados; pipeline ainda será ampliada<br>
-**Rate limiting:** Janela fixa por usuário/IP e política de login implementadas; proxy confiável e controle distribuído pendentes<br>
-**OCI:** Topologia econômica de homologação proposta na ADR 0004; preflight, VM, rede e deploy ainda não executados<br>
+**Rate limiting:** Janela fixa por usuário/IP e política de login implementadas; protocolo original reconhecido somente pelo proxy privado; controle distribuído pendente<br>
+**OCI:** VM privada, Load Balancer HTTPS, base WAF, Bastion e stack versionada provisionados para homologação; operação e produção institucional pendentes<br>
 **Autenticação:** JWT, contas individuais, ciclo administrativo, validação imediata de conta/perfil e autorização preliminar implementados<br>
 **Auditoria:** Autenticação, criação e estado de contas, fluxos geral e institucional e catálogos auditados de forma transacional; atores humanos e origem de sistema são distinguidos<br>
 **Implementação de negócio:** Fluxos geral e institucional, consultas históricas, catálogos, eventos, resumo diário, correção descritiva e encerramento excepcional implementados; decisões pós-MVP permanecem no backlog<br>

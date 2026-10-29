@@ -13,7 +13,7 @@ na organização dos registros e na segurança do campus.
 
 Esta wiki centraliza toda a documentação do projeto integrador: visão, requisitos, arquitetura, segurança, operação, testes e status das sprints.
 
-> **Estado em 26/10/2026:** o MVP técnico está integrado na `main`, com frontend,
+> **Estado em 28/10/2026:** o MVP técnico está integrado na `main`, com frontend,
 > API .NET 10, PostgreSQL, 16 migrations e fluxos autenticados para acesso geral,
 > frota, motoristas, eventos, resumo diário, contas e auditoria. A autenticação
 > possui access token curto, renovação por cookie protegido, rotação, revogação,
@@ -108,6 +108,16 @@ Esta wiki centraliza toda a documentação do projeto integrador: visão, requis
 > pontos percentuais** na fotografia de 26/10/2026. Consulte o
 > [Status do Projeto](Status-do-Projeto) para distinguir entregas concluídas,
 > hipóteses em validação e itens planejados.
+>
+> Em 28/10/2026, `dat.ernandescosta.me` foi validado como hostname temporário
+> da homologação. A API mantém `AllowedHosts` explícito, permanece sem porta
+> pública e reconhece o HTTPS original somente através do proxy da rede privada.
+> Readiness, login fictício, CSRF, renovação e logout responderam com sucesso;
+> os cookies protegidos preservaram `Secure` e, no refresh, `HttpOnly`. A rota
+> `/signin-google` está encaminhada ao backend, mas Google OIDC continua
+> desabilitado até existirem cliente, segredo e testes reais do provedor. A base
+> do WAF está provisionada; rate limiting de borda, logs operados, falsos
+> positivos e testes autenticados continuam pendentes na Issue #468.
 
 > A [matriz de evidências da Unidade 1](Status-do-Projeto#evidências-da-unidade-1)
 > relaciona cada entrega acadêmica ao documento, código ou workflow que permite

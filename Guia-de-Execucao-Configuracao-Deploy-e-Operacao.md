@@ -543,7 +543,7 @@ A implementação inclui o monorepo, frontend funcional, backend .NET 10, modelo
 | Infraestrutura | VM Linux privada na OCI, Load Balancer HTTPS, WAF e Bastion | Provisionados para homologação técnica |
 | Segurança | Autenticação e contas individuais | Ciclo técnico de login, renovação, revogação e logout implementado; recuperação de senha e política institucional pendentes |
 | Segurança | Rate limiting | Global por usuário/IP e específico para login; calibração distribuída pendente |
-| Infraestrutura | Proxy reverso e HTTPS | Implementados na homologação; hostname e certificado publicamente confiável pendentes |
+| Infraestrutura | Proxy reverso e HTTPS | Implementados na homologação com hostname temporário e certificado publicamente confiável; renovação automática pendente |
 | Operação | Logs, métricas e traces | Pendentes |
 | Operação | Backup e recuperação | Dump, manifesto e restauração isolada implementados; política e infraestrutura de produção pendentes |
 
@@ -1306,11 +1306,11 @@ A estrutura real deverá ser criada após a organização do monorepo.
 
 | Serviço | Responsabilidade | Situação |
 |---|---|---|
-| Frontend React | Disponibilizar interface web | Futuro |
-| Backend ASP.NET Core | Expor API e camada de aplicação | Futuro |
-| PostgreSQL | Persistir registros e auditoria | Futuro |
-| Proxy reverso | Encaminhar requisições e suportar HTTPS | Pendente |
-| Serviço de monitoramento | Coletar logs, métricas ou traces | Futuro |
+| Frontend React | Disponibilizar interface web | Implementado e implantado na homologação |
+| Backend ASP.NET Core | Expor API e camada de aplicação | Implementado e implantado na homologação |
+| PostgreSQL | Persistir registros e auditoria | Implementado na rede privada da homologação |
+| Proxy reverso | Encaminhar requisições e preservar HTTPS | Implementado na homologação |
+| Serviço de monitoramento | Coletar logs, métricas ou traces | Instrumentação implementada; operação externa pendente |
 
 ### 12.4. Comandos previstos
 
@@ -1452,10 +1452,10 @@ Características esperadas:
 
 O ambiente técnico de homologação está provisionado na OCI com dados fictícios,
 VM Ubuntu privada, Load Balancer HTTPS protegido pelo WAF e acesso administrativo
-temporário pelo OCI Bastion. O certificado atual é temporário e não possui uma
-cadeia publicamente confiável; antes do piloto ampliado, deve ser substituído por
-hostname e certificado válidos. O ambiente não está autorizado para produção ou
-para tratamento de dados institucionais reais.
+temporário pelo OCI Bastion. O hostname temporário `dat.ernandescosta.me` possui
+certificado publicamente confiável. A renovação automática, o alerta e o rollback
+do certificado ainda precisam ser implantados. O ambiente não está autorizado
+para produção ou para tratamento de dados institucionais reais.
 
 **Classificação:** Implementado para homologação técnica; piloto observado pendente.
 
@@ -1492,9 +1492,9 @@ WAF, e a administração temporária usa OCI Bastion. PostgreSQL, backend, Docke
 interfaces administrativas permanecem privados. A stack conteinerizada respondeu
 com frontend, API e banco saudáveis na verificação pós-implantação.
 
-Ainda faltam hostname e certificado publicamente confiável, backup externo,
-PITR, monitoramento operado, teste de carga, Google OIDC e piloto formal. Portanto,
-o ambiente não equivale a produção institucional.
+Ainda faltam renovação automática do certificado, backup externo, PITR,
+monitoramento operado, teste de carga, Google OIDC e piloto formal. Portanto, o
+ambiente não equivale a produção institucional.
 
 **Classificação:** Homologação técnica implementada; produção pendente.
 
@@ -2005,7 +2005,7 @@ O MVP não deve depender da catraca para operar o controle de veículos.
 - GitHub Actions.
 - VM Linux na OCI.
 - Proxy reverso: Nginx implementado no Compose; destino institucional pendente.
-- HTTPS: ativo na homologação com certificado temporário; hostname e certificado publicamente confiável pendentes.
+- HTTPS: ativo na homologação com hostname temporário e certificado publicamente confiável; renovação automática pendente.
 - Logs estruturados, métricas e traces: base exportável implementada; operação externa pendente.
 - Backup e recuperação: ensaio local automatizado; política e infraestrutura de produção pendentes.
 
@@ -2146,7 +2146,7 @@ O MVP não deve depender da catraca para operar o controle de veículos.
 
 - Registrada a release técnica `v0.4.0`, seus manifests AMD64/ARM64 e a execução de release verificada.
 - Documentada a homologação OCI com VM privada, Load Balancer HTTPS, WAF, Bastion e stack conteinerizada saudável.
-- Mantidos como pendentes hostname e certificado confiáveis, backup externo, PITR, monitoramento, Google OIDC, carga, piloto observado e produção.
+- Mantidos como pendentes backup externo, PITR, monitoramento, Google OIDC, carga, piloto observado e produção; hostname e certificado confiáveis foram validados depois dessa baseline.
 - Registrado que mudanças na `main` exigem nova release e promoção controlada; não atualizam automaticamente a VM.
 
 ### Próximas etapas
@@ -2155,5 +2155,5 @@ O MVP não deve depender da catraca para operar o controle de veículos.
 2. Validar perfis, categorias, campos e comportamento da sessão com os usuários na Issue #162.
 3. Revisar auditoria e controles transversais durante a homologação integrada.
 4. Provisionar o backup protegido e o PITR das Issues #311 e #312 e exercitar recuperação e contingência na Issue #30.
-5. Substituir o certificado temporário por hostname e certificado publicamente confiáveis.
+5. Automatizar renovação, alerta e rollback do certificado publicamente confiável da homologação.
 6. Validar backup, PITR, monitoramento, carga, atualização e rollback antes de qualquer produção institucional.
