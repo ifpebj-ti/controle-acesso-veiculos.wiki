@@ -114,10 +114,19 @@ Esta wiki centraliza toda a documentação do projeto integrador: visão, requis
 > pública e reconhece o HTTPS original somente através do proxy da rede privada.
 > Readiness, login fictício, CSRF, renovação e logout responderam com sucesso;
 > os cookies protegidos preservaram `Secure` e, no refresh, `HttpOnly`. A rota
-> `/signin-google` está encaminhada ao backend, mas Google OIDC continua
+> `/signin-google` possui encaminhamento implementado na `main`, ainda aguardando
+> a próxima promoção da imagem; Google OIDC continua
 > desabilitado até existirem cliente, segredo e testes reais do provedor. A base
 > do WAF está provisionada; rate limiting de borda, logs operados, falsos
 > positivos e testes autenticados continuam pendentes na Issue #468.
+>
+> O PR #527 diferencia a release `0.4.0` implantada dos commits posteriores da
+> `main`. A homologação usa uma configuração temporária de proxy para o HTTPS;
+> a próxima release deve incorporar essa correção, remover a montagem temporária
+> e validar a migração dos segredos para arquivos protegidos. O
+> [guia versionado de implantação](https://github.com/ifpebj-ti/controle-acesso-veiculos/blob/main/docs/operations/versioned-container-deployment.md#primeira-promoção-após-os-ajustes-de-https)
+> descreve a promoção e o rollback. Merge e publicação de código não atualizam
+> automaticamente a VM.
 
 > A [matriz de evidências da Unidade 1](Status-do-Projeto#evidências-da-unidade-1)
 > relaciona cada entrega acadêmica ao documento, código ou workflow que permite

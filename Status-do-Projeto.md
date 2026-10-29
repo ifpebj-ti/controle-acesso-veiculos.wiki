@@ -1,6 +1,6 @@
 # Status do Projeto
 
-**Versão do documento:** 1.18<br>
+**Versão do documento:** 1.19<br>
 **Data de referência:** 28 de outubro de 2026<br>
 **Baseline de código:** tag anotada [`v0.4.0`](https://github.com/ifpebj-ti/controle-acesso-veiculos/releases/tag/v0.4.0) no commit `7c0619e`<br>
 **Situação:** MVP técnico integrado e implantado em homologação técnica; piloto observado e produção institucional permanecem pendentes
@@ -40,12 +40,14 @@ armazenamento persistente para o key ring e segredos montados somente leitura; a
 gestão definitiva por serviço institucional de segredos permanece pendente.
 
 O PR #518 removeu senha do banco, connection string, chave JWT e segredo Google
-OIDC das variáveis de ambiente dos contêineres de produção. Esses valores agora
-são lidos de arquivos somente leitura com validação de tamanho, conteúdo,
+OIDC das variáveis de ambiente no Compose versionado da `main`. No código novo,
+esses valores são lidos de arquivos somente leitura com validação de tamanho, conteúdo,
 ambiguidade, links simbólicos e permissões Unix. A CI Linux, 13 testes focados e
 um ensaio descartável validaram falha fechada, ausência de vazamento, rotação e
 rollback. A medida reduz a superfície de exposição, mas não substitui um cofre
-institucional nem autoriza produção.
+institucional nem autoriza produção. A migração dessa configuração para a VM
+continua condicionada à próxima release; o ensaio descartável não prova sua
+implantação no ambiente compartilhado.
 
 O PR #491 integrou a identidade gerenciada usada pelo OCI Run Command. A
 política permite somente que a instância de homologação consuma suas próprias
@@ -77,10 +79,17 @@ O hostname temporário `dat.ernandescosta.me` usa certificado público confiáve
 O backend aceita somente hosts explicitamente configurados, processa o protocolo
 HTTPS encaminhado pelo proxy privado e permanece sem porta publicada. Em
 28/10/2026, readiness, login fictício, CSRF, refresh e logout foram validados de
-ponta a ponta. O callback `/signin-google` também é encaminhado ao backend, mas
-a autenticação Google continua pendente de credenciais e testes reais do
+ponta a ponta. O callback `/signin-google` possui encaminhamento implementado
+na `main`, que precisa entrar na próxima imagem implantada. A autenticação
+Google continua pendente de credenciais e testes reais do
 provedor. A base do WAF está provisionada; sua homologação operacional continua
 na Issue #468.
+
+A VM ainda executa as imagens `0.4.0` com ajuste temporário de Nginx montado
+somente leitura. A próxima promoção precisa substituir esse ajuste pela
+configuração da imagem, preparar os arquivos de segredos e validar o conjunto
+de configurações do rollback. O PR #527 registra esse procedimento no
+[guia de implantação](https://github.com/ifpebj-ti/controle-acesso-veiculos/blob/main/docs/operations/versioned-container-deployment.md#primeira-promoção-após-os-ajustes-de-https).
 
 O [preflight da homologação OCI](https://github.com/ifpebj-ti/controle-acesso-veiculos/blob/main/docs/operations/oci-homologation-preflight.md),
 incorporado pelo PR #395, tornou essa verificação reproduzível e sanitizada. Os
@@ -301,6 +310,7 @@ essas decisões; a implantação atual é exclusivamente de homologação técni
 | 27 de outubro | PR #518 incorporado: segredos de runtime removidos das variáveis de ambiente do Compose de produção, arquivos protegidos validados em Linux e rotação/rollback ensaiados sem expor valores |
 | 27 de outubro | PR #491 incorporado: OCI Run Command validado com identidade gerenciada e menor privilégio; administração de Docker e segredos preservada no canal temporário do Bastion |
 | 28 de outubro | PRs #520, #524 e #521 incorporados: hostname explícito corrigido, origem HTTPS preservada na fronteira privada e callback Google encaminhado fora do fallback da SPA; ciclo de sessão validado no domínio público com dados fictícios |
+| 28 de outubro | PR #527 incorporado: documentação diferencia a release implantada, o ajuste temporário de HTTPS e o código da próxima imagem; migração de segredos e remoção do ajuste exigem promoção revisada |
 
 O detalhamento histórico permanece verificável no
 [histórico da Wiki](https://github.com/ifpebj-ti/controle-acesso-veiculos.wiki.git),

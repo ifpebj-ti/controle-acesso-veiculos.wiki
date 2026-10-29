@@ -50,17 +50,20 @@
 > armazenamento e dos segredos na OCI, matriz final, backup protegido de
 > produção e implantação institucional permanecem pendentes. A proposta de continuidade está em
 > [Retenção, Backup e Continuidade](Retencao-Backup-e-Continuidade).
-> O Compose de produção não injeta mais senha do PostgreSQL, connection string,
+> O Compose versionado na `main` não injeta mais senha do PostgreSQL, connection string,
 > chave JWT ou segredo Google OIDC em variáveis de ambiente: os valores são
 > fornecidos por arquivos somente leitura, com falha fechada para ausência,
 > ambiguidade, conteúdo inválido, link simbólico e permissões Unix inseguras.
 > Testes automatizados e ensaio descartável comprovaram ausência dos valores no
 > `docker inspect` e nos logs, além de rotação e rollback. Arquivos protegidos
-> reduzem exposição, mas não equivalem a um secret manager institucional.
+> reduzem exposição, mas não equivalem a um secret manager institucional. A
+> implantação dessa migração na VM ainda precisa ser comprovada na próxima
+> promoção; a release `0.4.0` não contém automaticamente commits posteriores.
 > O backend não possui porta pública, aceita somente hosts explícitos e confia
 > no protocolo encaminhado por um salto do proxy privado. O Nginx propaga apenas
 > `http` ou `https`; valores arbitrários não são encaminhados. O callback
-> `/signin-google` possui rota técnica dedicada, mas o Google OIDC permanece
+> `/signin-google` possui rota técnica dedicada na `main`, aguardando promoção
+> para a imagem implantada. O Google OIDC permanece
 > desabilitado até a configuração e a validação do provedor real.
 
 ---

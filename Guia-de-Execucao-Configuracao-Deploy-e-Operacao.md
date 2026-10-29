@@ -1486,6 +1486,16 @@ O ambiente de produção ainda não foi definido.
 
 ### 15.1. Situação atual
 
+O PR #527 distingue a imagem implantada `0.4.0`, a configuração temporária de
+HTTPS e as melhorias posteriores da `main`. O código de segredos por arquivos e
+o callback `/signin-google` precisam de promoção na próxima release. Para essa
+transição, siga o
+[procedimento versionado](https://github.com/ifpebj-ti/controle-acesso-veiculos/blob/main/docs/operations/versioned-container-deployment.md#primeira-promoção-após-os-ajustes-de-https):
+prepare arquivos protegidos compatíveis com a imagem, preserve o projeto
+`cav-hml`, retire a montagem temporária Nginx no candidato e valide o ciclo de
+sessão antes de remover a cópia de rollback. Se a promoção falhar, restaure o
+conjunto compatível de Compose, ambiente, montagem e imagens anteriores.
+
 A release técnica `v0.4.0` está implantada em homologação na OCI. A VM Ubuntu não
 possui IP público; a entrada ocorre pelo OCI Load Balancer HTTPS protegido pelo
 WAF, e a administração temporária usa OCI Bastion. PostgreSQL, backend, Docker e
