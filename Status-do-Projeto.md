@@ -1,7 +1,7 @@
 # Status do Projeto
 
-**Versão do documento:** 1.19<br>
-**Data de referência:** 28 de outubro de 2026<br>
+**Versão do documento:** 1.20<br>
+**Data de referência:** 30 de outubro de 2026<br>
 **Baseline de código:** tag anotada [`v0.4.0`](https://github.com/ifpebj-ti/controle-acesso-veiculos/releases/tag/v0.4.0) no commit `7c0619e`<br>
 **Situação:** MVP técnico integrado e implantado em homologação técnica; piloto observado e produção institucional permanecem pendentes
 
@@ -81,8 +81,7 @@ HTTPS encaminhado pelo proxy privado e permanece sem porta publicada. Em
 28/10/2026, readiness, login fictício, CSRF, refresh e logout foram validados de
 ponta a ponta. O callback `/signin-google` possui encaminhamento implementado
 na `main`, que precisa entrar na próxima imagem implantada. A autenticação
-Google continua pendente de credenciais e testes reais do
-provedor. A base do WAF está provisionada; sua homologação operacional continua
+Google possui cliente OAuth web e consentimento externo cadastrados em 30/10/2026, com segredo sob guarda restrita fora do Git. A habilitação no runtime e os testes reais do provedor continuam pendentes. A base do WAF está provisionada; sua homologação operacional continua
 na Issue #468.
 
 A VM ainda executa as imagens `0.4.0` com ajuste temporário de Nginx montado
@@ -330,3 +329,33 @@ e nos [pull requests incorporados](https://github.com/ifpebj-ti/controle-acesso-
 Esta página deve ser atualizada após mudanças relevantes na `main`. Percentuais
 de progresso, quando utilizados em apresentações, são estimativas e devem trazer
 critério, evidência e incerteza; não substituem os estados verificáveis acima.
+
+## Atualização de 30/10/2026 — PRs #531, #533 e #535
+
+A `main` em `db20ff7` incorpora a remoção do provider demonstrativo sem uso
+(#531), o Compose opcional para Google com segredo por arquivo e validação da
+configuração na CI (#533) e o runbook de contingência alinhado aos quatro perfis
+(#535). Esses merges não atualizam automaticamente a VM nem a release `0.4.0`.
+
+O cliente OAuth web da homologação foi cadastrado com retorno exato
+`https://dat.ernandescosta.me/signin-google`, público externo em modo de teste e
+segredo fora do Git. Isso confirma cadastro no provedor, não autenticação
+integrada. Habilitação, pré-autorização local e ensaios de sucesso/negação seguem
+na Issue #448; o frontend #474/#494 também aguarda essa validação.
+
+Na revisão do candidato #530, 615 testes frontend, lint e build passaram em
+execução local. O PR permanece draft por validações integradas e manuais ainda
+pendentes; essa contagem pertence ao candidato, não à release implantada.
+Os PRs #530 e #532 não foram incorporados nesta atualização.
+
+O Administrador conserva autenticação Local e somente suas permissões reais.
+Falha do Google não cria quinto perfil, conta compartilhada ou conversão
+emergencial de operadores. A continuidade manual precisa seguir a governança
+institucional; a reconciliação segura permanece na Issue #100. Piloto observado,
+backup externo, renovação automática TLS e monitoramento operado seguem pendentes.
+
+Fontes: [PR #531](https://github.com/ifpebj-ti/controle-acesso-veiculos/pull/531),
+[PR #533](https://github.com/ifpebj-ti/controle-acesso-veiculos/pull/533),
+[PR #535](https://github.com/ifpebj-ti/controle-acesso-veiculos/pull/535) e
+[Issue #448](https://github.com/ifpebj-ti/controle-acesso-veiculos/issues/448).
+Sincronização rastreada na Issue #536, baseada na `main` após os três merges.

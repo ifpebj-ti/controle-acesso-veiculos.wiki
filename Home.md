@@ -13,7 +13,7 @@ na organização dos registros e na segurança do campus.
 
 Esta wiki centraliza toda a documentação do projeto integrador: visão, requisitos, arquitetura, segurança, operação, testes e status das sprints.
 
-> **Estado em 28/10/2026:** o MVP técnico está integrado na `main`, com frontend,
+> **Estado em 30/10/2026:** o MVP técnico está integrado na `main`, com frontend,
 > API .NET 10, PostgreSQL, 16 migrations e fluxos autenticados para acesso geral,
 > frota, motoristas, eventos, resumo diário, contas e auditoria. A autenticação
 > possui access token curto, renovação por cookie protegido, rotação, revogação,
@@ -116,7 +116,9 @@ Esta wiki centraliza toda a documentação do projeto integrador: visão, requis
 > os cookies protegidos preservaram `Secure` e, no refresh, `HttpOnly`. A rota
 > `/signin-google` possui encaminhamento implementado na `main`, ainda aguardando
 > a próxima promoção da imagem; Google OIDC continua
-> desabilitado até existirem cliente, segredo e testes reais do provedor. A base
+> desabilitado no runtime atual. Em 30/10/2026, cliente OAuth web e consentimento
+> externo foram cadastrados; a configuração externa pronta não substitui o
+> ensaio real nem a promoção de uma imagem compatível. A base
 > do WAF está provisionada; rate limiting de borda, logs operados, falsos
 > positivos e testes autenticados continuam pendentes na Issue #468.
 >
@@ -186,3 +188,12 @@ Esta wiki centraliza toda a documentação do projeto integrador: visão, requis
 
 - [Estratégia de Testes](Estrategia-de-Testes)
 - [Piloto operacional acompanhado — runbook versionado](https://github.com/ifpebj-ti/controle-acesso-veiculos/blob/main/docs/validation/guided-operational-pilot.md)
+
+### Incrementos de 30/10/2026
+
+Os PRs #531, #533 e #535 removeram a demonstração sem uso do frontend, prepararam
+a configuração opcional Google por arquivo e alinharam a contingência aos quatro
+perfis. O cliente OAuth foi cadastrado; login real, frontend candidato e promoção
+da próxima imagem continuam pendentes. A VM permanece na release `0.4.0`.
+Consulte [Status do Projeto](Status-do-Projeto#atualização-de-30102026--prs-531-533-e-535).
+Rastreabilidade: Issue #536; nenhum aceite institucional novo foi declarado.

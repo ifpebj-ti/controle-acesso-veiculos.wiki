@@ -2167,3 +2167,22 @@ O MVP não deve depender da catraca para operar o controle de veículos.
 4. Provisionar o backup protegido e o PITR das Issues #311 e #312 e exercitar recuperação e contingência na Issue #30.
 5. Automatizar renovação, alerta e rollback do certificado publicamente confiável da homologação.
 6. Validar backup, PITR, monitoramento, carga, atualização e rollback antes de qualquer produção institucional.
+
+## Configuração Google após o PR #533 — 30/10/2026
+
+O override `docker-compose.google.yml`, aplicado explicitamente com o Compose
+de produção, exige Client ID e caminho externo do segredo, fixa o callback e
+preserva a API sem porta publicada. A CI rejeita parâmetros ausentes. A stack
+base não habilita o provedor automaticamente. Não aplique o Compose novo às
+imagens `0.4.0`: primeiro prepare e valide uma release compatível, incluindo o
+frontend, o proxy e os arquivos de segredos.
+
+O cliente web Google foi cadastrado, mas ainda não foi habilitado/testado na VM.
+Siga o [roteiro versionado de configuração](https://github.com/ifpebj-ti/controle-acesso-veiculos/blob/main/docs/operations/google-oidc-setup.md)
+e preserve os dois arquivos Compose nos comandos de manutenção. Segredos não
+integram esta Wiki. O estado de implantação permanece separado da `main`.
+
+O [runbook de contingência](https://github.com/ifpebj-ti/controle-acesso-veiculos/blob/main/docs/operations/google-identity-contingency.md),
+corrigido pelo PR #535, mantém Administrador Local e continuidade manual sob
+orientação institucional; não cria contas de emergência ou reconciliação pronta.
+Rastreabilidade: PRs #533/#535 e Issue #536.

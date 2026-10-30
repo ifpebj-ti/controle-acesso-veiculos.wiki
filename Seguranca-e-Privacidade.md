@@ -1058,3 +1058,21 @@ Este documento poderá ser considerado validado quando:
 - Homologar a contingência operacional e então implementar a reconciliação da Issue #100.
 - Confirmar infraestrutura e ambiente de implantação.
 - Validar diretrizes com equipe, professores e responsáveis pelo processo.
+
+## Google e contingência — atualização de 30/10/2026
+
+O PR #533 implementa a configuração opt-in do provedor com segredo em arquivo
+montado somente leitura, fora do repositório e sem seu valor no ambiente do
+contêiner. O cadastro externo do cliente web já foi concluído, mas não comprova
+login real, revogação, negação ou habilitação na VM. Os testes integrados seguem
+na Issue #448; código, release e configuração do provedor são evidências distintas.
+
+O PR #535 retira a recomendação obsoleta de Administrador mestre e LocalEmergency.
+Existem quatro perfis: Administrador Local e operadores Google. Indisponibilidade
+do provedor não concede acesso, não converte contas e não autoriza compartilhamento
+de credenciais. O acesso administrativo conserva as permissões da API; continuidade
+manual e reconciliação dependem da governança e dos gates das Issues #30/#100/#162.
+
+Fontes: [configuração segura](https://github.com/ifpebj-ti/controle-acesso-veiculos/blob/main/docs/operations/google-oidc-setup.md)
+e [contingência vigente](https://github.com/ifpebj-ti/controle-acesso-veiculos/blob/main/docs/operations/google-identity-contingency.md).
+Sincronização: Issue #536, sem declaração de homologação institucional.
