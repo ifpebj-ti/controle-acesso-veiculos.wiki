@@ -4,7 +4,7 @@
 
 **Escopo:** produto, frontend, backend, banco, CI/CD, containers e operação
 
-**Status:** versão 3.7 integrada e sincronizada com os fluxos operacionais, encerramento excepcional auditado, consulta restrita da auditoria, atores humanos e de sistema, credenciais temporárias com troca obrigatória, recuperação administrativa definida, ciclo administrativo de contas, renovação segura de sessão, key ring persistente e protegido, recuperação local com manifesto SHA-256, direção de continuidade e proteção OCI aprovada, observabilidade OTLP, rate limiting, publicação multi-arquitetura no GHCR com proveniência e SBOM verificáveis e baseline DAST passiva com OWASP ZAP
+**Status:** versão 3.8 integrada e sincronizada com os fluxos operacionais, encerramento excepcional auditado, consulta restrita da auditoria, atores humanos e de sistema, credenciais temporárias com troca obrigatória, recuperação administrativa definida, ciclo administrativo de contas, renovação segura de sessão, key ring persistente e protegido, recuperação local com manifesto SHA-256, direção de continuidade e proteção OCI aprovada, observabilidade OTLP, rate limiting, publicação multi-arquitetura no GHCR com proveniência e SBOM verificáveis e baseline DAST passiva com OWASP ZAP
 
 **Issues:** [#26](https://github.com/ifpebj-ti/controle-acesso-veiculos/issues/26), [#30](https://github.com/ifpebj-ti/controle-acesso-veiculos/issues/30), [#90](https://github.com/ifpebj-ti/controle-acesso-veiculos/issues/90), [#100](https://github.com/ifpebj-ti/controle-acesso-veiculos/issues/100), [#102](https://github.com/ifpebj-ti/controle-acesso-veiculos/issues/102), [#104](https://github.com/ifpebj-ti/controle-acesso-veiculos/issues/104), [#106](https://github.com/ifpebj-ti/controle-acesso-veiculos/issues/106), [#190](https://github.com/ifpebj-ti/controle-acesso-veiculos/issues/190), [#191](https://github.com/ifpebj-ti/controle-acesso-veiculos/issues/191), [#218](https://github.com/ifpebj-ti/controle-acesso-veiculos/issues/218), [#220](https://github.com/ifpebj-ti/controle-acesso-veiculos/issues/220), [#227](https://github.com/ifpebj-ti/controle-acesso-veiculos/issues/227), [#258](https://github.com/ifpebj-ti/controle-acesso-veiculos/issues/258), [#260](https://github.com/ifpebj-ti/controle-acesso-veiculos/issues/260), [#261](https://github.com/ifpebj-ti/controle-acesso-veiculos/issues/261), [#268](https://github.com/ifpebj-ti/controle-acesso-veiculos/issues/268), [#271](https://github.com/ifpebj-ti/controle-acesso-veiculos/issues/271), [#308](https://github.com/ifpebj-ti/controle-acesso-veiculos/issues/308), [#311](https://github.com/ifpebj-ti/controle-acesso-veiculos/issues/311), [#312](https://github.com/ifpebj-ti/controle-acesso-veiculos/issues/312) e [#355](https://github.com/ifpebj-ti/controle-acesso-veiculos/issues/355)
 
@@ -189,3 +189,19 @@ de fronteira de confiança.
 - [Microsoft Threat Modeling Tool](https://learn.microsoft.com/en-us/azure/security/develop/threat-modeling-tool)
 - [OWASP ASVS](https://owasp.org/www-project-application-security-verification-standard/)
 - [NIST SSDF SP 800-218](https://csrc.nist.gov/pubs/sp/800/218/final)
+
+## Revisão 3.8 incorporada pelo PR #541
+
+Em 31/10/2026, a fonte versionada passou à versão 3.8. A revisão resolve
+contradições documentais: hostname temporário/HTTPS possuem evidência datada,
+mas renovação automática e domínio institucional continuam pendentes. O cadastro
+Google existe, enquanto callback real, validação de ID token, replay de código e
+frontend homologado continuam pendentes.
+
+Os sete testes do PR #538 cobrem proteções locais do protocolo com provedor
+fictício, não a interoperabilidade real. A governança do backend é distinguida
+da interface administrativa candidata #530. Nenhuma probabilidade, impacto ou
+pontuação STRIDE foi reduzida e nenhum novo pentest foi declarado.
+
+Consulte a [fonte canônica 3.8](https://github.com/ifpebj-ti/controle-acesso-veiculos/blob/main/docs/security/threat-model.md)
+para o estado atual de cada ameaça. Fonte incorporada: PR #541; sincronização #544.

@@ -1,6 +1,6 @@
 # Status do Projeto
 
-**Versão do documento:** 1.21<br>
+**Versão do documento:** 1.22<br>
 **Data de referência:** 31 de outubro de 2026<br>
 **Baseline de código:** tag anotada [`v0.4.0`](https://github.com/ifpebj-ti/controle-acesso-veiculos/releases/tag/v0.4.0) no commit `7c0619e`<br>
 **Situação:** MVP técnico integrado e implantado em homologação técnica; piloto observado e produção institucional permanecem pendentes
@@ -374,3 +374,27 @@ nem replay de código bem-sucedido. A VM permanece na release `0.4.0`; frontend
 Google e alteração de perfil continuam sujeitos aos gates dos PRs #474/#530.
 Rastreabilidade: [PR #538](https://github.com/ifpebj-ti/controle-acesso-veiculos/pull/538),
 Issues #537/#539 e homologação Google #448.
+
+## Contrato de contas e modelagem incorporados — 31/10/2026
+
+A `main` em `ad54c41` incorpora os PRs #543 e #541. A listagem administrativa
+mapeia o método de autenticação para `Local`/`Google`, em vez de expor o enum
+numérico, coerente com criação e alteração de perfil. Todos os campos públicos e
+a paginação são preservados. A regressão selecionada de integração passou em
+78 casos; não se trata da contagem da suíte backend completa.
+
+No ambiente local descartável, chamadas reais pelo proxy do candidato #530
+confirmaram listagem textual, alteração autenticada 200, persistência e auditoria
+com ator, estados e justificativa, além de 400/409/403 nos cenários negativos.
+Isso não comprova cliques na interface, tablet físico, zoom real ou leitor de tela.
+O PR #530 permanece draft e depende de atualizar a base com a correção incorporada.
+
+A modelagem de ameaças está na versão 3.8. DNS/HTTPS já comprovados são separados
+da renovação automática pendente; Google cadastrado e regressões locais não
+comprovam login real. As pontuações STRIDE não foram reduzidas.
+
+A hospedagem continua na release 0.4.0: esses merges não promovem imagens
+automaticamente. Fonte: [PR #543](https://github.com/ifpebj-ti/controle-acesso-veiculos/pull/543),
+[PR #541](https://github.com/ifpebj-ti/controle-acesso-veiculos/pull/541) e
+[modelo versionado](https://github.com/ifpebj-ti/controle-acesso-veiculos/blob/main/docs/security/threat-model.md).
+Sincronização pós-merge rastreada na Issue #544.

@@ -1090,3 +1090,17 @@ quebrada. Não mudou permissões, configuração do provedor ou implantação. A
 validação real de token, nonce e replay de código bem-sucedido permanece pendente
 na #448. Fonte: [documentação versionada](https://github.com/ifpebj-ti/controle-acesso-veiculos/blob/main/docs/security/authentication.md#evidência-automatizada-do-protocolo-google--issue-448).
 Sincronização após merge: Issue #539, em 31/10/2026.
+
+## Contrato administrativo e estado dos riscos — 31/10/2026
+
+O PR #543 corrige `authenticationMethod` textual na listagem de contas, com DTO
+na API e sem conversor JSON global. O contrato usa `Local`/`Google` e um booleano
+`externalIdentityLinked`, nunca o subject Google. A regressão verifica ambos os
+métodos e o conjunto de propriedades, sem expor hash, senha ou token. Essa
+correção está na main e ainda não foi promovida à hospedagem 0.4.0.
+
+O PR #541 incorpora a modelagem 3.8, preservando risco residual e pontuações.
+HTTPS válido não comprova renovação automática; configuração Google não comprova
+login real; chamadas HTTP autenticadas não equivalem a aceite de acessibilidade.
+Fonte: [contrato e evidências](https://github.com/ifpebj-ti/controle-acesso-veiculos/blob/main/docs/security/authentication.md),
+PRs #543/#541 e Issue #544.

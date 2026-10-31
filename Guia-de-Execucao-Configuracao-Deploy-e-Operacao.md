@@ -2186,3 +2186,17 @@ O [runbook de contingência](https://github.com/ifpebj-ti/controle-acesso-veicul
 corrigido pelo PR #535, mantém Administrador Local e continuidade manual sob
 orientação institucional; não cria contas de emergência ou reconciliação pronta.
 Rastreabilidade: PRs #533/#535 e Issue #536.
+
+## Promoção após o contrato de contas — PR #543
+
+A correção de `GET /users` para `authenticationMethod` textual foi incorporada,
+mas merge não atualiza as imagens da VM. Antes de promover o incremento, validar
+consumidores da listagem e o candidato frontend #530 com a main atualizada,
+além dos gates de segredo por arquivo, proxy, backup, migrations e rollback do
+roteiro versionado. Não reutilizar nem sobrescrever a tag 0.4.0.
+
+A avaliação do professor na hospedagem deve registrar a versão realmente
+executada, separada dos candidatos locais. Contas de teste são provisionadas pelo
+fluxo autorizado, com credenciais entregues por canal privado; a Wiki não é um
+local para senhas. A aceitação dos quatro perfis permanece na Issue #162.
+Sincronização: Issue #544, main ad54c41, PRs #543/#541.
