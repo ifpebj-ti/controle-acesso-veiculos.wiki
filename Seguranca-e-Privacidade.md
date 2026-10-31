@@ -1076,3 +1076,17 @@ manual e reconciliação dependem da governança e dos gates das Issues #30/#100
 Fontes: [configuração segura](https://github.com/ifpebj-ti/controle-acesso-veiculos/blob/main/docs/operations/google-oidc-setup.md)
 e [contingência vigente](https://github.com/ifpebj-ti/controle-acesso-veiculos/blob/main/docs/operations/google-identity-contingency.md).
 Sincronização: Issue #536, sem declaração de homologação institucional.
+
+## Evidência adicional do protocolo OIDC — PR #538
+
+Sete regressões exercitam o middleware real com provedor fictício e sem tráfego
+externo: challenge com PKCE S256 e escopos mínimos; cookies protegidos; callback
+sem state válido ou correlação; recusa do provedor e sua repetição; conclusão
+sem identidade externa. Nenhum desses caminhos pode emitir sessão da aplicação.
+A regressão selecionada encerrou com 77/77 testes aprovados, não a suíte completa.
+
+O PR também corrigiu mensagens de negação e resumos Google com acentuação
+quebrada. Não mudou permissões, configuração do provedor ou implantação. A
+validação real de token, nonce e replay de código bem-sucedido permanece pendente
+na #448. Fonte: [documentação versionada](https://github.com/ifpebj-ti/controle-acesso-veiculos/blob/main/docs/security/authentication.md#evidência-automatizada-do-protocolo-google--issue-448).
+Sincronização após merge: Issue #539, em 31/10/2026.

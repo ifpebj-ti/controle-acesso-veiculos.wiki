@@ -1,7 +1,7 @@
 # Status do Projeto
 
-**Versão do documento:** 1.20<br>
-**Data de referência:** 30 de outubro de 2026<br>
+**Versão do documento:** 1.21<br>
+**Data de referência:** 31 de outubro de 2026<br>
 **Baseline de código:** tag anotada [`v0.4.0`](https://github.com/ifpebj-ti/controle-acesso-veiculos/releases/tag/v0.4.0) no commit `7c0619e`<br>
 **Situação:** MVP técnico integrado e implantado em homologação técnica; piloto observado e produção institucional permanecem pendentes
 
@@ -359,3 +359,18 @@ Fontes: [PR #531](https://github.com/ifpebj-ti/controle-acesso-veiculos/pull/531
 [PR #535](https://github.com/ifpebj-ti/controle-acesso-veiculos/pull/535) e
 [Issue #448](https://github.com/ifpebj-ti/controle-acesso-veiculos/issues/448).
 Sincronização rastreada na Issue #536, baseada na `main` após os três merges.
+
+## Regressão Google incorporada — 31/10/2026
+
+O PR #538 foi incorporado na `main` em `5bc08ef`. Acrescenta sete testes do
+middleware OIDC habilitado e corrige quatro textos com acentuação inválida.
+A regressão selecionada de autenticação/contas encerrou com 77 testes aprovados;
+essa contagem não representa a suíte backend completa.
+
+Os cenários usam metadados fictícios estáticos e bloqueiam o backchannel.
+Verificam início com PKCE e escopos mínimos, cookies e rejeição de state ou
+correlação inválidos. Não comprovam login real, validação de ID token recebido
+nem replay de código bem-sucedido. A VM permanece na release `0.4.0`; frontend
+Google e alteração de perfil continuam sujeitos aos gates dos PRs #474/#530.
+Rastreabilidade: [PR #538](https://github.com/ifpebj-ti/controle-acesso-veiculos/pull/538),
+Issues #537/#539 e homologação Google #448.

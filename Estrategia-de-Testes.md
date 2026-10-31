@@ -1333,3 +1333,18 @@ As evidências esperadas durante a implementação incluem:
 5. Endurecer os workflows na Issue #25.
 6. Homologar a consulta da auditoria e os demais fluxos integrados com os quatro perfis na Issue #162.
 7. Planejar homologação, carga e contingência quando houver ambiente e volume conhecidos.
+
+## Regressão do middleware Google — 31/10/2026
+
+O PR #538 incorpora `GoogleOidcProtocolTests`: sete casos usando metadados
+estáticos fictícios, backchannel bloqueado e banco indisponível para demonstrar
+que rejeições do protocolo não precisam consultar persistência nem o provedor.
+A execução combinada selecionada passou em 77 casos; as suítes existentes usam
+PostgreSQL descartável. Build sem avisos, formatação e diff também passaram.
+
+Esta evidência não equivale ao login Google no navegador ou a aceite
+institucional. State/correlação rejeitados, emissão de nonce e repetição de uma
+recusa não comprovam validação de nonce num ID token nem replay de código válido.
+Esses limites permanecem explícitos na Issue #448. Não reutilizar o resultado de
+um candidato frontend como se pertencesse à release implantada.
+Rastreabilidade: PR #538 e Issues #537/#539.
