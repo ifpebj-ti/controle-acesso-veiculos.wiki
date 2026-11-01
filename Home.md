@@ -14,7 +14,7 @@ na organização dos registros e na segurança do campus.
 Esta wiki centraliza toda a documentação do projeto integrador: visão, requisitos, arquitetura, segurança, operação, testes e status das sprints.
 
 > **Estado em 01/11/2026:** o MVP veicular está integrado na `main` em
-> `82da18d`. A homologação usa a release `0.4.0`, com ajuste temporário de proxy;
+> `1d76091`. A homologação usa a release `0.4.0`, com ajuste temporário de proxy;
 > merges não atualizam a VM automaticamente. Existem 20 migrations versionadas,
 > quatro perfis, fluxos geral e institucional, eventos, relatórios administrativos,
 > auditoria e temas Claro, Escuro e Automático. A arquitetura mantém autorização
@@ -85,6 +85,7 @@ Esta wiki centraliza toda a documentação do projeto integrador: visão, requis
 
 ### Qualidade
 
+- [Progresso por área e pendências — 01/11/2026](Progresso-por-Area-2026-11-01)
 - [Estratégia de Testes](Estrategia-de-Testes)
 - [Auditoria das páginas da Wiki e fontes verificadas](Auditoria-da-Wiki-2026-10-31)
 - [Piloto operacional acompanhado — runbook versionado](https://github.com/ifpebj-ti/controle-acesso-veiculos/blob/main/docs/validation/guided-operational-pilot.md)

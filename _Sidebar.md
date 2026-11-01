@@ -2,6 +2,7 @@
 
 - [Início](Home)
 - [Estado atual e pendências](Status-do-Projeto)
+- [Progresso por área](Progresso-por-Area-2026-11-01)
 - [Manual de uso](Manual-de-Uso)
 
 **Produto e processo**

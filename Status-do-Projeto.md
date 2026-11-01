@@ -1,8 +1,8 @@
 # Status do Projeto
 
-**Versão do documento:** 1.24<br>
+**Versão do documento:** 1.25<br>
 **Data de referência:** 1º de novembro de 2026<br>
-**Main auditada:** `82da18d`<br>
+**Main auditada:** `1d76091`<br>
 **Release publicada/implantada:** tag anotada [`v0.4.0`](https://github.com/ifpebj-ti/controle-acesso-veiculos/releases/tag/v0.4.0) no commit `7c0619e`<br>
 **Situação:** MVP técnico integrado e implantado em homologação técnica; piloto observado e produção institucional permanecem pendentes
 
@@ -432,3 +432,22 @@ cuja causa ainda precisa de investigação. Não aprovar merge por outra suíte 
 O índice do repositório está em [docs/README.md](https://github.com/ifpebj-ti/controle-acesso-veiculos/blob/main/docs/README.md).
 Unidade 2 continua 64,7% pela mesma matriz, sem pontos adicionais por revisão
 documental. Sincronização #553, sem deploy ou novo aceite institucional.
+
+## Fotografia de 01/11/2026 após o PR #556
+
+A main 1d76091 incorpora o probe público de certificado/readiness com oito
+regressões offline na CI. Não houve renovação automática, configuração de alerta
+ou alteração do site. O #512 foi sincronizado e mantém três documentos da
+proposta de renovação; o probe deixou de estar duplicado no diff.
+
+A consulta autenticada encontrou dois alertas Dependabot abertos: alto em
+follow-redirects (#8) e moderado em minimatch (#9). O #557 e a #558 tratam as
+correções separadas; não há evidência de exploração na hospedagem. Isso atualiza,
+sem apagar, a fotografia anterior de zero alertas.
+
+O [progresso por área](Progresso-por-Area-2026-11-01) explicita recortes e pesos:
+backend/banco 88,9% e frontend 85%, com incerteza e dependências compartilhadas.
+Na Unidade 2, enquanto o alerta alto estiver aberto, o critério de ausência de
+vulnerabilidades altas/críticas passa a pendente: 7 atendidos, 6 parciais e
+4 pendentes = 58,8%, sem alterar os demais itens da matriz anterior. Rever a
+consulta após os merges para aferir a recuperação do critério.
