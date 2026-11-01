@@ -68,8 +68,9 @@ metas de continuidade já possuem direção operacional no PR #313. O PR #389
 acrescentou um protocolo versionado para treinamento, observação paralela e
 piloto controlado, sem autorizar dados reais ou substituição das planilhas.
 
-A ADR 0004, incorporada pelo PR #392, orientou uma topologia econômica e
-reversível para a primeira homologação na OCI. O ambiente técnico foi
+A ADR 0004, incorporada pelo PR #392, registrou a alternativa inicial. Ela foi
+substituída antes da implantação pela ADR 0006, que inclui WAF e Load Balancer
+com origem privada. O ambiente técnico foi
 provisionado com VM Ubuntu privada, entrada pública somente pelo Load Balancer
 HTTPS protegido pelo WAF e administração temporária pelo OCI Bastion. PostgreSQL,
 backend, Docker e interfaces administrativas não possuem exposição pública.
@@ -108,7 +109,7 @@ identificadores da conta.
 | Continuidade | Cinco anos para registros/papel, 90 dias para logs, 35 dias para backups, RPO-alvo de 1 hora e RTO-alvo de 4 horas | Direção aprovada; OCI, PITR e exercício pendentes nas Issues #311 e #312 |
 | Containers | Imagens de backend e frontend para AMD64 e ARM64, smoke test e publicação no GHCR | Cadeia técnica implementada |
 | Execução versionada | Compose de produção consome imagens versionadas do GHCR sem recompilar no servidor | Implantado na homologação técnica; promoção continua manual e controlada |
-| Topologia OCI | VM Ubuntu privada, hostname temporário com certificado público confiável, OCI Load Balancer HTTPS, WAF, OCI Bastion e serviços internos não publicados, conforme a [ADR 0004](https://github.com/ifpebj-ti/controle-acesso-veiculos/blob/main/docs/architecture/decisions/0004-oci-homologation-topology.md) | Provisionada para homologação técnica; renovação automática do certificado, backup externo e operação monitorada permanecem pendentes |
+| Topologia OCI | VM Ubuntu privada, hostname temporário com certificado público confiável, OCI Load Balancer HTTPS, WAF, OCI Bastion e serviços internos não publicados, conforme a [ADR 0006](https://github.com/ifpebj-ti/controle-acesso-veiculos/blob/main/docs/architecture/decisions/0006-oci-waf-protected-homologation-edge.md) | Provisionada para homologação técnica; renovação automática do certificado, backup externo e operação monitorada permanecem pendentes |
 | Documentação da API | OpenAPI nativo e Swagger UI com Bearer JWT, identificadores, resumos e agrupamentos verificados, restritos a `Development` | Implementado para desenvolvimento e QA; indisponível em produção |
 | Release | [`v0.4.0`](https://github.com/ifpebj-ti/controle-acesso-veiculos/releases/tag/v0.4.0) com imagens AMD64/ARM64 no GHCR e SBOM/proveniência verificáveis no GitHub Artifact Attestations | Release técnica implantada em homologação, não produção |
 | Homologação e piloto | Ambiente técnico saudável, roteiro dos quatro perfis e [protocolo acompanhado](https://github.com/ifpebj-ti/controle-acesso-veiculos/blob/main/docs/validation/guided-operational-pilot.md) disponíveis | Sessão formal observada, uso de dados reais e autorização de cada fase permanecem pendentes nas Issues [#162](https://github.com/ifpebj-ti/controle-acesso-veiculos/issues/162) e [#388](https://github.com/ifpebj-ti/controle-acesso-veiculos/issues/388) |
@@ -173,7 +174,7 @@ versão anterior, ele registra a evolução e não substitui esta relação.
 | [Requisitos e Backlog](Requisitos-e-Backlog) | 0.5 | Requisitos sincronizados com o MVP; backlog vivo permanece nas Issues |
 | [MVP e Fluxo Digital](MVP-e-Fluxo-Digital) | 0.2 | Recorte inicial preservado como baseline de produto |
 | [Regras de Negócio](Regras-de-Negócio) | 0.3 | Regras preliminares e rastreáveis |
-| [Análise de Concorrência](Analise-de-Concorrencia) | 0.5 | Pesquisa revisada; não cria requisito sem validação |
+| [Análise de Concorrência](Analise-de-Concorrencia) | 0.6 | Base histórica e complemento de seis produtos em 31/10; não cria requisito sem validação |
 | [Arquitetura de Software — arc42](Arquitetura-de-Software) | 2.5 | Arquitetura implementada, fundação técnica do frontend e topologia de homologação documentadas; produção pendente |
 | [Modelo de Dados](Modelo-de-Dados) | 1.3 | Modelo físico e histórico conceitual separados |
 | [Decisão de Stack Tecnológica](Decisão-de-Stack-Tecnológica) | 0.6 | Stack implementada; implantação institucional pendente |

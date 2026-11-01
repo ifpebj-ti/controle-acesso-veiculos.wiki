@@ -9,14 +9,21 @@
 **Disciplina:** Projeto Integrador — Práticas Reais de Software e Segurança  
 **Equipe:** José Ernandes Gonçalves Costa; Raíssa Beatriz Marinho dos Santos  
 **Cliente inicial:** Eurico Lopes — Setor de Transporte  
-**Versão:** 0.5<br>
+**Versão:** 0.6<br>
 **Status:** Pesquisa revisada — pendente de revisão da equipe e validação institucional quando houver impacto no MVP<br>
-**Data de referência:** 30 de agosto de 2026<br>
+**Data de referência:** levantamento base em 30/08/2026; complemento de produto em 31/10/2026<br>
 **Área:** Produto  
 
 ---
 
 ## 1. Objetivo
+
+O [complemento de 31/10/2026](Referencias-de-Produto-e-Melhorias) compara seis
+produtos a partir de fontes oficiais e confronta suas ideias com os contratos
+atuais do MVP. Inclui três referências adicionais (Envoy, Kisi e Parkalot) e
+revalida recortes de Senior Ronda, iDSecure e Odoo Fleet. Não substitui as datas
+das fontes abaixo nem afirma teste prático dos produtos. Navegação e publicação
+rastreadas na Issue #548.
 
 Esta análise tem como objetivo identificar soluções, tecnologias e padrões utilizados em sistemas de controle de acesso veicular, portaria, gestão de visitantes e controle de frota.
 
@@ -1070,7 +1077,7 @@ A análise de concorrência apoia a priorização, mas o levantamento local, os 
 
 **Documento:** Análise de Concorrência.
 
-**Versão:** 0.5.
+**Versão:** 0.6.
 
 **Status:** Pesquisa revisada e publicada — pendente de revisão da equipe.
 

@@ -386,7 +386,7 @@ A arquitetura em camadas e o monólito modular são recomendados porque:
 | Exclusão lógica | Preserva rastreabilidade de cadastros e registros | Proposta |
 | Docker e Docker Compose | Permitem ambientes reproduzíveis | Estrutura inicial criada |
 | GitHub Actions | Automatiza qualidade e entrega | Implementado e validado |
-| VM Linux na OCI | Hospeda a homologação técnica | Provisionada em rede privada conforme a ADR 0004; produção institucional pendente |
+| VM Linux na OCI | Hospeda a homologação técnica | Provisionada em rede privada conforme a ADR 0006, que substituiu a ADR 0004; produção institucional pendente |
 | Contingência documentada | Evita dependência absoluta da rede ou automação física | Pendente |
 
 ### 4.4. Decisões implementadas e decisões operacionais pendentes
@@ -1245,13 +1245,15 @@ O acesso administrativo deve ser temporário, individual e auditável. Imagens
 versionadas são baixadas do GHCR sem build no host, e segredos não entram em Git,
 imagem, Terraform ou `cloud-init`.
 
-**Situação:** ADR 0004 e PR #392 incorporados. A Issue #382 permanece aberta para
-preflight, revisão do plano, provisionamento, DNS, HTTPS e operação. Nenhum
-recurso OCI foi criado e Arm ou benefícios gratuitos não são garantidos.
+**Situação:** a ADR 0004 e o PR #392 registram a alternativa original, substituída
+pela ADR 0006 antes da implantação. VM privada, rede, Load Balancer HTTPS e WAF
+foram provisionados; a Issue #382 continua aberta por validações operacionais.
+Arm ou benefícios gratuitos não são garantidos.
 
 **Consequências:** O piloto reduz custo e complexidade, mas aceita uma VM como
-ponto único de falha. Load balancer, serviços gerenciados e alta disponibilidade
-só serão adotados se medições, orçamento e capacidade operacional justificarem.
+ponto único de falha. O Load Balancer foi adotado para aplicar o WAF; serviços
+gerenciados adicionais e alta disponibilidade continuam sujeitos a medições,
+orçamento e capacidade operacional.
 
 ---
 

@@ -61,6 +61,7 @@ Esta wiki centraliza toda a documentação do projeto integrador: visão, requis
 ### Produto
 
 - [Análise de Concorrência](Analise-de-Concorrencia)
+- [Referências de produtos e melhorias aplicáveis — pesquisa de 31/10/2026](Referencias-de-Produto-e-Melhorias)
 
 ### Arquitetura
 
@@ -85,9 +86,26 @@ Esta wiki centraliza toda a documentação do projeto integrador: visão, requis
 ### Qualidade
 
 - [Estratégia de Testes](Estrategia-de-Testes)
+- [Auditoria das páginas da Wiki e fontes verificadas](Auditoria-da-Wiki-2026-10-31)
 - [Piloto operacional acompanhado — runbook versionado](https://github.com/ifpebj-ti/controle-acesso-veiculos/blob/main/docs/validation/guided-operational-pilot.md)
 
-### Incrementos de 30/10/2026
+### Revisão documental e pesquisa de produto — 31/10/2026
+
+A revisão #545 corrigiu 19 das 21 páginas existentes; a ata e o processo manual
+foram preservados como registros históricos. O estado atual está no
+[Status do Projeto](Status-do-Projeto), e a evidência da revisão está na
+[auditoria](Auditoria-da-Wiki-2026-10-31).
+
+A pesquisa #548 compara seis referências: Senior Ronda, iDSecure, Envoy, Kisi,
+Odoo Fleet e Parkalot. A [matriz de melhorias](Referencias-de-Produto-e-Melhorias)
+separa funções existentes de hipóteses a validar. Ela não cria requisitos
+institucionais, novo módulo de pedestres ou autorização de acesso automático.
+
+O menu lateral foi organizado por produto, arquitetura, segurança, operação e
+levantamento histórico. Os incrementos abaixo permanecem como histórico datado;
+não substituem o estado vigente nem indicam que uma nova imagem foi implantada.
+
+### Histórico — incrementos de 30/10/2026
 
 Os PRs #531, #533 e #535 removeram a demonstração sem uso do frontend, prepararam
 a configuração opcional Google por arquivo e alinharam a contingência aos quatro
