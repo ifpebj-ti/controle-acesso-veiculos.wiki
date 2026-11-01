@@ -1,6 +1,6 @@
 # Modelagem de Ameaças
 
-> **Revisão de 31/10/2026 — Issue #545:** A versão 3.8 está alinhada ao PR #541. Revisão editorial sem alteração de ameaças, probabilidade, impacto ou risco residual. A implementação e a implantação de um controle continuam sendo evidências separadas.
+> **Revisão de 01/11/2026 — Issue #553:** versão 3.9 incorporada pelo PR #552; 27 ameaças no texto e no JSON. TM-24 foi associada ao navegador com risco residual aberto. Escores e posições foram preservados; validação estrutural não equivale a ensaio visual ou teste real de tablet.
 > Estado consolidado e fontes: [Status do Projeto](Status-do-Projeto) e
 > [Auditoria da Wiki](Auditoria-da-Wiki-2026-10-31).
 
@@ -8,7 +8,7 @@
 
 **Escopo:** produto, frontend, backend, banco, CI/CD, containers e operação
 
-**Status:** versão 3.8 integrada e sincronizada com os fluxos operacionais, encerramento excepcional auditado, consulta restrita da auditoria, atores humanos e de sistema, credenciais temporárias com troca obrigatória, recuperação administrativa definida, ciclo administrativo de contas, renovação segura de sessão, key ring persistente e protegido, recuperação local com manifesto SHA-256, direção de continuidade e proteção OCI aprovada, observabilidade OTLP, rate limiting, publicação multi-arquitetura no GHCR com proveniência e SBOM verificáveis e baseline DAST passiva com OWASP ZAP
+**Status:** versão 3.9 integrada e sincronizada com os fluxos operacionais, encerramento excepcional auditado, consulta restrita da auditoria, atores humanos e de sistema, credenciais temporárias com troca obrigatória, recuperação administrativa definida, ciclo administrativo de contas, renovação segura de sessão, key ring persistente e protegido, recuperação local com manifesto SHA-256, direção de continuidade e proteção OCI aprovada, observabilidade OTLP, rate limiting, publicação multi-arquitetura no GHCR com proveniência e SBOM verificáveis e baseline DAST passiva com OWASP ZAP
 
 **Issues:** [#26](https://github.com/ifpebj-ti/controle-acesso-veiculos/issues/26), [#30](https://github.com/ifpebj-ti/controle-acesso-veiculos/issues/30), [#90](https://github.com/ifpebj-ti/controle-acesso-veiculos/issues/90), [#100](https://github.com/ifpebj-ti/controle-acesso-veiculos/issues/100), [#102](https://github.com/ifpebj-ti/controle-acesso-veiculos/issues/102), [#104](https://github.com/ifpebj-ti/controle-acesso-veiculos/issues/104), [#106](https://github.com/ifpebj-ti/controle-acesso-veiculos/issues/106), [#190](https://github.com/ifpebj-ti/controle-acesso-veiculos/issues/190), [#191](https://github.com/ifpebj-ti/controle-acesso-veiculos/issues/191), [#218](https://github.com/ifpebj-ti/controle-acesso-veiculos/issues/218), [#220](https://github.com/ifpebj-ti/controle-acesso-veiculos/issues/220), [#227](https://github.com/ifpebj-ti/controle-acesso-veiculos/issues/227), [#258](https://github.com/ifpebj-ti/controle-acesso-veiculos/issues/258), [#260](https://github.com/ifpebj-ti/controle-acesso-veiculos/issues/260), [#261](https://github.com/ifpebj-ti/controle-acesso-veiculos/issues/261), [#268](https://github.com/ifpebj-ti/controle-acesso-veiculos/issues/268), [#271](https://github.com/ifpebj-ti/controle-acesso-veiculos/issues/271), [#308](https://github.com/ifpebj-ti/controle-acesso-veiculos/issues/308), [#311](https://github.com/ifpebj-ti/controle-acesso-veiculos/issues/311), [#312](https://github.com/ifpebj-ti/controle-acesso-veiculos/issues/312) e [#355](https://github.com/ifpebj-ti/controle-acesso-veiculos/issues/355)
 
@@ -209,3 +209,16 @@ pontuação STRIDE foi reduzida e nenhum novo pentest foi declarado.
 
 Consulte a [fonte canônica 3.8](https://github.com/ifpebj-ti/controle-acesso-veiculos/blob/main/docs/security/threat-model.md)
 para o estado atual de cada ameaça. Fonte incorporada: PR #541; sincronização #544.
+
+## Revisão 3.9 incorporada pelo PR #552
+
+TM-24, sobre sessão aberta em tablet compartilhado, já constava no registro
+textual, mas faltava no JSON. Agora está associada ao Navegador com severidade
+alta e estado Open, mantendo a observação física pendente. TM-23 reconhece a
+integração #214, sem dar a homologação #162 por concluída.
+
+Conferidos: IDs TM-01 a TM-27 sem duplicidade, 26 elementos do grafo, posições,
+conectores, estados/severidades anteriores e todos os escores do registro.
+Não foi declarada nova importação visual, relatório PDF ou aceitação institucional.
+Fonte [versionada](https://github.com/ifpebj-ti/controle-acesso-veiculos/blob/main/docs/security/threat-model.md),
+PR #552 e sincronização #553.

@@ -13,8 +13,8 @@ na organização dos registros e na segurança do campus.
 
 Esta wiki centraliza toda a documentação do projeto integrador: visão, requisitos, arquitetura, segurança, operação, testes e status das sprints.
 
-> **Estado em 31/10/2026:** o MVP veicular está integrado na `main` em
-> `ad54c41`. A homologação usa a release `0.4.0`, com ajuste temporário de proxy;
+> **Estado em 01/11/2026:** o MVP veicular está integrado na `main` em
+> `82da18d`. A homologação usa a release `0.4.0`, com ajuste temporário de proxy;
 > merges não atualizam a VM automaticamente. Existem 20 migrations versionadas,
 > quatro perfis, fluxos geral e institucional, eventos, relatórios administrativos,
 > auditoria e temas Claro, Escuro e Automático. A arquitetura mantém autorização
@@ -88,6 +88,16 @@ Esta wiki centraliza toda a documentação do projeto integrador: visão, requis
 - [Estratégia de Testes](Estrategia-de-Testes)
 - [Auditoria das páginas da Wiki e fontes verificadas](Auditoria-da-Wiki-2026-10-31)
 - [Piloto operacional acompanhado — runbook versionado](https://github.com/ifpebj-ti/controle-acesso-veiculos/blob/main/docs/validation/guided-operational-pilot.md)
+
+### Incorporações de 01/11/2026
+
+Os PRs #547, #551 e #552 estão na main: matrizes e resumo recentes, índice
+documental e STRIDE 3.9. A ameaça TM-24 agora está associada ao navegador no
+Threat Dragon, sem mudança de pontuação ou declaração de teste real de tablet.
+Consulte o [índice documental](https://github.com/ifpebj-ti/controle-acesso-veiculos/blob/main/docs/README.md)
+e o [resumo das entregas](https://github.com/ifpebj-ti/controle-acesso-veiculos/blob/main/docs/validation/weekly-review-2026-10-31.md).
+Login #474/#494 e perfis #530 continuam candidatos; nenhuma imagem nova foi
+implantada nesta sincronização. Rastreabilidade: #553.
 
 ### Revisão documental e pesquisa de produto — 31/10/2026
 

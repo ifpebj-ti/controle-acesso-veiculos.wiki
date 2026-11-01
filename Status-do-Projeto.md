@@ -1,8 +1,8 @@
 # Status do Projeto
 
-**Versão do documento:** 1.23<br>
-**Data de referência:** 31 de outubro de 2026<br>
-**Main auditada:** `ad54c41835378ef5197747394b34194d52147806`<br>
+**Versão do documento:** 1.24<br>
+**Data de referência:** 1º de novembro de 2026<br>
+**Main auditada:** `82da18d`<br>
 **Release publicada/implantada:** tag anotada [`v0.4.0`](https://github.com/ifpebj-ti/controle-acesso-veiculos/releases/tag/v0.4.0) no commit `7c0619e`<br>
 **Situação:** MVP técnico integrado e implantado em homologação técnica; piloto observado e produção institucional permanecem pendentes
 
@@ -180,7 +180,7 @@ versão anterior, ele registra a evolução e não substitui esta relação.
 | [Decisão de Stack Tecnológica](Decisão-de-Stack-Tecnológica) | 0.6 | Stack implementada; implantação institucional pendente |
 | [Matriz de Ferramentas Técnicas](Matriz-de-Ferramentas-Técnicas) | 0.4 | Ferramentas técnicas e cadeia de entrega documentadas |
 | [Segurança e Privacidade](Seguranca-e-Privacidade) | 2.4 | Controles técnicos, continuidade aprovada e riscos residuais documentados |
-| [Modelagem de Ameaças](Modelagem-de-Ameaças) | 3.8 | STRIDE sincronizado com os fluxos e o desenho OCI aprovado |
+| [Modelagem de Ameaças](Modelagem-de-Ameaças) | 3.9 | TM-24 associada ao navegador; 27 ameaças sem redução de escores |
 | [Guia de Boas Práticas de Desenvolvimento Seguro](Guia-de-Boas-Praticas-de-Desenvolvimento-Seguro) | 1.2 | Baseline segura de desenvolvimento |
 | [Estratégia de Testes](Estrategia-de-Testes) | 0.36 | Suítes, contraste semântico e barreiras da CI documentados |
 | [Guia de Execução, Configuração, Deploy e Operação](Guia-de-Execucao-Configuracao-Deploy-e-Operacao) | 0.32 | Local, CI, release, preflight OCI e direção de continuidade documentados; produção pendente |
@@ -416,3 +416,19 @@ O candidato #530 está em `4861d9a`, inclui a correção #543 e passou em 91 tes
 focados, lint e build nesta revisão. Continua draft pelos critérios manuais
 pendentes. O #474/#494 segue separado e em validação; nenhuma dessas mudanças
 foi promovida automaticamente à VM.
+
+## Incorporações de 01/11/2026 — #547/#551/#552
+
+Main `82da18d` incorpora as matrizes atualizadas, o resumo de 18–31/10, o índice
+documental e o modelo STRIDE 3.9. O JSON passou de 26 para 27 ameaças por associar
+TM-24 ao navegador. Escores e geometria foram preservados; ensaio real de tablet
+e demais critérios de homologação continuam pendentes.
+
+O #474 em `251ce04` implementa as visualizações mutuamente exclusivas Google e
+administrativa; #494 está empilhado em `bf98a6b`. São candidatos, não telas da
+hospedagem 0.4.0. O #474 mantém um check frontend com falha em busca recorrente,
+cuja causa ainda precisa de investigação. Não aprovar merge por outra suíte verde.
+
+O índice do repositório está em [docs/README.md](https://github.com/ifpebj-ti/controle-acesso-veiculos/blob/main/docs/README.md).
+Unidade 2 continua 64,7% pela mesma matriz, sem pontos adicionais por revisão
+documental. Sincronização #553, sem deploy ou novo aceite institucional.
