@@ -1,8 +1,8 @@
 # Status do Projeto
 
-**Versão do documento:** 1.25<br>
+**Versão do documento:** 1.26<br>
 **Data de referência:** 1º de novembro de 2026<br>
-**Main auditada:** `1d76091`<br>
+**Main auditada:** `1eeb77f`<br>
 **Release publicada/implantada:** tag anotada [`v0.4.0`](https://github.com/ifpebj-ti/controle-acesso-veiculos/releases/tag/v0.4.0) no commit `7c0619e`<br>
 **Situação:** MVP técnico integrado e implantado em homologação técnica; piloto observado e produção institucional permanecem pendentes
 
@@ -451,3 +451,23 @@ Na Unidade 2, enquanto o alerta alto estiver aberto, o critério de ausência de
 vulnerabilidades altas/críticas passa a pendente: 7 atendidos, 6 parciais e
 4 pendentes = 58,8%, sem alterar os demais itens da matriz anterior. Rever a
 consulta após os merges para aferir a recuperação do critério.
+
+## Atualização após os merges #557 e #560 — 01/11/2026
+
+Main `1eeb77f`: follow-redirects 1.16.2 e override restrito de minimatch 11.0.3
+incorporados. Nova consulta autenticada ao Dependabot: **zero alertas abertos**.
+A fotografia anterior permanece acima como histórico. O override temporário de
+lint tem justificativa e condição de remoção em `docs/development/dependency-overrides.md`.
+Na revisão do #560, 572 testes passaram e o escopo de lint permaneceu nos mesmos
+223 arquivos, sem erros ou avisos. Não se trata de declaração de segurança total.
+
+A Unidade 2 retorna a **8 atendidos, 6 parciais e 3 pendentes = 64,7%**;
+somente o critério de ausência de alertas altos/críticos foi recuperado. Os
+recortes funcionais permanecem backend/banco 88,9% e frontend 85%, com as
+incertezas descritas no progresso por área. Sincronização #562.
+
+Raíssa registrou zoom nativo de 200% e login negativo contra a API real no
+candidato #474/#494. O uso do Narrador foi relatado pelo solicitante, sem
+observação independente do áudio pelo agente. Tablet físico, sucesso
+administrativo e Google real continuam pendentes, assim como a investigação
+de CI #555. A hospedagem continua 0.4.0; não houve deploy neste ciclo.

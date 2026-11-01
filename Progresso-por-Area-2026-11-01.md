@@ -1,7 +1,7 @@
 # Progresso por área — 01/11/2026
 
-**Main:** `1d76091`, após o PR #556. **Hospedagem conhecida:** `0.4.0`.<br>
-**Rastreabilidade:** #559. Estimativa de entrega, não avaliação pessoal da dupla.
+**Main:** `1eeb77f`, após os PRs #557 e #560. **Hospedagem conhecida:** `0.4.0`.<br>
+**Rastreabilidade:** #559 e atualização #562. Estimativa de entrega, não avaliação pessoal da dupla.
 
 ## Critério
 
@@ -61,23 +61,23 @@ exercitada, observabilidade operada, gestão restrita de contêineres, execuçã
 k6 e resultados, cobertura de 90% no recorte crítico, qualidade no portal,
 homologação dos quatro perfis e promoção de uma release compatível.
 
-Em 01/11, a consulta autenticada ao Dependabot encontrou **dois alertas abertos**:
-alto em `follow-redirects` (#8) e moderado em `minimatch` (#9). O #557 contém a
-correção do primeiro; a #558 trata o segundo. Isso substitui a fotografia anterior
-de zero alertas; não comprova exploração do sistema. Propostas ainda não
-incorporadas não recebem crédito de correção na main.
+Após os merges #557 e #560, nova consulta autenticada ao Dependabot em 01/11
+encontrou **zero alertas abertos**. A fotografia anterior registrava um alerta
+alto em `follow-redirects` e um moderado em `minimatch`; as correções agora estão
+na main. O override de minimatch é transitivo, restrito às ferramentas de lint
+e temporário; sua remoção depende do suporte das dependências superiores.
+Isso não certifica ausência de todas as vulnerabilidades nem atualiza a VM.
 
 ## Unidade 2 e interpretação das porcentagens
 
-A fotografia anterior era 8 atendidos, 6 parciais e 3 pendentes entre 17 itens:
-64,7%. Com o alerta alto ainda aberto, o item **zero vulnerabilidades altas e
-críticas no Dependabot** deixa de estar atendido. Os demais estados foram
-preservados: **7 atendidos, 6 parciais e 4 pendentes**.
+O alerta alto aberto levou temporariamente a 7 atendidos, 6 parciais e 4
+pendentes (58,8%). Após as correções e a nova consulta, o item **zero
+vulnerabilidades altas e críticas no Dependabot** volta a atendido. Nenhum outro
+critério foi promovido: **8 atendidos, 6 parciais e 3 pendentes**.
 
-Resultado atual: `(7 + 6 × 0,5) / 17 = 58,8%`, com incerteza aproximada de
-±5 pontos pela aferição externa restante. A queda é efeito de uma nova evidência
-de segurança, não perda das funcionalidades entregues. Rever depois do merge
-das correções e da consulta efetiva ao portal, sem fechar alertas manualmente.
+Resultado atual: `(8 + 6 × 0,5) / 17 = 64,7%`, com incerteza aproximada de
+±5 pontos pela aferição externa restante. O ganho de 5,9 pontos recupera um
+critério de segurança; não representa conclusão do login ou aceite institucional.
 
 Os percentuais de backend/frontend acima medem grupos funcionais; o acadêmico
 inclui operação e qualidade. Não devem ser somados ou comparados como se tivessem
@@ -86,9 +86,8 @@ itens; nota e aceite pertencem aos professores. Produção permanece não libera
 
 ## Próxima sequência
 
-1. Revisar #557 e a correção #558, conferir instalação/testes/checks e, após os
-   merges, reconsultar os alertas. Não confundir o segundo candidato com patch
-   transparente: ele envolve substituição transitiva temporária da major de lint.
+1. Manter as dependências corrigidas e acompanhar a remoção futura do override
+   temporário de minimatch, com instalação, testes e comparação do escopo de lint.
 2. Raíssa investigar #555 antes de liberar #474; #494 permanece empilhado.
 3. Preparar ensaio Google com contas consentidas em configuração candidata
    compatível. O endpoint hospedado ainda informa `googleEnabled=false`.
