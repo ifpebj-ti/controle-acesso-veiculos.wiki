@@ -1,8 +1,8 @@
 # Status do Projeto
 
-**Versão do documento:** 1.26<br>
+**Versão do documento:** 1.27<br>
 **Data de referência:** 1º de novembro de 2026<br>
-**Main auditada:** `1eeb77f`<br>
+**Main auditada:** `6a787c3`<br>
 **Release publicada/implantada:** tag anotada [`v0.4.0`](https://github.com/ifpebj-ti/controle-acesso-veiculos/releases/tag/v0.4.0) no commit `7c0619e`<br>
 **Situação:** MVP técnico integrado e implantado em homologação técnica; piloto observado e produção institucional permanecem pendentes
 
@@ -471,3 +471,16 @@ candidato #474/#494. O uso do Narrador foi relatado pelo solicitante, sem
 observação independente do áudio pelo agente. Tablet físico, sucesso
 administrativo e Google real continuam pendentes, assim como a investigação
 de CI #555. A hospedagem continua 0.4.0; não houve deploy neste ciclo.
+
+## Tokens assinados OIDC — incorporação do PR #563
+
+Na main `6a787c3`, sete cenários adicionais exercitam o callback real com token
+fictício assinado por RSA efêmero. São cobertos o caso válido e as recusas por
+assinatura, emissor, audiência, expiração ou nonce incorretos e e-mail não
+verificado. A troca verifica a correspondência do verificador PKCE ao desafio.
+Os 29 testes focados OIDC passaram na revisão local. O caso válido cria somente
+a identidade externa temporária; não conclui autorização ou sessão operacional.
+
+O ensaio Google real segue pendente na #448. Não houve alteração de produção,
+frontend ou contas; as porcentagens permanecem sem incremento por esta evidência
+adicional. Sincronização separada #564 após o merge #563.

@@ -1108,3 +1108,18 @@ HTTPS válido não comprova renovação automática; configuração Google não 
 login real; chamadas HTTP autenticadas não equivalem a aceite de acessibilidade.
 Fonte: [contrato e evidências](https://github.com/ifpebj-ti/controle-acesso-veiculos/blob/main/docs/security/authentication.md),
 PRs #543/#541 e Issue #544.
+
+## Validação assinada no callback OIDC — 01/11/2026
+
+O PR #563 foi incorporado na main `6a787c3` e complementa a evidência histórica
+do #538. Sete cenários usam uma chave RSA efêmera e um provedor fictício em
+memória: identidade válida; assinatura, emissor, audiência, expiração e nonce
+inválidos; e-mail não verificado. O token request também deve apresentar um
+verificador PKCE correspondente ao desafio inicial. Não há conexão externa ou
+consulta ao banco nesses cenários.
+
+O conjunto focado OIDC passou com 29 testes. Aceitar o token válido emite apenas
+o cookie externo temporário, sem conceder perfil, autorizar conta ou emitir a
+sessão operacional. A validação com o Google real e o replay de código após
+sucesso permanecem fora desta evidência e pendentes na #448. A hospedagem
+continua 0.4.0, com Google desabilitado na última consulta. Sincronização #564.

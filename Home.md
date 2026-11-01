@@ -14,7 +14,7 @@ na organização dos registros e na segurança do campus.
 Esta wiki centraliza toda a documentação do projeto integrador: visão, requisitos, arquitetura, segurança, operação, testes e status das sprints.
 
 > **Estado em 01/11/2026:** o MVP veicular está integrado na `main` em
-> `1eeb77f`. A homologação usa a release `0.4.0`, com ajuste temporário de proxy;
+> `6a787c3`. A homologação usa a release `0.4.0`, com ajuste temporário de proxy;
 > merges não atualizam a VM automaticamente. Existem 20 migrations versionadas,
 > quatro perfis, fluxos geral e institucional, eventos, relatórios administrativos,
 > auditoria e temas Claro, Escuro e Automático. A arquitetura mantém autorização
