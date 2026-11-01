@@ -1,8 +1,9 @@
 # Status do Projeto
 
-**Versão do documento:** 1.22<br>
+**Versão do documento:** 1.23<br>
 **Data de referência:** 31 de outubro de 2026<br>
-**Baseline de código:** tag anotada [`v0.4.0`](https://github.com/ifpebj-ti/controle-acesso-veiculos/releases/tag/v0.4.0) no commit `7c0619e`<br>
+**Main auditada:** `ad54c41835378ef5197747394b34194d52147806`<br>
+**Release publicada/implantada:** tag anotada [`v0.4.0`](https://github.com/ifpebj-ti/controle-acesso-veiculos/releases/tag/v0.4.0) no commit `7c0619e`<br>
 **Situação:** MVP técnico integrado e implantado em homologação técnica; piloto observado e produção institucional permanecem pendentes
 
 Esta página é a referência canônica do estado atual. Os documentos detalhados
@@ -24,9 +25,7 @@ resumo diário, administração de contas e consulta restrita da auditoria.
 As superfícies de autenticação, navegação, operação, supervisão e administração
 usam o sistema visual semântico modernizado. O painel administrativo apresenta
 somente agregados reais da API — fluxo horário, categorias de acesso, tipos de
-veículo e série de 14 dias — sem fabricar valores quando não há registros. A
-ativação de tema escuro e a aceitação institucional do desenho permanecem etapas
-separadas.
+veículo e série de 14 dias — sem fabricar valores quando não há registros. Os temas Claro, Escuro e Automático estão implementados desde o PR #436; a aceitação institucional do desenho permanece separada.
 
 A autenticação usa access token curto e renovação no servidor por cookie
 protegido, com rotação, revogação, proteção CSRF, logout, credencial temporária
@@ -100,9 +99,9 @@ identificadores da conta.
 
 | Área | Evidência atual | Situação |
 |---|---|---|
-| Backend | .NET 10, Clean Architecture adaptada e 262 testes automatizados | Implementado e validado na CI |
-| Frontend | React, TypeScript, Vite, sistema visual semântico, carregamento sob demanda por rota, acessibilidade automatizada e 562 testes em 54 arquivos | Implementado e validado na CI; aceitação institucional continua evolutiva |
-| Banco | PostgreSQL 16, 13 entidades e 16 migrations versionadas | Implementado e ativo na homologação; produção pendente |
+| Backend | .NET 10, Clean Architecture adaptada e 368 testes aprovados no backend na execução 41217458021 (SHA a82c75e) | Implementado e validado na CI |
+| Frontend | React, TypeScript, Vite, sistema visual semântico, carregamento sob demanda por rota, acessibilidade automatizada e 572 testes em 54 arquivos (execução local na main ad54c41) | Implementado e validado na CI; aceitação institucional continua evolutiva |
+| Banco | PostgreSQL 16, 13 entidades e 20 migrations versionadas na main | Banco ativo na homologação; aplicação das 20 migrations na VM não reaferida nesta auditoria; produção pendente |
 | Segurança | STRIDE, autenticação renovável, key ring persistente protegido por X.509, segredos de runtime por arquivos somente leitura, RBAC no servidor, auditoria, rate limiting, CodeQL, Dependency Review, Trivy, SBOM, proveniência, ZAP passivo, Push Protection e correções automáticas do Dependabot | Controles técnicos implementados; cofre institucional, provisionamento de produção e risco operacional residual permanecem pendentes |
 | Governança do repositório | `SECURITY.md`, `CONTRIBUTING.md`, CODEOWNERS para roteamento por área, revisão obrigatória por pares, invalidação de aprovação obsoleta, resolução de conversas e actions fixadas por SHA | Implementado; não substitui governança operacional do ambiente institucional |
 | Recuperação de dados | Dump custom, manifesto SHA-256, restauração isolada, rejeição de adulteração e baseline Terraform para bucket privado, Vault, IAM e alerta | Ensaio e configuração reproduzível implementados; recursos OCI e restauração externa ainda não comprovados |
@@ -169,22 +168,22 @@ versão anterior, ele registra a evolução e não substitui esta relação.
 
 | Documento | Versão vigente | Situação |
 |---|---:|---|
-| [Visão do Projeto](Visao-do-Projeto) | 0.2 | Visão consolidada; regras detalhadas continuam revisáveis |
+| [Visão do Projeto](Visao-do-Projeto) | 0.3 | Visão consolidada; regras detalhadas continuam revisáveis |
 | [Processo Atual da Portaria](Processo-Atual-da-Portaria) | 0.5 | Levantamento dos formulários e do trabalho atual |
-| [Requisitos e Backlog](Requisitos-e-Backlog) | 0.4 | Requisitos sincronizados com o MVP; backlog vivo permanece nas Issues |
-| [MVP e Fluxo Digital](MVP-e-Fluxo-Digital) | 0.1 | Recorte inicial preservado como baseline de produto |
-| [Regras de Negócio](Regras-de-Negócio) | 0.2 | Regras preliminares e rastreáveis |
-| [Análise de Concorrência](Analise-de-Concorrencia) | 0.4 | Pesquisa revisada; não cria requisito sem validação |
-| [Arquitetura de Software — arc42](Arquitetura-de-Software) | 2.4 | Arquitetura implementada, fundação técnica do frontend e topologia de homologação documentadas; produção pendente |
-| [Modelo de Dados](Modelo-de-Dados) | 1.2 | Modelo físico e histórico conceitual separados |
-| [Decisão de Stack Tecnológica](Decisão-de-Stack-Tecnológica) | 0.5 | Stack implementada; implantação institucional pendente |
-| [Matriz de Ferramentas Técnicas](Matriz-de-Ferramentas-Técnicas) | 0.3 | Ferramentas técnicas e cadeia de entrega documentadas |
-| [Segurança e Privacidade](Seguranca-e-Privacidade) | 2.0 | Controles técnicos, continuidade aprovada e riscos residuais documentados |
-| [Modelagem de Ameaças](Modelagem-de-Ameaças) | 3.6 | STRIDE sincronizado com os fluxos e o desenho OCI aprovado |
-| [Guia de Boas Práticas de Desenvolvimento Seguro](Guia-de-Boas-Praticas-de-Desenvolvimento-Seguro) | 1.1 | Baseline segura de desenvolvimento |
-| [Estratégia de Testes](Estrategia-de-Testes) | 0.33 | Suítes, contraste semântico e barreiras da CI documentados |
-| [Guia de Execução, Configuração, Deploy e Operação](Guia-de-Execucao-Configuracao-Deploy-e-Operacao) | 0.29 | Local, CI, release, preflight OCI e direção de continuidade documentados; produção pendente |
-| [Manual de Uso](Manual-de-Uso) | 2.5 | Uso do MVP técnico e correção supervisionada documentados; não autoriza operação real |
+| [Requisitos e Backlog](Requisitos-e-Backlog) | 0.5 | Requisitos sincronizados com o MVP; backlog vivo permanece nas Issues |
+| [MVP e Fluxo Digital](MVP-e-Fluxo-Digital) | 0.2 | Recorte inicial preservado como baseline de produto |
+| [Regras de Negócio](Regras-de-Negócio) | 0.3 | Regras preliminares e rastreáveis |
+| [Análise de Concorrência](Analise-de-Concorrencia) | 0.5 | Pesquisa revisada; não cria requisito sem validação |
+| [Arquitetura de Software — arc42](Arquitetura-de-Software) | 2.5 | Arquitetura implementada, fundação técnica do frontend e topologia de homologação documentadas; produção pendente |
+| [Modelo de Dados](Modelo-de-Dados) | 1.3 | Modelo físico e histórico conceitual separados |
+| [Decisão de Stack Tecnológica](Decisão-de-Stack-Tecnológica) | 0.6 | Stack implementada; implantação institucional pendente |
+| [Matriz de Ferramentas Técnicas](Matriz-de-Ferramentas-Técnicas) | 0.4 | Ferramentas técnicas e cadeia de entrega documentadas |
+| [Segurança e Privacidade](Seguranca-e-Privacidade) | 2.4 | Controles técnicos, continuidade aprovada e riscos residuais documentados |
+| [Modelagem de Ameaças](Modelagem-de-Ameaças) | 3.8 | STRIDE sincronizado com os fluxos e o desenho OCI aprovado |
+| [Guia de Boas Práticas de Desenvolvimento Seguro](Guia-de-Boas-Praticas-de-Desenvolvimento-Seguro) | 1.2 | Baseline segura de desenvolvimento |
+| [Estratégia de Testes](Estrategia-de-Testes) | 0.36 | Suítes, contraste semântico e barreiras da CI documentados |
+| [Guia de Execução, Configuração, Deploy e Operação](Guia-de-Execucao-Configuracao-Deploy-e-Operacao) | 0.32 | Local, CI, release, preflight OCI e direção de continuidade documentados; produção pendente |
+| [Manual de Uso](Manual-de-Uso) | 2.7 | Uso do MVP técnico e correção supervisionada documentados; não autoriza operação real |
 | [Retenção, Backup e Continuidade](Retencao-Backup-e-Continuidade) | contínuo | Direção operacional aprovada; provisionamento e exercício pendentes |
 | [Observabilidade](Observabilidade) | contínuo | Instrumentação disponível; operação externa pendente |
 
@@ -205,7 +204,7 @@ versão anterior, ele registra a evolução e não substitui esta relação.
 |---|---|---|
 | Modelagem de Ameaças | [Documento STRIDE](Modelagem-de-Ameaças), [fonte revisável](https://github.com/ifpebj-ti/controle-acesso-veiculos/blob/main/docs/security/threat-model.md) e [modelo Threat Dragon](https://github.com/ifpebj-ti/controle-acesso-veiculos/blob/main/docs/security/controle-acesso-veiculos-threat-model.json) | Atendido |
 | Guia de Boas Práticas de Desenvolvimento Seguro | [Guia na Wiki](Guia-de-Boas-Praticas-de-Desenvolvimento-Seguro) e [fonte revisável](https://github.com/ifpebj-ti/controle-acesso-veiculos/blob/main/docs/security/secure-development-guide.md) | Atendido |
-| Zero vulnerabilidades críticas aferidas pelo Dependabot | [Dependabot](https://github.com/ifpebj-ti/controle-acesso-veiculos/security/dependabot) e [Dependency Review](https://github.com/ifpebj-ti/controle-acesso-veiculos/actions/workflows/dependency-review.yml) | Atendido na fotografia autenticada de 26/10/2026: 0 alertas abertos; evidência deve ser conferida novamente na entrega |
+| Zero vulnerabilidades críticas aferidas pelo Dependabot | [Dependabot](https://github.com/ifpebj-ti/controle-acesso-veiculos/security/dependabot) e [Dependency Review](https://github.com/ifpebj-ti/controle-acesso-veiculos/actions/workflows/dependency-review.yml) | Atendido na fotografia autenticada de 31/10/2026: 0 alertas abertos; evidência deve ser conferida novamente na entrega |
 
 ### Infraestrutura
 
@@ -224,7 +223,7 @@ A versão detalhada e revisável desta matriz está no repositório em
 
 ## Evidências da Unidade 2
 
-A fotografia auditável de **26/10/2026** consolida 17 itens obrigatórios. Cada
+A auditoria de **31/10/2026** preserva a classificação dos 17 itens obrigatórios da fotografia de 26/10, sem contabilizar drafts ou revisão documental como implantação. Cada
 item recebe `1` quando atendido, `0,5` quando parcial e `0` quando pendente:
 
 - **8 atendidos:** rastreabilidade story → PR → testes → pipeline → demo; tags,
@@ -251,7 +250,7 @@ A matriz detalhada e revisável está em
 - [Issue #162](https://github.com/ifpebj-ti/controle-acesso-veiculos/issues/162): homologação observada dos quatro perfis;
 - [Issues #266 e #267](https://github.com/ifpebj-ti/controle-acesso-veiculos/issues/266): identificador institucional no backend e no frontend;
 - [Issue #269](https://github.com/ifpebj-ti/controle-acesso-veiculos/issues/269): acesso excepcional após o fechamento da portaria;
-- [Issue #272](https://github.com/ifpebj-ti/controle-acesso-veiculos/issues/272): relatórios e exportação segura;
+- [Issues #443/#496](https://github.com/ifpebj-ti/controle-acesso-veiculos/issues/443): relatórios já implementados, com homologação e refinamento dos PDFs pendentes;
 - [Issue #275](https://github.com/ifpebj-ti/controle-acesso-veiculos/issues/275): estudantes autorizados a conduzir;
 - [Issue #30](https://github.com/ifpebj-ti/controle-acesso-veiculos/issues/30): retenção, backup externo, recuperação e contingência;
 - [Issue #382](https://github.com/ifpebj-ti/controle-acesso-veiculos/issues/382): ambiente econômico e seguro de homologação na OCI;
@@ -268,7 +267,7 @@ do MVP atual.
 Antes de uso real ainda será necessário, no mínimo:
 
 1. homologar os fluxos e permissões com representantes dos quatro perfis;
-2. definir ambiente, domínio, TLS, segredos e responsabilidades operacionais;
+2. consolidar domínio/governança institucionais, promoção de segredos por arquivo e renovação TLS; a homologação temporária já possui HTTPS confiável;
 3. provisionar backup externo, PITR e monitoramento conforme as decisões aprovadas;
 4. operar logs, métricas, alertas e resposta a incidentes;
 5. aplicar migrations de forma controlada, com backup e rollback revisados;
@@ -398,3 +397,21 @@ automaticamente. Fonte: [PR #543](https://github.com/ifpebj-ti/controle-acesso-v
 [PR #541](https://github.com/ifpebj-ti/controle-acesso-veiculos/pull/541) e
 [modelo versionado](https://github.com/ifpebj-ti/controle-acesso-veiculos/blob/main/docs/security/threat-model.md).
 Sincronização pós-merge rastreada na Issue #544.
+
+## Auditoria integral — 31/10/2026
+
+A Issue #545 revisou as 21 páginas existentes contra a main `ad54c41` e os PRs
+incorporados. Corrigiu deploy, temas, modelo físico, meta de cobertura, manual e
+separação entre candidato e hospedagem, preservando as atas e o processo manual
+como evidências históricas. Consulte o [inventário e pesquisa](Auditoria-da-Wiki-2026-10-31).
+
+Na hospedagem `0.4.0`, quatro contas fictícias separadas foram preparadas para
+avaliação do professor. O Administrador de teste autenticou e consultou contas,
+auditoria e os dois relatórios. PDFs sem registros retornaram 200 e cabeçalho
+`%PDF-` válido; isso não comprova assinatura digital, aparência dos PDFs ou Google real.
+Senhas e arquivos de entrega permanecem fora da Wiki e do repositório.
+
+O candidato #530 está em `4861d9a`, inclui a correção #543 e passou em 91 testes
+focados, lint e build nesta revisão. Continua draft pelos critérios manuais
+pendentes. O #474/#494 segue separado e em validação; nenhuma dessas mudanças
+foi promovida automaticamente à VM.

@@ -1,38 +1,38 @@
 # Arquitetura de Software — arc42
 
+> **Revisão de 31/10/2026 — Issue #545:** Arquitetura na main `ad54c41`: 20 migrations, temas ativos, relatórios e governança de contas no backend. A hospedagem continua 0.4.0; Google real e interface de alteração de perfis permanecem candidatos.
+> Estado consolidado e fontes: [Status do Projeto](Status-do-Projeto) e
+> [Auditoria da Wiki](Auditoria-da-Wiki-2026-10-31).
+
 **Projeto:** Controle de Acesso de Veículos  
 **Instituição:** Instituto Federal de Pernambuco — Campus Belo Jardim  
 **Disciplina:** Projeto Integrador — Práticas Reais de Software e Segurança  
 **Equipe:** José Ernandes Gonçalves Costa; Raíssa Beatriz Marinho dos Santos  
 **Cliente inicial:** Eurico Lopes — Setor de Transporte  
-**Versão:** 2.4<br>
+**Versão:** 2.5<br>
 **Status:** Arquitetura, fluxos funcionais do MVP e controles técnicos principais implementados; homologação e implantação institucional permanecem em evolução<br>
-**Data de referência:** 5 de outubro de 2026<br>
+**Data de referência:** 31 de outubro de 2026<br>
 **Estrutura documental:** arc42 adaptado ao escopo do projeto  
 **Issue relacionada:** #9 — Definir arquitetura inicial  
 **Issue de implementação:** #16 — Estruturar monorepo inicial  
-**Documentos relacionados:** MVP e Fluxo Digital v0.1; Requisitos e Backlog v0.3; Regras de Negócio v0.1; Modelo de Dados v0.3; Segurança e Privacidade v0.1; Estratégia de Testes v0.3; Decisão de Stack Tecnológica v0.3; Matriz de Ferramentas Técnicas v0.3  
+**Documentos relacionados:** MVP e Fluxo Digital; Requisitos e Backlog; Regras de Negócio; Modelo de Dados; Segurança e Privacidade; Estratégia de Testes; Decisão de Stack Tecnológica; Matriz de Ferramentas Técnicas<br>
 
 ---
 
-> **Baseline arquitetural — atualizada em 05/10/2026:** as quatro camadas do backend, o
-> frontend funcional, PostgreSQL via EF Core, 16 migrations, containers, CI,
-> autenticação e sessões renováveis no servidor, provisionamento de contas, os fluxos geral e institucional, a autorização de eventos e o resumo operacional diário estão
-> na `main`. O fluxo segue `API → Application → Domain`, com persistência em
-> Infrastructure, transação e restrição concorrente no PostgreSQL. O consumo de
-> cotas de evento bloqueia a linha do evento durante a reserva, impedindo
-> ultrapassagem silenciosa por requisições simultâneas. O resumo diário segue
-> `API → Application → Infrastructure`, converte o dia local configurado para um
-> intervalo UTC semiaberto e executa agregações no PostgreSQL sem carregar
-> entidades completas nem criar uma tabela de fechamento. As telas funcionais,
-> correção descritiva auditada, catálogo e operação institucional, consulta da
-> auditoria e renovação segura da sessão no frontend também estão integrados.
-> Correções de identidade/tempo, homologação e produção ainda não estão prontas.
-> As fronteiras de confiança e riscos
-> da arquitetura agora estão detalhados em [Modelagem de Ameaças](Modelagem-de-Ameaças).
-> O arc42 completo abaixo permanece como documento arquitetural principal.
+## Baseline arquitetural — 31/10/2026
 
----
+Quatro camadas backend, frontend React, EF Core/PostgreSQL, 20 migrations,
+sessão renovável e autorização no servidor estão na main. Fluxos geral e
+institucional usam transações e constraints de integridade; reserva de cotas
+de evento é serializada. O resumo diário converte o dia local em limites UTC
+semiabertos e agrega no banco, sem materializar pessoas/placas desnecessárias.
+Relatórios administrativos são exclusivos do Administrador e auditam consulta
+e exportação, com confirmação reforçada para PDF.
+
+A homologação OCI usa 0.4.0 e origem privada atrás de HTTPS/WAF. O código Google
+e a governança backend existem; interface #474/#530 e login Google real ainda
+não foram concluídos. Temas Claro, Escuro e Automático já estão ativos.
+Produção, recuperação externa e operação monitorada continuam pendentes.
 
 ## 1. Introdução e objetivos
 
@@ -264,7 +264,7 @@ flowchart LR
 
     Usuario --> Navegador
     Navegador --> Frontend
-    Frontend -->|HTTP/HTTPS futuro| Backend
+    Frontend -->|HTTP interno e HTTPS na borda| Backend
     Backend --> Banco
     Banco --> Backup
     OCI --> Frontend
@@ -334,7 +334,7 @@ A infraestrutura e entrega utilizarão:
 - Docker.
 - Docker Compose.
 - GitHub Actions.
-- VM Linux na OCI em etapa futura.
+- VM Linux privada na OCI provisionada para homologação técnica.
 
 ```text
 Interface Web — React + TypeScript + Vite + Tailwind CSS
@@ -389,23 +389,16 @@ A arquitetura em camadas e o monólito modular são recomendados porque:
 | VM Linux na OCI | Hospeda a homologação técnica | Provisionada em rede privada conforme a ADR 0004; produção institucional pendente |
 | Contingência documentada | Evita dependência absoluta da rede ou automação física | Pendente |
 
-### 4.4. Decisões ainda não tomadas
+### 4.4. Decisões implementadas e decisões operacionais pendentes
 
-A arquitetura ainda não define:
+O frontend usa componentes/tokens compartilhados, Axios e estado por features;
+o servidor mantém sessão renovável, RBAC e auditoria. Nginx, Caddy, Load Balancer,
+WAF e hostname HTTPS já participam da homologação. A configuração opt-in Google
+por arquivo está na main; cadastro externo não comprova autenticação real.
 
-- Biblioteca definitiva de componentes frontend.
-- Cliente HTTP do frontend.
-- Gerenciamento de estado do frontend.
-- Biblioteca específica de autenticação.
-- Estratégia final de sessão ou token.
-- Proxy reverso.
-- Ferramentas de logs, métricas e traces.
-- Estratégia final de backup.
-- Topologia definitiva de produção e eventual alta disponibilidade na OCI.
-- Provisionamento e parâmetros finais do ambiente de homologação.
-- Domínio.
-- Certificado HTTPS.
-- Configuração final do banco em produção.
+Permanecem pendentes: operação de métricas/logs/traces (#500), backup externo e
+PITR (#311/#312), renovação automática TLS (#509), gestão de contêineres (#501),
+calibração de carga (#502) e topologia/governança definitiva de produção.
 
 ### 4.5. Decisão sobre a versão do .NET
 
@@ -430,15 +423,15 @@ A decisão deverá ser validada pelos professores e mantida compatível com a in
 flowchart TB
     UI[Interface Web<br/>React + TypeScript + Vite + Tailwind CSS]
     API[API<br/>ASP.NET Core Web API + .NET 10]
-    Auth[Autenticação e Autorização futuras]
+    Auth[Autenticação e autorização implementadas]
     Access[Serviço de Registros de Acesso]
     Institutional[Serviço de Veículos Institucionais]
     People[Serviço de Pessoas e Veículos]
     Query[Serviço de Consultas e Conferência]
     Audit[Serviço de Auditoria]
     Repositories[Repositórios]
-    EF[Entity Framework Core futuro]
-    Database[(PostgreSQL futuro)]
+    EF[Entity Framework Core 10]
+    Database[(PostgreSQL 16)]
 
     UI --> API
     API --> Auth
@@ -469,7 +462,7 @@ flowchart TB
 serviços e contratos. As rotas autenticadas são carregadas sob demanda, e o
 [contrato de tokens semânticos](https://github.com/ifpebj-ti/controle-acesso-veiculos/blob/main/docs/development/frontend-design-tokens.md)
 separa a paleta institucional das funções de interface. Valores claros e escuros
-possuem testes de contraste, mas o tema escuro ainda não é ativado pela aplicação.
+possuem testes de contraste, e os temas Claro, Escuro e Automático estão ativos desde o PR #436.
 Migrações visuais incrementais e homologação permanecem em evolução.
 
 **Responsabilidades previstas:**
@@ -605,7 +598,7 @@ Migrações visuais incrementais e homologação permanecem em evolução.
 
 **Tecnologias previstas:** Entity Framework Core e PostgreSQL.
 
-**Estado atual:** EF Core, `DbContext`, configurações Fluent API, stores transacionais e 16 migrations implementados em Infrastructure.
+**Estado atual:** EF Core, `DbContext`, configurações Fluent API, stores transacionais e 20 migrations implementados em Infrastructure.
 
 **Responsabilidades previstas:**
 
@@ -853,33 +846,26 @@ flowchart TD
 
 ## 7. Visão de implantação
 
-### 7.1. Cenário preliminar
+### 7.1. Topologia técnica de homologação
 
 ```mermaid
-flowchart TB
-    Portaria[Computador ou tablet da portaria]
-    Transporte[Computador do Setor de Transporte]
-    Admin[Dispositivo administrativo]
-    Rede[Rede institucional ou internet]
-    OCI[VM Linux na OCI futura]
-    Proxy[Proxy reverso futuro]
-    Frontend[Container frontend futuro]
-    Backend[Container backend futuro]
-    Banco[(PostgreSQL futuro)]
-    Backup[Backup local verificável]
-    Observabilidade[Logs, métricas e traces futuros]
-
-    Portaria --> Rede
-    Transporte --> Rede
-    Admin --> Rede
-    Rede --> OCI
-    OCI --> Proxy
-    Proxy --> Frontend
-    Proxy --> Backend
-    Backend --> Banco
-    Banco --> Backup
-    OCI -.-> Observabilidade
+flowchart LR
+    Usuario[Navegador] -->|HTTPS| Borda[OCI Load Balancer e WAF]
+    Borda --> Proxy[Caddy e Nginx na origem privada]
+    Proxy --> Frontend[Frontend React 0.4.0]
+    Proxy --> API[API 0.4.0 com ajuste temporário de proxy]
+    API --> Banco[(PostgreSQL privado)]
+    API --> Auditoria[Auditoria transacional no PostgreSQL]
+    Banco -.-> Backup[Backup externo e restauração pendentes]
+    API -.-> Telemetria[Collector e operação OTLP pendentes]
+    Operador[Operador individual] --> Bastion[OCI Bastion temporário]
+    Bastion --> Proxy
 ```
+
+O diagrama representa a implantação conhecida, não alta disponibilidade ou
+produção institucional. A main está adiante das imagens 0.4.0; promoção exige
+release compatível, configuração de segredos e rollback conjunto. O Bastion é
+canal de administração temporário, não rota pública do usuário.
 
 ### 7.2. Componentes de implantação
 
@@ -938,7 +924,7 @@ controle-acesso-veiculos/
 - A infraestrutura definitiva ainda precisa ser confirmada.
 - O funcionamento inicial não depende de catraca, câmera ou sensor.
 - A aplicação deve ser compatível com conteinerização.
-- A implantação futura deverá utilizar Linux e considerar OCI.
+- A homologação utiliza Ubuntu Linux na OCI; a produção institucional requer revisão e autorização próprias.
 - O backend deverá ser compatível com execução em container Linux.
 - O banco deverá ser executado conforme estratégia aprovada.
 
@@ -1014,7 +1000,7 @@ Validações relacionadas a RG/CPF, placa obrigatória, tipos oficiais de veícu
 
 A interface deverá apresentar mensagens claras e operacionais, sem expor informações técnicas desnecessárias.
 
-A API deverá tratar erros de forma padronizada conforme decisão futura da equipe.
+A API trata erros com ProblemDetails e correlation ID, sem stack trace público; os contratos são verificados em testes de integração.
 
 Exemplos:
 
@@ -1123,7 +1109,7 @@ Vigilância e Setor de Transporte. Consulte
 
 **Decisão:** Utilizar PostgreSQL como banco relacional e Entity Framework Core como ORM e ferramenta de migrations.
 
-**Situação:** PostgreSQL 16 e EF Core 10 integrados, com 13 entidades e 16 migrations versionadas.
+**Situação:** PostgreSQL 16 e EF Core 10 integrados, com 13 entidades e 20 migrations versionadas.
 
 ### ADR-004 — Utilizar ASP.NET Core Web API com C# e .NET 10
 
@@ -1423,16 +1409,16 @@ só serão adotados se medições, orçamento e capacidade operacional justifica
 ## 13. Status vigente, validação e próximas etapas
 
 **Documento:** Arquitetura de Software — arc42  
-**Versão:** 2.4<br>
+**Versão:** 2.5<br>
 **Status:** Arquitetura e fluxos técnicos do MVP implementados; homologação e produção institucional pendentes<br>
 **Núcleo considerado:** Formulários nº 01 e nº 02  
 **MVP:** Preliminar  
 **Stack:** React, TypeScript, Vite, Tailwind CSS 4, ASP.NET Core Web API, C#, .NET 10, PostgreSQL, Entity Framework Core, Docker, Docker Compose, GitHub Actions e homologação OCI<br>
 **Monorepo:** Estrutura inicial criada  
 **Backend:** Domínio, persistência, segurança inicial, fluxos geral e institucional e manutenção controlada dos catálogos de frota e motoristas implementados; demais casos de uso pendentes<br>
-**Frontend:** Telas e fluxos veiculares do MVP integrados à API, carregamento sob demanda por rota e tokens semânticos com testes de contraste; seletor de tema e homologação permanecem pendentes<br>
+**Frontend:** Telas e fluxos veiculares do MVP integrados à API, carregamento sob demanda por rota e tokens semânticos com testes de contraste; temas Claro/Escuro/Automático ativos; homologação permanece pendente<br>
 **PostgreSQL:** Serviço local configurado e modelo inicial versionado<br>
-**EF Core:** DbContext, configurações Fluent API e 16 migrations implementados<br>
+**EF Core:** DbContext, configurações Fluent API e 20 migrations implementados<br>
 **Docker:** Dockerfiles, Compose local e Compose versionado de homologação configurados e validados; produção institucional pendente<br>
 **CI/CD:** Workflows de aplicação, containers, dependências e recuperação local do PostgreSQL criados e validados; pipeline ainda será ampliada<br>
 **Rate limiting:** Janela fixa por usuário/IP e política de login implementadas; protocolo original reconhecido somente pelo proxy privado; controle distribuído pendente<br>

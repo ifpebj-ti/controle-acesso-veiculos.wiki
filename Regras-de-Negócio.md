@@ -1,5 +1,9 @@
 # Regras de Negócio
 
+> **Revisão de 31/10/2026 — Issue #545:** As RN numeradas preservam o levantamento e suas classificações. Decisões posteriores: Porteiro/Vigilante compartilham operação; Transporte supervisiona e faz correção descritiva; Administrador mantém contas/eventos e relatórios. Google pré-autorizado é a direção para operadores, com Administrador local, sem quinto perfil. Normas de exceção ainda não validadas continuam pendentes.
+> Estado consolidado e fontes: [Status do Projeto](Status-do-Projeto) e
+> [Auditoria da Wiki](Auditoria-da-Wiki-2026-10-31).
+
 > **Baseline de implementação — 29/08/2026:** os fluxos geral e institucional
 > aplicam horário do servidor, usuário autenticado, normalização de placa,
 > transações e restrição de um único registro aberto por veículo em cada fluxo.
@@ -25,7 +29,7 @@ As regras classificadas como preliminares, informadas ou pendentes não devem se
 
 **Status:** Regras de negócio preliminares.
 
-**Versão:** 0.2.
+**Versão:** 0.3.
 
 **Data:** Agosto de 2026.
 
@@ -972,7 +976,7 @@ Após a revisão deste documento, a equipe deverá:
 
 **Documento:** Regras de Negócio.
 
-**Versão:** 0.2.
+**Versão:** 0.3.
 
 **Status:** Preliminar.
 

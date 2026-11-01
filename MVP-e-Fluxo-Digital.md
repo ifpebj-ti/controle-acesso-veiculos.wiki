@@ -1,5 +1,9 @@
 # MVP e Fluxo Digital — Controle de Acesso de Veículos
 
+> **Revisão de 31/10/2026 — Issue #545:** Fluxos veiculares dos Formulários 01/02, eventos e relatórios administrativos já estão integrados. Google real e interface de perfis ainda estão em validação; pedestres, LPR e cancelas continuam fora do MVP. As propostas de agosto abaixo preservam o levantamento, sem sobrepor o estado atual.
+> Estado consolidado e fontes: [Status do Projeto](Status-do-Projeto) e
+> [Auditoria da Wiki](Auditoria-da-Wiki-2026-10-31).
+
 ## 1. Identificação
 
 **Projeto:** Controle de Acesso de Veículos  
@@ -7,7 +11,7 @@
 **Disciplina:** Projeto Integrador — Práticas Reais de Software e Segurança  
 **Equipe:** José Ernandes Gonçalves Costa; Raíssa Beatriz Marinho dos Santos  
 **Cliente inicial:** Eurico Lopes — Setor de Transporte  
-**Versão:** 0.1  
+**Versão:** 0.2<br>
 **Status:** Preliminar — pendente de validação  
 **Data de referência:** Agosto de 2026  
 
@@ -20,7 +24,7 @@
 > autorização explícita de motoristas reduz o cadastro ao necessário para o MVP.
 > Transporte e Administração podem atualizar, desativar e reativar veículos sem
 > exclusão física. Os históricos geral e institucional já podem ser consultados
-> com período e filtros adequados a cada finalidade; telas operacionais ainda não foram implementadas.
+> com período e filtros adequados a cada finalidade; essa fotografia de agosto antecede a integração das telas operacionais, hoje disponível.
 
 ## 2. Objetivo
 
@@ -530,7 +534,7 @@ Ainda não devem ser definidos definitivamente:
 
 **Documento:** MVP e Fluxo Digital — Controle de Acesso de Veículos.
 
-**Versão:** 0.1.
+**Versão:** 0.2.
 
 **Status:** Preliminar — pendente de validação.
 
@@ -540,9 +544,9 @@ Ainda não devem ser definidos definitivamente:
 
 **Validação pelo cliente:** Feedback positivo recebido; escopo detalhado ainda pendente de confirmação.
 
-**Arquitetura:** Ainda não definida.
+**Arquitetura:** Monólito modular com Clean Architecture adaptada, documentado e implementado.
 
-**Implementação:** Ainda não iniciada.
+**Implementação:** MVP técnico veicular integrado; hospedagem 0.4.0 disponível para testes fictícios, sem aceite institucional final.
 
 **Responsáveis:**
 

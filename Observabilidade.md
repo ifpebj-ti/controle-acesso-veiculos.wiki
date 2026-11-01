@@ -1,5 +1,9 @@
 # Observabilidade
 
+> **Revisão de 31/10/2026 — Issue #545:** Instrumentação OTLP existe; collector, retenção, alertas e resposta operada seguem pendentes na #500 e no candidato #508. Readiness 200 não substitui monitoramento de CPU, memória, disco e incidentes.
+> Estado consolidado e fontes: [Status do Projeto](Status-do-Projeto) e
+> [Auditoria da Wiki](Auditoria-da-Wiki-2026-10-31).
+
 ## Estado
 
 > **Base técnica integrada em 31/08/2026 pela Issue #102 e PR #103.** A API

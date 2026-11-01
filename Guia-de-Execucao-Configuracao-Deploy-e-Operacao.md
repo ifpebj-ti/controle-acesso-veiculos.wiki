@@ -1,23 +1,27 @@
 # Guia de Execução, Configuração, Deploy e Operação
 
+> **Revisão de 31/10/2026 — Issue #545:** Main ad54c41 e imagens implantadas 0.4.0 são estados distintos. Há 20 migrations no código; a auditoria não executou deploy nem migration na VM. Use os comandos canônicos do README e runbooks versionados; blocos explicitamente previstos/históricos não são receitas de produção.
+> Estado consolidado e fontes: [Status do Projeto](Status-do-Projeto) e
+> [Auditoria da Wiki](Auditoria-da-Wiki-2026-10-31).
+
 **Projeto:** Controle de Acesso de Veículos  
 **Instituição:** Instituto Federal de Pernambuco — Campus Belo Jardim  
 **Disciplina:** Projeto Integrador — Práticas Reais de Software e Segurança  
 **Equipe:** José Ernandes Gonçalves Costa; Raíssa Beatriz Marinho dos Santos  
 **Cliente inicial:** Eurico Lopes — Setor de Transporte  
-**Versão:** 0.31<br>
+**Versão:** 0.32<br>
 **Status:** Execução local, containers, release técnica no GHCR e homologação OCI documentados; produção institucional pendente<br>
-**Data de referência:** 27 de outubro de 2026<br>
+**Data de referência:** 31 de outubro de 2026<br>
 **Issue relacionada:** #13 — Criar guia de execução, configuração, deploy e operação  
-**Documentos relacionados:** MVP e Fluxo Digital v0.1; Requisitos e Backlog v0.3; Modelo de Dados v0.3; Arquitetura de Software — arc42 v0.2; Segurança e Privacidade v0.1; Estratégia de Testes v0.2; Decisão de Stack Tecnológica v0.2  
+**Documentos relacionados:** MVP e Fluxo Digital; Requisitos e Backlog; Modelo de Dados; Arquitetura de Software — arc42; Segurança e Privacidade; Estratégia de Testes; Decisão de Stack Tecnológica<br>
 
 ---
 
-## Estado técnico consolidado — 27 de outubro de 2026
+## Estado técnico conferido — 31 de outubro de 2026
 
-A `main` utiliza 16 migrations e possui 262 testes automatizados no backend,
-incluindo integração com PostgreSQL real via Testcontainers, além de 553 testes
-automatizados em 53 arquivos do frontend. A aplicação integrada possui frontend
+A main possui 20 migrations e a CI backend 41217458021 aprovou 368 testes
+no SHA a82c75e, incluindo integração PostgreSQL. Na main ad54c41, a suíte
+frontend local sequencial aprovou 572 testes em 54 arquivos. A aplicação integrada possui frontend
 funcional, API e PostgreSQL em containers no ambiente local e na homologação. O
 endpoint demonstrativo `/weatherforecast` foi removido; validações técnicas
 devem utilizar os health checks e endpoints reais do produto.
@@ -419,7 +423,7 @@ dotnet build src/backend/ControleAcessoVeiculos.slnx --no-restore
 dotnet test src/backend/ControleAcessoVeiculos.slnx --no-build --no-restore
 ```
 
-Os testes de integração da suíte atual de 262 testes de backend exigem Docker
+Os testes de integração da suíte de integração backend exigem Docker
 disponível, criam PostgreSQL 16 isolado e removem o container automaticamente. A
 CI publica TRX e Cobertura.
 Instruções operacionais atuais e comandos de migration também estão no README.
@@ -525,7 +529,7 @@ Já foram produzidos documentos relacionados a:
 - Estratégia de Testes.
 - Decisão de Stack Tecnológica.
 
-A implementação inclui o monorepo, frontend funcional, backend .NET 10, modelo de domínio, persistência PostgreSQL, containers, CI, 262 testes de backend, 553 testes de frontend em 53 arquivos, autenticação com sessão renovável e encerramento por inatividade humana, ciclo administrativo de contas e consulta restrita da auditoria, controles HTTP, rate limiting e os fluxos geral e institucional. O produto está disponível somente em homologação técnica e ainda não está liberado para operação institucional real.
+A implementação inclui o monorepo, frontend funcional, backend .NET 10, modelo de domínio, persistência PostgreSQL, containers, CI, suítes backend e frontend com evidência datada no Status do Projeto, autenticação com sessão renovável e encerramento por inatividade humana, ciclo administrativo de contas e consulta restrita da auditoria, controles HTTP, rate limiting e os fluxos geral e institucional. O produto está disponível somente em homologação técnica e ainda não está liberado para operação institucional real.
 
 ### 4.2. Decisões técnicas registradas
 
@@ -566,7 +570,7 @@ A implementação inclui o monorepo, frontend funcional, backend .NET 10, modelo
 | Pipeline | Workflows de aplicação, containers, dependências e recuperação do PostgreSQL implementados |
 | Lint | ESLint configurado no frontend |
 | Build | Backend e frontend configurados na CI |
-| Testes automatizados | 262 testes de backend na `main`, incluindo PostgreSQL via Testcontainers, além de 553 testes de frontend em 53 arquivos |
+| Testes automatizados | 368 backend (CI 41217458021) e 572 frontend (main ad54c41, 54 arquivos); são contagens de testes, não cobertura |
 | Cobertura de testes | Coleta e artefato implementados; meta não definida |
 | Monitoramento | Instrumentação OpenTelemetry opt-in implementada; collector, painéis e alertas pendentes |
 | Backup | Dump, manifesto SHA-256 e restauração local verificáveis; armazenamento protegido de produção pendente |
@@ -1088,6 +1092,9 @@ A revisão deve verificar, quando aplicável:
 
 ## 10. Execução local
 
+Para comandos executáveis atuais, use o [README](https://github.com/ifpebj-ti/controle-acesso-veiculos#início-rápido-com-docker). Os passos abaixo preservam a sequência conceitual; placeholders não devem ser colados no terminal. Swagger/OpenAPI só existem em Development.
+
+
 ### 10.1. Situação atual
 
 A aplicação ainda não foi implementada.
@@ -1259,7 +1266,10 @@ A ferramenta e os artefatos do frontend ainda não foram definidos.
 
 ### 11.4. Cobertura
 
-A equipe adotará uma meta preliminar de cobertura de 70% para componentes e fluxos críticos, sujeita à validação dos professores e às possibilidades da stack escolhida.
+A Unidade 2 exige pelo menos 90% nos componentes e fluxos críticos. A proposta
+antiga de 70% foi substituída. Medição consolidada, recorte e gate continuam na
+Issue #499 e no candidato #507; a presença de testes ou coleta de Cobertura não
+comprova o cumprimento da meta.
 
 A cobertura real ainda não foi medida porque não existe código ou ferramenta de cobertura configurada.
 

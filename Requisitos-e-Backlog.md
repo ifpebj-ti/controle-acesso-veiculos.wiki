@@ -1,5 +1,9 @@
 # Requisitos e Backlog
 
+> **Revisão de 31/10/2026 — Issue #545:** Requisitos complementares já implementados incluem relatórios administrativos (#441/#442), contato/estacionamento de eventos (#450) e validação de placas (#444). Google real (#448/#461), interface de perfis (#473), homologação (#162/#443) e operação da Unidade 2 seguem abertos. Referências históricas não reabrem requisitos concluídos.
+> Estado consolidado e fontes: [Status do Projeto](Status-do-Projeto) e
+> [Auditoria da Wiki](Auditoria-da-Wiki-2026-10-31).
+
 > **Baseline vigente — 28/09/2026 (versão 0.4):** o MVP técnico veicular está
 > integrado na `main`, incluindo autenticação renovável, contas, fluxos geral e
 > institucional, eventos, resumo diário, auditoria, correção descritiva e
@@ -928,7 +932,7 @@ Uma tarefa será considerada concluída quando:
 
 **Documento:** Requisitos e Backlog.
 
-**Versão:** 0.4.
+**Versão:** 0.5.
 
 **Status:** Requisitos sincronizados com o MVP técnico; decisões institucionais e incrementos posteriores permanecem no backlog.
 

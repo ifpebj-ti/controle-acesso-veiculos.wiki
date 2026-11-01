@@ -1,5 +1,9 @@
 # Matriz de Ferramentas Técnicas
 
+> **Revisão de 31/10/2026 — Issue #545:** Ferramentas existentes não equivalem a operação comprovada: k6 #515, gestão de contêineres #517, observabilidade #508 e cobertura #507 são candidatos. SonarQube Cloud não é dependência exigida; ZAP passivo, SAST e revisão manual têm escopos distintos.
+> Estado consolidado e fontes: [Status do Projeto](Status-do-Projeto) e
+> [Auditoria da Wiki](Auditoria-da-Wiki-2026-10-31).
+
 > **Baseline técnica — 30/09/2026:** GitHub Actions executa formatação/lint,
 > builds, testes, cobertura, Dependency Review, build de containers, Trivy e
 > ensaio de recuperação do PostgreSQL. A stack de PostgreSQL, API e frontend
@@ -15,10 +19,10 @@
 **Disciplina:** Projeto Integrador — Práticas Reais de Software e Segurança  
 **Equipe:** José Ernandes Gonçalves Costa; Raíssa Beatriz Marinho dos Santos  
 **Cliente inicial:** Eurico Lopes — Setor de Transporte  
-**Versão:** 0.3  
-**Status:** Fundação de CI e registry implementada; deploy pendente<br>
-**Data de referência:** 31 de agosto de 2026<br>
-**Documentos relacionados:** Decisão de Stack Tecnológica v0.2; Arquitetura de Software — arc42 v0.2; Estratégia de Testes v0.3; Guia de Execução, Configuração, Deploy e Operação v0.2; Segurança e Privacidade v0.1  
+**Versão:** 0.4<br>
+**Status:** CI, registry e homologação técnica OCI implementados; operação institucional pendente<br>
+**Data de referência:** 31 de outubro de 2026<br>
+**Documentos relacionados:** Decisão de Stack Tecnológica; Arquitetura de Software — arc42; Estratégia de Testes; Guia de Execução, Configuração, Deploy e Operação; Segurança e Privacidade<br>
 
 ---
 
@@ -76,7 +80,7 @@ Este documento diferencia ferramentas confirmadas, implementadas, propostas, pen
 | Solução backend | `.slnx` | Organizar projetos .NET na solução | Implementada |
 | Banco de dados | PostgreSQL | Persistir dados relacionais e auditoria | PostgreSQL 16 integrado e testado |
 | ORM | Entity Framework Core | Mapear entidades, consultas e relações | EF Core 10 implementado em Infrastructure |
-| Migrations | Entity Framework Core Migrations | Versionar evolução do banco | 16 migrations versionadas |
+| Migrations | Entity Framework Core Migrations | Versionar evolução do banco | 20 migrations versionadas |
 | Testes unitários backend | xUnit v3 + Microsoft Testing Platform | Testar domínio, regras e casos de uso | Implementado |
 | Assertions backend | FluentAssertions | Melhorar legibilidade de asserts | Proposta recomendada |
 | Testes de integração backend | WebApplicationFactory + PostgreSQL de teste | Testar API, EF Core e persistência | Implementado |
@@ -902,17 +906,17 @@ Depois da implementação inicial do MVP, a equipe deverá planejar:
 ## 13. Status, validação e próximas etapas
 
 **Documento:** Matriz de Ferramentas Técnicas  
-**Versão:** 0.3  
+**Versão:** 0.4<br>
 **Status:** Ferramentas de desenvolvimento, teste e cadeia de entrega implementadas; implantação institucional pendente<br>
 **Stack principal:** Definida pela equipe e orientadora  
 **Ferramentas complementares:** Parcialmente definidas ou pendentes  
 **Código:** Monorepo e fluxos veiculares do MVP integrados<br>
-**Backend:** Clean Architecture adaptada, API .NET 10 e 262 testes na baseline atual<br>
-**Frontend:** React, Vite, TypeScript, Tailwind CSS 4, ESLint e 432 testes na baseline atual<br>
-**Banco:** PostgreSQL 16 integrado por EF Core com 16 migrations<br>
+**Backend:** Clean Architecture adaptada, API .NET 10 e 368 testes aprovados na CI backend 41217458021<br>
+**Frontend:** React, Vite, TypeScript, Tailwind CSS 4, ESLint e suíte Vitest/Testing Library/axe-core; contagem datada no Status do Projeto<br>
+**Banco:** PostgreSQL 16 integrado por EF Core com 20 migrations<br>
 **Containers:** Dockerfiles, Compose local, smoke test e Compose versionado para imagens do GHCR implementados<br>
 **Pipeline:** GitHub Actions com build, testes, CodeQL, Dependency Review, Trivy, ZAP, SBOM, proveniência e publicação multi-arquitetura<br>
-**Deploy:** Ainda não realizado  
+**Deploy:** Homologação 0.4.0 implantada na OCI; promoção revisada e produção institucional pendentes<br>
 
 ### Principais decisões e situação atual
 

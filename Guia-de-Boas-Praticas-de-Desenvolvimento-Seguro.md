@@ -1,6 +1,10 @@
 # Guia de Boas Práticas de Desenvolvimento Seguro
 
-**Status:** versão 1.1 sincronizada com os controles vigentes até o [PR #309](https://github.com/ifpebj-ti/controle-acesso-veiculos/pull/309)
+> **Revisão de 31/10/2026 — Issue #545:** Google usa fluxo mediado pelo backend e autorização local. Não armazenar token Google no frontend; segredos de runtime por arquivo estão na main e exigem promoção compatível. Validar permissão negada e auditoria é obrigatório, mesmo quando a interface esconde a ação.
+> Estado consolidado e fontes: [Status do Projeto](Status-do-Projeto) e
+> [Auditoria da Wiki](Auditoria-da-Wiki-2026-10-31).
+
+**Status:** versão 1.2 revisada em 31/10/2026; controles adicionais nas fontes versionadas e PRs #518/#533/#538/#543/#541
 
 **Issue:** [#26](https://github.com/ifpebj-ti/controle-acesso-veiculos/issues/26)
 

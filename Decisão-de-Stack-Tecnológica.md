@@ -1,13 +1,17 @@
 # Decisão de Stack Tecnológica
 
+> **Revisão de 31/10/2026 — Issue #545:** Stack e homologação foram conferidas contra a main e a release 0.4.0. Quantidades antigas são baselines datadas, não a contagem vigente.
+> Estado consolidado e fontes: [Status do Projeto](Status-do-Projeto) e
+> [Auditoria da Wiki](Auditoria-da-Wiki-2026-10-31).
+
 **Projeto:** Controle de Acesso de Veículos  
 **Instituição:** Instituto Federal de Pernambuco — Campus Belo Jardim  
 **Disciplina:** Projeto Integrador — Práticas Reais de Software e Segurança  
 **Equipe:** José Ernandes Gonçalves Costa; Raíssa Beatriz Marinho dos Santos  
 **Cliente inicial:** Eurico Lopes — Setor de Transporte  
-**Versão:** 0.5<br>
+**Versão:** 0.6<br>
 **Status:** Stack, persistência, segurança e fluxos técnicos do MVP implementados; implantação institucional pendente<br>
-**Data de referência:** 29 de agosto de 2026<br>
+**Data de referência:** 31 de outubro de 2026<br>
 **Issue relacionada:** #14 — Documentar decisão de stack tecnológica  
 **Issues relacionadas à implementação:** #16 — Estruturar monorepo inicial  
 
@@ -90,7 +94,7 @@ Backend, banco de dados, DevSecOps, infraestrutura e QA terão responsabilidade 
 | Arquitetura | Estilo de aplicação | Monólito modular | Confirmado |
 | Infraestrutura | Containerização | Docker e Docker Compose | Estrutura inicial criada |
 | Infraestrutura | CI/CD | GitHub Actions | Implementado e validado |
-| Infraestrutura | Hospedagem futura | VM Linux na OCI | Confirmado; não implementado |
+| Infraestrutura | Hospedagem de homologação | VM Linux privada na OCI | Provisionada; operação institucional pendente |
 | Licença | Licença do repositório | Apache License 2.0 | Implementada |
 
 ### 3.2. Resumo
@@ -447,7 +451,7 @@ Esses comandos só serão utilizados após instalação do Entity Framework Core
 
 ## 8. Testes e qualidade
 
-### 8.1. Estado atual
+### 8.1. Estado e baselines datadas
 
 Foram validados:
 
@@ -462,7 +466,7 @@ Frontend
 - npm run build
 ```
 
-Ainda não existem projetos de testes automatizados de domínio, integração ou ponta a ponta.
+Existem projetos de testes de domínio, aplicação e integração com PostgreSQL; testes de aceitação ponta a ponta e homologação humana permanecem separados.
 
 ### 8.2. Estratégia prevista
 
@@ -623,8 +627,8 @@ Build
 
 - Checks de backend aprovados.
 - Checks de frontend aprovados.
-- Cobertura coletada na CI, sem meta percentual aprovada.
-- 262 testes de Domain, Application, API e PostgreSQL integrados à `main`.
+- Cobertura backend coletada na CI; meta acadêmica de 90% nos fluxos críticos ainda não comprovada (#499).
+- 368 testes backend aprovados na execução 41217458021 (SHA a82c75e), distribuídos em Domain, Application e integração.
 - Build, scan e publicação multi-arquitetura das imagens versionadas automatizados
   na CI para tags de release revisadas.
 - Compose para consumo das imagens publicadas implementado; implantação
@@ -632,99 +636,27 @@ Build
 
 ---
 
-## 12. OCI e implantação futura
+## 12. OCI e implantação de homologação
 
-### 12.1. Direcionamento
+VM Ubuntu privada, rede e Load Balancer HTTPS com WAF foram provisionados. A
+stack consome imagens `0.4.0` do GHCR sem build no servidor; administração ocorre
+por Bastion com sessão temporária. Produção institucional não foi autorizada.
 
-A OCI será utilizada futuramente para hospedar a aplicação em VM Linux.
+Segredos por arquivo e configuração opt-in Google estão implementados na main,
+mas a promoção das imagens/configurações ainda precisa ocorrer. Não substituir
+tags de release publicadas. Consultar o guia versionado de implantação e a ADR 0004.
 
-A equipe deverá estudar:
+## 13. Pendências técnicas atuais
 
-- IAM.
-- MFA.
-- Compartments.
-- Compute.
-- VCN.
-- Subnets.
-- Security Lists ou NSGs.
-- IP público.
-- SSH.
-- Armazenamento.
-- Firewall.
-- Backup.
-- Monitoramento.
-- Custos e limites.
+- concluir Google real (#448/#461) e frontend administrativo de perfis (#473);
+- medir 90% no recorte crítico e revisar o PR #507, sem equiparar testes à cobertura;
+- implantar operação OTLP (#500), gestão restrita de contêineres (#501) e executar k6 (#502);
+- automatizar TLS (#509), provisionar backup externo e exercitar recuperação (#311/#312);
+- homologar relatórios e fluxos nos dispositivos reais (#443/#162).
 
-### 12.2. Cenário futuro
-
-```text
-Usuário
-    ↓
-Domínio
-    ↓
-HTTPS
-    ↓
-Proxy reverso
-    ↓
-Container frontend
-    ↓
-Container backend
-    ↓
-PostgreSQL
-    ↓
-Backup e monitoramento
-```
-
-### 12.3. Estado atual
-
-- OCI é um direcionamento de implantação futuro.
-- VM ainda não criada.
-- VCN ainda não criada.
-- Rede ainda não configurada.
-- Deploy ainda não realizado.
-
----
-
-## 13. Pendências técnicas
-
-### 13.1. Frontend
-
-- Implementar telas e fluxos funcionais do MVP na estrutura existente.
-- Integrar serviços HTTP aos endpoints quando seus contratos forem definidos.
-- Prettier.
-- Vitest.
-- Testing Library.
-- Estratégia de autenticação.
-- Gerenciamento de estado, se necessário.
-- Design system e tema.
-
-### 13.2. Backend
-
-- Casos de uso da camada Application.
-- Endpoints de negócio e seus contratos.
-- Evolução contínua dos testes xUnit conforme novos fluxos e riscos.
-- FluentAssertions.
-- Swagger/OpenAPI.
-- Autenticação.
-- Autorização.
-- Formato de erros.
-- Logging.
-- Tratamento global de exceções.
-- Seed de dados.
-
-### 13.3. Infraestrutura
-
-- Validar execução do Docker Compose.
-- Configurar ambiente de homologação.
-- Definir proxy reverso.
-- Configurar HTTPS.
-- Definir domínio.
-- Definir monitoramento.
-- Definir backup e recuperação.
-- Definir estratégia de deploy.
-- Definir infraestrutura detalhada na OCI.
-
----
+Vitest, Testing Library, OpenAPI/Swagger em Development, autenticação, autorização,
+erros seguros, logging, containers e sistema de temas já existem. Novas bibliotecas
+não são necessárias apenas para tornar a implementação mais sofisticada.
 
 ## 14. Consequências da decisão
 
@@ -775,7 +707,7 @@ A implementação inicial exige manter sincronizados:
 |---|---|
 | Arquitetura de Software — arc42 | Registrar monorepo, camadas backend, estrutura frontend, CI e Docker Compose |
 | Matriz de Ferramentas Técnicas | Registrar ferramentas implementadas, validadas e pendentes |
-| Estratégia de Testes | Registrar os 262 testes integrados e a evolução por risco |
+| Estratégia de Testes | Manter evidência datada por SHA e meta acadêmica de 90% no recorte crítico |
 | Guia de Execução, Configuração, Deploy e Operação | Registrar comandos reais para .NET 10, Vite e Tailwind CSS 4 |
 | Segurança e Privacidade | Registrar `.gitignore`, Apache 2.0, proteção de segredos e CI inicial |
 | README do repositório | Registrar estrutura real e instruções locais atualizadas |
@@ -786,7 +718,7 @@ A implementação inicial exige manter sincronizados:
 ## 16. Status, validação e próximas etapas
 
 **Documento:** Decisão de Stack Tecnológica  
-**Versão:** 0.5<br>
+**Versão:** 0.6<br>
 **Status:** Stack, persistência, segurança e fluxos técnicos do MVP implementados; implantação institucional pendente<br>
 **Issue relacionada:** #14 — Documentar decisão de stack tecnológica  
 **Issue de implementação:** #16 — Estruturar monorepo inicial  
@@ -806,5 +738,5 @@ A implementação inicial exige manter sincronizados:
 | GitHub Actions | Criado e validado |
 | Testes de domínio | 60 testes integrados à `main` |
 | Testes ampliados | 254 de backend e 431 de frontend na baseline de 28/09/2026 |
-| Deploy | Ainda não realizado |
-| OCI | Ainda não configurada |
+| Deploy | Homologação técnica 0.4.0 implantada; promoção e produção institucional pendentes |
+| OCI | VM privada, rede, Load Balancer HTTPS, WAF e Bastion provisionados |

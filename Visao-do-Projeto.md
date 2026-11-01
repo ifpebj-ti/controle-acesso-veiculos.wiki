@@ -1,5 +1,9 @@
 # Visão do Projeto
 
+> **Revisão de 31/10/2026 — Issue #545:** A visão continua focada em veículos. Corrigidas apenas afirmações de estado sobre stack, homologação e retenção; relatos do processo manual não foram tratados como nova reunião ou aprovação.
+> Estado consolidado e fontes: [Status do Projeto](Status-do-Projeto) e
+> [Auditoria da Wiki](Auditoria-da-Wiki-2026-10-31).
+
 ## 1. Identificação
 
 **Nome do projeto:** Controle de Acesso de Veículos
@@ -15,11 +19,11 @@
 
 **Cliente inicial:** Eurico Lopes — Setor de Transporte
 
-**Versão:** 0.2
+**Versão:** 0.3
 
 **Status do documento:** Visão consolidada do problema e do recorte veicular; requisitos detalhados e regras institucionais continuam rastreados no backlog
 
-**Última atualização:** 24 de setembro de 2026
+**Última atualização:** 31 de outubro de 2026
 
 ## 2. Contexto
 
@@ -841,7 +845,7 @@ A necessidade de armazenar documentos e imagens deverá ser confirmada antes da 
 - A catraca está sem motor e apresenta problemas físicos.
 - A digitalização dos registros é uma necessidade identificada.
 - A câmera é uma possibilidade de evolução.
-- A stack tecnológica ainda será definida pela equipe e pelos professores.
+- Stack definida e implementada: React/TypeScript, .NET 10, EF Core/PostgreSQL e containers; operação institucional permanece em validação.
 - O foco principal do projeto é o controle de veículos.
 - Os Formulários nº 03 a nº 07 fazem parte do contexto institucional, mas não do núcleo inicial.
 
@@ -850,7 +854,7 @@ A necessidade de armazenar documentos e imagens deverá ser confirmada antes da 
 - Os formulários foram analisados, mas os requisitos ainda precisam ser validados.
 - Nem todas as regras institucionais foram formalmente recebidas.
 - As permissões de cada perfil ainda precisam ser validadas.
-- O prazo digital de retenção ainda não foi definido.
+- A direção de retenção é cinco anos para registros operacionais; revisão arquivística e descarte efetivo continuam pendentes (#30).
 - A infraestrutura da portaria pode limitar a automação.
 - A catraca está empenada e quebrada.
 - O volume total de acessos ainda precisa ser medido.
@@ -858,7 +862,7 @@ A necessidade de armazenar documentos e imagens deverá ser confirmada antes da 
 - A obrigatoriedade de documentos ainda precisa ser analisada conforme cada tipo de acesso veicular.
 - As regras formais para mototáxis ainda precisam ser documentadas.
 - O fluxo completo de veículos de internos ainda precisa ser detalhado.
-- A stack e o ambiente de implantação ainda não foram definidos.
+- Stack implementada e homologação técnica OCI provisionada; ambiente e governança definitivos de produção permanecem pendentes.
 - A relação entre o Formulário nº 02 e visitantes que chegam em veículos ainda precisa ser confirmada.
 - O significado exato do campo “veículo” do Formulário nº 02 ainda precisa ser confirmado.
 - A obrigatoriedade do RG ou CPF no fluxo veicular ainda precisa ser validada.

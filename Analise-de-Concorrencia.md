@@ -1,11 +1,15 @@
 # Análise de Concorrência
 
+> **Revisão de 31/10/2026 — Issue #545:** A pesquisa comercial de 30/08 permanece datada, sem supor que preços ou funcionalidades foram revalidados. A revisão atual acrescenta referências primárias de segurança, acessibilidade e recuperação no inventário da auditoria; nenhuma delas cria requisito de automação física ou novo fornecedor.
+> Estado consolidado e fontes: [Status do Projeto](Status-do-Projeto) e
+> [Auditoria da Wiki](Auditoria-da-Wiki-2026-10-31).
+
 **Projeto:** Controle de Acesso de Veículos  
 **Instituição:** Instituto Federal de Pernambuco — Campus Belo Jardim  
 **Disciplina:** Projeto Integrador — Práticas Reais de Software e Segurança  
 **Equipe:** José Ernandes Gonçalves Costa; Raíssa Beatriz Marinho dos Santos  
 **Cliente inicial:** Eurico Lopes — Setor de Transporte  
-**Versão:** 0.4<br>
+**Versão:** 0.5<br>
 **Status:** Pesquisa revisada — pendente de revisão da equipe e validação institucional quando houver impacto no MVP<br>
 **Data de referência:** 30 de agosto de 2026<br>
 **Área:** Produto  
@@ -221,7 +225,7 @@ A Inex Technologies apresenta soluções de acesso veicular com reconhecimento d
 - Pode exigir integração com portões e dispositivos físicos.
 - Não é necessário controlar residentes, visitantes e funcionários de forma completa no MVP.
 - A complexidade seria excessiva para a primeira versão.
-- A instituição ainda não definiu regras para autorizações temporárias.
+- A autorização básica de eventos já foi implementada; regras avançadas de permanência/ocupação não são inferidas da solução concorrente.
 
 #### Impacto no projeto
 
@@ -1066,7 +1070,7 @@ A análise de concorrência apoia a priorização, mas o levantamento local, os 
 
 **Documento:** Análise de Concorrência.
 
-**Versão:** 0.4.
+**Versão:** 0.5.
 
 **Status:** Pesquisa revisada e publicada — pendente de revisão da equipe.
 

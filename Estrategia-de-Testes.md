@@ -1,19 +1,23 @@
 # Estratégia de Testes
 
+> **Revisão de 31/10/2026 — Issue #545:** A execução backend 41217458021 (SHA a82c75e) aprovou 368 casos: 78 Domain, 90 Application e 200 integração. As baselines antigas abaixo são históricas. Meta vigente: 90% nos fluxos críticos, sem comprovação consolidada. #530 e #474 são candidatos distintos da main.
+> Estado consolidado e fontes: [Status do Projeto](Status-do-Projeto) e
+> [Auditoria da Wiki](Auditoria-da-Wiki-2026-10-31).
+
 **Projeto:** Controle de Acesso de Veículos  
 **Instituição:** Instituto Federal de Pernambuco — Campus Belo Jardim  
 **Disciplina:** Projeto Integrador — Práticas Reais de Software e Segurança  
 **Equipe:** José Ernandes Gonçalves Costa; Raíssa Beatriz Marinho dos Santos  
 **Cliente inicial:** Eurico Lopes — Setor de Transporte  
-**Versão:** 0.35<br>
+**Versão:** 0.36<br>
 **Status:** Suítes automatizadas de backend e frontend implementadas; carga, testes ponta a ponta e homologação pendentes<br>
-**Data de referência:** 13 de outubro de 2026<br>
-**Documentos relacionados:** MVP e Fluxo Digital v0.1; Requisitos e Backlog v0.3; Regras de Negócio v0.1; Modelo de Dados v0.3; Arquitetura de Software — arc42 v0.2; Segurança e Privacidade v0.1; Decisão de Stack Tecnológica v0.2; Guia de Execução, Configuração, Deploy e Operação v0.2  
+**Data de referência:** 31 de outubro de 2026<br>
+**Documentos relacionados:** MVP e Fluxo Digital; Requisitos e Backlog; Regras de Negócio; Modelo de Dados; Arquitetura de Software — arc42; Segurança e Privacidade; Decisão de Stack Tecnológica; Guia de Execução, Configuração, Deploy e Operação<br>
 **Issue relacionada:** #12 — Criar estratégia de testes  
 
 ---
 
-## Baseline de testes — 13 de outubro de 2026
+## Baseline histórica de testes — 13 de outubro de 2026
 
 Esta atualização complementa o planejamento detalhado abaixo e deve prevalecer
 quando houver divergência de status. O conteúdo acadêmico e a estratégia completa
@@ -192,7 +196,7 @@ Não fazem parte dos testes obrigatórios do primeiro incremento:
 | Testes frontend | Vitest, Testing Library e axe-core | Implementado para os fluxos críticos atuais |
 | Testes de interface ponta a ponta | Ferramenta a definir | Pendente |
 | Cobertura backend | coverlet.collector e artefato Cobertura | Implementado |
-| Testes de carga | Ferramenta a definir | Futuro |
+| Testes de carga | k6, candidato #515 | Execução e resultados pendentes |
 | Lint backend | Ferramenta a definir | Pendente |
 | Lint frontend | ESLint | Implementado no workflow inicial |
 
@@ -434,7 +438,7 @@ Os cenários iniciais podem incluir:
 - Consulta por período histórico.
 - Acesso simultâneo por usuários autorizados.
 
-As ferramentas e metas de execução ainda não foram definidas.
+k6 foi definido para o ensaio (#502); o candidato #515 e as metas finais exigem revisão antes da execução.
 
 **Classificação:** Futuro e pendente de infraestrutura.
 
@@ -768,7 +772,7 @@ Antes de definir metas de desempenho, é necessário confirmar:
 | Acessos simultâneos | Verificar estabilidade da aplicação | A definir |
 | Teste básico de carga | Verificar comportamento sob carga no ambiente disponível | Ferramenta a definir |
 
-As metas de desempenho, a ferramenta de carga e o momento de execução ainda não foram definidos.
+A ferramenta é k6; cenário, autorização da janela, metas e resultados observados permanecem na #502/#515.
 
 **Classificação:** Futuro.
 
@@ -801,9 +805,9 @@ Antes da implantação para uso real, recomenda-se um ambiente de homologação 
 - Executar testes de segurança básicos.
 - Executar testes de carga quando viável.
 
-A existência desse ambiente depende da infraestrutura e da implantação futura.
+A homologação técnica está implantada na OCI em 0.4.0, com HTTPS e origem privada. Piloto observado, carga e Google real seguem pendentes.
 
-**Classificação:** Futuro e pendente de confirmação.
+**Classificação:** Ambiente técnico implementado; homologação humana pendente.
 
 ### 15.3. Ambiente de produção
 
@@ -898,41 +902,25 @@ Esses critérios estão alinhados à Definition of Done do projeto.
 
 ## 18. Cobertura de testes
 
-### 18.1. Meta preliminar
+### 18.1. Meta acadêmica vigente
 
-A equipe adotará uma meta preliminar de cobertura de 70% para componentes e fluxos críticos, sujeita à validação dos professores e às possibilidades das ferramentas escolhidas.
+A Unidade 2 exige pelo menos **90% nos componentes e fluxos críticos**. A proposta
+antiga de 70% foi substituída por esse critério; não há medição consolidada que
+comprove seu cumprimento. A Issue #499 e o candidato #507 tratam o recorte, os
+comandos e gates progressivos. Draft ou ferramenta configurada não prova 90%.
 
-A meta deve ser aplicada principalmente a:
+O recorte deve incluir autenticação, autorização, sessão, acessos gerais,
+utilização institucional, integridade, auditoria e relatórios, com exclusões
+justificadas. Não excluir código relevante nem substituir integração real por
+mocks apenas para elevar o indicador.
 
-- Autenticação.
-- Autorização.
-- Registro de entrada.
-- Registro de saída.
-- Veículo institucional.
-- Quilometragem.
-- Consulta de registros abertos.
-- Correção controlada.
-- Auditoria.
-- Validações de integridade.
+### 18.2. Método e limites
 
-**Classificação:** Proposta.
-
-### 18.2. Limitações atuais
-
-Ainda não existe:
-
-- Ferramenta de cobertura escolhida.
-- Código implementado.
-- Pipeline configurada.
-- Métrica real de cobertura.
-- Ambiente de homologação confirmado.
-- Testes automatizados implementados.
-
-Portanto, este documento não afirma que 70% de cobertura já foi atingida.
-
-**Classificação:** Confirmado.
-
----
+A CI backend gera Cobertura e TRX com retenção de artefatos; o frontend possui
+Vitest, Testing Library e axe-core. Contagem de testes aprovados, conformidade
+de acessibilidade, cobertura de linhas e cobertura de ramos são evidências
+diferentes. O relatório deve registrar SHA, ferramenta, denominador e exclusões.
+O gate só deve ser apresentado como incorporado após o merge e a CI pertinente.
 
 ## 19. Integração com GitHub e qualidade
 
@@ -1113,7 +1101,7 @@ As evidências esperadas durante a implementação incluem:
 ## 23. Status, validação e próximas etapas
 
 **Documento:** Estratégia de Testes  
-**Versão:** 0.35<br>
+**Versão:** 0.36<br>
 **Status:** Suítes backend e frontend e barreiras descartáveis de banco, containers e demonstração implementadas; carga, ponta a ponta e homologação pendentes<br>
 **Núcleo considerado:** Formulários nº 01 e nº 02  
 **MVP:** Preliminar  
@@ -1133,17 +1121,17 @@ As evidências esperadas durante a implementação incluem:
 
 ### Estado atual
 
-- Ferramentas de teste backend: xUnit v3, Microsoft Testing Platform, Testcontainers e `WebApplicationFactory` implementados.
-- Testes na `main`: 262 testes de backend, incluindo integração com PostgreSQL real, além de 495 testes de frontend.
-- Testes frontend na `main`: 495 testes em 48 arquivos com Vitest, Testing Library e axe-core.
-- Pipeline: Workflows de backend, frontend, containers, recuperação com manifesto SHA-256 e dados de demonstração implementados.
-- Cobertura: coletada como Cobertura pela CI, sem meta percentual aprovada.
-- Ambiente de homologação: Ainda não existe ou não foi confirmado.
-- Testes de carga: Futuros.
-- Código: Backend do MVP com fluxos geral, institucional, eventos e resumo diário implementado.
-- Banco: PostgreSQL/EF Core e integração automatizada implementados.
-- Containers: Build, hardening, scans, smoke test e publicação verificável implementados.
-- Deploy: Ainda não realizado.
+- Backend: 368 casos aprovados na execução CI `41217458021`, SHA `a82c75e`,
+  comprovados pelos TRX (78 Domain, 90 Application, 200 integração).
+- Frontend: suíte Vitest/Testing Library/axe-core; consultar a fotografia
+  datada no Status do Projeto. Os 615 testes de #530 pertencem ao candidato.
+- Pipeline: build, testes, scan, smoke Compose, recuperação e dados fictícios
+  implementados; tags de release controlam a publicação.
+- Cobertura: meta acadêmica 90% no recorte crítico; medição/gate consolidados
+  continuam na #499/#507, sem comprovação de cumprimento na main.
+- Homologação: ambiente técnico OCI 0.4.0 disponível. Piloto observado,
+  Google real, leitor de tela, zoom real e tablet físico têm evidências próprias.
+- Carga: k6 definido e candidato #515 preparado; resultados observados pendentes.
 
 ### Principais alterações da versão 0.3
 

@@ -1,10 +1,14 @@
 # Manual de Uso
 
+> **Revisão de 31/10/2026 — Issue #545:** Instruções conferidas contra a main e a hospedagem 0.4.0. Credenciais de teste são entregues fora do repositório. Os candidatos de login e alteração de perfis não devem ser apresentados como telas já publicadas.
+> Estado consolidado e fontes: [Status do Projeto](Status-do-Projeto) e
+> [Auditoria da Wiki](Auditoria-da-Wiki-2026-10-31).
+
 **Projeto:** Controle de Acesso de Veículos  
 **Instituição:** Instituto Federal de Pernambuco — Campus Belo Jardim  
-**Versão:** 2.6<br>
+**Versão:** 2.7<br>
 **Status:** Fluxos geral e institucional, catálogos, autorizações de eventos, resumo operacional, administração de contas, primeiro acesso obrigatório e consulta da auditoria integrados no frontend para desenvolvimento e QA; produto ainda não liberado para operação real<br>
-**Data de referência:** 13 de outubro de 2026<br>
+**Data de referência:** 31 de outubro de 2026<br>
 
 ---
 
@@ -143,9 +147,9 @@ O Administrador não escolhe a senha permanente. Ao criar uma conta, o servidor 
 
 No primeiro uso da credencial temporária, a conta entra em uma sessão restrita: pode apenas criar a senha permanente ou sair. Menus e operações do sistema permanecem indisponíveis até a troca. Depois do sucesso, a sessão é encerrada e a pessoa deve entrar novamente com a senha permanente. Credencial expirada, consumida ou substituída não pode ser reutilizada.
 
-O Administrador pode gerar uma nova credencial temporária para outra conta ativa, informando um motivo categorizado. A redefinição invalida a credencial anterior, incrementa a versão de segurança, revoga sessões existentes e produz auditoria transacional sem guardar o segredo. A API ainda não permite alterar nome, e-mail ou perfil de uma conta existente. A criação inicial foi incorporada pela [Issue #158](https://github.com/ifpebj-ti/controle-acesso-veiculos/issues/158) e pelo [PR #159](https://github.com/ifpebj-ti/controle-acesso-veiculos/pull/159); o ciclo seguro atual foi integrado pelas Issues #258, #260 e #261 e pelo [PR #259](https://github.com/ifpebj-ti/controle-acesso-veiculos/pull/259).
+O Administrador pode gerar uma nova credencial temporária para outra conta ativa, informando um motivo categorizado. A redefinição invalida a credencial anterior, incrementa a versão de segurança, revoga sessões existentes e produz auditoria transacional sem guardar o segredo. A API não permite editar livremente nome ou e-mail. A alteração auditada de perfil já existe no backend (#472), mas sua interface permanece no candidato #530, sem merge. A criação inicial foi incorporada pela [Issue #158](https://github.com/ifpebj-ti/controle-acesso-veiculos/issues/158) e pelo [PR #159](https://github.com/ifpebj-ti/controle-acesso-veiculos/pull/159); o ciclo seguro atual foi integrado pelas Issues #258, #260 e #261 e pelo [PR #259](https://github.com/ifpebj-ti/controle-acesso-veiculos/pull/259).
 
-A decisão institucional registrada na [Issue #220](https://github.com/ifpebj-ti/controle-acesso-veiculos/issues/220) atribui o provisionamento e a recuperação a dois Administradores funcionais. A credencial temporária deve ser entregue diretamente ao titular e não pode ser copiada para planilhas, issues, capturas ou mensageria não aprovada. A observação desse procedimento no ambiente real permanece na [Issue #162](https://github.com/ifpebj-ti/controle-acesso-veiculos/issues/162), e o identificador principal da conta continua separado nas Issues #266 e #267.
+A decisão institucional registrada na [Issue #220](https://github.com/ifpebj-ti/controle-acesso-veiculos/issues/220) atribui o provisionamento e a recuperação a dois Administradores funcionais. A credencial temporária deve ser entregue diretamente ao titular e não pode ser copiada para planilhas, issues, capturas ou mensageria não aprovada. A observação desse procedimento no ambiente real permanece na [Issue #162](https://github.com/ifpebj-ti/controle-acesso-veiculos/issues/162), e a proposta anterior de matrícula das Issues #266/#267 não deve substituir a decisão vigente de Google pré-autorizado e Administrador local (#448/#461).
 
 ### 3.8. Trilha de auditoria
 
@@ -283,7 +287,7 @@ resposta contém somente totais agregados: não inclui nome, documento, placa,
 itinerário ou observação e não classifica automaticamente atrasos ou
 irregularidades.
 
-### 3.11. Persistência
+### 3.12. Persistência
 
 O esquema PostgreSQL é criado por migrations do Entity Framework Core. Dezesseis
 migrations estão versionadas, incluindo ciclo de sessão, versão de credencial,
@@ -293,7 +297,7 @@ fechamento. API e frontend já integram os fluxos gerais, institucionais, evento
 resumo, contas e auditoria; a operação real ainda depende de homologação,
 infraestrutura e decisões institucionais.
 
-### 3.12. Dados fictícios para demonstração
+### 3.13. Dados fictícios para demonstração
 
 Desenvolvimento e QA podem preparar uma demonstração local representativa sem
 usar dados pessoais reais nem escrever diretamente no PostgreSQL. Com a API
@@ -317,6 +321,33 @@ projetados. O guia completo e a limpeza segura estão no
 [`infrastructure/demo/README.md`](https://github.com/ifpebj-ti/controle-acesso-veiculos/blob/main/infrastructure/demo/README.md).
 
 ---
+
+### 3.14. Relatórios administrativos
+
+Somente o Administrador acessa `/relatorios`. Selecione o relatório de movimentação
+geral ou frota institucional, aplique período/filtros e confira os resultados
+paginados antes de exportar. A exportação PDF exige confirmação da senha atual
+da conta Administrador local; o sistema não solicita a senha Google do operador.
+Falha de autenticação ou autorização não deve produzir um arquivo nem sucesso falso.
+
+Os contratos e limites são descritos no
+[contrato de relatórios](https://github.com/ifpebj-ti/controle-acesso-veiculos/blob/main/docs/development/administrative-report-contract.md).
+Na hospedagem, consultas e PDFs sem registros foram verificados por HTTP;
+aparência, conteúdo representativo e aceite institucional permanecem na #443.
+O formato A4 paisagem conforme as planilhas permanece na #496.
+
+### 3.15. Temas e métodos de entrada
+
+Claro, Escuro e Automático já estão disponíveis. Escolha o que oferece leitura
+melhor no dispositivo; modo escuro não substitui contraste nem ensaio sob a
+iluminação real da portaria. Somente a preferência de tema é persistida, sem
+credencial ou token no armazenamento do navegador.
+
+A hospedagem 0.4.0 ainda usa contas locais fictícias para avaliação. No candidato
+#474, a entrada principal Google e o acesso administrativo separado seguem a
+decisão #448: conta Google pessoal ou institucional exata, ativa e previamente
+autorizada. A tela de referência enviada em 31/10 é orientação para Raíssa, não
+uma interface já implantada. O #530 também não está disponível na hospedagem.
 
 ## 4. Fluxos que o manual deverá cobrir
 
@@ -404,3 +435,5 @@ Cada fluxo somente deverá ser marcado como disponível quando:
 | 2.4 | 29/09/2026 | Registrados dois Administradores funcionais e entrega direta da credencial temporária conforme a Issue #220 e o PR #304 |
 | 2.5 | 05/10/2026 | Sincronizada a correção descritiva supervisionada pelo Setor de Transporte incorporada pelo PR #396 |
 | 2.6 | 13/10/2026 | Sincronizadas a modernização visual dos PRs #419, #420 e #426 e as métricas operacionais reais do PR #425 |
+
+| 2.7 | 31/10/2026 | Corrigidos estado dos perfis, relatórios, temas e distinção entre main, candidatos e hospedagem; sem aceite institucional presumido |

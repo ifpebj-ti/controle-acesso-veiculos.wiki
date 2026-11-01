@@ -1,5 +1,9 @@
 # Retenção, Backup e Continuidade
 
+> **Revisão de 31/10/2026 — Issue #545:** A homologação OCI está provisionada; bucket/Vault de backup e exercício externo ainda não estão comprovados. Retenção de cinco anos é direção operacional, não prova de base legal nem descarte automatizado. Mantidos RPO/RTO como metas, sem declarar tempos atingidos.
+> Estado consolidado e fontes: [Status do Projeto](Status-do-Projeto) e
+> [Auditoria da Wiki](Auditoria-da-Wiki-2026-10-31).
+
 ## Estado
 
 > **Decisões operacionais registradas em 29/09/2026.** A direção foi incorporada
@@ -90,7 +94,7 @@ possui agora uma baseline reproduzível na `main` que define:
 Desenvolvedores e orientadores não compartilharão arquivos de chave. Custódia
 significa autorização controlada pelo IAM e Vault, com revisão de acessos nas
 trocas de equipe. O Terraform, os testes estáticos e o publicador por instance
-principal foram incorporados pelo PR #381, mas a OCI ainda não foi provisionada.
+principal foram incorporados pelo PR #381, mas os recursos de backup protegido na OCI ainda não foram provisionados; a VM de homologação já existe.
 Portanto, a configuração é implementação revisável no repositório; bucket,
 Vault, IAM, retenção, alarme e restauração externa ainda não são controles
 operacionais comprovados.

@@ -1,13 +1,17 @@
 # Modelo de Dados — Controle de Acesso de Veículos
 
+> **Revisão de 31/10/2026 — Issue #545:** O inventário físico foi conferido no DbContext (13 entidades), snapshot e 20 migrations da main ad54c41. UUIDs e SQL da proposta histórica não são o esquema executável. A auditoria não reaplicou migrations na VM.
+> Estado consolidado e fontes: [Status do Projeto](Status-do-Projeto) e
+> [Auditoria da Wiki](Auditoria-da-Wiki-2026-10-31).
+
 **Instituição:** Instituto Federal de Pernambuco — Campus Belo Jardim  
 **Projeto:** Controle de Acesso de Veículos  
 **Disciplina:** Projeto Integrador — Práticas Reais de Software e Segurança  
 **Equipe:** José Ernandes Gonçalves Costa; Raíssa Beatriz Marinho dos Santos  
 **Cliente inicial:** Eurico Lopes — Setor de Transporte  
-**Versão do documento:** 1.2<br>
-**Status:** Modelo físico e 16 migrations implementados; homologação funcional e produção institucional pendentes<br>
-**Data de referência:** 30 de agosto de 2026<br>
+**Versão do documento:** 1.3<br>
+**Status:** Modelo físico e 20 migrations implementados; homologação funcional e produção institucional pendentes<br>
+**Data de referência:** 31 de outubro de 2026<br>
 **Issue relacionada:** #10 — Modelar entidades de dados  
 **Documentos relacionados:** MVP e Fluxo Digital; Requisitos e Backlog; Regras de Negócio; Arquitetura de Software — arc42; Segurança e Privacidade; Estratégia de Testes; Guia de Execução, Configuração, Deploy e Operação; Decisão de Stack Tecnológica<br>
 
@@ -15,9 +19,9 @@
 > baseline conceitual que orientou a modelagem. As seções 7 e 13 preservam a
 > proposta histórica baseada em UUID para registrar a evolução da decisão; elas
 > não são o contrato físico atual nem devem ser executadas. O estado físico
-> autoritativo está na seção 3.2 e nas migrations versionadas no repositório.
+> autoritativo está na seção 3.3 e nas migrations versionadas no repositório.
 
-> **Baseline física atual:** 16 migrations estão na `main`. As migrations
+> **Baseline física atual:** 20 migrations estão na `main`. As migrations
 > `PreventDuplicateOpenVehicleAccess` e
 > `PreventDuplicateOpenInstitutionalVehicleUsage` adicionam índices únicos
 > parciais que permitem somente um registro aberto por veículo em cada fluxo.
@@ -102,19 +106,19 @@ Este documento representa a intenção funcional e resume o modelo físico inici
 - Perfis.
 - Auditoria.
 - Histórico de correções.
+- Autorizações de eventos com contato e estacionamento.
+- Sessões renováveis e vínculo Google pré-autorizado.
+- Consultas e PDFs administrativos derivados, sem criar tabela de relatório.
 
 ### 2.2. Possível inclusão posterior
 
 - Registro de recusa.
 - Permanência excepcional.
 - Mototáxis.
-- Eventos com veículos.
 - Ocorrências simples.
 - Veículos de discentes residentes.
 - Permissão detalhada.
 - PerfilPermissao.
-- Exportação autorizada.
-- Relatórios básicos.
 
 Esses fluxos somente deverão ser adicionados ao modelo principal depois de validados e priorizados.
 
@@ -175,17 +179,37 @@ O backend utiliza .NET 10, Entity Framework Core 10 e Npgsql. O `ControleAcessoV
 | PessoaVeiculo | FKs inteiras para Pessoa e Veiculo | tipo de relação, vigência opcional, ativo e datas |
 | CategoriaAcesso | `integer` gerado pelo banco | nome, descrição, validade opcional, ativo e datas |
 | Perfil | `integer` gerado pelo banco | nome único, descrição, ativo e datas |
-| Usuario | FKs inteiras para Pessoa e Perfil | e-mail único, hash da senha, ativo e datas |
+| Usuario | FKs inteiras para Pessoa e Perfil | e-mail único, método Local/Google, subject externo único opcional, hash somente local, versão de credencial, estados de bloqueio e credencial temporária, ativo e datas |
+| SessaoAutenticacao | FK para Usuario e família de sessão | hash do token opaco, expiração/inatividade, rotação, revogação e método; nunca o token bruto |
+| MotoristaInstitucional | FK para Pessoa e usuários responsáveis | autorização, vigência, ativo e dados de manutenção |
 | RegistroAcesso | FKs para Veiculo, Pessoa, CategoriaAcesso, regra opcional de evento e usuários responsáveis | entrada/saída, objetivo, status, observação e datas |
 | UsoVeiculoInstitucional | FKs para Veiculo, motorista, RegistroAcesso opcional e usuários responsáveis | saída/retorno, quilometragem, itinerário, status e datas |
 | EventoAcesso | FKs para usuários criador e atualizador | nome, responsável, contato operacional anulável para registros anteriores, início/fim UTC, área, estacionamento controlado, pernoite, observação, estado e datas |
 | AutorizacaoVeiculoEvento | FK para EventoAcesso | tipo normalizado, quantidade e placa normalizada opcional |
 | Auditoria | FK para Usuario e identificador inteiro do registro afetado | entidade, ação, estados anterior/posterior em `jsonb`, detalhes e data/hora |
 
-As migrations versionadas são:
+As 20 migrations versionadas na main, em ordem, são:
 
-1. `InitialCreate`, que criou a fundação inicial.
-2. `AlignMvpDataModel`, que alinhou entidades, relações, restrições e dados de auditoria ao modelo do MVP.
+1. `InitialCreate` (`20260825222017`).
+2. `AlignMvpDataModel` (`20260826183028`).
+3. `AddAuthenticationSecurity` (`20260827232042`).
+4. `PreventDuplicateOpenVehicleAccess` (`20260828113446`).
+5. `PreventDuplicateOpenInstitutionalVehicleUsage` (`20260829032430`).
+6. `AddInstitutionalVehicleCatalog` (`20260829102226`).
+7. `AddInstitutionalDriverAuthorization` (`20260829110009`).
+8. `AddInstitutionalUsageHistoryIndexes` (`20260829154230`).
+9. `AddGeneralAccessHistoryIndex` (`20260829165235`).
+10. `AllowSystemAuditActors` (`20260830065224`).
+11. `AddEventAuthorizationCatalog` (`20260830202007`).
+12. `LinkEventAuthorizationsToAccessRecords` (`20260830204741`).
+13. `AddSecureAuthenticationSessions` (`20260913185634`).
+14. `AddAuthenticatedPasswordChange` (`20260921112853`).
+15. `AddTemporaryCredentials` (`20260921170659`).
+16. `AddExceptionalAccessClosure` (`20260924023616`).
+17. `AddEventContactAndParking` (`20261015023225`).
+18. `AddGoogleIdentityBinding` (`20261018161823`).
+19. `AddExplicitAuthenticationMethods` (`20261020195425`).
+20. `AllowAuthenticationMethodChangedSessionRevocation` (`20261020235011`).
 
 A migration de alinhamento preserva pessoas, veículos e vínculos existentes. Se houver registros de acesso antigos sem objetivo ou usuários responsáveis inferíveis, ela interrompe a atualização para evitar fabricar dados.
 
@@ -230,7 +254,7 @@ Dados como RG ou CPF somente devem ser armazenados se sua necessidade for confir
 
 ### MD-06 — Permitir evolução
 
-Eventos, mototáxis, permanências e ocorrências poderão ser adicionados futuramente sem obrigar sua implementação no MVP.
+Eventos básicos já existem. Mototáxis, permanências e ocorrências adicionais não devem ser criados sem contratos e validação próprios.
 
 ### MD-07 — Utilizar integridade relacional
 
@@ -979,12 +1003,12 @@ O feedback recebido provocou as seguintes decisões de modelagem:
 - RG ou CPF ainda não foi aprovado como dado obrigatório.
 - As permissões definitivas ainda não foram aprovadas.
 - O fluxo de veículos de discentes residentes ainda não está detalhado.
-- Eventos, mototáxis, permanências e ocorrências ainda não estão consolidados.
+- Eventos básicos implementados; regras avançadas de mototáxis, permanências e ocorrências permanecem em validação.
 - O SQL conceitual v0.4 foi preservado apenas como registro histórico e não é uma migration.
 - O modelo implementado ainda pode mudar após validação das regras institucionais.
-- A estratégia de índices ainda não foi definida.
-- A política de retenção ainda não foi definida.
-- A infraestrutura do PostgreSQL na OCI ainda não foi definida.
+- Índices de consultas e unicidade parcial de registros abertos estão implementados; calibração por carga real permanece pendente.
+- Retenção operacional de cinco anos definida; revisão arquivística e descarte efetivo permanecem pendentes (#30).
+- PostgreSQL privado ativo na homologação; backup externo, PITR e operação institucional permanecem pendentes.
 
 ---
 
@@ -1008,8 +1032,8 @@ O feedback recebido provocou as seguintes decisões de modelagem:
 ## 21. Status vigente, validação e próximas etapas
 
 **Documento:** Modelo de Dados — Controle de Acesso de Veículos  
-**Versão:** 1.2<br>
-**Status:** Modelo físico e 16 migrations implementados; homologação funcional e produção institucional pendentes<br>
+**Versão:** 1.3<br>
+**Status:** Modelo físico e 20 migrations implementados; homologação funcional e produção institucional pendentes<br>
 **Formulários considerados:** 7 de 7  
 **Núcleo do MVP:** Formulários nº 01 e nº 02  
 **Feedback do cliente:** Favorável à digitalização e à melhoria do processo atual  
@@ -1024,7 +1048,7 @@ O feedback recebido provocou as seguintes decisões de modelagem:
 **Validação dos perfis:** Pendente  
 **Aprovação do modelo lógico:** Pendente  
 **Implementação do banco:** DbContext, configurações Fluent API e modelo PostgreSQL implementados<br>
-**Migrations:** Dez migrations versionadas, incluindo alinhamento do MVP, segurança, integridade dos fluxos, consultas, catálogos institucionais e atores de auditoria<br>
+**Migrations:** 20 migrations versionadas; inventário atual na seção 3.3, incluindo sessão, credencial temporária, eventos e identidade Google<br>
 **Responsáveis pela documentação:**
 
 - José Ernandes Gonçalves Costa.

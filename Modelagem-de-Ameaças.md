@@ -1,5 +1,9 @@
 # Modelagem de Ameaças
 
+> **Revisão de 31/10/2026 — Issue #545:** A versão 3.8 está alinhada ao PR #541. Revisão editorial sem alteração de ameaças, probabilidade, impacto ou risco residual. A implementação e a implantação de um controle continuam sendo evidências separadas.
+> Estado consolidado e fontes: [Status do Projeto](Status-do-Projeto) e
+> [Auditoria da Wiki](Auditoria-da-Wiki-2026-10-31).
+
 **Método:** STRIDE aplicado a um diagrama de fluxo de dados
 
 **Escopo:** produto, frontend, backend, banco, CI/CD, containers e operação

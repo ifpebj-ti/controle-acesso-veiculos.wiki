@@ -1,14 +1,18 @@
 # Segurança e Privacidade
 
+> **Revisão de 31/10/2026 — Issue #545:** Modelo STRIDE 3.8 incorporado pelo #541. Cadastro Google e regressões de protocolo não comprovam login real; ausência de alertas Dependabot em 31/10 não comprova ausência de vulnerabilidades. Não foram reduzidos escores de risco nem declarados aceites institucionais.
+> Estado consolidado e fontes: [Status do Projeto](Status-do-Projeto) e
+> [Auditoria da Wiki](Auditoria-da-Wiki-2026-10-31).
+
 **Projeto:** Controle de Acesso de Veículos  
 **Instituição:** Instituto Federal de Pernambuco — Campus Belo Jardim  
 **Disciplina:** Projeto Integrador — Práticas Reais de Software e Segurança  
 **Equipe:** José Ernandes Gonçalves Costa; Raíssa Beatriz Marinho dos Santos  
 **Cliente inicial:** Eurico Lopes — Setor de Transporte  
-**Versão:** 2.3<br>
+**Versão:** 2.4<br>
 **Status:** Controles técnicos do MVP implementados; validações institucionais, infraestrutura e operação de produção pendentes<br>
-**Data de referência:** 28 de outubro de 2026<br>
-**Documentos relacionados:** MVP e Fluxo Digital v0.1; Arquitetura de Software — arc42 v0.1; Modelo de Dados v0.3; Regras de Negócio v0.1; Requisitos e Backlog v0.3  
+**Data de referência:** 31 de outubro de 2026<br>
+**Documentos relacionados:** MVP e Fluxo Digital; Arquitetura de Software — arc42; Modelo de Dados; Regras de Negócio; Requisitos e Backlog<br>
 
 ---
 
@@ -1023,12 +1027,12 @@ Este documento poderá ser considerado validado quando:
 ## 22. Status, validação e próximas etapas
 
 **Documento:** Segurança e Privacidade  
-**Versão:** 2.0<br>
+**Versão:** 2.4<br>
 **Status:** Controles técnicos do MVP implementados; validações institucionais, infraestrutura e operação de produção pendentes<br>
 **Núcleo considerado:** Formulários nº 01 e nº 02  
 **MVP:** Preliminar  
 **Stack tecnológica:** React, ASP.NET Core/.NET 10, EF Core e PostgreSQL
-**Infraestrutura:** Pendente de confirmação  
+**Infraestrutura:** Homologação OCI com HTTPS/WAF e origem privada; produção institucional, backup externo, renovação e monitoramento operado pendentes<br>
 **Implementação:** Fundação técnica, autenticação, sessão renovável com encerramento por inatividade humana, credenciais temporárias, troca obrigatória e ciclo administrativo de contas com auditoria transacional, autorização preliminar, controles HTTP e rate limiting implementados; validações institucionais e produção pendentes
 **Issues relacionadas:** #11, #258, #260, #261, #268 e #279
 
