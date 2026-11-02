@@ -1,10 +1,10 @@
 # Status do Projeto
 
-**Versão do documento:** 1.32<br>
+**Versão do documento:** 1.33<br>
 **Data de referência:** 2 de novembro de 2026<br>
-**Main auditada:** `e0156b143f88ff05dc975571a13036f6806ddd9d`<br>
+**Main auditada:** `34ab8a1` — inclui os merges #590, #589 e #584<br>
 **Release estável publicada:** tag anotada [`v0.4.0`](https://github.com/ifpebj-ti/controle-acesso-veiculos/releases/tag/v0.4.0) no commit `7c0619e`, preservada para rollback<br>
-**Hospedagem efetiva:** frontend candidato `d5a7ba5`, backend candidato anterior `05abdf0`; Google habilitado. Fonte integrada completa e limites abaixo<br>
+**Hospedagem efetiva:** frontend candidato `d5a7ba5`, backend candidato `0ca897d` (#599); Google habilitado. Fonte integrada completa e limites abaixo<br>
 **Situação:** MVP técnico integrado e implantado em homologação técnica; piloto observado e produção institucional permanecem pendentes
 
 Esta página é a referência canônica do estado atual. Os documentos detalhados
@@ -17,7 +17,7 @@ versionadas e os checks do GitHub Actions.
 Esta fotografia atualiza os resumos anteriores. As seções datadas ao final
 permanecem históricas: suas pendências de sincronização não substituem os SHAs
 conferidos abaixo. Fontes: merges confirmados no GitHub, arquivos da main
-`e0156b1`, PRs e inspeção do candidato via OCI/Bastion. O primeiro sucesso Google
+`34ab8a1`, PRs e inspeção do candidato via OCI/Bastion. O primeiro sucesso Google
 foi relatado pelo titular no candidato anterior e a vinculação foi confirmada
 pela API. No frontend atualizado, o titular também confirmou entrada Google,
 continuidade em várias recargas e recuperação por nova autenticação depois de
@@ -27,10 +27,10 @@ recargas forçadas. É relato do titular, sem captura de credenciais ou sessão.
 
 | Camada                     | Referência conferida                                                                                                                                                                                              | Limite da evidência                                                                                                           |
 | -------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------- |
-| Main                       | `e0156b143f88ff05dc975571a13036f6806ddd9d`                                                                                                                                                                        | Inclui #570, #571, #574, #577 e #580; não implica implantação                                                                 |
+| Main                       | `34ab8a1`                                                                                                                                                                                                         | Inclui #570/#571/#574/#577/#580 e #590/#589/#584; não implica implantação                                                     |
 | Candidato integrado        | [#585](https://github.com/ifpebj-ti/controle-acesso-veiculos/pull/585), `d5a7ba5f6582639287934d8413d0008922b61db8`, draft, relacionado à [#581](https://github.com/ifpebj-ti/controle-acesso-veiculos/issues/581) | Compõe main e #474/#494/#567/#592 e ajustes #589/#590; não substitui revisões individuais nem inclui #568, #530, #507 ou #572 |
 | Frontend hospedado         | Imagem candidata AMD64 da fonte `d5a7ba5`; módulo público `/assets/index-BvBNlPTd.js`                                                                                                                             | Implantação verificada e sucesso/recargas relatados pelo titular; cenários negativos e dispositivos pendentes                 |
-| Backend e banco hospedados | Backend da fonte `05abdf0`, PostgreSQL preservado; `/api/auth/providers` retorna `googleEnabled=true`                                                                                                             | Não foram recriados na atualização do frontend; release estável 0.4.0 continua disponível para rollback                       |
+| Backend e banco hospedados | Backend candidato `0ca897d4518dafb3c7ab127259a0dd26f71a25f1` (#599), .NET 10.0.14; Google habilitado                                                                                                              | Atualização somente do backend; banco e frontend preservados, rollback para o backend anterior preparado                      |
 
 Transferência e integridade das imagens, snapshot com restauração isolada,
 leitura protegida dos segredos, ativação e rollback foram registrados. As
@@ -58,7 +58,41 @@ o cookie antigo é rejeitado, a família revogada e um novo login recupera acess
 Sete testes passaram; isso não prova a causa de toda saída de sessão relatada.
 O PR #595 preserva a política de replay e segue draft até o ensaio HTTPS.
 
+### Atualização controlada do backend — #593/#599
+
+O backend `0ca897d` foi implantado preservando frontend `d5a7ba5`, banco e
+key ring. Um snapshot lógico com restauração descartável foi repetido antes da
+atualização; permanece uma salvaguarda no mesmo host, não backup externo.
+A imagem .NET 10.0.14 foi conferida por ID e SHA-256 do arquivo, com zero
+HIGH/CRITICAL no Trivy e SBOM SPDX de 134 pacotes. Um primeiro build com runtime
+10.0.12 do cache local foi rejeitado antes de implantação; a CI já usa pull da
+base, e a reconstrução local utilizou `--pull`. Não se sobrescreveu release.
+
+Passaram 35 testes OIDC e todos os 213 testes de integração. Na borda HTTPS,
+um retorno `access_denied` com estado/correlação válidos redirecionou ao login;
+repetição e falta de estado retornaram 401. Isso é ensaio de protocolo com o
+middleware real, sem autenticar no Google. O Administrador local, CSRF/refresh,
+logout e rejeição após logout foram revalidados. O cancelamento na tela real do
+Google, a mensagem acessível e a nova tentativa com titular continuam pendentes;
+#599 permanece draft. A inspeção não substitui homologação institucional.
+
 ### Incorporações confirmadas nesta revisão
+
+- #590 incorpora o proxy exato de `/auth/google/complete` e o smoke contra
+  fallback indevido para a SPA; #589 incorpora o escopo de limitação interativa
+  do WAF e seus testes JMESPath; #584 documenta permissões de leitura de segredos
+  para o usuário não root da aplicação. A main está em `34ab8a1`. Os merges não
+  substituem os componentes já identificados na hospedagem nem publicam release.
+- Uma consulta administrativa somente leitura na janela do ensaio da #591
+  encontrou quatro eventos `TokenReuseDetected` e dois `LoginSucceeded`, em
+  evidência agregada sem identidade. Isso confirma o acionamento da revogação
+  por reutilização e é compatível com o relato de recuperação, mas não identifica
+  qual recarga, aba ou interrupção originou cada reapresentação. O #595 foi
+  sincronizado com a main e continua separado da implantação.
+- O cancelamento de consentimento que apresenta JSON está na #593; a correção
+  backend do PR draft #599 foi implantada como candidato 0ca897d. O visual desktop #596 é
+  separado, também não implantado, e não comprova correção do cancelamento ou
+  validação completa dos fluxos Google.
 
 - [#571](https://github.com/ifpebj-ti/controle-acesso-veiculos/pull/571), merge
   `8fe47c6`: atualiza Microsoft.Testing.Extensions.TrxReport de 2.5.1 para 2.5.2

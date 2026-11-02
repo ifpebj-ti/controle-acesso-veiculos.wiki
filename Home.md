@@ -14,14 +14,14 @@ na organização dos registros e na segurança do campus.
 
 Esta wiki centraliza toda a documentação do projeto integrador: visão, requisitos, arquitetura, segurança, operação, testes e status das sprints.
 
-> **Estado de referência em 02/11/2026:** a `main` auditada é `e0156b1`, com os
-> PRs #571, #577 e #580 incorporados. Código incorporado, candidato de ensaio e
+> **Estado de referência em 02/11/2026:** a `main` auditada é `34ab8a1`, com os
+> PRs #590, #589 e #584 incorporados após #571/#577/#580. Código incorporado, candidato de ensaio e
 > hospedagem são estados distintos; merge e checks não atualizam a VM automaticamente.
 >
 > O candidato integrado [#585](https://github.com/ifpebj-ti/controle-acesso-veiculos/pull/585)
 > está em `d5a7ba5`, com #474/#494/#567 e a correção de retorno do navegador #592,
 > além dos ajustes de infraestrutura #589/#590. Seu frontend foi implantado em
-> HTTPS; o backend anterior `05abdf0` e o banco foram preservados. O #585 continua
+> HTTPS; o backend agora é o candidato `0ca897d` do #599, com o banco preservado. O #585 continua
 > draft e não deve receber merge como atalho para os PRs originais.
 > Não inclui a prateleira do histórico #568 nem a alteração de perfis #530.
 >
