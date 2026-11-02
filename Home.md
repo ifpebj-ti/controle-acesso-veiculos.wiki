@@ -13,25 +13,25 @@ na organização dos registros e na segurança do campus.
 
 Esta wiki centraliza toda a documentação do projeto integrador: visão, requisitos, arquitetura, segurança, operação, testes e status das sprints.
 
-> **Estado em 01/11/2026:** o MVP veicular está integrado na `main` em
-> `0e7be77`. A homologação usa a release `0.4.0`, com ajuste temporário de proxy;
-> merges não atualizam a VM automaticamente. Existem 20 migrations versionadas,
-> quatro perfis, fluxos geral e institucional, eventos, relatórios administrativos,
-> auditoria e temas Claro, Escuro e Automático. A arquitetura mantém autorização
-> na API, sessão renovável protegida e banco privado atrás da borda HTTPS/WAF.
+> **Estado de referência em 02/11/2026:** a `main` auditada é `e0156b1`, com os
+> PRs #571, #577 e #580 incorporados. Código incorporado, candidato de ensaio e
+> hospedagem são estados distintos; merge e checks não atualizam a VM automaticamente.
 >
-> O cadastro OAuth Google está concluído, mas o login real ainda não foi
-> validado. O login Google/admin (#474), o refinamento móvel (#494) e a alteração
-> visual de perfis (#530) continuam candidatos. As quatro contas fictícias do
-> professor testam a hospedagem atual, sem comprovar Google ou aceite institucional.
+> O candidato integrado [#585](https://github.com/ifpebj-ti/controle-acesso-veiculos/pull/585),
+> no SHA `05abdf0`, reúne explicitamente #474/#494/#567 e permanece draft.
+> Não inclui a prateleira do histórico #568 nem a alteração de perfis #530.
+> A ativação HTTPS, a pré-autorização e o ensaio Google real continuam na
+> [#581](https://github.com/ifpebj-ti/controle-acesso-veiculos/issues/581).
 >
-> A CI do backend registrou 368 testes aprovados na execução `41217458021`;
-> contagens pertencem a um SHA e não medem cobertura. A meta acadêmica é 90%
-> nos fluxos críticos, ainda não comprovada. A consulta autenticada ao Dependabot
-> em 31/10 retornou zero alertas abertos.
+> A última hospedagem documentada é a release `0.4.0`, com Google desabilitado
+> na observação registrada. Esta sincronização não reinspeciona o servidor
+> nem declara implantação do candidato. Um snapshot local foi restaurado em
+> banco temporário, com 20 migrations e 13 tabelas da aplicação; isso não
+> comprova backup externo ou RTO institucional.
 >
-> Produção institucional permanece pendente: piloto observado, renovação TLS,
-> backup externo e restauração exercitada, monitoramento operado e governança.
+> A triagem do backlog separou prioridades, dependências e validações pendentes.
+> Quantidade de issues encerradas não mede conclusão do produto. Google real,
+> backup externo, piloto observado e produção institucional permanecem pendentes.
 > [Status detalhado](Status-do-Projeto) · [Auditoria das 21 páginas](Auditoria-da-Wiki-2026-10-31).
 
 ## 👥 Equipe do projeto
@@ -89,6 +89,15 @@ Esta wiki centraliza toda a documentação do projeto integrador: visão, requis
 - [Estratégia de Testes](Estrategia-de-Testes)
 - [Auditoria das páginas da Wiki e fontes verificadas](Auditoria-da-Wiki-2026-10-31)
 - [Piloto operacional acompanhado — runbook versionado](https://github.com/ifpebj-ti/controle-acesso-veiculos/blob/main/docs/validation/guided-operational-pilot.md)
+
+### Incorporações de 02/11/2026 — #571/#577/#580
+
+O patch do relatório de testes TRX, o roteiro atualizado de preparação e
+recuperação isolada da homologação e a revisão do backlog estão na main `e0156b1`.
+Consulte a [evidência de preparação](https://github.com/ifpebj-ti/controle-acesso-veiculos/blob/e0156b143f88ff05dc975571a13036f6806ddd9d/docs/validation/google-candidate-preflight-2026-11-02.md),
+a [triagem do backlog](https://github.com/ifpebj-ti/controle-acesso-veiculos/blob/e0156b143f88ff05dc975571a13036f6806ddd9d/docs/development/backlog-review-2026-11-02.md)
+e o [estado dos candidatos](Status-do-Projeto#fotografia-atual--02112026).
+Sincronização #582: somente documentação, sem alteração de código, conta ou implantação.
 
 ### Incorporações de 01/11/2026
 

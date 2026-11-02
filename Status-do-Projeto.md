@@ -1,15 +1,84 @@
 # Status do Projeto
 
-**Versão do documento:** 1.29<br>
+**Versão do documento:** 1.30<br>
 **Data de referência:** 2 de novembro de 2026<br>
-**Main auditada:** `0e7be77`<br>
-**Release publicada/implantada:** tag anotada [`v0.4.0`](https://github.com/ifpebj-ti/controle-acesso-veiculos/releases/tag/v0.4.0) no commit `7c0619e`<br>
+**Main auditada:** `e0156b143f88ff05dc975571a13036f6806ddd9d`<br>
+**Última release hospedada documentada:** tag anotada [`v0.4.0`](https://github.com/ifpebj-ti/controle-acesso-veiculos/releases/tag/v0.4.0) no commit `7c0619e`; preflight #577, sem nova inspeção da VM nesta sincronização<br>
 **Situação:** MVP técnico integrado e implantado em homologação técnica; piloto observado e produção institucional permanecem pendentes
 
 Esta página é a referência canônica do estado atual. Os documentos detalhados
 preservam decisões e evolução acadêmica, mas, quando um trecho histórico divergir
 do estado implementado, prevalecem esta página, o código da `main`, as migrations
 versionadas e os checks do GitHub Actions.
+
+## Fotografia atual — 02/11/2026
+
+Esta fotografia atualiza os resumos anteriores. As seções datadas ao final
+permanecem históricas: suas pendências de sincronização não substituem os SHAs
+conferidos abaixo. Fontes: merges confirmados no GitHub, arquivos da main
+`e0156b1` e descrições dos PRs abertos. Nenhuma inspeção nova da VM ou autenticação
+real foi executada nesta tarefa.
+
+### Main, candidato e hospedagem
+
+| Camada                        | Referência conferida                                                                                                                                                                                                             | Limite da evidência                                                                                  |
+| ----------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------- |
+| Main                          | `e0156b143f88ff05dc975571a13036f6806ddd9d`                                                                                                                                                                                       | Inclui #570, #571, #574, #577 e #580; não implica implantação                                        |
+| Candidato integrado           | [#585](https://github.com/ifpebj-ti/controle-acesso-veiculos/pull/585), `05abdf01057e691d3c650d488d015378b0f77677`, draft, relacionado à [#581](https://github.com/ifpebj-ti/controle-acesso-veiculos/issues/581)                | Compõe main e #474/#494/#567; não substitui revisões individuais nem inclui #568, #530, #507 ou #572 |
+| Última hospedagem documentada | Release `0.4.0`, com Google desabilitado no [preflight registrado](https://github.com/ifpebj-ti/controle-acesso-veiculos/blob/e0156b143f88ff05dc975571a13036f6806ddd9d/docs/validation/google-candidate-preflight-2026-11-02.md) | Não foi revalidada nesta sincronização; não comprova candidato ativado ou OAuth real                 |
+
+O #585 registra construção de imagens candidatas e verificações locais, mas
+mantém pendentes transferência/integridade, snapshot atualizado, acesso protegido
+aos arquivos no runtime, ativação/rollback e pré-autorização das contas.
+O ensaio pode usar um candidato HTTPS identificado antes do merge final dos PRs;
+o teste real com o titular não depende da incorporação prévia do login.
+
+### Incorporações confirmadas nesta revisão
+
+- [#571](https://github.com/ifpebj-ti/controle-acesso-veiculos/pull/571), merge
+  `8fe47c6`: atualiza Microsoft.Testing.Extensions.TrxReport de 2.5.1 para 2.5.2
+  nos três projetos de teste. Não acrescenta fluxo funcional nem comprova aumento
+  da cobertura por si só.
+- [#577](https://github.com/ifpebj-ti/controle-acesso-veiculos/pull/577), merge
+  `b4c34bd`: incorpora o
+  [roteiro OIDC](https://github.com/ifpebj-ti/controle-acesso-veiculos/blob/e0156b143f88ff05dc975571a13036f6806ddd9d/docs/operations/google-oidc-setup.md)
+  e a evidência de preparação/recuperação. A restauração isolada confirmou
+  20 migrations e 13 tabelas; o banco temporário foi removido e o banco
+  operacional foi preservado. O exercício no mesmo host não conclui o
+  [backup externo #311](https://github.com/ifpebj-ti/controle-acesso-veiculos/issues/311),
+  PITR ou RTO institucional. Para novas contas operacionais Google, o backend
+  candidato deve estar habilitado e a resposta da API deve confirmar método
+  Google; habilitar o provedor não converte contas locais antigas.
+- [#580](https://github.com/ifpebj-ti/controle-acesso-veiculos/pull/580), merge
+  `e0156b1`: incorpora a
+  [triagem datada do backlog e workspace](https://github.com/ifpebj-ti/controle-acesso-veiculos/blob/e0156b143f88ff05dc975571a13036f6806ddd9d/docs/development/backlog-review-2026-11-02.md),
+  as convenções de contribuição e ajustes de ignore. P1/P2/P3 indica sequência
+  de trabalho, não percentual funcional. Encerramento como não planejado não
+  representa implementação; arquivos locais arquivados não integram o produto.
+
+### PRs de frontend ainda separados
+
+| PR                                                                     | SHA conferido                              | Estado e dependência                                             |
+| ---------------------------------------------------------------------- | ------------------------------------------ | ---------------------------------------------------------------- |
+| [#474](https://github.com/ifpebj-ti/controle-acesso-veiculos/pull/474) | `89170750f8818548beb455a1d9321b33042c4cfc` | Draft, base main; Google real pendente                           |
+| [#494](https://github.com/ifpebj-ti/controle-acesso-veiculos/pull/494) | `b1b3f5f6c33e9c7d2765d47407a1b724aa2e383c` | Ready somente no escopo visual, empilhado em #474                |
+| [#567](https://github.com/ifpebj-ti/controle-acesso-veiculos/pull/567) | `a515f87ec093046223550b8173400bc53923c78f` | Draft, empilhado em #474; aceite integrado de navegação pendente |
+| [#568](https://github.com/ifpebj-ti/controle-acesso-veiculos/pull/568) | `b40d2ed30ecc5b55e19755905bc7c780a106166c` | Draft, base main; fora do #585, com validação própria pendente   |
+
+A correção revisada de foco #570 está na ancestralidade desses candidatos.
+Os resultados da reprodução #569 e do candidato atualizado foram registrados
+na [#555](https://github.com/ifpebj-ti/controle-acesso-veiculos/issues/555);
+isso não estabelece causa única para todas as falhas históricas.
+As evidências de tablet/Narrador reportadas por Raíssa e os ensaios de zoom do
+login mantêm sua atribuição e snapshot original; não são observação independente
+nova nem aceite da prateleira #568.
+
+Google real requer titular presente, conta exata ativa e pré-autorizada na
+aplicação, perfil retornado pela API e observação de sucesso, negação, refresh,
+logout e Administrador local. Consentimento ou domínio não concedem acesso.
+Backup externo, operação monitorada e homologação institucional permanecem
+pendentes. Esta revisão não altera percentuais acadêmicos ou funcionais.
+Rastreabilidade: [#582](https://github.com/ifpebj-ti/controle-acesso-veiculos/issues/582).
 
 ## Resumo executivo
 
