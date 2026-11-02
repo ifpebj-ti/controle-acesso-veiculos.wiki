@@ -1,8 +1,8 @@
 # Status do Projeto
 
-**Versão do documento:** 1.28<br>
+**Versão do documento:** 1.29<br>
 **Data de referência:** 2 de novembro de 2026<br>
-**Main auditada:** `8fbdfff`<br>
+**Main auditada:** `0e7be77`<br>
 **Release publicada/implantada:** tag anotada [`v0.4.0`](https://github.com/ifpebj-ti/controle-acesso-veiculos/releases/tag/v0.4.0) no commit `7c0619e`<br>
 **Situação:** MVP técnico integrado e implantado em homologação técnica; piloto observado e produção institucional permanecem pendentes
 
@@ -504,3 +504,32 @@ A sessão administrativa Oracle foi renovada e a VM foi confirmada RUNNING;
 isso é acesso de manutenção, não promoção de código. Hospedagem preservada na
 0.4.0, sem novo aceite institucional ou incremento de percentual. Sincronização
 separada #575 após o merge #570.
+
+## Preparação operacional em 02/11/2026 — após o PR #574
+
+A main `0e7be77` incorpora o esclarecimento do ensaio OIDC: cliente cadastrado,
+lista de teste Google, pré-autorização local, publicação de imagem e implantação
+são etapas distintas. A exceção Google para escopos básicos não concede acesso
+na aplicação.
+
+Na VM, um conjunto candidato separado foi preparado com quatro arquivos de
+segredo restritos e cópia da configuração atual para rollback. O modelo Compose
+foi validado com versão fictícia apenas no processo; a versão persistida ficou
+vazia para evitar ativação prematura. Nenhum contêiner foi recriado.
+
+Um snapshot lógico restrito da homologação foi restaurado em banco temporário:
+20 migrations e 13 tabelas da aplicação, incluindo pessoas, acessos e auditoria.
+O banco temporário foi removido, e o banco operacional foi preservado. Isso não
+implementa backup externo gerenciado da #311 nem comprova RTO institucional.
+O servidor continua com frontend/backend 0.4.0 e Google desabilitado.
+
+A proposta documental #577 registra essa evidência e corrige a sequência de
+pré-autorização: novas contas operacionais recebem método Google somente com
+o backend candidato habilitado. Ela ainda não integra a main nesta fotografia.
+As contas locais legadas do professor não foram convertidas; a janela do novo
+ensaio precisa considerar que novos logins locais operacionais são negados
+com a política Google ativa. Administrador permanece local.
+
+Os candidatos #474/#494 ainda precisam receber a base com #570. Não há novo
+aceite institucional nem incremento das porcentagens por preparação adicional.
+Rastreabilidade: #448 e sincronização separada #578 após o merge #574.
