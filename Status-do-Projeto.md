@@ -1,8 +1,8 @@
 # Status do Projeto
 
-**Versão do documento:** 1.27<br>
-**Data de referência:** 1º de novembro de 2026<br>
-**Main auditada:** `6a787c3`<br>
+**Versão do documento:** 1.28<br>
+**Data de referência:** 2 de novembro de 2026<br>
+**Main auditada:** `8fbdfff`<br>
 **Release publicada/implantada:** tag anotada [`v0.4.0`](https://github.com/ifpebj-ti/controle-acesso-veiculos/releases/tag/v0.4.0) no commit `7c0619e`<br>
 **Situação:** MVP técnico integrado e implantado em homologação técnica; piloto observado e produção institucional permanecem pendentes
 
@@ -484,3 +484,23 @@ a identidade externa temporária; não conclui autorização ou sessão operacio
 O ensaio Google real segue pendente na #448. Não houve alteração de produção,
 frontend ou contas; as porcentagens permanecem sem incremento por esta evidência
 adicional. Sincronização separada #564 após o merge #563.
+
+## Foco da busca recorrente — incorporação do PR #570 em 02/11/2026
+
+A main `8fbdfff` incorpora a correção de foco adiado: uma seleção antiga não
+deve retirar o foco de uma nova busca nem de outro controle. A transferência
+normal para a placa é preservada. A revisão independente conferiu os dois
+arquivos e reexecutou os 64 testes focados, incluindo os 53 de NewAccessPage
+sem alterar assertivas. Os checks do SHA revisado `907069a` estavam concluídos
+sem falhas antes da incorporação.
+
+O defeito foi reproduzido na #569; isso não estabelece causa única de todas as
+falhas históricas da #555. Os candidatos #474/#494 ainda precisam receber a
+main atualizada e registrar os checks nos novos SHAs. Google real e autorização
+das contas de teste permanecem pendentes na #448. O servidor respondeu com
+`googleEnabled=false` e readiness 200 na verificação de 02/11.
+
+A sessão administrativa Oracle foi renovada e a VM foi confirmada RUNNING;
+isso é acesso de manutenção, não promoção de código. Hospedagem preservada na
+0.4.0, sem novo aceite institucional ou incremento de percentual. Sincronização
+separada #575 após o merge #570.
