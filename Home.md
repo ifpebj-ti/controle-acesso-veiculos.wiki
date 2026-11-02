@@ -28,8 +28,10 @@ Esta wiki centraliza toda a documentação do projeto integrador: visão, requis
 > A release estável publicada continua `0.4.0`; a hospedagem agora executa o
 > candidato, com Google habilitado e identidades consentidas pré-autorizadas.
 > O titular relatou sucesso como Porteiro no primeiro candidato; a vinculação
-> externa foi confirmada pela API. O novo frontend ainda precisa de novo ensaio
-> com titulares e dispositivos. Um snapshot local foi restaurado em banco
+> externa foi confirmada pela API. No novo frontend, relatou entrada Google,
+> continuidade em várias recargas e recuperação por novo login após recargas
+> forçadas. Isso não conclui a investigação da saída de sessão nem os demais
+> ensaios de dispositivos e autorização. Um snapshot local foi restaurado em banco
 > temporário; isso não comprova backup externo ou RTO institucional.
 >
 > A triagem do backlog separou prioridades, dependências e validações pendentes.

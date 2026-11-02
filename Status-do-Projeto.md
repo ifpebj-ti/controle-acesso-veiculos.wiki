@@ -1,6 +1,6 @@
 # Status do Projeto
 
-**Versão do documento:** 1.31<br>
+**Versão do documento:** 1.32<br>
 **Data de referência:** 2 de novembro de 2026<br>
 **Main auditada:** `e0156b143f88ff05dc975571a13036f6806ddd9d`<br>
 **Release estável publicada:** tag anotada [`v0.4.0`](https://github.com/ifpebj-ti/controle-acesso-veiculos/releases/tag/v0.4.0) no commit `7c0619e`, preservada para rollback<br>
@@ -19,7 +19,9 @@ permanecem históricas: suas pendências de sincronização não substituem os S
 conferidos abaixo. Fontes: merges confirmados no GitHub, arquivos da main
 `e0156b1`, PRs e inspeção do candidato via OCI/Bastion. O primeiro sucesso Google
 foi relatado pelo titular no candidato anterior e a vinculação foi confirmada
-pela API; não é um novo ensaio autenticado do frontend recém-implantado.
+pela API. No frontend atualizado, o titular também confirmou entrada Google,
+continuidade em várias recargas e recuperação por nova autenticação depois de
+recargas forçadas. É relato do titular, sem captura de credenciais ou sessão.
 
 ### Main, candidato e hospedagem
 
@@ -27,7 +29,7 @@ pela API; não é um novo ensaio autenticado do frontend recém-implantado.
 | -------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------- |
 | Main                       | `e0156b143f88ff05dc975571a13036f6806ddd9d`                                                                                                                                                                        | Inclui #570, #571, #574, #577 e #580; não implica implantação                                                                 |
 | Candidato integrado        | [#585](https://github.com/ifpebj-ti/controle-acesso-veiculos/pull/585), `d5a7ba5f6582639287934d8413d0008922b61db8`, draft, relacionado à [#581](https://github.com/ifpebj-ti/controle-acesso-veiculos/issues/581) | Compõe main e #474/#494/#567/#592 e ajustes #589/#590; não substitui revisões individuais nem inclui #568, #530, #507 ou #572 |
-| Frontend hospedado         | Imagem candidata AMD64 da fonte `d5a7ba5`; módulo público `/assets/index-BvBNlPTd.js`                                                                                                                             | Implantação verificada; testes Google com titulares e dispositivos nesta versão ainda pendentes                               |
+| Frontend hospedado         | Imagem candidata AMD64 da fonte `d5a7ba5`; módulo público `/assets/index-BvBNlPTd.js`                                                                                                                             | Implantação verificada e sucesso/recargas relatados pelo titular; cenários negativos e dispositivos pendentes                 |
 | Backend e banco hospedados | Backend da fonte `05abdf0`, PostgreSQL preservado; `/api/auth/providers` retorna `googleEnabled=true`                                                                                                             | Não foram recriados na atualização do frontend; release estável 0.4.0 continua disponível para rollback                       |
 
 Transferência e integridade das imagens, snapshot com restauração isolada,
