@@ -5,6 +5,7 @@
 ## Sobre o projeto
 
 Sistema para registrar, acompanhar e auditar o acesso de veículos ao IFPE, apoiando:
+
 - o setor de transporte,
 - os porteiros,
 - os guardas da instituição
@@ -17,21 +18,24 @@ Esta wiki centraliza toda a documentação do projeto integrador: visão, requis
 > PRs #571, #577 e #580 incorporados. Código incorporado, candidato de ensaio e
 > hospedagem são estados distintos; merge e checks não atualizam a VM automaticamente.
 >
-> O candidato integrado [#585](https://github.com/ifpebj-ti/controle-acesso-veiculos/pull/585),
-> no SHA `05abdf0`, reúne explicitamente #474/#494/#567 e permanece draft.
+> O candidato integrado [#585](https://github.com/ifpebj-ti/controle-acesso-veiculos/pull/585)
+> está em `d5a7ba5`, com #474/#494/#567 e a correção de retorno do navegador #592,
+> além dos ajustes de infraestrutura #589/#590. Seu frontend foi implantado em
+> HTTPS; o backend anterior `05abdf0` e o banco foram preservados. O #585 continua
+> draft e não deve receber merge como atalho para os PRs originais.
 > Não inclui a prateleira do histórico #568 nem a alteração de perfis #530.
-> A ativação HTTPS, a pré-autorização e o ensaio Google real continuam na
-> [#581](https://github.com/ifpebj-ti/controle-acesso-veiculos/issues/581).
 >
-> A última hospedagem documentada é a release `0.4.0`, com Google desabilitado
-> na observação registrada. Esta sincronização não reinspeciona o servidor
-> nem declara implantação do candidato. Um snapshot local foi restaurado em
-> banco temporário, com 20 migrations e 13 tabelas da aplicação; isso não
-> comprova backup externo ou RTO institucional.
+> A release estável publicada continua `0.4.0`; a hospedagem agora executa o
+> candidato, com Google habilitado e identidades consentidas pré-autorizadas.
+> O titular relatou sucesso como Porteiro no primeiro candidato; a vinculação
+> externa foi confirmada pela API. O novo frontend ainda precisa de novo ensaio
+> com titulares e dispositivos. Um snapshot local foi restaurado em banco
+> temporário; isso não comprova backup externo ou RTO institucional.
 >
 > A triagem do backlog separou prioridades, dependências e validações pendentes.
-> Quantidade de issues encerradas não mede conclusão do produto. Google real,
-> backup externo, piloto observado e produção institucional permanecem pendentes.
+> Quantidade de issues encerradas não mede conclusão do produto. A homologação
+> completa do Google, backup externo, piloto observado e produção institucional
+> permanecem pendentes. Recargas e recuperação de sessão estão na #591.
 > [Status detalhado](Status-do-Projeto) · [Auditoria das 21 páginas](Auditoria-da-Wiki-2026-10-31).
 
 ## 👥 Equipe do projeto

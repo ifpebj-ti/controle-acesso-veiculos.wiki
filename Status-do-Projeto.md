@@ -1,9 +1,10 @@
 # Status do Projeto
 
-**Versão do documento:** 1.30<br>
+**Versão do documento:** 1.31<br>
 **Data de referência:** 2 de novembro de 2026<br>
 **Main auditada:** `e0156b143f88ff05dc975571a13036f6806ddd9d`<br>
-**Última release hospedada documentada:** tag anotada [`v0.4.0`](https://github.com/ifpebj-ti/controle-acesso-veiculos/releases/tag/v0.4.0) no commit `7c0619e`; preflight #577, sem nova inspeção da VM nesta sincronização<br>
+**Release estável publicada:** tag anotada [`v0.4.0`](https://github.com/ifpebj-ti/controle-acesso-veiculos/releases/tag/v0.4.0) no commit `7c0619e`, preservada para rollback<br>
+**Hospedagem efetiva:** frontend candidato `d5a7ba5`, backend candidato anterior `05abdf0`; Google habilitado. Fonte integrada completa e limites abaixo<br>
 **Situação:** MVP técnico integrado e implantado em homologação técnica; piloto observado e produção institucional permanecem pendentes
 
 Esta página é a referência canônica do estado atual. Os documentos detalhados
@@ -16,22 +17,44 @@ versionadas e os checks do GitHub Actions.
 Esta fotografia atualiza os resumos anteriores. As seções datadas ao final
 permanecem históricas: suas pendências de sincronização não substituem os SHAs
 conferidos abaixo. Fontes: merges confirmados no GitHub, arquivos da main
-`e0156b1` e descrições dos PRs abertos. Nenhuma inspeção nova da VM ou autenticação
-real foi executada nesta tarefa.
+`e0156b1`, PRs e inspeção do candidato via OCI/Bastion. O primeiro sucesso Google
+foi relatado pelo titular no candidato anterior e a vinculação foi confirmada
+pela API; não é um novo ensaio autenticado do frontend recém-implantado.
 
 ### Main, candidato e hospedagem
 
-| Camada                        | Referência conferida                                                                                                                                                                                                             | Limite da evidência                                                                                  |
-| ----------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------- |
-| Main                          | `e0156b143f88ff05dc975571a13036f6806ddd9d`                                                                                                                                                                                       | Inclui #570, #571, #574, #577 e #580; não implica implantação                                        |
-| Candidato integrado           | [#585](https://github.com/ifpebj-ti/controle-acesso-veiculos/pull/585), `05abdf01057e691d3c650d488d015378b0f77677`, draft, relacionado à [#581](https://github.com/ifpebj-ti/controle-acesso-veiculos/issues/581)                | Compõe main e #474/#494/#567; não substitui revisões individuais nem inclui #568, #530, #507 ou #572 |
-| Última hospedagem documentada | Release `0.4.0`, com Google desabilitado no [preflight registrado](https://github.com/ifpebj-ti/controle-acesso-veiculos/blob/e0156b143f88ff05dc975571a13036f6806ddd9d/docs/validation/google-candidate-preflight-2026-11-02.md) | Não foi revalidada nesta sincronização; não comprova candidato ativado ou OAuth real                 |
+| Camada                     | Referência conferida                                                                                                                                                                                              | Limite da evidência                                                                                                           |
+| -------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------- |
+| Main                       | `e0156b143f88ff05dc975571a13036f6806ddd9d`                                                                                                                                                                        | Inclui #570, #571, #574, #577 e #580; não implica implantação                                                                 |
+| Candidato integrado        | [#585](https://github.com/ifpebj-ti/controle-acesso-veiculos/pull/585), `d5a7ba5f6582639287934d8413d0008922b61db8`, draft, relacionado à [#581](https://github.com/ifpebj-ti/controle-acesso-veiculos/issues/581) | Compõe main e #474/#494/#567/#592 e ajustes #589/#590; não substitui revisões individuais nem inclui #568, #530, #507 ou #572 |
+| Frontend hospedado         | Imagem candidata AMD64 da fonte `d5a7ba5`; módulo público `/assets/index-BvBNlPTd.js`                                                                                                                             | Implantação verificada; testes Google com titulares e dispositivos nesta versão ainda pendentes                               |
+| Backend e banco hospedados | Backend da fonte `05abdf0`, PostgreSQL preservado; `/api/auth/providers` retorna `googleEnabled=true`                                                                                                             | Não foram recriados na atualização do frontend; release estável 0.4.0 continua disponível para rollback                       |
 
-O #585 registra construção de imagens candidatas e verificações locais, mas
-mantém pendentes transferência/integridade, snapshot atualizado, acesso protegido
-aos arquivos no runtime, ativação/rollback e pré-autorização das contas.
-O ensaio pode usar um candidato HTTPS identificado antes do merge final dos PRs;
-o teste real com o titular não depende da incorporação prévia do login.
+Transferência e integridade das imagens, snapshot com restauração isolada,
+leitura protegida dos segredos, ativação e rollback foram registrados. As
+identidades consentidas foram pré-autorizadas como Google/Porteiro. O primeiro
+sucesso real do titular não conclui negação de identidade não autorizada, troca
+de conta, recarga e homologação dos quatro perfis. A política de contas locais
+operacionais muda com Google habilitado; o Administrador local foi preservado.
+
+A correção #590 encaminha a conclusão Google ao backend, evitando SPA/404.
+A política WAF #589 separa tentativas interativas de consultas e renovação:
+31 casos de escopo passaram e 35 consultas de provedores retornaram 200.
+Proteções de conteúdo e limites da API foram preservados; reconciliar o pacote
+do Resource Manager antes de novo plano/apply para não restaurar a regra antiga.
+
+A composição corrigida passou em 131 testes focados de cinco arquivos, lint e
+build. A imagem frontend foi verificada com Trivy 0.76.1, sem HIGH/CRITICAL na
+consulta, e SBOM SPDX. A implantação exigiu os checks pertinentes ao frontend
+AMD64 e ao smoke integrado; uma execução de outra arquitetura em andamento não
+foi apresentada como concluída nem utilizada na VM. Após a atualização, o smoke
+Administrativo confirmou login, consulta, CSRF, refresh, logout e negação após
+logout. Esses testes não substituem Google real ou aceitação institucional.
+
+A perda de resposta após rotação foi reproduzida em banco descartável na #591:
+o cookie antigo é rejeitado, a família revogada e um novo login recupera acesso.
+Sete testes passaram; isso não prova a causa de toda saída de sessão relatada.
+O PR #595 preserva a política de replay e segue draft até o ensaio HTTPS.
 
 ### Incorporações confirmadas nesta revisão
 
