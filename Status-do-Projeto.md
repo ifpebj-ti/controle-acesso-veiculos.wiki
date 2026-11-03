@@ -57,14 +57,17 @@ atual e tampouco prova que os novos merges estejam em produção.
 
 ## Candidatos revisados após #606 — sem implantação
 
-- **#607/e3bc1df (Refs #451/#609):** backend de pedidos/revisão, original e
+- **#607/1751960 (Refs #451/#609):** backend de pedidos/revisão, original e
   proposta preservados, revisão autorizada sem autoaprovação, consultas por escopo,
   idempotência e transação com auditoria. Duas migrations não aplicadas. Preserva
   autoria do encerramento após correção, com recuperação legada somente quando a
   auditoria é inequívoca. Suítes completas: 100 Domain, 90 Application e 241
   integração PostgreSQL/API aprovadas. Regressão primeiro reproduziu a autoria
   incorreta e passou após correção. Backend/contrato testados não significam
-  interface disponível: #607 continua draft e depende da composição com Raíssa.
+  interface disponível: #607 continua draft e depende da composição com Raíssa
+  (#610). Uma falha de ordem na CI foi corrigida isolando os registros da fixture;
+  o comando completo com cobertura passou localmente com 431/431 em 1751960.
+  Os checks remotos do novo SHA não foram aguardados ou presumidos verdes.
 - **#530/6e2de43 + #608/fbe8e35:** reprodução controlada identificou que
   CanceledError pode deixar nova confirmação disponível sem reconciliar uma
   mutação anterior; serviço mockado recebeu duas chamadas. Não é relato de

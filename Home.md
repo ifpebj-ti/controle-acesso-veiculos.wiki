@@ -40,7 +40,7 @@ Esta wiki centraliza toda a documentação do projeto integrador: visão, requis
 > A tarefa de organização não foi contada no inventário inicial. Não houve
 > encerramento fictício, merge ou deploy por organização.
 >
-> Atualização de candidatos: o backend #607/e3bc1df implementa solicitação e
+> Atualização de candidatos: o backend #607/1751960 implementa solicitação e
 > revisão de correções, com 431 testes completos aprovados. Ainda não está na
 > main ou na VM; exige interface compatível. O #609 preserva a autoria da saída
 > nesse candidato. Na composição #530/#608 foi reproduzido cancelamento de
