@@ -1,5 +1,14 @@
 # Requisitos e Backlog
 
+> **Organização em 03/11/2026 — #605:** a fotografia de 39 issues e 17 PRs foi
+> classificada em [estabilização veicular](https://github.com/ifpebj-ti/controle-acesso-veiculos/milestone/1),
+> [Unidade 2](https://github.com/ifpebj-ti/controle-acesso-veiculos/milestone/2) e
+> [futuro](https://github.com/ifpebj-ti/controle-acesso-veiculos/milestone/3).
+> As [perguntas consolidadas](Pendencias-e-Decisoes-2026-11-03) separam decisões,
+> testes humanos e implementação. Abaixo permanece o histórico; o
+> [Status do Projeto](Status-do-Projeto) identifica main, candidato e hospedagem.
+
+
 > **Revisão de 31/10/2026 — Issue #545:** Requisitos complementares já implementados incluem relatórios administrativos (#441/#442), contato/estacionamento de eventos (#450) e validação de placas (#444). Google real (#448/#461), interface de perfis (#473), homologação (#162/#443) e operação da Unidade 2 seguem abertos. Referências históricas não reabrem requisitos concluídos.
 > Estado consolidado e fontes: [Status do Projeto](Status-do-Projeto) e
 > [Auditoria da Wiki](Auditoria-da-Wiki-2026-10-31).

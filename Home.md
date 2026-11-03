@@ -14,31 +14,34 @@ na organização dos registros e na segurança do campus.
 
 Esta wiki centraliza toda a documentação do projeto integrador: visão, requisitos, arquitetura, segurança, operação, testes e status das sprints.
 
-> **Estado de referência em 02/11/2026:** a `main` auditada é `34ab8a1`, com os
-> PRs #590, #589 e #584 incorporados após #571/#577/#580. Código incorporado, candidato de ensaio e
-> hospedagem são estados distintos; merge e checks não atualizam a VM automaticamente.
+> **Estado de referência em 03/11/2026:** a `main` auditada é `8322961`, após
+> os merges #601 e #604. A seleção explícita de conta Google está na main;
+> isso não significa que já foi ativada na VM. A release publicada permanece
+> `0.4.0`; hospedagem conhecida: frontend candidato `d5a7ba5` e backend
+> candidato `0ca897d` (#599), com Google habilitado e banco preservado.
 >
-> O candidato integrado [#585](https://github.com/ifpebj-ti/controle-acesso-veiculos/pull/585)
-> está em `d5a7ba5`, com #474/#494/#567 e a correção de retorno do navegador #592,
-> além dos ajustes de infraestrutura #589/#590. Seu frontend foi implantado em
-> HTTPS; o backend agora é o candidato `0ca897d` do #599, com o banco preservado. O #585 continua
-> draft e não deve receber merge como atalho para os PRs originais.
-> Não inclui a prateleira do histórico #568 nem a alteração de perfis #530.
+> A auditoria executou 631 testes do frontend e 381 do backend candidato.
+> Doze de treze consultas reais passaram nos schemas; a lista de usuários
+> falhou por incompatibilidade já tratada no candidato #530, ainda não implantado.
+> O erro de contrato aparece incorretamente como falha de rede (#603).
+> Seis consultas estavam vazias, portanto não comprovam itens populados.
 >
-> A release estável publicada continua `0.4.0`; a hospedagem agora executa o
-> candidato, com Google habilitado e identidades consentidas pré-autorizadas.
-> O titular relatou sucesso como Porteiro no primeiro candidato; a vinculação
-> externa foi confirmada pela API. No novo frontend, relatou entrada Google,
-> continuidade em várias recargas e recuperação por novo login após recargas
-> forçadas. Isso não conclui a investigação da saída de sessão nem os demais
-> ensaios de dispositivos e autorização. Um snapshot local foi restaurado em banco
-> temporário; isso não comprova backup externo ou RTO institucional.
+> José relatou entrada Google como Porteiro, continuidade em recargas e entrada
+> administrativa pela interface. Negação real de outra identidade, troca de
+> conta e homologação completa dos quatro perfis continuam pendentes.
+> Exportações PDF passaram nas verificações HTTP/formato; aparência não foi
+> revisada nessa auditoria. O ensaio de restauração no mesmo host não equivale
+> a backup externo ou RTO institucional.
 >
-> A triagem do backlog separou prioridades, dependências e validações pendentes.
-> Quantidade de issues encerradas não mede conclusão do produto. A homologação
-> completa do Google, backup externo, piloto observado e produção institucional
-> permanecem pendentes. Recargas e recuperação de sessão estão na #591.
-> [Status detalhado](Status-do-Projeto) · [Auditoria das 21 páginas](Auditoria-da-Wiki-2026-10-31).
+> A organização #605 classificou as 39 issues e os 17 PRs da fotografia em
+> [MVP veicular](https://github.com/ifpebj-ti/controle-acesso-veiculos/milestone/1),
+> [Unidade 2](https://github.com/ifpebj-ti/controle-acesso-veiculos/milestone/2) e
+> [evoluções futuras](https://github.com/ifpebj-ti/controle-acesso-veiculos/milestone/3).
+> A tarefa de organização não foi contada no inventário inicial. Não houve
+> encerramento fictício, merge ou deploy por organização.
+>
+> [Perguntas e decisões pendentes](Pendencias-e-Decisoes-2026-11-03) ·
+> [Status detalhado](Status-do-Projeto). O #585 continua somente ensaio, sem merge.
 
 ## 👥 Equipe do projeto
 

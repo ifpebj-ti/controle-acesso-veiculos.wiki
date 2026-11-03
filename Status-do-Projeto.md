@@ -1,8 +1,8 @@
 # Status do Projeto
 
-**Versão do documento:** 1.33<br>
-**Data de referência:** 2 de novembro de 2026<br>
-**Main auditada:** `34ab8a1` — inclui os merges #590, #589 e #584<br>
+**Versão do documento:** 1.34<br>
+**Data de referência:** 3 de novembro de 2026<br>
+**Main auditada:** `8322961` — inclui #601 e #604 após #590/#589/#584<br>
 **Release estável publicada:** tag anotada [`v0.4.0`](https://github.com/ifpebj-ti/controle-acesso-veiculos/releases/tag/v0.4.0) no commit `7c0619e`, preservada para rollback<br>
 **Hospedagem efetiva:** frontend candidato `d5a7ba5`, backend candidato `0ca897d` (#599); Google habilitado. Fonte integrada completa e limites abaixo<br>
 **Situação:** MVP técnico integrado e implantado em homologação técnica; piloto observado e produção institucional permanecem pendentes
@@ -12,7 +12,47 @@ preservam decisões e evolução acadêmica, mas, quando um trecho histórico di
 do estado implementado, prevalecem esta página, o código da `main`, as migrations
 versionadas e os checks do GitHub Actions.
 
-## Fotografia atual — 02/11/2026
+## Fotografia atual — 03/11/2026
+
+O merge #601 implementou `prompt=select_account` no backend da main, sem ampliar
+escopos, usar domínio como permissão ou ativar outro cliente OAuth. Essa mudança
+não foi implantada automaticamente: backend hospedado continua `0ca897d` (#599).
+
+O #604 incorporou testes de autorização ampliados e o registro da auditoria.
+Foram 631 testes no frontend candidato e 381 no backend candidato. Os 222 testes
+de integração da matriz ampliada do #604 pertencem a outro snapshot e se
+sobrepõem aos anteriores; não somar como testes únicos. As três funções
+operacionais são impedidas de consultar contas, alterar perfis de terceiros e
+consultar/exportar relatórios administrativos.
+
+Na API hospedada, 12 de 13 consultas passaram nos schemas reais do frontend.
+A lista de usuários respondeu 200, mas foi rejeitada pelos campos
+`authenticationMethod` e `externalIdentityLinked`. O #530 contém a adequação,
+mas ainda está fora do candidato hospedado. A classificação de erro como rede
+foi reproduzida e registrada na #603. Dez negativas/filtros passaram; dois PDFs
+responderam com assinatura, tipo e headers seguros, sem inspeção visual.
+Seis consultas retornaram listas vazias: sua compatibilidade de itens não foi
+comprovada. Controle do navegador indisponível não foi tratado como teste manual.
+
+A #605 organiza todas as 39 issues e os 17 PRs da fotografia inicial em três
+milestones, com [perguntas consolidadas](Pendencias-e-Decisoes-2026-11-03).
+As respostas de José confirmam contingência em papel e lançamento posterior;
+autorizam implementar solicitação/aprovação de correções com original preservado;
+e mantêm o nome pendente. A implementação desses fluxos ainda não foi entregue
+por essa organização. Papéis de conferência, exceções e aceite observado
+continuam identificados, sem repetir definições já informadas.
+
+O corpo da #581 foi reconciliado com sete critérios técnicos comprovados;
+o critério de ensaio integrado permanece aberto. O login administrativo pela
+interface foi relatado por José e os prints demonstraram a falha de contas e
+a consulta de relatório, sem comprovar logout/troca de conta. As fotos e os
+endereços das contas não foram publicados.
+
+A seguir, o registro de 02/11 preserva os detalhes operacionais de implantação.
+Ele é histórico; a referência da main em seu conteúdo não substitui a fotografia
+atual e tampouco prova que os novos merges estejam em produção.
+
+## Registro técnico — 02/11/2026
 
 Esta fotografia atualiza os resumos anteriores. As seções datadas ao final
 permanecem históricas: suas pendências de sincronização não substituem os SHAs
@@ -56,7 +96,8 @@ logout. Esses testes não substituem Google real ou aceitação institucional.
 A perda de resposta após rotação foi reproduzida em banco descartável na #591:
 o cookie antigo é rejeitado, a família revogada e um novo login recupera acesso.
 Sete testes passaram; isso não prova a causa de toda saída de sessão relatada.
-O PR #595 preserva a política de replay e segue draft até o ensaio HTTPS.
+O PR #595 preserva a política de replay e segue draft enquanto a causa exata do
+incidente real não estiver atribuída; o relato HTTPS já foi registrado separadamente.
 
 ### Atualização controlada do backend — #593/#599
 
