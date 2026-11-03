@@ -1,8 +1,8 @@
 # Status do Projeto
 
-**Versão do documento:** 1.34<br>
+**Versão do documento:** 1.35<br>
 **Data de referência:** 3 de novembro de 2026<br>
-**Main auditada:** `8322961` — inclui #601 e #604 após #590/#589/#584<br>
+**Main auditada:** `4b5a39e` — inclui #601, #604 e #606 após #590/#589/#584<br>
 **Release estável publicada:** tag anotada [`v0.4.0`](https://github.com/ifpebj-ti/controle-acesso-veiculos/releases/tag/v0.4.0) no commit `7c0619e`, preservada para rollback<br>
 **Hospedagem efetiva:** frontend candidato `d5a7ba5`, backend candidato `0ca897d` (#599); Google habilitado. Fonte integrada completa e limites abaixo<br>
 **Situação:** MVP técnico integrado e implantado em homologação técnica; piloto observado e produção institucional permanecem pendentes
@@ -39,8 +39,11 @@ milestones, com [perguntas consolidadas](Pendencias-e-Decisoes-2026-11-03).
 As respostas de José confirmam contingência em papel e lançamento posterior;
 autorizam implementar solicitação/aprovação de correções com original preservado;
 e mantêm o nome pendente. A implementação desses fluxos ainda não foi entregue
-por essa organização. Papéis de conferência, exceções e aceite observado
-continuam identificados, sem repetir definições já informadas.
+por essa organização. José depois definiu: Porteiro/Vigilante digitam o papel;
+Transporte confere diariamente, sem bloquear o atendimento. Acesso aberto
+permite saída enquanto aguarda conferência. Recusa conserva fatos e encaminha
+correção justificada; conferir exige pessoa distinta. Exercício e aceite
+observado permanecem pendentes.
 
 O corpo da #581 foi reconciliado com sete critérios técnicos comprovados;
 o critério de ensaio integrado permanece aberto. O login administrativo pela
@@ -51,6 +54,28 @@ endereços das contas não foram publicados.
 A seguir, o registro de 02/11 preserva os detalhes operacionais de implantação.
 Ele é histórico; a referência da main em seu conteúdo não substitui a fotografia
 atual e tampouco prova que os novos merges estejam em produção.
+
+## Candidatos revisados após #606 — sem implantação
+
+- **#607/e3bc1df (Refs #451/#609):** backend de pedidos/revisão, original e
+  proposta preservados, revisão autorizada sem autoaprovação, consultas por escopo,
+  idempotência e transação com auditoria. Duas migrations não aplicadas. Preserva
+  autoria do encerramento após correção, com recuperação legada somente quando a
+  auditoria é inequívoca. Suítes completas: 100 Domain, 90 Application e 241
+  integração PostgreSQL/API aprovadas. Regressão primeiro reproduziu a autoria
+  incorreta e passou após correção. Backend/contrato testados não significam
+  interface disponível: #607 continua draft e depende da composição com Raíssa.
+- **#530/6e2de43 + #608/fbe8e35:** reprodução controlada identificou que
+  CanceledError pode deixar nova confirmação disponível sem reconciliar uma
+  mutação anterior; serviço mockado recebeu duas chamadas. Não é relato de
+  alteração duplicada na VM. Revisão publicada e prompt preparado; manter draft.
+- **#596/97bf735:** quatro arquivos de apresentação/documentação revisados;
+  botão Google limitado a 18rem e coluna desktop ajustada. Sem bloqueio técnico
+  no diff; evidências de zoom e testes são da autora, não nova observação
+  independente. Versão ainda não hospedada nem aprovada visualmente neste ciclo.
+
+O fluxo #100 em papel tem diretriz autorizada e ainda não foi implementado.
+Não foi feita mudança de banco, conta, nuvem ou versão hospedada neste ciclo.
 
 ## Registro técnico — 02/11/2026
 

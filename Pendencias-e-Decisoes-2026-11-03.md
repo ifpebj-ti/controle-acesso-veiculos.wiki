@@ -44,7 +44,7 @@ Não permitir autoaprovação. O aceite da experiência final permanece na #162.
 Foi confirmado o uso do papel durante indisponibilidade e lançamento posterior.
 Será um fluxo separado com horário observado e horário da digitação distintos,
 identificação do autor do papel, digitador e conferência. Isso não libera a edição
-livre do horário nos endpoints normais. Falta somente o detalhe de papéis em Q3.
+livre do horário nos endpoints normais. Papéis e continuidade foram definidos em Q3 abaixo.
 
 ### Nome — #453/#495
 
@@ -82,17 +82,14 @@ sem exigir remover consentimentos ou forçar uma tela do provedor.
 
 ## Q3 — Quem digita e quem confere o papel?
 
-Issues #30/#100. O procedimento geral já foi confirmado.
-
-- Porteiro/Vigilante fazem a digitação posterior? Transporte também pode digitar?
-- Transporte ou Administrador fará a conferência? Pode ser a mesma pessoa que
-  digitou ou deve existir uma segunda pessoa?
-- Quem responde pelo incidente quando há papel incompleto ou horários ilegíveis?
-
-Recomendação técnica: operação lança; Transporte/Administrador confere; a mesma
-pessoa não aprova o próprio lançamento. Sem informação legível, registrar a
-pendência, em vez de inventar horário. Isso é proposta técnica até confirmação
-ou delegação explícita dessa escolha.
+**Respondida por José em 03/11/2026:** Porteiro/Vigilante digitam; Transporte
+confere diariamente e aceita/recusa com justificativa; Administrador é a
+continuidade técnica. Conferência por pessoa distinta do digitador. O trabalho
+normal segue sem esperar revisão. Se ainda dentro, o veículo aparece em aberto
+com conferência pendente e permite registrar saída. Recusa não apaga fatos,
+horários ou papel; encaminha correção justificada. Papel incompleto permanece
+como divergência identificada, sem inventar horários. #100 ainda não implementada;
+o exercício observado continua pendente. Não repetir essa pergunta como bloqueio.
 
 ## Q4 — Veículos após 22h
 

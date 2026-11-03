@@ -14,8 +14,8 @@ na organização dos registros e na segurança do campus.
 
 Esta wiki centraliza toda a documentação do projeto integrador: visão, requisitos, arquitetura, segurança, operação, testes e status das sprints.
 
-> **Estado de referência em 03/11/2026:** a `main` auditada é `8322961`, após
-> os merges #601 e #604. A seleção explícita de conta Google está na main;
+> **Estado de referência em 03/11/2026:** a `main` auditada é `4b5a39e`, após
+> os merges #601, #604 e #606. A seleção explícita de conta Google está na main;
 > isso não significa que já foi ativada na VM. A release publicada permanece
 > `0.4.0`; hospedagem conhecida: frontend candidato `d5a7ba5` e backend
 > candidato `0ca897d` (#599), com Google habilitado e banco preservado.
@@ -39,6 +39,13 @@ Esta wiki centraliza toda a documentação do projeto integrador: visão, requis
 > [evoluções futuras](https://github.com/ifpebj-ti/controle-acesso-veiculos/milestone/3).
 > A tarefa de organização não foi contada no inventário inicial. Não houve
 > encerramento fictício, merge ou deploy por organização.
+>
+> Atualização de candidatos: o backend #607/e3bc1df implementa solicitação e
+> revisão de correções, com 431 testes completos aprovados. Ainda não está na
+> main ou na VM; exige interface compatível. O #609 preserva a autoria da saída
+> nesse candidato. Na composição #530/#608 foi reproduzido cancelamento de
+> mutação sem bloqueio de nova tentativa; correção e integração seguem pendentes.
+> O ajuste visual #596/97bf735 foi revisado no código, sem novo aceite visual.
 >
 > [Perguntas e decisões pendentes](Pendencias-e-Decisoes-2026-11-03) ·
 > [Status detalhado](Status-do-Projeto). O #585 continua somente ensaio, sem merge.
