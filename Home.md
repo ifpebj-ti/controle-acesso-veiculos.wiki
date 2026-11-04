@@ -14,8 +14,8 @@ na organização dos registros e na segurança do campus.
 
 Esta wiki centraliza toda a documentação do projeto integrador: visão, requisitos, arquitetura, segurança, operação, testes e status das sprints.
 
-> **Estado de referência em 03/11/2026:** a `main` auditada é `4b5a39e`, após
-> os merges #601, #604 e #606. A seleção explícita de conta Google está na main;
+> **Estado de referência em 04/11/2026:** a `main` é `c620c88`, após
+> os merges #616 (runtime) e #614 (ensaio dos professores), além de #601/#604/#606. A seleção explícita de conta Google está na main;
 > a promoção foi explícita, não automática pelo merge. A release publicada permanece
 > `0.4.0`; hospedagem conhecida: frontend candidato `83492f7` e backend
 > candidato `04d102b` (#614/#616, preservando #599), com Google habilitado e banco preservado.
@@ -162,3 +162,13 @@ perfis. O cliente OAuth foi cadastrado; login real, frontend candidato e promoç
 da próxima imagem continuam pendentes. A VM permanece na release `0.4.0`.
 Consulte [Status do Projeto](Status-do-Projeto#atualização-de-30102026--prs-531-533-e-535).
 Rastreabilidade: Issue #536; nenhum aceite institucional novo foi declarado.
+
+
+### Sincronização após merges de 04/11/2026 — #617
+
+José incorporou #616 e #614. A main c620c88 agora inclui o runtime 10.0.14 e a
+exceção temporária das contas sintéticas. O site já usava esses incrementos no
+candidato backend 04d102b; o merge não provocou nova implantação. Frontend 83492f7,
+release v0.4.0 e banco preservados. O prazo operacional sintético permanece 00h de
+05/11 em Brasília; usuários reais continuam Google. Demais PRs de frontend seguem
+seus próprios critérios, sem homologação institucional inferida.

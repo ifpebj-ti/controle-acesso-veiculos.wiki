@@ -1,8 +1,8 @@
 # Status do Projeto
 
-**Versão do documento:** 1.37<br>
+**Versão do documento:** 1.38<br>
 **Data de referência:** 4 de novembro de 2026<br>
-**Main auditada:** `4b5a39e` — inclui #601, #604 e #606 após #590/#589/#584<br>
+**Main de referência:** `c620c88` — inclui os merges #616 e #614 por José, após #601/#604/#606<br>
 **Release estável publicada:** tag anotada [`v0.4.0`](https://github.com/ifpebj-ti/controle-acesso-veiculos/releases/tag/v0.4.0) no commit `7c0619e`, preservada para rollback<br>
 **Hospedagem efetiva:** frontend candidato `83492f7`, backend candidato `04d102b` (#614/#616, preservando #599); Google habilitado. Fonte integrada e limites abaixo<br>
 **Situação:** MVP técnico integrado e implantado em homologação técnica; piloto observado e produção institucional permanecem pendentes
@@ -11,6 +11,20 @@ Esta página é a referência canônica do estado atual. Os documentos detalhado
 preservam decisões e evolução acadêmica, mas, quando um trecho histórico divergir
 do estado implementado, prevalecem esta página, o código da `main`, as migrations
 versionadas e os checks do GitHub Actions.
+
+## Merges de 04/11 — #616 e #614
+
+A main c620c88 incorpora o runtime corrigido e o acesso sintético temporário.
+São os mesmos incrementos já presentes no backend hospedado 04d102b, que também
+preserva o callback candidato #599. Não houve nova promoção, migration, troca de
+contas ou execução de testes de interface nesta sincronização. O frontend segue
+83492f7 e a release estável v0.4.0. Os checks dos PRs incorporados e o relato de
+uso não encerram as pendências de homologação observada dos outros incrementos.
+
+O #608/fbe8e35 foi regularizado por Raíssa como ready para o recorte técnico do
+classificador. Ele não comprova toda a gestão autenticada #530. O #530 ainda
+precisa dos seus critérios e da atualização de base; #607/#613 e #611 não estão
+no site. A sincronização pós-merge é rastreada em #617.
 
 ## Atualização de 04/11 — Usuários e permissões
 
@@ -36,7 +50,7 @@ O erro conhecido da lista e a mensagem enganosa de rede foram tratados nesta
 composição. #530/#608 continuam sujeitos aos critérios próprios de revisão e
 homologação. #596, #607/#613 e #611 não foram instalados. Usuários reais continuam
 Google; a exceção local dos três operadores sintéticos segue até 00h de 05/11,
-com os limites de sessão descritos abaixo. A release estável e a main não mudaram.
+com os limites de sessão descritos abaixo. Naquela implantação, a release estável e a main não mudaram; os merges posteriores estão no complemento acima.
 
 ## Etapa anterior do ensaio dos professores — 03/11 e 04/11/2026
 
