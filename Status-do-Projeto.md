@@ -1,10 +1,10 @@
 # Status do Projeto
 
-**Versão do documento:** 1.35<br>
-**Data de referência:** 3 de novembro de 2026<br>
+**Versão do documento:** 1.36<br>
+**Data de referência:** 4 de novembro de 2026<br>
 **Main auditada:** `4b5a39e` — inclui #601, #604 e #606 após #590/#589/#584<br>
 **Release estável publicada:** tag anotada [`v0.4.0`](https://github.com/ifpebj-ti/controle-acesso-veiculos/releases/tag/v0.4.0) no commit `7c0619e`, preservada para rollback<br>
-**Hospedagem efetiva:** frontend candidato `d5a7ba5`, backend candidato `0ca897d` (#599); Google habilitado. Fonte integrada completa e limites abaixo<br>
+**Hospedagem efetiva:** frontend candidato `d5a7ba5`, backend candidato `04d102b` (#614/#616, preservando #599); Google habilitado. Fonte integrada e limites abaixo<br>
 **Situação:** MVP técnico integrado e implantado em homologação técnica; piloto observado e produção institucional permanecem pendentes
 
 Esta página é a referência canônica do estado atual. Os documentos detalhados
@@ -12,7 +12,44 @@ preservam decisões e evolução acadêmica, mas, quando um trecho histórico di
 do estado implementado, prevalecem esta página, o código da `main`, as migrations
 versionadas e os checks do GitHub Actions.
 
-## Fotografia atual — 03/11/2026
+## Ensaio dos professores — 03/11 e 04/11/2026
+
+O backend `04d102b7beabad6faa2a4c6d450d307b09126d9f` foi promovido explicitamente
+na VM de homologação. Inclui o acesso temporário #614, o runtime corrigido #616
+e preserva o callback #599. Nenhum desses PRs foi incorporado pelo agente. O
+frontend `d5a7ba5` e o banco foram preservados, sem migration.
+
+A regra definitiva continua Google pré-autorizado para usuários reais. A pedido
+de José, somente três contas operacionais fictícias exatas recebem exceção local
+até `2026-11-05T03:00:00Z` (00h de 05/11 em Brasília). Configuração desabilitada por
+padrão e recusada em Production; host de testes usa Homologation explicitamente,
+com cookies Secure. Sessão/refresh têm prazo limitado; tokens já emitidos conservam
+validade curta normal. Não existe alegação de revogação instantânea por flag.
+
+Os quatro perfis passaram por login, resumo, CSRF/refresh e logout HTTPS. Porteiro,
+Vigilante e Transporte foram negados em `/users` (403); Administrador recebeu 200.
+José relatou entrada pela tela como Porteiro. Esse relato não substitui ensaio
+observado de todas as telas. Google continuou habilitado com callback HTTPS exato,
+escopos mínimos e seleção de conta; não se declarou novo login Google do titular.
+
+O candidato de aplicação passou em 414 testes completos. A imagem inicialmente
+construída com runtime 10.0.12 em cache foi rejeitada pelo Trivy; a imagem instalada
+informa ASP.NET/NETCore 10.0.14, zero HIGH/CRITICAL e SBOM SPDX 2.3 com 134 pacotes.
+Artefato conferido por SHA-256 e ID da imagem, com rollback registrado. Não é uma
+nova release estável ou garantia de ausência de todas as vulnerabilidades.
+
+**Limitações:** frontend #530/#608/#613/#596 não foi instalado. A falha conhecida
+na tela de contas persiste; revisão de correções e reconciliação em papel ainda
+não são fluxos entregues no site. #530/da663dc passou na revisão local junto com
+#608: 37 testes focados e mais 41 do classificador/reprodução. #613/680ba83 depende
+da composição com #607, testes reais e acessibilidade humana da interface nova.
+
+[Relatório técnico versionado](https://github.com/ifpebj-ti/controle-acesso-veiculos/blob/72b9f65/docs/validation/professor-homologation-access-2026-11-03.md).
+Credenciais, e-mails de titulares e dados de sessão não foram publicados. Divulgar
+como avaliação controlada com dados fictícios, preservando produção institucional
+como pendência. As fotografias abaixo são históricas e mantêm os SHAs de cada data.
+
+## Fotografia — 03/11/2026
 
 O merge #601 implementou `prompt=select_account` no backend da main, sem ampliar
 escopos, usar domínio como permissão ou ativar outro cliente OAuth. Essa mudança
