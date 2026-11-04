@@ -17,13 +17,13 @@ Esta wiki centraliza toda a documentação do projeto integrador: visão, requis
 > **Estado de referência em 03/11/2026:** a `main` auditada é `4b5a39e`, após
 > os merges #601, #604 e #606. A seleção explícita de conta Google está na main;
 > a promoção foi explícita, não automática pelo merge. A release publicada permanece
-> `0.4.0`; hospedagem conhecida: frontend candidato `d5a7ba5` e backend
+> `0.4.0`; hospedagem conhecida: frontend candidato `83492f7` e backend
 > candidato `04d102b` (#614/#616, preservando #599), com Google habilitado e banco preservado.
 >
 > A auditoria executou 631 testes do frontend e 381 do backend candidato.
 > Doze de treze consultas reais passaram nos schemas; a lista de usuários
-> falhou por incompatibilidade já tratada no candidato #530, ainda não implantado.
-> O erro de contrato aparece incorretamente como falha de rede (#603).
+> falhou por incompatibilidade tratada no #530 e depois instalada na composição 83492f7.
+> Essa incompatibilidade e sua classificação motivaram a #603; o complemento abaixo registra a correção instalada.
 > Seis consultas estavam vazias, portanto não comprovam itens populados.
 >
 > José relatou entrada Google como Porteiro, continuidade em recargas e entrada
@@ -56,9 +56,9 @@ Esta wiki centraliza toda a documentação do projeto integrador: visão, requis
 > HIGH/CRITICAL e SBOM SPDX gerado. A avaliação é controlada, não produção.
 >
 > #530/da663dc corrigiu o cancelamento incerto com 78 testes focados na revisão
-> local com #608; não foi implantado. #613 é a interface candidata de revisão
-> de correções, dependente do backend #607 e de ensaio integrado. A tela de
-> contas hospedada ainda tem a incompatibilidade conhecida. Consulte o status.
+> local com #608; a composição completa 83492f7 passou em 735 testes e foi instalada. #613 é a interface candidata de revisão
+> de correções, dependente do backend #607 e de ensaio integrado. José confirmou
+> lista/Nova conta/Alterar perfil após atualizar a tela. Consulte o status.
 >
 > [Perguntas e decisões pendentes](Pendencias-e-Decisoes-2026-11-03) ·
 > [Status detalhado](Status-do-Projeto). O #585 continua somente ensaio, sem merge.

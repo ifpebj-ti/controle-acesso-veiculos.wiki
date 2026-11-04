@@ -1,10 +1,10 @@
 # Status do Projeto
 
-**Versão do documento:** 1.36<br>
+**Versão do documento:** 1.37<br>
 **Data de referência:** 4 de novembro de 2026<br>
 **Main auditada:** `4b5a39e` — inclui #601, #604 e #606 após #590/#589/#584<br>
 **Release estável publicada:** tag anotada [`v0.4.0`](https://github.com/ifpebj-ti/controle-acesso-veiculos/releases/tag/v0.4.0) no commit `7c0619e`, preservada para rollback<br>
-**Hospedagem efetiva:** frontend candidato `d5a7ba5`, backend candidato `04d102b` (#614/#616, preservando #599); Google habilitado. Fonte integrada e limites abaixo<br>
+**Hospedagem efetiva:** frontend candidato `83492f7`, backend candidato `04d102b` (#614/#616, preservando #599); Google habilitado. Fonte integrada e limites abaixo<br>
 **Situação:** MVP técnico integrado e implantado em homologação técnica; piloto observado e produção institucional permanecem pendentes
 
 Esta página é a referência canônica do estado atual. Os documentos detalhados
@@ -12,7 +12,33 @@ preservam decisões e evolução acadêmica, mas, quando um trecho histórico di
 do estado implementado, prevalecem esta página, o código da `main`, as migrations
 versionadas e os checks do GitHub Actions.
 
-## Ensaio dos professores — 03/11 e 04/11/2026
+## Atualização de 04/11 — Usuários e permissões
+
+O frontend `83492f77c6ca89b4c2284b9107d8726a6730d282` compõe #530/da663dc e
+#608/fbe8e35 sobre o login hospedado d5a7ba5. Foi instalado sem substituir backend
+04d102b ou banco, preservando o acesso temporário dos professores. O único conflito
+na composição foi de imports de teste; AxiosError e waitFor foram preservados.
+As branches da autora não foram alteradas e não houve merge de PR pelo agente.
+
+Validações: 735 testes completos de 61 arquivos, lint/build, imagem AMD64 com
+Trivy sem HIGH/CRITICAL e SBOM. A resposta real da consulta de usuários passou
+no schema corrigido. Criação de conta sintética (201), mudança de perfil (200)
+e desativação (204) foram exercitadas por API; as respostas passaram nos schemas.
+A conta de ensaio ficou inativa, sem alterar os perfis compartilhados ou o titular
+Google autorizado. Nenhum payload com identidade/credencial foi publicado.
+
+O módulo público `/assets/index-DpfjJeXx.js` foi conferido por hash contra o
+instalado. Rollback do frontend anterior registrado. José relatou que a lista,
+Nova conta e Alterar perfil apareceram após Ctrl+F5. Isso confirma esse passo da
+interface, não tablet/Narrador ou todos os fluxos de gestão por observação humana.
+
+O erro conhecido da lista e a mensagem enganosa de rede foram tratados nesta
+composição. #530/#608 continuam sujeitos aos critérios próprios de revisão e
+homologação. #596, #607/#613 e #611 não foram instalados. Usuários reais continuam
+Google; a exceção local dos três operadores sintéticos segue até 00h de 05/11,
+com os limites de sessão descritos abaixo. A release estável e a main não mudaram.
+
+## Etapa anterior do ensaio dos professores — 03/11 e 04/11/2026
 
 O backend `04d102b7beabad6faa2a4c6d450d307b09126d9f` foi promovido explicitamente
 na VM de homologação. Inclui o acesso temporário #614, o runtime corrigido #616
