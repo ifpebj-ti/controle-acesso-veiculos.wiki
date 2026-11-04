@@ -14,8 +14,8 @@ na organização dos registros e na segurança do campus.
 
 Esta wiki centraliza toda a documentação do projeto integrador: visão, requisitos, arquitetura, segurança, operação, testes e status das sprints.
 
-> **Estado de referência em 04/11/2026:** a `main` é `c620c88`, após
-> os merges #616 (runtime) e #614 (ensaio dos professores), além de #601/#604/#606. A seleção explícita de conta Google está na main;
+> **Estado de referência em 04/11/2026:** a `main` é `a6ad478`, após
+> os merges #608 (classificação de erros), #616 (runtime) e #614 (ensaio dos professores). A seleção explícita de conta Google está na main;
 > a promoção foi explícita, não automática pelo merge. A release publicada permanece
 > `0.4.0`; hospedagem conhecida: frontend candidato `83492f7` e backend
 > candidato `04d102b` (#614/#616, preservando #599), com Google habilitado e banco preservado.
@@ -172,3 +172,22 @@ candidato backend 04d102b; o merge não provocou nova implantação. Frontend 83
 release v0.4.0 e banco preservados. O prazo operacional sintético permanece 00h de
 05/11 em Brasília; usuários reais continuam Google. Demais PRs de frontend seguem
 seus próprios critérios, sem homologação institucional inferida.
+
+
+### Balanço e preparação para avaliação — 04/11/2026, #618
+
+O ensaio HTTPS dos quatro perfis passou em 111/111 verificações e foi repetido
+com o mesmo resultado após a limpeza autorizada. Foram removidos dois acessos
+fictícios e os cadastros operacionais correspondentes sem referências. As 12
+contas e toda a auditoria anterior foram preservadas, com novos eventos de
+manutenção. Backup restrito restaurado e limpeza ensaiada em banco temporário
+antes da execução; isso não equivale a backup externo gerenciado.
+
+O #608 foi incorporado por José; o merge não alterou as imagens hospedadas.
+O #607/c13155d passou em 448 testes com PostgreSQL isolado após sincronizar main,
+mas continua candidato sem a integração observada da interface #613.
+O [relatório proposto no #619](https://github.com/ifpebj-ti/controle-acesso-veiculos/pull/619)
+identifica versões, matriz e limites. Não houve novo teste Google com titular
+ou avaliação humana completa de UI/acessibilidade neste ciclo. Para futuros
+professores, usar Google exato previamente autorizado; exceção sintética atual
+sem prorrogação, até 00h de 05/11 em Brasília.

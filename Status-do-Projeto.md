@@ -1,8 +1,8 @@
 # Status do Projeto
 
-**Versão do documento:** 1.38<br>
+**Versão do documento:** 1.39<br>
 **Data de referência:** 4 de novembro de 2026<br>
-**Main de referência:** `c620c88` — inclui os merges #616 e #614 por José, após #601/#604/#606<br>
+**Main de referência:** `a6ad478` — inclui #608 após os merges #616 e #614 por José<br>
 **Release estável publicada:** tag anotada [`v0.4.0`](https://github.com/ifpebj-ti/controle-acesso-veiculos/releases/tag/v0.4.0) no commit `7c0619e`, preservada para rollback<br>
 **Hospedagem efetiva:** frontend candidato `83492f7`, backend candidato `04d102b` (#614/#616, preservando #599); Google habilitado. Fonte integrada e limites abaixo<br>
 **Situação:** MVP técnico integrado e implantado em homologação técnica; piloto observado e produção institucional permanecem pendentes
@@ -11,6 +11,37 @@ Esta página é a referência canônica do estado atual. Os documentos detalhado
 preservam decisões e evolução acadêmica, mas, quando um trecho histórico divergir
 do estado implementado, prevalecem esta página, o código da `main`, as migrations
 versionadas e os checks do GitHub Actions.
+
+## Balanço HTTPS e limpeza controlada — 04/11, #618
+
+A main recebeu #608 por José. As fontes efetivamente instaladas continuam
+frontend 83492f7 e backend 04d102b, sem nova imagem ou migration neste ciclo.
+A avaliação por API aprovou 111/111 verificações dos quatro perfis antes da
+limpeza e as mesmas 111/111 depois, sem somar como casos distintos: autenticação,
+autorização, validação, consultas, PDFs, CSRF/refresh e logout. Negativas de
+criação de usuário/concessão administrativa por operadores foram confirmadas.
+TLS 1.3 e readiness 200; certificado com 81 dias restantes na verificação.
+
+A pedido de José, removeram-se os dois acessos fictícios anteriores e apenas os
+dois vínculos/veículos/condutores sem outras referências. As 12 contas foram
+preservadas; não houve reset de senhas ou perda da auditoria anterior. Dois
+registros de manutenção foram acrescentados. Backup restrito, restauração e
+ensaio isolados antecederam a transação efetiva. Banco temporário removido;
+backup no mesmo host não substitui o destino externo protegido pendente.
+
+Histórico e acessos em aberto ficaram vazios, assim como as consultas de frota,
+motoristas e eventos neste snapshot. Isso não comprova todos os contratos com
+itens populados. PDF foi verificado por formato/headers, não por revisão visual.
+Não houve novo login Google do titular, tablet, Narrador ou carga. Os achados
+não autorizam produção institucional e não recalculam os percentuais históricos.
+
+O #607 está em c13155d após merge normal com main: build sem avisos, formatação e
+448 testes completos com cobertura/TRX e PostgreSQL passaram. Continua draft
+por integração #613 e critérios humanos. O #611/dab9d96 tem domínio e aplicação
+candidatos (96 Domain e 137 Application), sem store/API/DI ou importação no site.
+[Relatório documental proposto #619](https://github.com/ifpebj-ti/controle-acesso-veiculos/pull/619).
+Professores usarão e-mails Google consentidos e previamente autorizados; a
+exceção dos operadores fictícios mantém 00h de 05/11 em Brasília, sem extensão.
 
 ## Merges de 04/11 — #616 e #614
 
