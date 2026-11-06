@@ -1,10 +1,10 @@
 # Status do Projeto
 
-**Versão do documento:** 1.40<br>
+**Versão do documento:** 1.41<br>
 **Data de referência:** 6 de novembro de 2026<br>
 **Main de referência:** `c170f9b` — inclui #619 após #608/#616/#614 por José<br>
 **Release estável publicada:** tag anotada [`v0.4.0`](https://github.com/ifpebj-ti/controle-acesso-veiculos/releases/tag/v0.4.0) no commit `7c0619e`, preservada para rollback<br>
-**Hospedagem efetiva:** frontend candidato `83492f7`, backend candidato `04d102b` (#614/#616, preservando #599); Google habilitado. Fonte integrada e limites abaixo<br>
+**Hospedagem efetiva:** frontend candidato `7dd02a6` (#568 sobre 83492f7), backend candidato `04d102b` (#614/#616, preservando #599); Google habilitado. Fonte integrada e limites abaixo<br>
 **Situação:** MVP técnico integrado e implantado em homologação técnica; piloto observado e produção institucional permanecem pendentes
 
 Esta página é a referência canônica do estado atual. Os documentos detalhados
@@ -12,7 +12,41 @@ preservam decisões e evolução acadêmica, mas, quando um trecho histórico di
 do estado implementado, prevalecem esta página, o código da `main`, as migrations
 versionadas e os checks do GitHub Actions.
 
-## Atualização de 06/11 — revisão e acessos dos professores
+## Candidato do histórico instalado — 06/11, #566/#568
+
+URL autenticada: https://dat.ernandescosta.me/acessos/historico. Frontend
+**7dd02a6464ae150a3397acb43d0b2d5227f80b43**, com #568/b40d2ed sobre a base
+83492f7. Backend preservado **04d102b7beabad6faa2a4c6d450d307b09126d9f**.
+A composição preserva o login/contas anterior; não inclui novos #621/#613/#611/#607.
+Não houve merge de PR nem nova release. A branch test/issue-566-history-hml-candidate
+é ensaio, não atalho para incorporação dos PRs originais.
+
+Passaram 739 testes completos, lint/build, Prettier/diff. Imagem AMD64 conferida
+por revision/ID e arquivo transferido por SHA-256/tamanho. Trivy final sem
+HIGH/CRITICAL, SBOM gerado e rollback para frontend anterior registrado.
+Módulo público /assets/index-DGXv63l5.js coincide por hash com a imagem.
+Backend e banco conservaram IDs; proxy e configuração de autenticação preservados,
+incluindo a janela #623 até 12/11 às 23h59 em Brasília. Após a troca passaram
+111/111 verificações HTTPS, sem alegar novo login Google do titular.
+
+José autorizou 26 registros explicitamente fictícios, todos encerrados, com
+identificador de condutor QA #566. O filtro retorna 25 itens na página 1 e um na
+página 2, três em cada uma das oito primeiras categorias e dois em Outro acesso
+autorizado. Registros anteriores e contas compartilhadas foram preservados.
+
+Serviços/schemas/hook/componente do candidato foram exercitados em jsdom com
+API HTTPS real: nove contagens, filtros, categoria, paginação, vazio e ausência
+de recarga das contagens ao paginar/trocar categoria passaram. Máximo observado:
+três contagens paralelas. Uma falha controlada no transporte do cliente produziu
+indisponibilidade/null, nunca zero; não foi queda real da API. As nove leituras
+continuam sem atomicidade. Isso não substitui a tarefa completa na página do
+navegador, tablet ou Narrador. #568 continua draft/Refs #566; critérios humanos
+não foram concluídos por inferência. O roteiro foi entregue a Raíssa pelo canal
+privado; evidência sanitizada no
+[comentário do PR](https://github.com/ifpebj-ti/controle-acesso-veiculos/pull/568#issuecomment-6696659969).
+Nenhum percentual foi elevado pela instalação do ensaio.
+
+## Etapa anterior de 06/11 — revisão e acessos dos professores
 
 A hospedagem segue frontend 83492f7/backend 04d102b; não houve nova imagem ou
 migration neste ciclo. A pedido explícito de José, a #623 aplicou uma nova janela

@@ -17,7 +17,7 @@ Esta wiki centraliza toda a documentação do projeto integrador: visão, requis
 > **Estado de referência em 06/11/2026:** a `main` é `c170f9b`, após
 > #619 (balanço técnico), #608 (classificação de erros), #616 (runtime) e #614. A seleção explícita de conta Google está na main;
 > a promoção foi explícita, não automática pelo merge. A release publicada permanece
-> `0.4.0`; hospedagem conhecida: frontend candidato `83492f7` e backend
+> `0.4.0`; hospedagem conhecida: frontend candidato `7dd02a6` (#568 sobre 83492f7) e backend
 > candidato `04d102b` (#614/#616, preservando #599), com Google habilitado e banco preservado.
 >
 > A auditoria executou 631 testes do frontend e 381 do backend candidato.
@@ -211,3 +211,20 @@ atualizar a régua funcional de 14 capacidades para 11,5/14 (82% ±8 pontos): s�
 papel passou de zero para parcial por domínio/aplicação candidatos. A Unidade 2
 mantém 11/17 (65% ±5), faltando critérios de medição/operação. Nada disso equivale
 a nota garantida, segurança absoluta ou liberação institucional.
+
+
+### Candidato integrado do histórico — 06/11/2026, #566/#568
+
+O frontend hospedado foi atualizado explicitamente para 7dd02a6, acrescentando
+#568/b40d2ed à base 83492f7. Backend 04d102b e banco preservados; não houve merge
+do PR ou nova release. Passaram 739 testes, lint/build, integridade da imagem,
+Trivy sem HIGH/CRITICAL, SBOM e 111 verificações HTTPS após a troca.
+
+A massa autorizada QA #566 possui 26 registros fictícios encerrados, nove
+categorias e duas páginas. Ensaio dos serviços/hook/componente com API real
+conferiu contagens, filtros, página/categoria, vazio e até três contagens paralelas;
+a indisponibilidade foi provocada somente no transporte do cliente. A tarefa
+completa no navegador autenticado e os ensaios de dispositivo continuam com
+Raíssa. #568 permanece draft/Refs #566. A branch de composição não é atalho de
+incorporação. Fontes e limites estão no
+[comentário de entrega](https://github.com/ifpebj-ti/controle-acesso-veiculos/pull/568#issuecomment-6696659969).
