@@ -1,8 +1,8 @@
 # Status do Projeto
 
-**Versão do documento:** 1.39<br>
-**Data de referência:** 4 de novembro de 2026<br>
-**Main de referência:** `a6ad478` — inclui #608 após os merges #616 e #614 por José<br>
+**Versão do documento:** 1.40<br>
+**Data de referência:** 6 de novembro de 2026<br>
+**Main de referência:** `c170f9b` — inclui #619 após #608/#616/#614 por José<br>
 **Release estável publicada:** tag anotada [`v0.4.0`](https://github.com/ifpebj-ti/controle-acesso-veiculos/releases/tag/v0.4.0) no commit `7c0619e`, preservada para rollback<br>
 **Hospedagem efetiva:** frontend candidato `83492f7`, backend candidato `04d102b` (#614/#616, preservando #599); Google habilitado. Fonte integrada e limites abaixo<br>
 **Situação:** MVP técnico integrado e implantado em homologação técnica; piloto observado e produção institucional permanecem pendentes
@@ -11,6 +11,38 @@ Esta página é a referência canônica do estado atual. Os documentos detalhado
 preservam decisões e evolução acadêmica, mas, quando um trecho histórico divergir
 do estado implementado, prevalecem esta página, o código da `main`, as migrations
 versionadas e os checks do GitHub Actions.
+
+## Atualização de 06/11 — revisão e acessos dos professores
+
+A hospedagem segue frontend 83492f7/backend 04d102b; não houve nova imagem ou
+migration neste ciclo. A pedido explícito de José, a #623 aplicou uma nova janela
+restrita às três contas operacionais sintéticas existentes até
+2026-11-13T02:59:00Z (**12/11 às 23h59 em Brasília**). O prazo anterior expirou;
+não há renovação automática. Contas, allowlist, imagens e banco foram preservados,
+configuração anterior guardada para rollback e 111/111 verificações HTTPS
+passaram com quatro logins, negativas por perfil, CSRF/refresh/logout e PDFs.
+Usuários reais continuam Google; Administrador continua local. Credenciais não
+integram a Wiki. A consulta atual tem um acesso de teste posterior à limpeza;
+ele foi preservado, sem nova exclusão de dados.
+
+#621/dc3dc0d implementa tela cheia opcional. Revisão independente: 637/637 testes
+em 58 arquivos, lint/build aprovados; sem defeito técnico bloqueante encontrado.
+Relatos locais de computador/tablet são atribuídos à solicitante; não houve novo
+ensaio nativo/humano pela revisão. PR pronto para revisão, ainda sem merge/deploy.
+#622 é convite separado após login, dependente de #621; não amplia esse PR.
+#530/9a037c2 apenas sincroniza main e preserva código de contas; Python voltou a
+passar sem remoção do analisador. Continua draft pelos critérios autenticados,
+tablet/leitor de tela da gestão de contas, não pelo check antigo.
+
+Em 06/11 a API autenticada do GitHub retornou zero alertas abertos de Dependabot
+e code scanning. Isso não comprova indicadores Maintainability/Reliability ou
+zero bugs. A proposta documental [#625](https://github.com/ifpebj-ti/controle-acesso-veiculos/pull/625)
+mantém 17 critérios acadêmicos: 8 atendidos, 6 parciais, 3 pendentes = 11/17
+(**65% ±5 pontos**, cerca de 35% restante). Escopo funcional mantém 14 capacidades:
+11,5/14 (**82% ±8**, cerca de 18% restante), alterando só o papel de zero para
+parcial por #611; store/API/tela continuam faltando. Não é porcentagem de
+segurança, nota garantida ou previsão de horas. A produção institucional ainda
+exige backup/recuperação externos, monitoramento/alertas, TLS automático e piloto.
 
 ## Balanço HTTPS e limpeza controlada — 04/11, #618
 

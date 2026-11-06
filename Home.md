@@ -14,8 +14,8 @@ na organização dos registros e na segurança do campus.
 
 Esta wiki centraliza toda a documentação do projeto integrador: visão, requisitos, arquitetura, segurança, operação, testes e status das sprints.
 
-> **Estado de referência em 04/11/2026:** a `main` é `a6ad478`, após
-> os merges #608 (classificação de erros), #616 (runtime) e #614 (ensaio dos professores). A seleção explícita de conta Google está na main;
+> **Estado de referência em 06/11/2026:** a `main` é `c170f9b`, após
+> #619 (balanço técnico), #608 (classificação de erros), #616 (runtime) e #614. A seleção explícita de conta Google está na main;
 > a promoção foi explícita, não automática pelo merge. A release publicada permanece
 > `0.4.0`; hospedagem conhecida: frontend candidato `83492f7` e backend
 > candidato `04d102b` (#614/#616, preservando #599), com Google habilitado e banco preservado.
@@ -191,3 +191,23 @@ identifica versões, matriz e limites. Não houve novo teste Google com titular
 ou avaliação humana completa de UI/acessibilidade neste ciclo. Para futuros
 professores, usar Google exato previamente autorizado; exceção sintética atual
 sem prorrogação, até 00h de 05/11 em Brasília.
+
+
+### Revisão e nova janela de avaliação — 06/11/2026, #623/#624
+
+#621/dc3dc0d foi revisado independentemente: 637 testes/58 arquivos, lint/build
+passaram. O controle de fullscreen é candidato, não botão já instalado no site;
+#622 é convite opcional separado. #530/9a037c2 atualizou a base e os checks de
+Python sem desativá-los; continua draft por tarefas humanas de contas.
+
+A nova solicitação explícita do professor foi atendida pela #623: três contas
+operacionais sintéticas existentes reaproveitadas até **12/11 às 23h59 em Brasília**,
+sem alterar imagens, banco ou allowlist. Administrador local preservado e Google
+permanece o fluxo de usuários reais. Nova verificação HTTPS passou 111/111 casos.
+O prazo antigo expirou normalmente; esta não é uma renovação automática.
+
+O [PR #625](https://github.com/ifpebj-ti/controle-acesso-veiculos/pull/625) propõe
+atualizar a régua funcional de 14 capacidades para 11,5/14 (82% ±8 pontos): só o
+papel passou de zero para parcial por domínio/aplicação candidatos. A Unidade 2
+mantém 11/17 (65% ±5), faltando critérios de medição/operação. Nada disso equivale
+a nota garantida, segurança absoluta ou liberação institucional.
