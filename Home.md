@@ -14,8 +14,10 @@ na organização dos registros e na segurança do campus.
 
 Esta wiki centraliza toda a documentação do projeto integrador: visão, requisitos, arquitetura, segurança, operação, testes e status das sprints.
 
-> **Estado de referência em 06/11/2026:** a `main` é `c170f9b`, após
-> #619 (balanço técnico), #608 (classificação de erros), #616 (runtime) e #614. A seleção explícita de conta Google está na main;
+> **Estado de referência em 07/11/2026:** a `main` é `b49b287`, após
+> #621 (controle de tela cheia) e #625 (prontidão), preservando
+> #619/#608/#616/#614. Tela cheia ainda não está no frontend hospedado.
+> A seleção explícita de conta Google está na main;
 > a promoção foi explícita, não automática pelo merge. A release publicada permanece
 > `0.4.0`; hospedagem conhecida: frontend candidato `7dd02a6` (#568 sobre 83492f7) e backend
 > candidato `04d102b` (#614/#616, preservando #599), com Google habilitado e banco preservado.
@@ -228,3 +230,19 @@ completa no navegador autenticado e os ensaios de dispositivo continuam com
 Raíssa. #568 permanece draft/Refs #566. A branch de composição não é atalho de
 incorporação. Fontes e limites estão no
 [comentário de entrega](https://github.com/ifpebj-ti/controle-acesso-veiculos/pull/568#issuecomment-6696659969).
+
+### Complemento de revisão e segurança — 07/11/2026
+
+O frontend registrou a tarefa autenticada do histórico no candidato 7dd02a6:
+26 registros QA, paginação 25/1, contagens 3/2, vazio, indisponibilidade controlada
+e recuperação. O #568/b40d2ed passou para ready / Closes #566; os relatos de
+tablet/Narrador continuam atribuídos ao cenário local anterior. O texto de entrega
+de 06/11 acima registra o estado anterior ao complemento. Não houve novo merge
+ou aceite institucional.
+
+O PR #627 corrige APT/libapt para o USN-8996-1, sem relaxar o scanner. A imagem
+AMD64 completa e o runtime ARM64 passaram no scan local, com versões corrigidas.
+O artefato local associado à última implantação backend 04d102b recebeu dois
+achados HIGH em um novo scan; isso não é consulta atual da VM. A promoção e a
+verificação operacional estão na #628, sem deploy implícito. Fontes, limites e
+estado do projeto estão no [Status do Projeto](Status-do-Projeto).

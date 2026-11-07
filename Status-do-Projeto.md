@@ -1,8 +1,8 @@
 # Status do Projeto
 
-**Versão do documento:** 1.41<br>
-**Data de referência:** 6 de novembro de 2026<br>
-**Main de referência:** `c170f9b` — inclui #619 após #608/#616/#614 por José<br>
+**Versão do documento:** 1.42<br>
+**Data de referência:** 7 de novembro de 2026<br>
+**Main de referência:** `b49b287` — inclui #621 (tela cheia) e #625 (prontidão), após #619/#608/#616/#614<br>
 **Release estável publicada:** tag anotada [`v0.4.0`](https://github.com/ifpebj-ti/controle-acesso-veiculos/releases/tag/v0.4.0) no commit `7c0619e`, preservada para rollback<br>
 **Hospedagem efetiva:** frontend candidato `7dd02a6` (#568 sobre 83492f7), backend candidato `04d102b` (#614/#616, preservando #599); Google habilitado. Fonte integrada e limites abaixo<br>
 **Situação:** MVP técnico integrado e implantado em homologação técnica; piloto observado e produção institucional permanecem pendentes
@@ -13,6 +13,17 @@ do estado implementado, prevalecem esta página, o código da `main`, as migrati
 versionadas e os checks do GitHub Actions.
 
 ## Candidato do histórico instalado — 06/11, #566/#568
+
+**Complemento de 07/11:** o #568/b40d2ed está ready for review / Closes #566.
+O frontend registrou a tarefa autenticada no candidato 7dd02a6: 26 resultados,
+paginação 25/1, contagens 3/2, ausência de recontagem ao paginar/selecionar,
+vazio, indisponibilidade controlada no cliente e recuperação. São evidências
+do agente do frontend, relidas nesta atualização; não nova observação independente
+de José, ensaio físico ou aceite institucional. A comparação sintética com main
+b49b287 não encontrou conflito textual. Os critérios e o encaminhamento estão no
+[complemento de validação](https://github.com/ifpebj-ti/controle-acesso-veiculos/pull/568#issuecomment-6697956758).
+A incorporação do PR continua com José; os relatos históricos abaixo preservam
+o estado anterior à conclusão dessa tarefa.
 
 URL autenticada: https://dat.ernandescosta.me/acessos/historico. Frontend
 **7dd02a6464ae150a3397acb43d0b2d5227f80b43**, com #568/b40d2ed sobre a base
@@ -40,11 +51,37 @@ de recarga das contagens ao paginar/trocar categoria passaram. Máximo observado
 três contagens paralelas. Uma falha controlada no transporte do cliente produziu
 indisponibilidade/null, nunca zero; não foi queda real da API. As nove leituras
 continuam sem atomicidade. Isso não substitui a tarefa completa na página do
-navegador, tablet ou Narrador. #568 continua draft/Refs #566; critérios humanos
-não foram concluídos por inferência. O roteiro foi entregue a Raíssa pelo canal
+navegador, tablet ou Narrador. Naquela entrega, #568 estava draft/Refs #566;
+critérios humanos não foram concluídos por inferência. O roteiro foi entregue a Raíssa pelo canal
 privado; evidência sanitizada no
 [comentário do PR](https://github.com/ifpebj-ti/controle-acesso-veiculos/pull/568#issuecomment-6696659969).
 Nenhum percentual foi elevado pela instalação do ensaio.
+
+## Correção candidata da cadeia de pacotes — 07/11, #626/#627
+
+O PR #627, fonte `89490ad544d411c769e63c29d7d74fd4aa808ed7`, atualiza APT e
+libapt para a correção do [USN-8996-1](https://ubuntu.com/security/notices/USN-8996-1).
+Também protege o bootstrap com HTTPS e retries desabilitados, sem exceção de CVE
+ou redução dos gates. A imagem AMD64 completa e a camada de runtime ARM64
+passaram em Trivy 0.76.1 sem HIGH/CRITICAL; os pacotes estão em 2.8.4ubuntu0.1.
+Isso não equivale, por si só, ao build completo ARM64 ou à conclusão do CI.
+Nove verificações locais de Compose passaram; SBOM externo AMD64 tem 134 pacotes.
+O ensaio não contém migrations ou contas de negócio e não é homologação funcional.
+
+A cópia local do artefato associado à última implantação backend 04d102b,
+ID `sha256:30299cfd4a78cb0f1dc74af36f982a68395ccf687fcfe7a7c19d96e8c74165c6`,
+foi reexaminada: dois achados HIGH de apt/libapt 2.8.3, CVE-2026-109518.
+Trata-se de exame do artefato, não de nova leitura do inventário da VM.
+Resultados anteriores sem achados continuam datados e não substituem esse scan.
+A promoção compatível, rollback e verificação do container efetivamente instalado
+estão na #628; nenhum deploy foi realizado nesta atualização. Não substituir o
+backend candidato por uma imagem de main sem conferir as correções já instaladas.
+
+Na main, o controle de tela cheia do #621 e a matriz do #625 foram incorporados.
+O frontend hospedado 7dd02a6 ainda não inclui o controle de tela cheia.
+Estimativas da matriz mantidas: 11,5/14 capacidades, aproximadamente 82% ±8;
+Unidade 2, 11/17, aproximadamente 65% ±5. Corrigir um pacote candidato não
+representa novo aceite operacional nem aumenta automaticamente esses números.
 
 ## Etapa anterior de 06/11 — revisão e acessos dos professores
 
