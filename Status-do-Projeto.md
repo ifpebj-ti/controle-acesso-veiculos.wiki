@@ -1,6 +1,6 @@
 # Status do Projeto
 
-**Versão do documento:** 1.42<br>
+**Versão do documento:** 1.43<br>
 **Data de referência:** 7 de novembro de 2026<br>
 **Main de referência:** `b49b287` — inclui #621 (tela cheia) e #625 (prontidão), após #619/#608/#616/#614<br>
 **Release estável publicada:** tag anotada [`v0.4.0`](https://github.com/ifpebj-ti/controle-acesso-veiculos/releases/tag/v0.4.0) no commit `7c0619e`, preservada para rollback<br>
@@ -67,6 +67,24 @@ passaram em Trivy 0.76.1 sem HIGH/CRITICAL; os pacotes estão em 2.8.4ubuntu0.1.
 Isso não equivale, por si só, ao build completo ARM64 ou à conclusão do CI.
 Nove verificações locais de Compose passaram; SBOM externo AMD64 tem 134 pacotes.
 O ensaio não contém migrations ou contas de negócio e não é homologação funcional.
+
+**Complemento de prontidão:** os 19 check-runs do #627/89490ad terminaram,
+com 16 sucessos e três skips esperados, incluindo build/scan completos backend
+AMD64/ARM64 e smoke integrado. O PR está ready for review / Closes #626;
+a issue permanece aberta até eventual incorporação por José. Os resultados
+locais do parágrafo anterior mantêm o seu alcance; o CI é evidência separada.
+
+Na #628, foi preparada a fonte de ensaio
+`5fa21bb304a642ee5363c52adc0175824f5ed9b5`, a partir de main b49b287, da referência
+backend 04d102b e do patch #627. Toda a árvore `src/backend` coincide com 04d102b
+e o Dockerfile coincide com #627. As 30 bibliotecas declaradas em `.deps.json`
+e o runtime target coincidem com a imagem de referência, sem alegar igualdade
+binária das imagens. A nova imagem AMD64 tem usuário 1654, apt/libapt corrigidos,
+Trivy sem HIGH/CRITICAL, SBOM externo com 134 pacotes e arquivo/hash registrados.
+Nove verificações locais com essa imagem passaram; os containers foram parados.
+É uma composição de ensaio, sem PR de incorporação ou implantação na VM.
+O inventário atual do servidor, backup, rollback e promoção continuam pendentes
+na #628; se a referência instalada mudou, essa composição deve ser reavaliada.
 
 A cópia local do artefato associado à última implantação backend 04d102b,
 ID `sha256:30299cfd4a78cb0f1dc74af36f982a68395ccf687fcfe7a7c19d96e8c74165c6`,

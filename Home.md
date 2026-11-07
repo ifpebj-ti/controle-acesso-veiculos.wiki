@@ -246,3 +246,10 @@ O artefato local associado à última implantação backend 04d102b recebeu dois
 achados HIGH em um novo scan; isso não é consulta atual da VM. A promoção e a
 verificação operacional estão na #628, sem deploy implícito. Fontes, limites e
 estado do projeto estão no [Status do Projeto](Status-do-Projeto).
+
+O #627/89490ad terminou os 19 check-runs sem falha e está ready / Closes #626.
+Na #628, a imagem de promoção 5fa21bb foi construída preservando toda a árvore
+backend da referência 04d102b, com dependências declaradas equivalentes, scan,
+SBOM e nove verificações locais aprovadas. Não houve merge nem deploy.
+Inventário atual, backup, rollback e conferência da configuração da VM continuam
+necessários antes da promoção. A branch de ensaio não substitui os PRs originais.
