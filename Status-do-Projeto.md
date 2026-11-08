@@ -1,8 +1,8 @@
 # Status do Projeto
 
-**Versão do documento:** 1.45<br>
+**Versão do documento:** 1.46<br>
 **Data de referência:** 8 de novembro de 2026<br>
-**Main de referência:** `58670be` — inclui #627 (pacotes APT), #568 (categorias do histórico) e #629 (convite/atalho de tela cheia), após #621/#625<br>
+**Main de referência:** `5db1022` — inclui #595/#635/#532/#512/#517 após #627/#568/#629<br>
 **Release estável publicada:** tag anotada [`v0.4.0`](https://github.com/ifpebj-ti/controle-acesso-veiculos/releases/tag/v0.4.0) no commit `7c0619e`, preservada para rollback<br>
 **Última hospedagem identificada:** frontend candidato `7dd02a6` (#568 sobre 83492f7), backend candidato `04d102b` (#614/#616, preservando #599); Google habilitado na última validação. Nova conferência e promoção na #628<br>
 **Situação:** MVP técnico integrado e implantado em homologação técnica; piloto observado e produção institucional permanecem pendentes
@@ -33,13 +33,13 @@ snapshot e autoria; o merge não prova novo tablet, Narrador ou deploy.
 
 ### Organização e análise de segurança — 08/11
 
-Foram preparados cinco recortes para revisão: #595 (regressões de sessão),
-#635 (mapa dos controles de análise), #532 (roteiro de relatórios), #512
-(proposta de renovação TLS) e #517 (proposta de administração protegida).
-As entregas documentais e os testes não encerram as respectivas operações
-pendentes nas #591, #443, #509 e #501. O ensaio #585 foi encerrado sem merge;
-suas fontes e evidências foram preservadas. Nenhum desses PRs foi incorporado
-pelo agente. Contagens de PRs são fotografias do momento, não progresso funcional.
+José incorporou os cinco recortes preparados: #595 (regressões de sessão),
+#635 (mapa dos controles), #532 (roteiro de relatórios), #512 (proposta TLS) e
+#517 (proposta de administração protegida). As issues técnicas #630–#634
+foram encerradas pelos respectivos merges. A investigação #591, a homologação
+#443 e as operações #509/#501 continuam abertas: documentação/testes não
+comprovam implementação dessas operações. O ensaio #585 foi encerrado sem
+merge, preservando fontes e evidências. O agente não incorporou PRs.
 
 CodeQL já está configurado como SAST no GitHub; não dependemos somente de DAST.
 O ZAP atual é baseline passivo sem autenticação, em ambiente descartável.
@@ -55,6 +55,30 @@ backup, alteração de container ou deploy foi realizado. A sessão temporária 
 solicitada para exclusão e a entrada de cliente adicionada foi removida e
 reconferida. A promoção segue pendente; a última identidade hospedada não foi
 reconfirmada neste ciclo. O candidato 5fa21bb permanece preparado.
+
+### Candidatos de backend e ensaio integrado local — 08/11
+
+- #607/b220177: main 5db1022 incorporada por merge regular; 449 testes backend
+  passaram, sem falhas/skips, build Release sem avisos/erros e format aprovados.
+- #611/1aad5fb: base atualizada; papel usa ADR 0011, sem colidir com TLS/contas/
+  administração. Suíte completa 467/467, sem skips. Persistência/API do papel
+  permanecem ausentes; testes de outros fluxos no PostgreSQL não provam esse store.
+- Composição local c4f8520 de #607 + #613/680ba83 + main: 714 testes frontend,
+  lint/build e 13 verificações Edge → API real → PostgreSQL descartável passaram.
+  Houve solicitação pela tela, saída pendente, aprovação por outro perfil e
+  persistência canônica. Quatro conflitos frontend foram resolvidos somente
+  no ensaio, preservando tela cheia e contagens; Raíssa ainda precisa atualizar
+  a branch de origem. HTTP/Testing local não comprova HTTPS/Google/tablet/Narrador.
+- #599/8f0c377: sincronizado sem conflitos, 415 testes backend, build e format
+  aprovados. #636 separa a correção técnica do protocolo da homologação real
+  #593. Na consulta deste ciclo ainda havia jobs de CI pendentes; o PR continua
+  draft. A tela atual do titular não oferece Cancelar; esse teste não foi inventado.
+
+Os candidatos continuam sem nova implantação. O banco descartável e os processos
+locais foram parados; contas e registros da hospedagem não foram alterados.
+O reencontro de bases elimina conflitos textuais conhecidos, mas os critérios
+humanos e operacionais continuam explícitos. Não usar a composição de ensaio
+como atalho para incorporar os PRs originais.
 
 ## Candidato do histórico instalado — 06/11, #566/#568
 

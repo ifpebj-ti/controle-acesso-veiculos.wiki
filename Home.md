@@ -14,8 +14,8 @@ na organização dos registros e na segurança do campus.
 
 Esta wiki centraliza toda a documentação do projeto integrador: visão, requisitos, arquitetura, segurança, operação, testes e status das sprints.
 
-> **Estado de referência em 08/11/2026:** a `main` é `58670be`, após
-> #627 (correção APT), #568 (categorias do histórico) e #629 (tela cheia), preservando #621/#625 e
+> **Estado de referência em 08/11/2026:** a `main` é `5db1022`, após
+> #595/#635/#532/#512/#517 e #627/#568/#629, preservando #621/#625 e
 > #619/#608/#616/#614. Tela cheia ainda não está no frontend hospedado.
 > A seleção explícita de conta Google está na main;
 > a promoção foi explícita, não automática pelo merge. A release publicada permanece
@@ -276,3 +276,17 @@ A autorização Oracle foi renovada, mas a conexão ao Bastion expirou antes do
 SSH: nenhum deploy ou novo inventário da VM ocorreu. O acesso temporário
 adicionado foi retirado. A promoção de segurança permanece na #628.
 Consulte [Status do Projeto](Status-do-Projeto) para fontes e limites.
+
+### Continuidade após os cinco merges — 08/11/2026
+
+José incorporou #595, #635, #532, #512 e #517; main 5db1022. O mapa de
+[SAST/DAST e componentes](https://github.com/ifpebj-ti/controle-acesso-veiculos/blob/main/docs/security/security-analysis.md)
+agora está na fonte oficial. Propostas e roteiros não significam TLS renovado,
+ferramenta instalada ou homologação concluída.
+
+Os candidatos #607 e #611 foram atualizados e passaram, respectivamente, 449 e
+467 testes backend. A composição local #607/#613 passou 714 testes frontend e
+13 verificações de interface com API/PostgreSQL reais e descartáveis. Isso
+não é novo deploy ou aceite humano. #599 foi sincronizado e teve 415 testes
+aprovados; o recorte técnico é #636 e a observação real continua na #593.
+Consulte [Status do Projeto](Status-do-Projeto) para fontes e pendências.
