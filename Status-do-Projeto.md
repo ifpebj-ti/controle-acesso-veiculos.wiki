@@ -71,8 +71,8 @@ reconfirmada neste ciclo. O candidato 5fa21bb permanece preparado.
   a branch de origem. HTTP/Testing local não comprova HTTPS/Google/tablet/Narrador.
 - #599/8f0c377: sincronizado sem conflitos, 415 testes backend, build e format
   aprovados. #636 separa a correção técnica do protocolo da homologação real
-  #593. Na consulta deste ciclo ainda havia jobs de CI pendentes; o PR continua
-  draft. A tela atual do titular não oferece Cancelar; esse teste não foi inventado.
+  #593. A consulta final teve 19 checks aplicáveis verdes, sem pendências; PR ready /
+  Closes #636. A tela do titular não oferece Cancelar; esse teste não foi inventado.
 
 Os candidatos continuam sem nova implantação. O banco descartável e os processos
 locais foram parados; contas e registros da hospedagem não foram alterados.
@@ -1038,3 +1038,9 @@ HistoryPage, lint/build, Prettier e diff check nesse SHA. O full 714 e as 13
 verificações Edge/API continuam atribuídos ao c4f8520 anterior. A branch de
 ensaio foi publicada para referência; Raíssa ainda deve resolver/aplicar no
 #613. Nenhum PR de ensaio, deploy ou aceite humano foi criado por esse ajuste.
+
+O #599 foi regularizado para ready / Closes #636 após 19 checks verdes. A
+#593 segue aberta para o ensaio real; nenhum merge ou novo deploy foi feito
+pelo agente. O #607 também terminou os 19 checks, mas continua draft pela
+integração/aceite restantes; #611 ainda tinha ARM64 em execução na última
+consulta e continua draft pelo escopo incompleto. Não houve monitoramento contínuo.
