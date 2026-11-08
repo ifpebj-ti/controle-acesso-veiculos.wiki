@@ -67,10 +67,10 @@ Esta wiki centraliza toda a documentação do projeto integrador: visão, requis
 
 ## 👥 Equipe do projeto
 
-| Nome | Função | Responsabilidades |
-|------|--------|-------------------|
+| Nome               | Função                                  | Responsabilidades                                                                                                                                      |
+| ------------------ | --------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------ |
 | **Raíssa Beatriz** | Front-end / UX/UI e DevOps / Infra / QA | Desenvolvimento da interface, organização da experiência do usuário, apoio na infraestrutura, automação de processos, testes e validação das entregas. |
-| **José Ernandes** | Back-end / DB e DevOps / Infra / QA | Desenvolvimento da API, modelagem e integração com o banco de dados, apoio na infraestrutura, automação de processos, testes e validação das entregas. |
+| **José Ernandes**  | Back-end / DB e DevOps / Infra / QA     | Desenvolvimento da API, modelagem e integração com o banco de dados, apoio na infraestrutura, automação de processos, testes e validação das entregas. |
 
 ---
 
@@ -87,7 +87,6 @@ Esta wiki centraliza toda a documentação do projeto integrador: visão, requis
 - [Regras de Negócio](Regras-de-Negócio)
 - [Instruções compartilhadas para agentes](https://github.com/ifpebj-ti/controle-acesso-veiculos/blob/main/AGENTS.md)
 - [Instruções de frontend, UX e acessibilidade](https://github.com/ifpebj-ti/controle-acesso-veiculos/blob/main/src/frontend/AGENTS.md)
-
 
 ### Produto
 
@@ -165,7 +164,6 @@ da próxima imagem continuam pendentes. A VM permanece na release `0.4.0`.
 Consulte [Status do Projeto](Status-do-Projeto#atualização-de-30102026--prs-531-533-e-535).
 Rastreabilidade: Issue #536; nenhum aceite institucional novo foi declarado.
 
-
 ### Sincronização após merges de 04/11/2026 — #617
 
 José incorporou #616 e #614. A main c620c88 agora inclui o runtime 10.0.14 e a
@@ -174,7 +172,6 @@ candidato backend 04d102b; o merge não provocou nova implantação. Frontend 83
 release v0.4.0 e banco preservados. O prazo operacional sintético permanece 00h de
 05/11 em Brasília; usuários reais continuam Google. Demais PRs de frontend seguem
 seus próprios critérios, sem homologação institucional inferida.
-
 
 ### Balanço e preparação para avaliação — 04/11/2026, #618
 
@@ -194,7 +191,6 @@ ou avaliação humana completa de UI/acessibilidade neste ciclo. Para futuros
 professores, usar Google exato previamente autorizado; exceção sintética atual
 sem prorrogação, até 00h de 05/11 em Brasília.
 
-
 ### Revisão e nova janela de avaliação — 06/11/2026, #623/#624
 
 #621/dc3dc0d foi revisado independentemente: 637 testes/58 arquivos, lint/build
@@ -213,7 +209,6 @@ atualizar a régua funcional de 14 capacidades para 11,5/14 (82% ±8 pontos): s�
 papel passou de zero para parcial por domínio/aplicação candidatos. A Unidade 2
 mantém 11/17 (65% ±5), faltando critérios de medição/operação. Nada disso equivale
 a nota garantida, segurança absoluta ou liberação institucional.
-
 
 ### Candidato integrado do histórico — 06/11/2026, #566/#568
 
