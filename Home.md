@@ -14,8 +14,8 @@ na organização dos registros e na segurança do campus.
 
 Esta wiki centraliza toda a documentação do projeto integrador: visão, requisitos, arquitetura, segurança, operação, testes e status das sprints.
 
-> **Estado de referência em 08/11/2026:** a `main` é `c3c6e52`, após
-> #627 (correção APT) e #568 (categorias do histórico), preservando #621/#625 e
+> **Estado de referência em 08/11/2026:** a `main` é `58670be`, após
+> #627 (correção APT), #568 (categorias do histórico) e #629 (tela cheia), preservando #621/#625 e
 > #619/#608/#616/#614. Tela cheia ainda não está no frontend hospedado.
 > A seleção explícita de conta Google está na main;
 > a promoção foi explícita, não automática pelo merge. A release publicada permanece
@@ -263,3 +263,16 @@ de tela cheia aprovada em aaaf490. Passaram 674 testes locais, lint/build,
 Prettier e diff check; os scans do novo SHA são acompanhados no próprio PR.
 Não houve nova validação física ou implantação. A #628 mantém a promoção
 do backend e a nova conferência do servidor pendentes.
+
+### Complemento após o merge #629 — 08/11/2026
+
+Main 58670be contém o convite/atalho de tela cheia; o frontend hospedado
+identificado anteriormente continua 7dd02a6, sem essa promoção. Cinco recortes
+de testes/documentação estão prontos para revisão (#595, #635, #532, #512,
+#517); as operações e homologações correspondentes continuam pendentes.
+CodeQL já fornece SAST, enquanto o ZAP executa baseline DAST passivo.
+
+A autorização Oracle foi renovada, mas a conexão ao Bastion expirou antes do
+SSH: nenhum deploy ou novo inventário da VM ocorreu. O acesso temporário
+adicionado foi retirado. A promoção de segurança permanece na #628.
+Consulte [Status do Projeto](Status-do-Projeto) para fontes e limites.

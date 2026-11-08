@@ -1,8 +1,8 @@
 # Status do Projeto
 
-**Versão do documento:** 1.44<br>
+**Versão do documento:** 1.45<br>
 **Data de referência:** 8 de novembro de 2026<br>
-**Main de referência:** `c3c6e52` — inclui #627 (pacotes APT) e #568 (categorias do histórico), após #621/#625<br>
+**Main de referência:** `58670be` — inclui #627 (pacotes APT), #568 (categorias do histórico) e #629 (convite/atalho de tela cheia), após #621/#625<br>
 **Release estável publicada:** tag anotada [`v0.4.0`](https://github.com/ifpebj-ti/controle-acesso-veiculos/releases/tag/v0.4.0) no commit `7c0619e`, preservada para rollback<br>
 **Última hospedagem identificada:** frontend candidato `7dd02a6` (#568 sobre 83492f7), backend candidato `04d102b` (#614/#616, preservando #599); Google habilitado na última validação. Nova conferência e promoção na #628<br>
 **Situação:** MVP técnico integrado e implantado em homologação técnica; piloto observado e produção institucional permanecem pendentes
@@ -25,18 +25,36 @@ com fonte equivalente à referência 04d102b e empacotamento corrigido. Inventá
 atual da VM, backup, rollback e promoção continuam pendentes. Não foi feito
 deploy nesta sincronização documental. A release estável segue 0.4.0.
 
-O #629 acrescenta convite e atalho de tela cheia, separado da pilha de login.
-Sua branch foi sincronizada por merge regular com main c3c6e52 no SHA e9a7748.
-Os arquivos de produção da feature foram preservados em relação a aaaf490;
-main acrescenta a faixa de categorias #568, com CSS restrito ao histórico.
-Ensaios humanos anteriores conservam snapshot e autoria; não se declara novo
-tablet, Narrador, zoom nativo ou fullscreen real por esse merge. Acompanhamento
-e validações do novo SHA permanecem no PR #629, sem incorporação automática.
-No SHA e9a7748, a suíte local sequencial passou 674 testes/61 arquivos, lint,
-build, Prettier e diff check. O diff segue com 18 arquivos de frontend/documentação;
-backend, infraestrutura e workflows não integram o recorte contra a nova main.
-Os resultados dos scans próprios desse SHA devem ser consultados no PR, sem
-reutilizar o verde do #627 ou o vermelho da base anterior aaaf490.
+O #629 foi incorporado por José no merge `58670be`, encerrando a #622.
+O convite e o atalho de tela cheia estão na main, mas não no último frontend
+hospedado identificado, 7dd02a6. Antes do merge, sua sincronização e os 674
+testes locais foram registrados no SHA e9a7748. Os ensaios humanos conservam
+snapshot e autoria; o merge não prova novo tablet, Narrador ou deploy.
+
+### Organização e análise de segurança — 08/11
+
+Foram preparados cinco recortes para revisão: #595 (regressões de sessão),
+#635 (mapa dos controles de análise), #532 (roteiro de relatórios), #512
+(proposta de renovação TLS) e #517 (proposta de administração protegida).
+As entregas documentais e os testes não encerram as respectivas operações
+pendentes nas #591, #443, #509 e #501. O ensaio #585 foi encerrado sem merge;
+suas fontes e evidências foram preservadas. Nenhum desses PRs foi incorporado
+pelo agente. Contagens de PRs são fotografias do momento, não progresso funcional.
+
+CodeQL já está configurado como SAST no GitHub; não dependemos somente de DAST.
+O ZAP atual é baseline passivo sem autenticação, em ambiente descartável.
+Trivy e Dependency Review examinam componentes, sem substituir os dois anteriores.
+A consulta autenticada deste ciclo retornou zero alertas abertos de code scanning;
+isso não certifica ausência de falhas nem substitui a avaliação autenticada.
+
+### Promoção de segurança #628 — impedimento de acesso
+
+Após renovação oficial autorizada, Bastion ACTIVE e cliente temporário correto,
+a conexão TCP/443 ao serviço expirou antes do SSH. Nenhum inventário atual,
+backup, alteração de container ou deploy foi realizado. A sessão temporária foi
+solicitada para exclusão e a entrada de cliente adicionada foi removida e
+reconferida. A promoção segue pendente; a última identidade hospedada não foi
+reconfirmada neste ciclo. O candidato 5fa21bb permanece preparado.
 
 ## Candidato do histórico instalado — 06/11, #566/#568
 
