@@ -1,16 +1,42 @@
 # Status do Projeto
 
-**Versão do documento:** 1.43<br>
-**Data de referência:** 7 de novembro de 2026<br>
-**Main de referência:** `b49b287` — inclui #621 (tela cheia) e #625 (prontidão), após #619/#608/#616/#614<br>
+**Versão do documento:** 1.44<br>
+**Data de referência:** 8 de novembro de 2026<br>
+**Main de referência:** `c3c6e52` — inclui #627 (pacotes APT) e #568 (categorias do histórico), após #621/#625<br>
 **Release estável publicada:** tag anotada [`v0.4.0`](https://github.com/ifpebj-ti/controle-acesso-veiculos/releases/tag/v0.4.0) no commit `7c0619e`, preservada para rollback<br>
-**Hospedagem efetiva:** frontend candidato `7dd02a6` (#568 sobre 83492f7), backend candidato `04d102b` (#614/#616, preservando #599); Google habilitado. Fonte integrada e limites abaixo<br>
+**Última hospedagem identificada:** frontend candidato `7dd02a6` (#568 sobre 83492f7), backend candidato `04d102b` (#614/#616, preservando #599); Google habilitado na última validação. Nova conferência e promoção na #628<br>
 **Situação:** MVP técnico integrado e implantado em homologação técnica; piloto observado e produção institucional permanecem pendentes
 
 Esta página é a referência canônica do estado atual. Os documentos detalhados
 preservam decisões e evolução acadêmica, mas, quando um trecho histórico divergir
 do estado implementado, prevalecem esta página, o código da `main`, as migrations
 versionadas e os checks do GitHub Actions.
+
+## Merges conferidos — 08/11/2026
+
+José incorporou o #627 no merge `3cb5e65` e o #568 no merge `c3c6e52`.
+As issues #626 e #566 foram encerradas por esses merges. O #627 tinha os
+checks aplicáveis concluídos sem falha, incluindo backend AMD64/ARM64 e smoke
+integrado. Isso confirma a correção na fonte; não confirma implantação na VM.
+
+A faixa de nove categorias já estava no frontend de ensaio 7dd02a6 e agora
+também está na main. O backend de promoção 5fa21bb continua preparado na #628,
+com fonte equivalente à referência 04d102b e empacotamento corrigido. Inventário
+atual da VM, backup, rollback e promoção continuam pendentes. Não foi feito
+deploy nesta sincronização documental. A release estável segue 0.4.0.
+
+O #629 acrescenta convite e atalho de tela cheia, separado da pilha de login.
+Sua branch foi sincronizada por merge regular com main c3c6e52 no SHA e9a7748.
+Os arquivos de produção da feature foram preservados em relação a aaaf490;
+main acrescenta a faixa de categorias #568, com CSS restrito ao histórico.
+Ensaios humanos anteriores conservam snapshot e autoria; não se declara novo
+tablet, Narrador, zoom nativo ou fullscreen real por esse merge. Acompanhamento
+e validações do novo SHA permanecem no PR #629, sem incorporação automática.
+No SHA e9a7748, a suíte local sequencial passou 674 testes/61 arquivos, lint,
+build, Prettier e diff check. O diff segue com 18 arquivos de frontend/documentação;
+backend, infraestrutura e workflows não integram o recorte contra a nova main.
+Os resultados dos scans próprios desse SHA devem ser consultados no PR, sem
+reutilizar o verde do #627 ou o vermelho da base anterior aaaf490.
 
 ## Candidato do histórico instalado — 06/11, #566/#568
 

@@ -14,8 +14,8 @@ na organização dos registros e na segurança do campus.
 
 Esta wiki centraliza toda a documentação do projeto integrador: visão, requisitos, arquitetura, segurança, operação, testes e status das sprints.
 
-> **Estado de referência em 07/11/2026:** a `main` é `b49b287`, após
-> #621 (controle de tela cheia) e #625 (prontidão), preservando
+> **Estado de referência em 08/11/2026:** a `main` é `c3c6e52`, após
+> #627 (correção APT) e #568 (categorias do histórico), preservando #621/#625 e
 > #619/#608/#616/#614. Tela cheia ainda não está no frontend hospedado.
 > A seleção explícita de conta Google está na main;
 > a promoção foi explícita, não automática pelo merge. A release publicada permanece
@@ -253,3 +253,13 @@ backend da referência 04d102b, com dependências declaradas equivalentes, scan,
 SBOM e nove verificações locais aprovadas. Não houve merge nem deploy.
 Inventário atual, backup, rollback e conferência da configuração da VM continuam
 necessários antes da promoção. A branch de ensaio não substitui os PRs originais.
+
+### Merges e sincronização — 08/11/2026
+
+José incorporou #627 e #568, encerrando #626 e #566; main c3c6e52.
+A correção de pacotes agora está na fonte oficial, sem deploy automático.
+O #629 foi sincronizado por merge normal no SHA e9a7748, preservando a feature
+de tela cheia aprovada em aaaf490. Passaram 674 testes locais, lint/build,
+Prettier e diff check; os scans do novo SHA são acompanhados no próprio PR.
+Não houve nova validação física ou implantação. A #628 mantém a promoção
+do backend e a nova conferência do servidor pendentes.
