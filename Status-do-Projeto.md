@@ -1027,3 +1027,14 @@ com a política Google ativa. Administrador permanece local.
 Os candidatos #474/#494 ainda precisam receber a base com #570. Não há novo
 aceite institucional nem incremento das porcentagens por preparação adicional.
 Rastreabilidade: #448 e sincronização separada #578 após o merge #574.
+
+### Regressão adicional da composição de correções
+
+A composição c4f8520 apresentou contagens antigas após aprovação quando a
+paginação diminui ou a reconsulta falha. Dois asserts reproduziram ambos os
+casos. O ensaio a159e4c move o refresh das contagens para antes da reconsulta,
+depois da aprovação confirmada, preservando memoização. Passaram 31 testes de
+HistoryPage, lint/build, Prettier e diff check nesse SHA. O full 714 e as 13
+verificações Edge/API continuam atribuídos ao c4f8520 anterior. A branch de
+ensaio foi publicada para referência; Raíssa ainda deve resolver/aplicar no
+#613. Nenhum PR de ensaio, deploy ou aceite humano foi criado por esse ajuste.
