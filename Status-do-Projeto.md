@@ -1,10 +1,10 @@
 # Status do Projeto
 
-**Versão do documento:** 1.46<br>
+**Versão do documento:** 1.47<br>
 **Data de referência:** 8 de novembro de 2026<br>
-**Main de referência:** `5db1022` — inclui #595/#635/#532/#512/#517 após #627/#568/#629<br>
+**Main de referência:** `202a913` — inclui #599, após #595/#635/#532/#512/#517 e #627/#568/#629<br>
 **Release estável publicada:** tag anotada [`v0.4.0`](https://github.com/ifpebj-ti/controle-acesso-veiculos/releases/tag/v0.4.0) no commit `7c0619e`, preservada para rollback<br>
-**Última hospedagem identificada:** frontend candidato `7dd02a6` (#568 sobre 83492f7), backend candidato `04d102b` (#614/#616, preservando #599); Google habilitado na última validação. Nova conferência e promoção na #628<br>
+**Última hospedagem identificada:** frontend `7dd02a6`, backend `5fa21bb`; atualização backend-only #628 verificada em 08/11, 111/111 checks HTTPS aprovados, Google/configuração/banco preservados<br>
 **Situação:** MVP técnico integrado e implantado em homologação técnica; piloto observado e produção institucional permanecem pendentes
 
 Esta página é a referência canônica do estado atual. Os documentos detalhados
@@ -19,11 +19,13 @@ As issues #626 e #566 foram encerradas por esses merges. O #627 tinha os
 checks aplicáveis concluídos sem falha, incluindo backend AMD64/ARM64 e smoke
 integrado. Isso confirma a correção na fonte; não confirma implantação na VM.
 
-A faixa de nove categorias já estava no frontend de ensaio 7dd02a6 e agora
-também está na main. O backend de promoção 5fa21bb continua preparado na #628,
-com fonte equivalente à referência 04d102b e empacotamento corrigido. Inventário
-atual da VM, backup, rollback e promoção continuam pendentes. Não foi feito
-deploy nesta sincronização documental. A release estável segue 0.4.0.
+A faixa de nove categorias já estava no frontend 7dd02a6 e está na main.
+A promoção #628 foi concluída: backend 5fa21bb com código de produção idêntico
+aos quatro diretórios da main 202a913, pacote corrigido e artefato identificado.
+Backup restaurado em banco temporário separado e 111 verificações HTTPS
+passaram. Frontend e PostgreSQL não foram recriados; a release segue 0.4.0.
+José incorporou #599 no merge 202a913, encerrando a entrega técnica #636;
+a experiência Google real continua na #593.
 
 O #629 foi incorporado por José no merge `58670be`, encerrando a #622.
 O convite e o atalho de tela cheia estão na main, mas não no último frontend
@@ -47,14 +49,30 @@ Trivy e Dependency Review examinam componentes, sem substituir os dois anteriore
 A consulta autenticada deste ciclo retornou zero alertas abertos de code scanning;
 isso não certifica ausência de falhas nem substitui a avaliação autenticada.
 
-### Promoção de segurança #628 — impedimento de acesso
+### Promoção de segurança #628 — concluída em 08/11
 
-Após renovação oficial autorizada, Bastion ACTIVE e cliente temporário correto,
-a conexão TCP/443 ao serviço expirou antes do SSH. Nenhum inventário atual,
-backup, alteração de container ou deploy foi realizado. A sessão temporária foi
-solicitada para exclusão e a entrada de cliente adicionada foi removida e
-reconferida. A promoção segue pendente; a última identidade hospedada não foi
-reconfirmada neste ciclo. O candidato 5fa21bb permanece preparado.
+O diagnóstico anterior foi corrigido: o comando usava 443, enquanto os metadados
+SSH autenticados indicam 22. O túnel estrito na porta correta funcionou; não
+foi aberto SSH público na VM. Autenticação oficial renovada e inventário real
+confirmado. O candidato 5fa21bb foi instalado somente no backend após scan
+novo, backup restaurável e preparação do rollback.
+
+No host: APT/libapt 2.8.4ubuntu0.1 e runtime 10.0.14. IDs dos containers frontend
+e PostgreSQL, ambiente, secrets/proxy/chaveiro e hardening foram preservados;
+nenhuma migration aplicada. O novo Trivy 0.76.1 teve zero HIGH/CRITICAL no
+artefato identificado. O ID Docker e o config digest do scanner foram associados
+por manifesto, hash do arquivo e igualdade das camadas, sem tratá-los como
+identificadores intercambiáveis.
+
+O dump restaurou em banco temporário separado com 20 migrations e 14 tabelas;
+o banco da aplicação não foi restaurado. 111/111 verificações HTTPS passaram,
+com os quatro perfis fictícios, negações, PDFs, CSRF, refresh e logout. Nenhum
+registro operacional foi criado/excluído; sessões/auditoria esperadas podem
+ser geradas por esses ensaios. Não houve novo login Google com titular.
+
+Backup no mesmo host não comprova backup externo/PITR/RPO/RTO. Rollback foi
+preparado, mas não executado como exercício. Evidência versionada em revisão
+no [PR #637](https://github.com/ifpebj-ti/controle-acesso-veiculos/pull/637).
 
 ### Candidatos de backend e ensaio integrado local — 08/11
 
@@ -1044,3 +1062,20 @@ O #599 foi regularizado para ready / Closes #636 após 19 checks verdes. A
 pelo agente. O #607 também terminou os 19 checks, mas continua draft pela
 integração/aceite restantes; #611 ainda tinha ARM64 em execução na última
 consulta e continua draft pelo escopo incompleto. Não houve monitoramento contínuo.
+
+### Revisão de Raíssa e critérios restantes — 08/11
+
+#613/3a5b00f incorporou a resolução de contagens sem importar o backend ou a
+branch de ensaio. Revisão independente: 82 testes focados/6 arquivos, lint/build
+e diff check aprovados. A produção frontend confere com a referência a159e4c;
+HTTPS final e critérios humanos continuam pendentes. Essa interface não foi
+instalada na promoção #628, que manteve o frontend 7dd02a6.
+
+A régua continua 11,5/14 (~82% ±8 pontos) e Unidade 2 em 11/17 (~65% ±5).
+Faltam integrações/aceites de login, contas, PDF e correções, além da persistência/
+API/tela de papel. Na matéria também faltam medição/cobertura/indicadores,
+gestão de containers, observabilidade e carga com análise. Corrigir imagem e
+comprovar backup local reduz risco sem concluir esses itens por inferência.
+
+Os parágrafos anteriores com snapshots de outros ciclos preservam seu momento;
+prevalecem o cabeçalho e este resultado verificado para a hospedagem atual.

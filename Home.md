@@ -14,13 +14,13 @@ na organização dos registros e na segurança do campus.
 
 Esta wiki centraliza toda a documentação do projeto integrador: visão, requisitos, arquitetura, segurança, operação, testes e status das sprints.
 
-> **Estado de referência em 08/11/2026:** a `main` é `5db1022`, após
-> #595/#635/#532/#512/#517 e #627/#568/#629, preservando #621/#625 e
+> **Estado de referência em 08/11/2026:** a `main` é `202a913`, após
+> #599, #595/#635/#532/#512/#517 e #627/#568/#629, preservando #621/#625 e
 > #619/#608/#616/#614. Tela cheia ainda não está no frontend hospedado.
 > A seleção explícita de conta Google está na main;
 > a promoção foi explícita, não automática pelo merge. A release publicada permanece
 > `0.4.0`; hospedagem conhecida: frontend candidato `7dd02a6` (#568 sobre 83492f7) e backend
-> candidato `04d102b` (#614/#616, preservando #599), com Google habilitado e banco preservado.
+> candidato `5fa21bb` (promoção #628 verificada), com Google habilitado e banco preservado.
 >
 > A auditoria executou 631 testes do frontend e 381 do backend candidato.
 > Doze de treze consultas reais passaram nos schemas; a lista de usuários
@@ -285,3 +285,17 @@ Os candidatos #607 e #611 foram atualizados e passaram, respectivamente, 449 e
 não é novo deploy ou aceite humano. #599 foi sincronizado e teve 415 testes
 aprovados; o recorte técnico é #636 e a observação real continua na #593.
 Consulte [Status do Projeto](Status-do-Projeto) para fontes e pendências.
+
+### Hospedagem verificada — 08/11/2026, 22h45 de Brasília
+
+A atualização de segurança #628 foi concluída: backend 5fa21bb, frontend
+7dd02a6 e PostgreSQL preservados. Nova varredura sem HIGH/CRITICAL, backup
+restaurado em banco temporário e 111/111 verificações HTTPS aprovadas. Nenhuma
+migration ou registro operacional foi alterado pelo rollout. O erro do túnel
+anterior foi identificado e corrigido para a porta SSH dos metadados Oracle.
+
+A evidência e a atualização das matrizes estão no
+[PR #637](https://github.com/ifpebj-ti/controle-acesso-veiculos/pull/637).
+#613/3a5b00f recebeu revisão independente, mas sua interface continua candidata.
+O site não recebeu revisão de correções nem papel. Backup externo, TLS operado,
+observabilidade, carga e aceite institucional continuam separados.
