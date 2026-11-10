@@ -4,7 +4,8 @@
 > incorporam vínculo do JWT à família ativa, buscas literais, proteção da
 > identidade referenciada, datas válidas e no-store. Os 162 testes HTTPS da #657
 > passaram nos três perfis locais disponíveis; a conta fictícia de Porteiro é
-> pendência anterior. Não houve novo OAuth manual ou aceite institucional.
+> pendência anterior. José relatou login Google e continuidade após recarga;
+> não é observação independente do agente nem aceite institucional.
 > Auditoria original é material restrito. Snapshots históricos, credenciais,
 > borda e retestes adicionais continuam necessários. [Estado atual](Status-do-Projeto).
 

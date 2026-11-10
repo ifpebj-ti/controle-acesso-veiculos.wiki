@@ -28,7 +28,10 @@ As 162 verificações HTTPS cobriram Vigilante, Transporte e Administrador,
 autorização, CSRF/refresh/logout, revogação de access token após logout/reuso,
 isolamento de famílias, filtros literais, datas extremas e no-store. A conta
 fictícia de Porteiro já recusava login local antes da atualização; permanece
-uma pendência separada. Provedor Google habilitado não é novo login Google real.
+uma pendência separada. Após a promoção, José relatou login com sua conta Google
+previamente autorizada e continuidade como Porteiro após uma recarga. Esse
+relato do titular não é observação independente do agente nem conclusão de todo
+o roteiro OIDC.
 
 Backup foi criado e restaurado em banco temporário separado, com 20 migrations
 e 14 tabelas conferidas. O banco da aplicação não foi restaurado nem limpo.

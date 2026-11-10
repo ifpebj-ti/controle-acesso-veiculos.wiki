@@ -20,7 +20,9 @@ Esta wiki centraliza toda a documentação do projeto integrador: visão, requis
 > **162/162 verificações HTTPS aprovadas** nos três perfis locais disponíveis.
 > O frontend permanece `7dd02a6`; banco, configuração Google, segredos e chaveiro
 > foram preservados. A conta fictícia de Porteiro já estava indisponível antes
-> do deploy e não foi alterada. Não houve novo ensaio Google manual ou de tablet.
+> do deploy e não foi alterada. José relatou login Google autorizado e
+> continuidade como Porteiro após recarga; é relato do titular, sem observação
+> independente do agente ou novo teste de tablet.
 >
 > Backup foi restaurado em banco temporário isolado no mesmo host, com rollback
 > preparado. Isso não comprova backup externo, recuperação institucional ou
