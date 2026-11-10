@@ -14,56 +14,18 @@ na organização dos registros e na segurança do campus.
 
 Esta wiki centraliza toda a documentação do projeto integrador: visão, requisitos, arquitetura, segurança, operação, testes e status das sprints.
 
-> **Estado de referência em 08/11/2026:** a `main` é `202a913`, após
-> #599, #595/#635/#532/#512/#517 e #627/#568/#629, preservando #621/#625 e
-> #619/#608/#616/#614. Tela cheia ainda não está no frontend hospedado.
-> A seleção explícita de conta Google está na main;
-> a promoção foi explícita, não automática pelo merge. A release publicada permanece
-> `0.4.0`; hospedagem conhecida: frontend candidato `7dd02a6` (#568 sobre 83492f7) e backend
-> candidato `5fa21bb` (promoção #628 verificada), com Google habilitado e banco preservado.
+> **Estado em 10/11/2026:** a main `2689402` incorpora as correções de sessão,
+> identidade histórica, filtros, datas e cache (#653/#654/#648/#651/#655).
+> O backend dessa fonte foi instalado e conferido na homologação pela #657:
+> **162/162 verificações HTTPS aprovadas** nos três perfis locais disponíveis.
+> O frontend permanece `7dd02a6`; banco, configuração Google, segredos e chaveiro
+> foram preservados. A conta fictícia de Porteiro já estava indisponível antes
+> do deploy e não foi alterada. Não houve novo ensaio Google manual ou de tablet.
 >
-> A auditoria executou 631 testes do frontend e 381 do backend candidato.
-> Doze de treze consultas reais passaram nos schemas; a lista de usuários
-> falhou por incompatibilidade tratada no #530 e depois instalada na composição 83492f7.
-> Essa incompatibilidade e sua classificação motivaram a #603; o complemento abaixo registra a correção instalada.
-> Seis consultas estavam vazias, portanto não comprovam itens populados.
->
-> José relatou entrada Google como Porteiro, continuidade em recargas e entrada
-> administrativa pela interface. Negação real de outra identidade, troca de
-> conta e homologação completa dos quatro perfis continuam pendentes.
-> Exportações PDF passaram nas verificações HTTP/formato; aparência não foi
-> revisada nessa auditoria. O ensaio de restauração no mesmo host não equivale
-> a backup externo ou RTO institucional.
->
-> A organização #605 classificou as 39 issues e os 17 PRs da fotografia em
-> [MVP veicular](https://github.com/ifpebj-ti/controle-acesso-veiculos/milestone/1),
-> [Unidade 2](https://github.com/ifpebj-ti/controle-acesso-veiculos/milestone/2) e
-> [evoluções futuras](https://github.com/ifpebj-ti/controle-acesso-veiculos/milestone/3).
-> A tarefa de organização não foi contada no inventário inicial. Não houve
-> encerramento fictício, merge ou deploy por organização.
->
-> Atualização de candidatos: o backend #607/1751960 implementa solicitação e
-> revisão de correções, com 431 testes completos aprovados. Ainda não está na
-> main ou na VM; exige interface compatível. O #609 preserva a autoria da saída
-> nesse candidato. Na composição #530/#608 foi reproduzido cancelamento de
-> mutação sem bloqueio de nova tentativa; correção e integração seguem pendentes.
-> O ajuste visual #596/97bf735 foi revisado no código, sem novo aceite visual.
->
-> **Atualização de 04/11:** os quatro perfis fictícios dos professores passaram
-> em login, resumo, CSRF/renovação e logout na API HTTPS. Cookies Secure/HttpOnly
-> preservados; operadores negados em `/users`, Administrador permitido. José
-> relatou entrada do Porteiro pela tela. Três contas operacionais sintéticas
-> possuem exceção local temporária até 00h de 05/11 (Brasília); contas reais
-> continuam Google. Credenciais permanecem privadas. Runtime 10.0.14, Trivy sem
-> HIGH/CRITICAL e SBOM SPDX gerado. A avaliação é controlada, não produção.
->
-> #530/da663dc corrigiu o cancelamento incerto com 78 testes focados na revisão
-> local com #608; a composição completa 83492f7 passou em 735 testes e foi instalada. #613 é a interface candidata de revisão
-> de correções, dependente do backend #607 e de ensaio integrado. José confirmou
-> lista/Nova conta/Alterar perfil após atualizar a tela. Consulte o status.
->
-> [Perguntas e decisões pendentes](Pendencias-e-Decisoes-2026-11-03) ·
-> [Status detalhado](Status-do-Projeto). O #585 continua somente ensaio, sem merge.
+> Backup foi restaurado em banco temporário isolado no mesmo host, com rollback
+> preparado. Isso não comprova backup externo, recuperação institucional ou
+> aprovação de produção. O candidato de validação de texto #659 ainda não está
+> incorporado nem instalado. Consulte o [Status do Projeto](Status-do-Projeto).
 
 ## 👥 Equipe do projeto
 

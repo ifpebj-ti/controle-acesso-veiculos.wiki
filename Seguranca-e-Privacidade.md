@@ -1,5 +1,13 @@
 # Segurança e Privacidade
 
+> **Atualização de 10/11/2026 — #658:** a main `2689402` e o backend instalado
+> incorporam vínculo do JWT à família ativa, buscas literais, proteção da
+> identidade referenciada, datas válidas e no-store. Os 162 testes HTTPS da #657
+> passaram nos três perfis locais disponíveis; a conta fictícia de Porteiro é
+> pendência anterior. Não houve novo OAuth manual ou aceite institucional.
+> Auditoria original é material restrito. Snapshots históricos, credenciais,
+> borda e retestes adicionais continuam necessários. [Estado atual](Status-do-Projeto).
+
 > **Revisão de 31/10/2026 — Issue #545:** Modelo STRIDE 3.8 incorporado pelo #541. Cadastro Google e regressões de protocolo não comprovam login real; ausência de alertas Dependabot em 31/10 não comprova ausência de vulnerabilidades. Não foram reduzidos escores de risco nem declarados aceites institucionais.
 > Estado consolidado e fontes: [Status do Projeto](Status-do-Projeto) e
 > [Auditoria da Wiki](Auditoria-da-Wiki-2026-10-31).

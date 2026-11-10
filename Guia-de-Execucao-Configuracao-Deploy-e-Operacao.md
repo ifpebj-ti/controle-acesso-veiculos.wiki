@@ -1,5 +1,13 @@
 # Guia de Execução, Configuração, Deploy e Operação
 
+> **Atualização de 10/11/2026 — #658:** backend `2689402` promovido pela #657,
+> frontend `7dd02a6` preservado; não são imagens de uma nova release estável.
+> Fonte, arquivo e ID da imagem foram conferidos, com scan/SBOM e rollback.
+> Configuração efetiva de Google, segredo e chaveiro foi preservada. O backup
+> foi restaurado em banco temporário no mesmo host; não é backup externo.
+> Nenhuma migration foi aplicada. Instruções e fotografias antigas abaixo devem
+> ser lidas com sua data. [Estado atual](Status-do-Projeto).
+
 > **Revisão de 31/10/2026 — Issue #545:** Main ad54c41 e imagens implantadas 0.4.0 são estados distintos. Há 20 migrations no código; a auditoria não executou deploy nem migration na VM. Use os comandos canônicos do README e runbooks versionados; blocos explicitamente previstos/históricos não são receitas de produção.
 > Estado consolidado e fontes: [Status do Projeto](Status-do-Projeto) e
 > [Auditoria da Wiki](Auditoria-da-Wiki-2026-10-31).

@@ -1,16 +1,55 @@
 # Status do Projeto
 
-**Versão do documento:** 1.47<br>
-**Data de referência:** 8 de novembro de 2026<br>
-**Main de referência:** `202a913` — inclui #599, após #595/#635/#532/#512/#517 e #627/#568/#629<br>
+**Versão do documento:** 1.48<br>
+**Data de referência:** 10 de novembro de 2026<br>
+**Main de referência:** `2689402` — inclui #653/#654/#648/#651/#655<br>
 **Release estável publicada:** tag anotada [`v0.4.0`](https://github.com/ifpebj-ti/controle-acesso-veiculos/releases/tag/v0.4.0) no commit `7c0619e`, preservada para rollback<br>
-**Última hospedagem identificada:** frontend `7dd02a6`, backend `5fa21bb`; atualização backend-only #628 verificada em 08/11, 111/111 checks HTTPS aprovados, Google/configuração/banco preservados<br>
+**Última hospedagem identificada:** frontend `7dd02a6`, backend `2689402`; promoção #657 em 10/11 com 162/162 verificações HTTPS nos três perfis locais disponíveis<br>
 **Situação:** MVP técnico integrado e implantado em homologação técnica; piloto observado e produção institucional permanecem pendentes
 
 Esta página é a referência canônica do estado atual. Os documentos detalhados
 preservam decisões e evolução acadêmica, mas, quando um trecho histórico divergir
 do estado implementado, prevalecem esta página, o código da `main`, as migrations
 versionadas e os checks do GitHub Actions.
+
+## Segurança e promoção — 10/11/2026
+
+Os PRs #653, #654, #648, #651 e #655 foram incorporados por José. A main
+`2689402` passou Backend, Containers, Dados fictícios e CodeQL. A composição
+local anterior passou 444 testes; não somar esse total aos testes das branches.
+
+A promoção backend-only #657 instalou a mesma fonte, imagem AMD64
+`sha256:92687203f8d3617ebc0f20c4ad7edd21906af10eb840fd8ff66690f0786f1c8e`.
+O artefato passou no Trivy sem HIGH/CRITICAL e possui SBOM externo. Frontend
+`7dd02a6`, PostgreSQL, variáveis e montagens protegidas foram preservados.
+Não houve migration, nova release estável nem atualização dos candidatos visuais.
+
+As 162 verificações HTTPS cobriram Vigilante, Transporte e Administrador,
+autorização, CSRF/refresh/logout, revogação de access token após logout/reuso,
+isolamento de famílias, filtros literais, datas extremas e no-store. A conta
+fictícia de Porteiro já recusava login local antes da atualização; permanece
+uma pendência separada. Provedor Google habilitado não é novo login Google real.
+
+Backup foi criado e restaurado em banco temporário separado, com 20 migrations
+e 14 tabelas conferidas. O banco da aplicação não foi restaurado nem limpo.
+Rollback foi preparado, não exercitado. Backup externo, RPO/RTO e operação
+institucional continuam pendentes.
+
+A proteção da identidade é contenção: impede renomear placa/identificação com
+vínculos, mas não implementa snapshots completos nem reconstrói fatos antigos.
+O #659/#656 acrescenta validação NUL em fronteiras delimitadas, com 458 testes
+locais aprovados; ainda é candidato e não está nesta hospedagem. Controles de
+credenciais, borda e demais achados seguem no plano, sem afirmar segurança 100%.
+
+Os PRs de revisão de correções #607/#613, papel #611 e a pilha visual/login
+#474/#494/#596 permanecem entregas distintas. Não foram incorporados no rollout.
+O relatório externo original continua restrito; a Wiki contém apenas síntese
+sanitizada e evidências técnicas. Rastreamento desta sincronização: #658.
+
+## Histórico preservado
+
+As seções datadas abaixo descrevem fotografias anteriores. Para o estado atual,
+prevalecem o cabeçalho e a promoção de 10/11 acima.
 
 ## Merges conferidos — 08/11/2026
 

@@ -1,5 +1,14 @@
 # Estratégia de Testes
 
+> **Atualização de 10/11/2026 — #658:** a composição dos cinco incrementos
+> incorporados passou 444 testes backend e build Release sem avisos/erros.
+> O candidato #659 passou 458 testes em outra fonte; não está instalado.
+> A promoção #657 passou 162 verificações HTTPS em Vigilante, Transporte e
+> Administrador. Porteiro local ficou bloqueado por estado preexistente, não
+> contado como aprovado. Não somar suítes de snapshots distintos nem inferir
+> tablet, Google real, carga ou meta de cobertura a partir desses números.
+> [Estado e limites](Status-do-Projeto).
+
 > **Revisão de 31/10/2026 — Issue #545:** A execução backend 41217458021 (SHA a82c75e) aprovou 368 casos: 78 Domain, 90 Application e 200 integração. As baselines antigas abaixo são históricas. Meta vigente: 90% nos fluxos críticos, sem comprovação consolidada. #530 e #474 são candidatos distintos da main.
 > Estado consolidado e fontes: [Status do Projeto](Status-do-Projeto) e
 > [Auditoria da Wiki](Auditoria-da-Wiki-2026-10-31).
