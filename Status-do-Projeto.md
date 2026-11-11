@@ -1,8 +1,8 @@
 # Status do Projeto
 
-**Versão do documento:** 1.49<br>
-**Data de referência:** 10 de novembro de 2026<br>
-**Main de referência:** `dc8a91e` — inclui #639/#640/#641/#642/#659/#660 e as correções de segurança anteriores<br>
+**Versão do documento:** 1.50<br>
+**Data de referência:** 11 de novembro de 2026<br>
+**Main de referência:** `3306b8e` — inclui #664/#666/#670 e os merges anteriores de manutenção/segurança<br>
 **Release estável publicada:** tag anotada [`v0.4.0`](https://github.com/ifpebj-ti/controle-acesso-veiculos/releases/tag/v0.4.0) no commit `7c0619e`, preservada para rollback<br>
 **Última hospedagem identificada:** frontend `7dd02a6`, backend `2689402`; promoção #657 em 10/11 com 162/162 verificações HTTPS nos três perfis locais disponíveis<br>
 **Situação:** MVP técnico integrado e implantado em homologação técnica; piloto observado e produção institucional permanecem pendentes
@@ -11,6 +11,47 @@ Esta página é a referência canônica do estado atual. Os documentos detalhado
 preservam decisões e evolução acadêmica, mas, quando um trecho histórico divergir
 do estado implementado, prevalecem esta página, o código da `main`, as migrations
 versionadas e os checks do GitHub Actions.
+
+## Delta de segurança e continuidade — 11/11 (#678)
+
+A main incorporou #664/#666/#670. O backend #668 foi sincronizado por merge
+regular em `3e057ade`, com 477 testes finais aprovados. O #530 recebeu main sem
+conflitos em `4c99a442`, com 749 testes, lint e build aprovados; 16 arquivos de
+código/teste do recorte permanecem idênticos ao snapshot anterior. Seus ensaios
+humanos mantêm a autoria e o ambiente originais. Novos checks são independentes
+dos antigos; o #530 está temporariamente draft pelos gates da base.
+
+O novo #672/`dd5cf90` prepara a reativação Local/Google, mas ainda não a monta
+na tela administrativa enquanto o contrato do #530 não estiver incorporado.
+Revisão independente: 48 testes focados aprovados; não é ensaio API ou UI
+hospedada. #668/#672 continuam draft pela integração restante.
+
+A varredura atual da imagem AMD64 com runtime 10.0.14 identificou três HIGH
+no Trivy: CVE-2026-114146, CVE-2026-114147 e CVE-2026-114149. A Microsoft
+publicou o patch 10.0.15 em 10/11. O advisory 114146 é Critical na fonte do
+fornecedor e trata SignalR; a busca estática limitada não encontrou esse fluxo
+no backend. Inventário não comprova exploração. Esse delta não reclassifica
+retroativamente os 28 itens do relatório externo.
+
+O [#675](https://github.com/ifpebj-ti/controle-acesso-veiculos/pull/675) atualiza
+o runtime: imagem AMD64 construída, usuário 1654, scanner sem HIGH/CRITICAL e
+SBOM SPDX de 134 pacotes. O [#676](https://github.com/ifpebj-ti/controle-acesso-veiculos/pull/676)
+trata refresh APT estrito e limitado, empilhado explicitamente sobre #675; a
+composição AMD64 também passou no scanner. O ensaio offline falhou como esperado
+após três tentativas, antes da instalação, sem reduzir TLS ou versões mínimas.
+CI de ambas arquiteturas e aceite dos PRs devem ser conferidos no SHA correto.
+
+A falha anterior do smoke #672 e a inicialização fictícia do #530 tiveram DNS
+comprovado na consulta aos repositórios Ubuntu. Não são defeitos de frontend
+inferidos. Não atribuir todas as falhas históricas a essa causa sem seus logs.
+
+**A hospedagem continua backend `2689402` / frontend `7dd02a6`, com runtime
+10.0.14 como último identificado. O patch candidato não foi implantado.** A
+promoção protegida está na [#677](https://github.com/ifpebj-ti/controle-acesso-veiculos/issues/677),
+com preservação de banco, frontend, configuração, backup e rollback. Primeiro
+incorporar a correção revisada, depois promover e retestar. Não ignorar os gates
+para liberar os candidatos anteriores. Percentuais de referência mantidos:
+82% ±8 pontos funcionais e 65% ±5 pontos na Unidade 2; não são escores de segurança.
 
 ## Preparação de 11/11 — sincronização #671
 
