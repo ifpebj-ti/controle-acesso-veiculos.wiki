@@ -1,16 +1,54 @@
 # Status do Projeto
 
-**Versão do documento:** 1.51<br>
+**Versão do documento:** 1.52<br>
 **Data de referência:** 11 de novembro de 2026<br>
-**Main de referência:** `3481afa` — inclui #675/#676, #664/#666/#670 e os merges anteriores de manutenção/segurança<br>
+**Main de referência:** `812b71e` — inclui #682/#683, #675/#676 e os merges anteriores de manutenção/segurança<br>
 **Release estável publicada:** tag anotada [`v0.4.0`](https://github.com/ifpebj-ti/controle-acesso-veiculos/releases/tag/v0.4.0) no commit `7c0619e`, preservada para rollback<br>
-**Última hospedagem identificada:** frontend `7dd02a6`, backend `2689402`; promoção #657 em 10/11 com 162/162 verificações HTTPS nos três perfis locais disponíveis<br>
+**Última hospedagem identificada:** frontend `7dd02a6`, backend `812b71e`, runtime 10.0.15; promoção #677 em 11/11 com 162/162 verificações HTTPS nos três perfis locais disponíveis<br>
 **Situação:** MVP técnico integrado e implantado em homologação técnica; piloto observado e produção institucional permanecem pendentes
 
 Esta página é a referência canônica do estado atual. Os documentos detalhados
 preservam decisões e evolução acadêmica, mas, quando um trecho histórico divergir
 do estado implementado, prevalecem esta página, o código da `main`, as migrations
 versionadas e os checks do GitHub Actions.
+
+## Runtime instalado e qualidade após os merges — 11/11 (#677/#684)
+
+José incorporou #682/#683, e a main é `812b71e`. A promoção #677 instalou o
+backend dessa fonte com ASP.NET Core/.NET 10.0.15, APT/libapt 2.8.4ubuntu0.1 e UID 1654. ID conferido: `sha256:05afe7c4580b4e215d58aad61f4ccef0a00f9d83fc70e3b80e1619be9b97d1f0`.
+Frontend `7dd02a6` e PostgreSQL não foram recriados. Configuração protegida,
+Google, janela de contas fictícias, proxy, key ring e hardening preservados.
+Não foram aplicadas migrations nem redefinidas contas ou credenciais.
+
+Imagem AMD64 analisada por Trivy 0.76.1 sem HIGH/CRITICAL, SBOM SPDX externo de
+134 pacotes. Backup local de 101.023 bytes restaurado em banco temporário,
+conferindo 20 migrations e 14 tabelas; não é backup externo. O rollback chegou
+a ser acionado por uma conferência excessiva dos metadados de versão do runtime
+e funcionou; a conferência foi corrigida sem dispensar validações do ambiente
+da aplicação, e a nova promoção foi concluída. Túnel/sessão Bastion temporários
+e endereço cliente adicional foram encerrados e conferidos.
+
+Passaram 162/162 verificações HTTPS nos três perfis locais disponíveis:
+Vigilante, Transporte e Administrador. Foram testados sessão, CSRF, renovação,
+logout/reuso, autorização, consultas, limites e PDFs. Porteiro local permanece
+indisponível pela mudança de método pré-existente; não foi alterado para fabricar
+o ensaio. Não houve novo teste manual Google, tablet ou Narrador pelo agente.
+A confirmação Google pós-promoção foi solicitada ao titular e fica separada
+até haver resposta. Não declarar os quatro perfis locais validados.
+
+A conferência #684 registra análise CodeQL C# da main e inventário oficial de
+Code Quality com nove notes de Reliability, sem os dois warnings #25/#26. Pela
+métrica oficial, isso corresponde a Good; não é observação visual do painel nem
+certificação de segurança. Nenhum finding foi descartado ou regra suprimida.
+
+A release estável continua `0.4.0`; `0.5.0` foi preparada somente em draft,
+sem tag criada, na #686. A hospedagem continua identificada por imagens
+operacionais candidatas. A release conjunta precisa concluir a composição
+revisada do frontend Google/contas, ausente da main; não substituir o frontend
+hospedado cegamente. Critérios operacionais e percentuais mantidos: cerca de
+82% ±8 pontos funcionais e 65% ±5 pontos da Unidade 2.
+
+Os trechos seguintes preservam fotografias anteriores à promoção atual.
 
 ## Após os merges de segurança — 11/11 (#685)
 

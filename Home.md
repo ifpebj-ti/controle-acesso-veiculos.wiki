@@ -1,12 +1,13 @@
 # 🚗 Controle de Acesso de Veículos
 
-> **Atualização de 11/11/2026 — #685:** main `3481afa`, após #675/#676.
-> Runtime 10.0.15 e refresh APT estrito já estão incorporados; a promoção à VM
-> continua pendente na #677. A release estável ainda é `0.4.0`; #683 prepara
-> changelog e cadência de releases. #682 corrige os warnings de Reliability e
-> #684 acompanhará a nota após o scan da main. Foram removidas 99 branches locais
-> incorporadas; exclusão automática remota confirmada. Estado e limites no
-> [Status do Projeto](Status-do-Projeto).
+> **Atualização de 11/11/2026 — #677:** backend `812b71e` promovido e runtime
+> 10.0.15 conferido na VM; frontend `7dd02a6` e banco preservados. Passaram
+> 162/162 verificações HTTPS nos três perfis locais disponíveis, com backup
+> restaurado em banco temporário e acesso administrativo temporário encerrado.
+> A main inclui #682/#683; Code Quality passou de dois warnings e nove notes
+> para nove notes, classificação compatível com Good pela métrica oficial.
+> Release estável ainda `0.4.0`; `0.5.0` está apenas em draft na #686.
+> Detalhes e limites no [Status do Projeto](Status-do-Projeto).
 
 > **Atualização de 10/11/2026 — #671:** main `dc8a91e`, após #639/#640/#641/#642/#659/#660.
 > A hospedagem permanece frontend `7dd02a6` / backend `2689402`; merge não faz deploy
