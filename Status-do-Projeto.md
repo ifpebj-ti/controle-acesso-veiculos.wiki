@@ -1,8 +1,8 @@
 # Status do Projeto
 
-**Versão do documento:** 1.50<br>
+**Versão do documento:** 1.51<br>
 **Data de referência:** 11 de novembro de 2026<br>
-**Main de referência:** `3306b8e` — inclui #664/#666/#670 e os merges anteriores de manutenção/segurança<br>
+**Main de referência:** `3481afa` — inclui #675/#676, #664/#666/#670 e os merges anteriores de manutenção/segurança<br>
 **Release estável publicada:** tag anotada [`v0.4.0`](https://github.com/ifpebj-ti/controle-acesso-veiculos/releases/tag/v0.4.0) no commit `7c0619e`, preservada para rollback<br>
 **Última hospedagem identificada:** frontend `7dd02a6`, backend `2689402`; promoção #657 em 10/11 com 162/162 verificações HTTPS nos três perfis locais disponíveis<br>
 **Situação:** MVP técnico integrado e implantado em homologação técnica; piloto observado e produção institucional permanecem pendentes
@@ -11,6 +11,35 @@ Esta página é a referência canônica do estado atual. Os documentos detalhado
 preservam decisões e evolução acadêmica, mas, quando um trecho histórico divergir
 do estado implementado, prevalecem esta página, o código da `main`, as migrations
 versionadas e os checks do GitHub Actions.
+
+## Após os merges de segurança — 11/11 (#685)
+
+José incorporou #676 à branch do #675 e depois #675 à main `3481afa`.
+Runtime 10.0.15 e refresh APT estrito com tentativas limitadas estão no código
+incorporado. A hospedagem identificada continua frontend `7dd02a6` / backend
+`2689402`, com runtime 10.0.14 como último conferido; #677 ainda precisa promover
+e verificar a imagem no servidor. Não houve nova release nesta tarefa.
+
+A limpeza #679 removeu 99 referências locais incorporadas e preservou 40
+pastas de worktree no mesmo SHA. Nenhuma pasta ou volume foi apagado. Branches
+remotas de PRs em andamento e commits não incorporados foram preservados;
+`delete_branch_on_merge` já estava habilitado e foi reconfirmado. O GitHub
+removeu automaticamente a branch remota do #675 após a incorporação.
+
+O #682 corrige ownership/descarte de duas fábricas dos testes OIDC: 21 testes
+locais e build passaram, sem mudar regras de autenticação. A API de Code Quality
+tinha dois warnings e nove notes de Reliability. A nota Good ainda não foi
+observada; a conferência após incorporação e novo scan está na #684.
+
+O #683 reconcilia o changelog desde v0.4.0 e propõe releases menores e frequentes.
+O lote funcional acumulado propõe `0.5.0`, seguido de patches quando adequados.
+Isso ainda não publica tag ou imagens. A main não contém toda a interface
+Google/contas presente no candidato hospedado: promover ambos os serviços
+cegamente causaria regressão. A correção urgente de runtime permanece separada
+da composição final da release. Os PRs #682/#683 ainda aguardam incorporação e
+checks no SHA final; isso não altera os percentuais de referência.
+
+Os trechos abaixo preservam o contexto e os snapshots anteriores.
 
 ## Delta de segurança e continuidade — 11/11 (#678)
 

@@ -1,10 +1,12 @@
 # 🚗 Controle de Acesso de Veículos
 
-> **Atualização de 11/11/2026 — #678:** main `3306b8e`, após #664/#666/#670.
-> A nova varredura encontrou avisos do runtime 10.0.14; #675/#676 já têm imagens
-> candidatas AMD64 corrigidas, sem HIGH/CRITICAL no scanner local. O site ainda
-> não recebeu essa promoção (#677). #530/#668 foram sincronizados e #672 continua
-> sem montagem na tela. Fontes, limites e ordem segura no [Status do Projeto](Status-do-Projeto).
+> **Atualização de 11/11/2026 — #685:** main `3481afa`, após #675/#676.
+> Runtime 10.0.15 e refresh APT estrito já estão incorporados; a promoção à VM
+> continua pendente na #677. A release estável ainda é `0.4.0`; #683 prepara
+> changelog e cadência de releases. #682 corrige os warnings de Reliability e
+> #684 acompanhará a nota após o scan da main. Foram removidas 99 branches locais
+> incorporadas; exclusão automática remota confirmada. Estado e limites no
+> [Status do Projeto](Status-do-Projeto).
 
 > **Atualização de 10/11/2026 — #671:** main `dc8a91e`, após #639/#640/#641/#642/#659/#660.
 > A hospedagem permanece frontend `7dd02a6` / backend `2689402`; merge não faz deploy
