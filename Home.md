@@ -1,5 +1,12 @@
 # 🚗 Controle de Acesso de Veículos
 
+> **Atualização de 10/11/2026 — #671:** main `dc8a91e`, após #639/#640/#641/#642/#659/#660.
+> A hospedagem permanece frontend `7dd02a6` / backend `2689402`; merge não faz deploy
+> automático. Correções instaladas, novos candidatos e o balanço para 11/11 estão
+> separados no [Status do Projeto](Status-do-Projeto). #664 e #666 estão em revisão;
+> #668 é backend candidato de recuperação Local, dependente da interface #669.
+> Não houve novo aceite institucional nem encerramento integral do relatório externo.
+
 ### 📍 Bem-vindo(a) à Wiki do Projeto Integrador — Controle de Acesso de Veículos
 
 ## Sobre o projeto

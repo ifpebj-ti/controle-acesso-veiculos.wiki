@@ -1,8 +1,8 @@
 # Status do Projeto
 
-**Versão do documento:** 1.48<br>
+**Versão do documento:** 1.49<br>
 **Data de referência:** 10 de novembro de 2026<br>
-**Main de referência:** `2689402` — inclui #653/#654/#648/#651/#655<br>
+**Main de referência:** `dc8a91e` — inclui #639/#640/#641/#642/#659/#660 e as correções de segurança anteriores<br>
 **Release estável publicada:** tag anotada [`v0.4.0`](https://github.com/ifpebj-ti/controle-acesso-veiculos/releases/tag/v0.4.0) no commit `7c0619e`, preservada para rollback<br>
 **Última hospedagem identificada:** frontend `7dd02a6`, backend `2689402`; promoção #657 em 10/11 com 162/162 verificações HTTPS nos três perfis locais disponíveis<br>
 **Situação:** MVP técnico integrado e implantado em homologação técnica; piloto observado e produção institucional permanecem pendentes
@@ -11,6 +11,34 @@ Esta página é a referência canônica do estado atual. Os documentos detalhado
 preservam decisões e evolução acadêmica, mas, quando um trecho histórico divergir
 do estado implementado, prevalecem esta página, o código da `main`, as migrations
 versionadas e os checks do GitHub Actions.
+
+## Preparação de 11/11 — sincronização #671
+
+A main já recebeu os merges de manutenção, validação textual e registro da
+promoção citados acima. Isso **não** alterou automaticamente o site: backend
+instalado `2689402` e frontend `7dd02a6` continuam sendo as últimas fontes
+identificadas. A extensão NUL da #659 ainda não foi promovida nesta tarefa.
+
+O #664 está ready para revisão após 470 testes e checks aprovados; o #666 está
+ready no recorte de orientação de conflito de veículo, com testes e ensaios
+locais atribuídos. O #645 ainda depende da consulta autenticada em candidato
+HTTPS. O #668/`99e6846` implementa recuperação segura na reativação Local, com
+465 testes finais aprovados, mas permanece draft por depender da interface #669;
+nenhuma conta compartilhada foi alterada. Esses totais pertencem a fontes
+diferentes e não devem ser somados.
+
+O [balanço semanal proposto no #670](https://github.com/ifpebj-ti/controle-acesso-veiculos/pull/670)
+separa avanços desde 04/11, relatório externo sanitizado e pendências. Roteiro
+privado de apresentação preparado sem credenciais. A estimativa funcional
+permanece cerca de 82% ±8 pontos; Unidade 2, 65% ±5 pontos. A diferença para os
+79% anteriores vem do crédito parcial do papel na matriz, não da contagem de
+commits de segurança.
+
+A verificação pública de 10/11 às 23h38 (UTC−3) recebeu 200 no login, readiness e
+provedores, com TLS verificado e Google habilitado. Não foi novo teste de login
+ou aceite institucional. Restam correções/retestes do relatório, integração dos
+candidatos e evidências operacionais de backup externo, recuperação, carga,
+monitoramento e renovação TLS. O parecer favorável não encerra os 28 itens.
 
 ## Segurança e promoção — 10/11/2026
 
