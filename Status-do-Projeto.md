@@ -33,8 +33,10 @@ Vigilante, Transporte e Administrador. Foram testados sessão, CSRF, renovação
 logout/reuso, autorização, consultas, limites e PDFs. Porteiro local permanece
 indisponível pela mudança de método pré-existente; não foi alterado para fabricar
 o ensaio. Não houve novo teste manual Google, tablet ou Narrador pelo agente.
-A confirmação Google pós-promoção foi solicitada ao titular e fica separada
-até haver resposta. Não declarar os quatro perfis locais validados.
+José confirmou em 11/11 que continuou como Porteiro após login Google autorizado
+e uma recarga, no frontend `7dd02a6` / backend `812b71e`. É relato do titular,
+não observação independente do agente ou teste de carga; não comprova outros
+cenários OAuth. Não declarar os quatro perfis locais validados.
 
 A conferência #684 registra análise CodeQL C# da main e inventário oficial de
 Code Quality com nove notes de Reliability, sem os dois warnings #25/#26. Pela
