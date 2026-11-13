@@ -1,8 +1,8 @@
 # Status do Projeto
 
-**Versão do documento:** 1.52<br>
-**Data de referência:** 11 de novembro de 2026<br>
-**Main de referência:** `812b71e` — inclui #682/#683, #675/#676 e os merges anteriores de manutenção/segurança<br>
+**Versão do documento:** 1.53<br>
+**Data de referência:** 13 de novembro de 2026<br>
+**Main de referência:** `8b61ccd` — inclui #695/#696/#697/#700/#701 e os incrementos anteriores<br>
 **Release estável publicada:** tag anotada [`v0.4.0`](https://github.com/ifpebj-ti/controle-acesso-veiculos/releases/tag/v0.4.0) no commit `7c0619e`, preservada para rollback<br>
 **Última hospedagem identificada:** frontend `7dd02a6`, backend `812b71e`, runtime 10.0.15; promoção #677 em 11/11 com 162/162 verificações HTTPS nos três perfis locais disponíveis<br>
 **Situação:** MVP técnico integrado e implantado em homologação técnica; piloto observado e produção institucional permanecem pendentes
@@ -11,6 +11,50 @@ Esta página é a referência canônica do estado atual. Os documentos detalhado
 preservam decisões e evolução acadêmica, mas, quando um trecho histórico divergir
 do estado implementado, prevalecem esta página, o código da `main`, as migrations
 versionadas e os checks do GitHub Actions.
+
+## Contratos e gates incorporados — 13/11/2026 (#706)
+
+A main incorpora os PRs #696 (doze categorias), #695 (pré-cadastro veicular e
+sugestões), #700 (funções do Transporte), #697 (cobertura backend) e #701
+(automação revisável de releases). O código da API e os contratos correspondentes
+estão disponíveis para a integração. A promoção da hospedagem exige a composição
+final e revisão na #686.
+
+Transporte e Administrador mantêm condutores vinculados e veículos particulares.
+O cadastro exige nascimento conferido e idade mínima de 18 anos para o condutor.
+Maioridade não comprova CNH. A data de nascimento é omitida das listas e da
+auditoria desse cadastro. O vínculo Federal significa Servidor federal.
+A pessoa e o objetivo continuam sujeitos à confirmação da portaria.
+Sugestões de visita diária pertencem ao operador e expiram na meia-noite
+institucional. Os movimentos históricos ficam preservados.
+
+O Transporte recebe operação de acessos, manutenção de eventos e consulta de
+relatórios/auditoria. Gestão de contas/perfis/credenciais é exclusiva do
+Administrador. A confirmação de exportação PDF para conta Google é acompanhada
+na #699. A navegação do frontend é tratada na #703/#705.
+
+A execução backend [43343801016](https://github.com/ifpebj-ti/controle-acesso-veiculos/actions/runs/43343801016)
+passou na main `8b61ccd`, com 88 testes Domain, 141 Application e 285 de integração.
+O resumo de cobertura, artefato `13999454597`, mede **8938/9559 linhas (93,50%)**
+com três relatórios únicos. O piso consolidado é 70%, excluindo testes e código
+EF gerado. O recorte crítico de 90% e o frontend continuam na #499/#507.
+
+O Projects privado existente #43 foi reconciliado na #692, preservando os 380
+itens originais. A #701 prepara proposta de versão/changelog com revisão humana,
+tag imutável e release após os manifests verificados. A primeira execução real
+está na #686. A presença da automação na main não publica uma versão por si só.
+
+A revisão local conjunta inclui #474/#494/#596/#567/#592/#530 e os três novos
+frontends #702/#704/#705. Passaram 893 testes em 73 arquivos, lint e build.
+Foram executadas 25 verificações dos serviços reais do frontend contra a API
+main com PostgreSQL descartável. O conector de navegador estava indisponível.
+A execução comprova contratos/serviços, e o ensaio autenticado pela interface
+HTTPS, tablet e Narrador mantém suas pendências e atribuições específicas.
+
+A #668 foi sincronizada com a main e passou 292 testes de integração no candidato.
+A recuperação Local ainda depende da interface #672 e da validação integrada.
+Correções revisadas #607/#613, papel #611, backup externo/PITR, observabilidade,
+carga e renovação automática de TLS continuam com seus critérios próprios.
 
 ## Runtime instalado e qualidade após os merges — 11/11 (#677/#684)
 

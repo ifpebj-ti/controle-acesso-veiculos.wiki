@@ -1,5 +1,18 @@
 # Arquitetura de Software — arc42
 
+## Contratos incorporados em 13/11/2026 — #706
+
+A main `8b61ccd` mantém o monólito modular. CampusDrivers acrescenta o caso de uso
+de cadastro de condutores e sugestões, distribuído entre Domain, Application,
+Infrastructure e API. Reutiliza as entidades existentes e usa transações com
+auditoria. O contrato possui busca paginada e sugestões limitadas a dez itens.
+A idade é validada no servidor pelo dia institucional.
+
+As políticas do Transporte seguem a matriz #700. ManageUsers permanece exclusivo
+do Administrador. O gate backend #697 consolida linhas cobertas e a automação
+#701 prepara/publica releases revisadas. A topologia de hospedagem continua
+conforme a última promoção registrada no [Status](Status-do-Projeto).
+
 > **Revisão de 31/10/2026 — Issue #545:** Arquitetura na main `ad54c41`: 20 migrations, temas ativos, relatórios e governança de contas no backend. A hospedagem continua 0.4.0; Google real e interface de alteração de perfis permanecem candidatos.
 > Estado consolidado e fontes: [Status do Projeto](Status-do-Projeto) e
 > [Auditoria da Wiki](Auditoria-da-Wiki-2026-10-31).

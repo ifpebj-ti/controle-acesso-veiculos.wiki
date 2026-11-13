@@ -1,5 +1,21 @@
 # Modelo de Dados — Controle de Acesso de Veículos
 
+## Estado físico da main em 13/11/2026
+
+A main `8b61ccd` possui **22 migrations**. As duas novas migrations aditivas do
+#695 acrescentam em Pessoa o nascimento, estado do cadastro e responsável/data
+da conferência. Acrescentam a restrição de completude do cadastro ativo e índice
+para consultas diárias. Pessoa, Veiculo e PessoaVeiculo são reutilizados.
+Os dados antigos recebem campos opcionais/estado inicial desativado. O histórico
+não concede automaticamente vínculo com o campus. A desativação do pré-cadastro
+preserva a conta de login e os movimentos históricos.
+
+As migrations foram testadas em PostgreSQL descartável. A hospedagem conhecida
+`812b71e` tem 20 migrations e ainda depende da promoção da #686 para esse schema.
+O [contrato versionado](https://github.com/ifpebj-ti/controle-acesso-veiculos/blob/main/docs/development/campus-driver-registry-contract.md)
+descreve a minimização dos campos retornados. A proposta conceitual histórica
+abaixo mantém seu snapshot e sua numeração original.
+
 > **Revisão de 31/10/2026 — Issue #545:** O inventário físico foi conferido no DbContext (13 entidades), snapshot e 20 migrations da main ad54c41. UUIDs e SQL da proposta histórica não são o esquema executável. A auditoria não reaplicou migrations na VM.
 > Estado consolidado e fontes: [Status do Projeto](Status-do-Projeto) e
 > [Auditoria da Wiki](Auditoria-da-Wiki-2026-10-31).
@@ -10,7 +26,7 @@
 **Equipe:** José Ernandes Gonçalves Costa; Raíssa Beatriz Marinho dos Santos  
 **Cliente inicial:** Eurico Lopes — Setor de Transporte  
 **Versão do documento:** 1.3<br>
-**Status:** Modelo físico e 20 migrations implementados; homologação funcional e produção institucional pendentes<br>
+**Status:** Modelo físico e 22 migrations na main; schema novo com promoção pendente<br>
 **Data de referência:** 31 de outubro de 2026<br>
 **Issue relacionada:** #10 — Modelar entidades de dados  
 **Documentos relacionados:** MVP e Fluxo Digital; Requisitos e Backlog; Regras de Negócio; Arquitetura de Software — arc42; Segurança e Privacidade; Estratégia de Testes; Guia de Execução, Configuração, Deploy e Operação; Decisão de Stack Tecnológica<br>
@@ -21,7 +37,7 @@
 > não são o contrato físico atual nem devem ser executadas. O estado físico
 > autoritativo está na seção 3.3 e nas migrations versionadas no repositório.
 
-> **Baseline física atual:** 20 migrations estão na `main`. As migrations
+> **Baseline física histórica de 31/10:** 20 migrations estavam na `main`. As migrations
 > `PreventDuplicateOpenVehicleAccess` e
 > `PreventDuplicateOpenInstitutionalVehicleUsage` adicionam índices únicos
 > parciais que permitem somente um registro aberto por veículo em cada fluxo.
@@ -1033,7 +1049,7 @@ O feedback recebido provocou as seguintes decisões de modelagem:
 
 **Documento:** Modelo de Dados — Controle de Acesso de Veículos  
 **Versão:** 1.3<br>
-**Status:** Modelo físico e 20 migrations implementados; homologação funcional e produção institucional pendentes<br>
+**Status:** Modelo físico e 22 migrations na main; schema novo com promoção pendente<br>
 **Formulários considerados:** 7 de 7  
 **Núcleo do MVP:** Formulários nº 01 e nº 02  
 **Feedback do cliente:** Favorável à digitalização e à melhoria do processo atual  

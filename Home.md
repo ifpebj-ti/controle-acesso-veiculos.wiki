@@ -1,5 +1,13 @@
 # 🚗 Controle de Acesso de Veículos
 
+> **Estado conferido em 13/11/2026 — #706.** Main `8b61ccd`, após
+> #695/#696/#697/#700/#701. A API na main inclui cadastro de condutores,
+> sugestões diárias e ampliação das funções de negócio do Transporte.
+> A hospedagem conhecida é frontend `7dd02a6` e backend `812b71e`.
+> Os candidatos frontend #702/#704/#705 estão em validação. A release estável
+> é `0.4.0`; composição e promoção da próxima versão continuam na #686.
+> Consultar [Status do Projeto](Status-do-Projeto) para fonte e pendências.
+
 > **Atualização de 11/11/2026 — #677:** backend `812b71e` promovido e runtime
 > 10.0.15 conferido na VM; frontend `7dd02a6` e banco preservados. Passaram
 > 162/162 verificações HTTPS nos três perfis locais disponíveis, com backup
@@ -30,7 +38,7 @@ na organização dos registros e na segurança do campus.
 
 Esta wiki centraliza toda a documentação do projeto integrador: visão, requisitos, arquitetura, segurança, operação, testes e status das sprints.
 
-> **Estado em 10/11/2026:** a main `2689402` incorpora as correções de sessão,
+> **Fotografia histórica de 10/11/2026:** a main `2689402` incorpora as correções de sessão,
 > identidade histórica, filtros, datas e cache (#653/#654/#648/#651/#655).
 > O backend dessa fonte foi instalado e conferido na homologação pela #657:
 > **162/162 verificações HTTPS aprovadas** nos três perfis locais disponíveis.

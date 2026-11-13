@@ -1,5 +1,20 @@
 # Segurança e Privacidade
 
+## Cadastro e autorização — main 8b61ccd, revisão de 13/11/2026
+
+O nascimento conferido é utilizado no cadastro do condutor para a regra de
+maioridade. Listas, sugestões e payload de auditoria omitem esse campo. A
+conferência do responsável não constitui validação automática de documento/CNH.
+A política de retenção desse dado cadastral precisa ser revisada com o responsável
+institucional antes de uso real. A retenção de movimentos por cinco anos não
+define automaticamente a retenção de todos os dados cadastrais.
+
+Sugestões de visitas do dia são limitadas ao operador. A expiração da sugestão
+preserva o histórico persistido. As transações preservam cadastro/vínculo/auditoria
+em conjunto. A ampliação do Transporte mantém a gestão de contas exclusiva do
+Administrador e a confirmação PDF compatível com o método atual. A confirmação
+federada está na #699. [Contratos e ameaças](https://github.com/ifpebj-ti/controle-acesso-veiculos/blob/main/docs/security/threat-model.md).
+
 > **Atualização de 10/11/2026 — #658:** a main `2689402` e o backend instalado
 > incorporam vínculo do JWT à família ativa, buscas literais, proteção da
 > identidade referenciada, datas válidas e no-store. Os 162 testes HTTPS da #657

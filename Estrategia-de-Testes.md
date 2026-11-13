@@ -1,5 +1,11 @@
 # Estratégia de Testes
 
+> **Cobertura publicada em 13/11/2026 — #697/#706.** O gate da main `8b61ccd`
+> passou na execução 43343801016. O backend mede 8938/9559 linhas, **93,50%**,
+> com testes e migrations geradas excluídos. Domain 92,59%, Application 94,72%,
+> Infrastructure 95,62% e API 89,90%. O piso global é 70%. A meta crítica de 90%
+> e o frontend permanecem na #499/#507. [Método e artefato](https://github.com/ifpebj-ti/controle-acesso-veiculos/blob/main/docs/development/backend-coverage-gate.md).
+
 > **Atualização de 10/11/2026 — #658:** a composição dos cinco incrementos
 > incorporados passou 444 testes backend e build Release sem avisos/erros.
 > O candidato #659 passou 458 testes em outra fonte; não está instalado.
@@ -623,7 +629,7 @@ A estratégia recomendada é priorizar testes unitários e de integração, mant
 |---|---|---|---|
 | CT-PER-01 | Porteiro registra entrada | Operação permitida conforme perfil aprovado | Integração |
 | CT-PER-02 | Porteiro tenta alterar perfil de usuário | Operação bloqueada | Segurança |
-| CT-PER-03 | Setor de Transporte consulta histórico geral | Leitura permitida sem conceder entrada, saída ou encerramento excepcional | Implementado na #80 e preservado na #341 |
+| CT-PER-03 | Setor de Transporte opera acessos e consulta histórico | Entrada, saída e encerramento excepcional justificado permitidos conforme decisão de 12/11 | Backend #700 na main; interface #705 em validação |
 | CT-PER-04 | Usuário sem permissão tenta corrigir registro | Operação bloqueada | Segurança |
 | CT-PER-05 | Usuário sem permissão tenta exportar dados | Operação bloqueada | Segurança |
 | CT-PER-06 | Administrador consulta auditoria | Filtros, paginação, ator humano/sistema e não exposição validados | Implementado na #78 |
@@ -913,10 +919,11 @@ Esses critérios estão alinhados à Definition of Done do projeto.
 
 ### 18.1. Meta acadêmica vigente
 
-A Unidade 2 exige pelo menos **90% nos componentes e fluxos críticos**. A proposta
-antiga de 70% foi substituída por esse critério; não há medição consolidada que
-comprove seu cumprimento. A Issue #499 e o candidato #507 tratam o recorte, os
-comandos e gates progressivos. Draft ou ferramenta configurada não prova 90%.
+A Unidade 2 exige pelo menos **90% nos componentes e fluxos críticos**. A main
+agora também possui o piso global de linhas backend de 70%, incorporado pelo
+#697 e executado com 93,50% em 8b61ccd. A Issue #499 e o candidato #507 tratam
+o recorte crítico e o frontend. O percentual global de linhas não comprova
+a cobertura de cada fluxo crítico ou de seus ramos.
 
 O recorte deve incluir autenticação, autorização, sessão, acessos gerais,
 utilização institucional, integridade, auditoria e relatórios, com exclusões

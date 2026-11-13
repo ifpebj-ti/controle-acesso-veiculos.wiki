@@ -1,5 +1,22 @@
 # Requisitos e Backlog
 
+## Incremento veicular confirmado em 12/11 e incorporado à main
+
+A main `8b61ccd` contém doze categorias, incluindo Aluno, Terceirizado e Federal.
+O rótulo de apresentação de Federal é Servidor federal. Categoria de um acesso e
+vínculo cadastral da pessoa possuem finalidades diferentes.
+
+Transporte/Administrador mantêm o cadastro de condutores adultos com nascimento
+conferido, nome, vínculo, placa e tipo do veículo. A busca da entrada sugere
+cadastros ativos e visitas do próprio operador no dia institucional. A portaria
+confirma condutor e objetivo, e a submissão registra um novo movimento. A
+sugestão diária expira na meia-noite local, preservando o histórico de movimentos.
+
+Transporte recebe funções de negócio de operação, eventos, relatórios e leitura
+de auditoria. Administrador governa contas, perfis e credenciais. A confirmação
+PDF de Transporte Google está na #699. As interfaces são os candidatos
+#702/#704/#705. O estado de integração e promoção está no [Status](Status-do-Projeto).
+
 > **Organização em 03/11/2026 — #605:** a fotografia de 39 issues e 17 PRs foi
 > classificada em [estabilização veicular](https://github.com/ifpebj-ti/controle-acesso-veiculos/milestone/1),
 > [Unidade 2](https://github.com/ifpebj-ti/controle-acesso-veiculos/milestone/2) e
