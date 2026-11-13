@@ -1,8 +1,8 @@
 # Status do Projeto
 
-**Versão do documento:** 1.53<br>
+**Versão do documento:** 1.54<br>
 **Data de referência:** 13 de novembro de 2026<br>
-**Main de referência:** `8b61ccd` — inclui #695/#696/#697/#700/#701 e os incrementos anteriores<br>
+**Main de referência:** `8ad5dba` — inclui #530/#474/#707 e #695/#696/#697/#700/#701<br>
 **Release estável publicada:** tag anotada [`v0.4.0`](https://github.com/ifpebj-ti/controle-acesso-veiculos/releases/tag/v0.4.0) no commit `7c0619e`, preservada para rollback<br>
 **Última hospedagem identificada:** frontend `7dd02a6`, backend `812b71e`, runtime 10.0.15; promoção #677 em 11/11 com 162/162 verificações HTTPS nos três perfis locais disponíveis<br>
 **Situação:** MVP técnico integrado e implantado em homologação técnica; piloto observado e produção institucional permanecem pendentes
@@ -11,6 +11,20 @@ Esta página é a referência canônica do estado atual. Os documentos detalhado
 preservam decisões e evolução acadêmica, mas, quando um trecho histórico divergir
 do estado implementado, prevalecem esta página, o código da `main`, as migrations
 versionadas e os checks do GitHub Actions.
+
+## Login e contas incorporados — 13/11/2026
+
+Os PRs #530 e #474 foram incorporados por José, seguidos da revisão documental
+#707. A main contém gestão de contas/perfis e a entrada Google separada da
+entrada administrativa local. Isso não incorpora automaticamente os ajustes
+independentes de retorno por perfil (#567), BFCache (#592), mobile (#494) e
+composição desktop (#596), nem a reativação #668/#672.
+
+A hospedagem continua identificada pelos componentes indicados no cabeçalho.
+Não houve deploy, publicação de tag ou novo ensaio Google nesta sincronização.
+A composição e promoção da release continuam na #686. Os ensaios humanos
+anteriores mantêm fonte, snapshot e autor; os frontends #702/#704/#705 ainda não
+foram testados em tablet físico/Narrador, conforme confirmação de José.
 
 ## Contratos e gates incorporados — 13/11/2026 (#706)
 
