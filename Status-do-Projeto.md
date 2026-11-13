@@ -56,6 +56,12 @@ A recuperação Local ainda depende da interface #672 e da validação integrada
 Correções revisadas #607/#613, papel #611, backup externo/PITR, observabilidade,
 carga e renovação automática de TLS continuam com seus critérios próprios.
 
+A matriz da Unidade 2 foi reavaliada em 13/11 com 8 itens atendidos, 7 parciais
+e 2 pendentes. Pelo peso 1/0,5/0, são 11,5 de 17 equivalentes, **67,6% (~68% ±5)**.
+A classificação dos indicadores como parcial utiliza a conferência #684. O
+critério acadêmico acima de Good ainda requer confirmação no portal. Essa
+é uma estimativa das entregas da matéria.
+
 ## Runtime instalado e qualidade após os merges — 11/11 (#677/#684)
 
 José incorporou #682/#683, e a main é `812b71e`. A promoção #677 instalou o
