@@ -1,5 +1,11 @@
 # Manual de Uso
 
+> **Referência operacional de 13/11/2026 — #706.** A hospedagem conhecida usa
+> frontend `7dd02a6` e backend `812b71e`. As APIs de cadastro e funções ampliadas
+> do Transporte estão na main `8b61ccd`, com interfaces candidatas #704/#705.
+> As instruções dessas novas telas serão consolidadas após sua promoção pela
+> #686. O [Status do Projeto](Status-do-Projeto) identifica fontes e pendências.
+
 > **Revisão de 31/10/2026 — Issue #545:** Instruções conferidas contra a main e a hospedagem 0.4.0. Credenciais de teste são entregues fora do repositório. Os candidatos de login e alteração de perfis não devem ser apresentados como telas já publicadas.
 > Estado consolidado e fontes: [Status do Projeto](Status-do-Projeto) e
 > [Auditoria da Wiki](Auditoria-da-Wiki-2026-10-31).
