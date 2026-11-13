@@ -1,9 +1,9 @@
 # Status do Projeto
 
-**Versão do documento:** 1.54<br>
+**Versão do documento:** 1.55<br>
 **Data de referência:** 13 de novembro de 2026<br>
-**Main de referência:** `8ad5dba` — inclui #530/#474/#707 e #695/#696/#697/#700/#701<br>
-**Release estável publicada:** tag anotada [`v0.4.0`](https://github.com/ifpebj-ti/controle-acesso-veiculos/releases/tag/v0.4.0) no commit `7c0619e`, preservada para rollback<br>
+**Main de referência:** `267c133` — inclui #567/#592/#494/#596, #530/#474/#707 e #695/#696/#697/#700/#701<br>
+**Release estável publicada:** tag anotada [`v0.4.0`](https://github.com/ifpebj-ti/controle-acesso-veiculos/releases/tag/v0.4.0) no commit `7c0619e`; rollback exige imagem/configuração revalidadas<br>
 **Última hospedagem identificada:** frontend `7dd02a6`, backend `812b71e`, runtime 10.0.15; promoção #677 em 11/11 com 162/162 verificações HTTPS nos três perfis locais disponíveis<br>
 **Situação:** MVP técnico integrado e implantado em homologação técnica; piloto observado e produção institucional permanecem pendentes
 
@@ -16,15 +16,31 @@ versionadas e os checks do GitHub Actions.
 
 Os PRs #530 e #474 foram incorporados por José, seguidos da revisão documental
 #707. A main contém gestão de contas/perfis e a entrada Google separada da
-entrada administrativa local. Isso não incorpora automaticamente os ajustes
-independentes de retorno por perfil (#567), BFCache (#592), mobile (#494) e
-composição desktop (#596), nem a reativação #668/#672.
+entrada administrativa local. José também incorporou retorno por perfil (#567),
+BFCache (#592), mobile (#494) e composição desktop (#596), chegando à main
+`267c133`. Reativação #668/#672 permanece separada e candidata.
 
 A hospedagem continua identificada pelos componentes indicados no cabeçalho.
 Não houve deploy, publicação de tag ou novo ensaio Google nesta sincronização.
 A composição e promoção da release continuam na #686. Os ensaios humanos
 anteriores mantêm fonte, snapshot e autor; os frontends #702/#704/#705 ainda não
 foram testados em tablet físico/Narrador, conforme confirmação de José.
+
+## Conferência após os merges — #708
+
+Foram executados 10 testes de integração do resumo diário com PostgreSQL
+fictício descartável e 21 testes focados de dashboard/serviço: todos passaram.
+São testes automatizados, não novo ensaio de navegador, tablet, Narrador ou
+sessão hospedada. A árvore frontend da main é idêntica à do #596/6bb9be0,
+cuja suíte de 805 testes permanece evidência da revisão anterior.
+
+O ZAP da execução [43502824579](https://github.com/ifpebj-ti/controle-acesso-veiculos/actions/runs/43502824579)
+percorreu seis URLs da stack pública descartável de CI, sem login: zero alertas
+altos/médios, um baixo e três informativos. Os avisos permanecem visíveis conforme
+política; não se declarou pentest completo ou ausência de vulnerabilidades.
+Os cancelamentos antigos da CI são compatíveis com concorrência entre revisões;
+eles não apagam commits nem substituem aprovação dos checks aplicáveis da fonte
+atual. Nenhuma execução antiga foi repetida para apenas colorir o histórico.
 
 ## Contratos e gates incorporados — 13/11/2026 (#706)
 

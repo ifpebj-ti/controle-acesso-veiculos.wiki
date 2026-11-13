@@ -1,7 +1,7 @@
 # 🚗 Controle de Acesso de Veículos
 
-> **Estado conferido em 13/11/2026 — #706/#707.** Main `8ad5dba`, após
-> #530/#474/#707, além de #695/#696/#697/#700/#701. A API na main inclui cadastro de condutores,
+> **Estado conferido em 13/11/2026 — #708.** Main `267c133`, após
+> #567/#592/#494/#596, além de #530/#474/#707 e #695/#696/#697/#700/#701. A API na main inclui cadastro de condutores,
 > sugestões diárias e ampliação das funções de negócio do Transporte.
 > A hospedagem conhecida é frontend `7dd02a6` e backend `812b71e`.
 > Os candidatos frontend #702/#704/#705 estão em validação. A release estável
@@ -9,8 +9,9 @@
 > Consultar [Status do Projeto](Status-do-Projeto) para fonte e pendências.
 
 A main já contém a separação Google/Administrador (#474) e a gestão de perfis
-(#530). Retorno por perfil, BFCache e apresentação do login seguem em PRs
-separados. Esses merges não instalaram imagens novas na VM. O histórico abaixo
+(#530). Retorno por perfil (#567), BFCache (#592) e apresentação mobile/desktop
+(#494/#596) também foram incorporados por José. Esses merges não instalaram
+imagens novas na VM. O histórico abaixo
 mantém as fotografias das respectivas datas.
 
 > **Atualização de 11/11/2026 — #677:** backend `812b71e` promovido e runtime
