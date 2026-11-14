@@ -1,18 +1,19 @@
 # 🚗 Controle de Acesso de Veículos
 
-> **Estado conferido em 13/11/2026 — #708.** Main `267c133`, após
-> #567/#592/#494/#596, além de #530/#474/#707 e #695/#696/#697/#700/#701. A API na main inclui cadastro de condutores,
-> sugestões diárias e ampliação das funções de negócio do Transporte.
-> A hospedagem conhecida é frontend `7dd02a6` e backend `812b71e`.
-> Os candidatos frontend #702/#704/#705 estão em validação. A release estável
-> é `0.4.0`; composição e promoção da próxima versão continuam na #686.
-> Consultar [Status do Projeto](Status-do-Projeto) para fonte e pendências.
+> **Estado conferido em 14/11/2026 — #710, após merge #709.** Main `6c435d4`.
+> A hospedagem recebeu a composição de ensaio `f7ee701`, incluindo explicitamente
+> #668/#672/#702/#704/#705. Backend/frontend AMD64 conferidos, 22 migrations,
+> Google habilitado, backup restaurado em banco separado e rollback preparado.
+> A release publicada é `0.4.0`; `0.5.0` permanece draft na #686.
+> Passaram 961 testes frontend, 521 backend, 42 verificações locais de serviços
+> reais/API e nove consultas autenticadas HTTPS. UI HTTPS dos incrementos segue
+> pendente. Relatos locais de tablet/Narrador mantêm autoria e snapshots de Raíssa.
+> Consultar [Status do Projeto](Status-do-Projeto) para critérios e dependências.
 
 A main já contém a separação Google/Administrador (#474) e a gestão de perfis
 (#530). Retorno por perfil (#567), BFCache (#592) e apresentação mobile/desktop
-(#494/#596) também foram incorporados por José. Esses merges não instalaram
-imagens novas na VM. O histórico abaixo
-mantém as fotografias das respectivas datas.
+(#494/#596) também foram incorporados por José. A promoção explícita de 14/11 instalou a composição identificada acima. O histórico
+abaixo mantém as fotografias das respectivas datas.
 
 > **Atualização de 11/11/2026 — #677:** backend `812b71e` promovido e runtime
 > 10.0.15 conferido na VM; frontend `7dd02a6` e banco preservados. Passaram

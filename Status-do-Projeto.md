@@ -1,16 +1,61 @@
 # Status do Projeto
 
-**Versão do documento:** 1.55<br>
-**Data de referência:** 13 de novembro de 2026<br>
-**Main de referência:** `267c133` — inclui #567/#592/#494/#596, #530/#474/#707 e #695/#696/#697/#700/#701<br>
+**Versão do documento:** 1.56<br>
+**Data de referência:** 14 de novembro de 2026<br>
+**Main de referência:** `6c435d4` — inclui #567/#592/#494/#596, #530/#474/#707 e #695/#696/#697/#700/#701<br>
 **Release estável publicada:** tag anotada [`v0.4.0`](https://github.com/ifpebj-ti/controle-acesso-veiculos/releases/tag/v0.4.0) no commit `7c0619e`; rollback exige imagem/configuração revalidadas<br>
-**Última hospedagem identificada:** frontend `7dd02a6`, backend `812b71e`, runtime 10.0.15; promoção #677 em 11/11 com 162/162 verificações HTTPS nos três perfis locais disponíveis<br>
+**Última hospedagem identificada:** composição frontend/backend `f7ee701`, AMD64, 22 migrations, promoção #686 em 14/11; nove consultas autenticadas HTTPS após implantação<br>
 **Situação:** MVP técnico integrado e implantado em homologação técnica; piloto observado e produção institucional permanecem pendentes
 
 Esta página é a referência canônica do estado atual. Os documentos detalhados
 preservam decisões e evolução acadêmica, mas, quando um trecho histórico divergir
 do estado implementado, prevalecem esta página, o código da `main`, as migrations
 versionadas e os checks do GitHub Actions.
+
+## Candidato HTTPS instalado — 14/11/2026 (#686/#710)
+
+Sobre main `6c435d4`, foi composta e instalada a fonte
+`f7ee70136251631edf7fe29f1ec8f8496f37acd4`, com #668/#672/#702/#704/#705.
+A composição usa branch própria de ensaio e os PRs originais seguem com revisão
+individual. Há pré-cadastro veicular, doze categorias, funções do Transporte e
+reativação administrativa integrada. O Google está habilitado e a entrada local
+do Administrador foi exercitada após a atualização.
+
+As imagens AMD64 foram verificadas por ID e SHA-256 na transferência. Trivy
+0.76.1 retornou zero HIGH/CRITICAL e SBOMs externos foram gerados. Antes das duas
+migrations aditivas, um backup foi restaurado em banco separado, confirmando 20
+migrations e 13 tabelas de negócio. A hospedagem tem agora 22 migrations, três
+serviços saudáveis e rollback identificado. O acesso Bastion/IP temporários da
+tarefa foram removidos. Backup externo/PITR segue pendente.
+
+Na composição passaram 961 testes frontend/78 arquivos, 521 backend, 25 ensaios
+locais dos serviços reais de categorias/cadastro/Transporte e 17 de reativação
+com API/PostgreSQL. No site passaram nove verificações autenticadas dos serviços
+TypeScript, incluindo doze contagens com concorrência máxima três. O módulo
+público é `/assets/index-DvRIV1l-.js`. Essas execuções não são testes UI completos.
+
+Raíssa relatou tablet/Narrador locais nos snapshots dos quatro PRs frontend.
+As tarefas autenticadas na interface HTTPS continuam pendentes. A ferramenta
+para controlar o navegador falhou na inicialização nesta revisão. A janela
+operacional local anterior continuou expirada, com nova autorização/configuração
+tratadas separadamente. As contas compartilhadas foram preservadas.
+
+Sequências para revisão final, respeitando os critérios de cada proposta,
+#668 → #672 e #702 → #704 → #705. O backend #668 está ready/Closes #663 com
+integração identificada. Frontends continuam draft para completar as tarefas UI.
+A matriz AMD64/ARM64 da composição foi iniciada na execução
+[43594096107](https://github.com/ifpebj-ti/controle-acesso-veiculos/actions/runs/43594096107).
+O resultado corrente deve ser consultado no SHA correspondente.
+
+A release publicada permanece `0.4.0`. O draft `0.5.0` precisa da composição
+incorporada, changelog revisado, publicação GHCR e promoção explícita. A régua
+funcional provisória mantém 13/15 capacidades equivalentes, cerca de 87% ±8
+pontos. Unidade 2 mantém 11,5/17, cerca de 68% ±5 pontos, com evidências de
+operação, cobertura crítica, qualidade, carga e homologação pendentes.
+
+A sincronização desta Wiki usa a main já incorporada após #709. O relatório
+versionado é proposto separadamente no #711/#710. As seções seguintes preservam
+os estados históricos e a atribuição dos ensaios anteriores.
 
 ## Login e contas incorporados — 13/11/2026
 
