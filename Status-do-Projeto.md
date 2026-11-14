@@ -46,9 +46,10 @@ tratadas separadamente. As contas compartilhadas foram preservadas.
 Sequências para revisão final, respeitando os critérios de cada proposta,
 #668 → #672 e #702 → #704 → #705. O backend #668 está ready/Closes #663 com
 integração identificada. Frontends continuam draft para completar as tarefas UI.
-A matriz AMD64/ARM64 da composição foi iniciada na execução
-[43594096107](https://github.com/ifpebj-ti/controle-acesso-veiculos/actions/runs/43594096107).
-O resultado corrente deve ser consultado no SHA correspondente.
+A matriz da composição f7ee701 terminou com sucesso na execução
+[43594096107](https://github.com/ifpebj-ti/controle-acesso-veiculos/actions/runs/43594096107),
+incluindo scans backend/frontend AMD64/ARM64 e smoke integrado. O PR documental
+#711/45f52bb passou nove checks aplicáveis e ficou ready/Closes #710.
 
 A release publicada permanece `0.4.0`. O draft `0.5.0` precisa da composição
 incorporada, changelog revisado, publicação GHCR e promoção explícita. A régua
