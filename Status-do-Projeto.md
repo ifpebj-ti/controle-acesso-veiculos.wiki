@@ -4,7 +4,7 @@
 **Data de referência:** 14 de novembro de 2026<br>
 **Main de referência:** `6c435d4` — inclui #567/#592/#494/#596, #530/#474/#707 e #695/#696/#697/#700/#701<br>
 **Release estável publicada:** tag anotada [`v0.4.0`](https://github.com/ifpebj-ti/controle-acesso-veiculos/releases/tag/v0.4.0) no commit `7c0619e`; rollback exige imagem/configuração revalidadas<br>
-**Última hospedagem identificada:** composição frontend/backend `f7ee701`, AMD64, 22 migrations, promoção #686 em 14/11; nove consultas autenticadas HTTPS após implantação<br>
+**Última hospedagem identificada:** composição frontend/backend `f7ee701`, AMD64, 22 migrations, promoção #686 em 14/11; 24 verificações autenticadas HTTPS após implantação<br>
 **Situação:** MVP técnico integrado e implantado em homologação técnica; piloto observado e produção institucional permanecem pendentes
 
 Esta página é a referência canônica do estado atual. Os documentos detalhados
@@ -32,7 +32,10 @@ Na composição passaram 961 testes frontend/78 arquivos, 521 backend, 25 ensaio
 locais dos serviços reais de categorias/cadastro/Transporte e 17 de reativação
 com API/PostgreSQL. No site passaram nove verificações autenticadas dos serviços
 TypeScript, incluindo doze contagens com concorrência máxima três. O módulo
-público é `/assets/index-DvRIV1l-.js`. Essas execuções não são testes UI completos.
+público é `/assets/index-DvRIV1l-.js`. Também passaram 15 verificações HTTPS de
+reativação Local/Google com contas fictícias dedicadas, incluindo revogação,
+uso único e troca obrigatória. Os fixtures ficaram inativos ao final. Essas
+execuções são evidências de serviços/API, com tarefas UI ainda pendentes.
 
 Raíssa relatou tablet/Narrador locais nos snapshots dos quatro PRs frontend.
 As tarefas autenticadas na interface HTTPS continuam pendentes. A ferramenta

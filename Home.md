@@ -6,7 +6,7 @@
 > Google habilitado, backup restaurado em banco separado e rollback preparado.
 > A release publicada é `0.4.0`; `0.5.0` permanece draft na #686.
 > Passaram 961 testes frontend, 521 backend, 42 verificações locais de serviços
-> reais/API e nove consultas autenticadas HTTPS. UI HTTPS dos incrementos segue
+> reais/API e 24 verificações autenticadas HTTPS de consulta/reativação. UI HTTPS dos incrementos segue
 > pendente. Relatos locais de tablet/Narrador mantêm autoria e snapshots de Raíssa.
 > Consultar [Status do Projeto](Status-do-Projeto) para critérios e dependências.
 
