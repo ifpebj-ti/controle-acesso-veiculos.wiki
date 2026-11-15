@@ -1,6 +1,6 @@
 # 🚗 Controle de Acesso de Veículos
 
-> **Estado conferido em 14/11/2026 — #710, após merge #709.** Main `6c435d4`.
+> **Estado conferido em 15/11/2026 — após merges #668/#711.** Main `2fdcbfc`.
 > A hospedagem recebeu a composição de ensaio `f7ee701`, incluindo explicitamente
 > #668/#672/#702/#704/#705. Backend/frontend AMD64 conferidos, 22 migrations,
 > Google habilitado, backup restaurado em banco separado e rollback preparado.
@@ -8,6 +8,8 @@
 > Passaram 961 testes frontend, 521 backend, 42 verificações locais de serviços
 > reais/API e 24 verificações autenticadas HTTPS de consulta/reativação. UI HTTPS dos incrementos segue
 > pendente. Relatos locais de tablet/Narrador mantêm autoria e snapshots de Raíssa.
+> O backend de papel #611/c08aff9 acrescenta persistência/API em candidato, com
+> 607 testes e cobertura de linhas de 93,60%; interface #712 e implantação pendentes.
 > Consultar [Status do Projeto](Status-do-Projeto) para critérios e dependências.
 
 A main já contém a separação Google/Administrador (#474) e a gestão de perfis

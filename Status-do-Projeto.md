@@ -1,8 +1,8 @@
 # Status do Projeto
 
-**Versão do documento:** 1.56<br>
-**Data de referência:** 14 de novembro de 2026<br>
-**Main de referência:** `6c435d4` — inclui #567/#592/#494/#596, #530/#474/#707 e #695/#696/#697/#700/#701<br>
+**Versão do documento:** 1.57<br>
+**Data de referência:** 15 de novembro de 2026<br>
+**Main de referência:** `2fdcbfc` — após #668/#711; — inclui #567/#592/#494/#596, #530/#474/#707 e #695/#696/#697/#700/#701<br>
 **Release estável publicada:** tag anotada [`v0.4.0`](https://github.com/ifpebj-ti/controle-acesso-veiculos/releases/tag/v0.4.0) no commit `7c0619e`; rollback exige imagem/configuração revalidadas<br>
 **Última hospedagem identificada:** composição frontend/backend `f7ee701`, AMD64, 22 migrations, promoção #686 em 14/11; 24 verificações autenticadas HTTPS após implantação<br>
 **Situação:** MVP técnico integrado e implantado em homologação técnica; piloto observado e produção institucional permanecem pendentes
@@ -11,6 +11,40 @@ Esta página é a referência canônica do estado atual. Os documentos detalhado
 preservam decisões e evolução acadêmica, mas, quando um trecho histórico divergir
 do estado implementado, prevalecem esta página, o código da `main`, as migrations
 versionadas e os checks do GitHub Actions.
+
+## Continuidade após os merges — 15/11/2026
+
+José incorporou #668 e #711. A main 2fdcbfc contém reativação Local segura e a
+matriz documental atualizada. O #672 continua em revisão para concluir sua
+aceitação na UI. A composição instalada f7ee701 já inclui os dois lados do fluxo,
+com 22 migrations. A release publicada continua 0.4.0.
+
+O #611/c08aff9 recebeu incidentes/proveniência persistidos, importação transacional,
+conferência independente, fila paginada, endpoints autenticados, DI e migration
+aditiva. A branch foi sincronizada com a main por merge regular. Passaram 607
+testes completos com PostgreSQL descartável, zero falhas/skips. Cobertura local
+consolidada de linhas escritas à mão foi 9488/10137, 93,60%, com migrations geradas
+excluídas. A meta crítica de branches/frontend continua na #499/#507.
+
+Replay, concorrência, falha de auditoria, evento/quota pelo horário observado,
+saída normal durante pendência e impedimento de autoaprovação foram exercitados.
+Upgrade/downgrade/upgrade passou em banco separado com cadastro preexistente.
+A migration de papel permanece candidata; o servidor continua com 22 migrations.
+A interface está na #712. Divergências de horário/pessoa/placa e a composição com
+revisão #607/#613 continuam acompanhadas. A recusa conserva fatos e evidência.
+
+Raíssa concluiu o ensaio autenticado de categorias no #702, agora ready/Closes
+#688 no mesmo 2f208ba. Sua observação de interface mantém autor e snapshot f7ee701.
+Os #704/#705/#672 conservam seus critérios integrados pendentes. As correções
+independentes #716/#717/#719 estão em revisão, com ensaios locais atribuídos.
+O novo #705/d9b355a concentra auditoria na rota dedicada e recebeu composição de
+ensaio com a reativação, preservando ambos os comportamentos.
+
+O draft de release 0.5.0 foi atualizado para a referência de preparação 2fdcbfc.
+A #713 prepara o lote e o changelog revisados. O #672 é contrapartida necessária
+do backend incorporado. Outros incrementos podem entrar conforme seu aceite;
+papel e revisão completa podem seguir em versões posteriores. Publicação GHCR e
+promoção versionada permanecem na #686. Nenhuma tag foi publicada neste ciclo.
 
 ## Candidato HTTPS instalado — 14/11/2026 (#686/#710)
 
