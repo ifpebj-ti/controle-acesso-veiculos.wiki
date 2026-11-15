@@ -1,8 +1,8 @@
 # Status do Projeto
 
-**Versão do documento:** 1.61<br>
+**Versão do documento:** 1.62<br>
 **Data de referência:** 15 de novembro de 2026<br>
-**Main de referência:** `2fe61b1` — após #722/#725/#729; mantém os incrementos anteriores<br>
+**Main de referência:** `8e6b070` — após #731/#733; mantém os incrementos anteriores<br>
 **Release estável publicada:** tag anotada [`v0.4.0`](https://github.com/ifpebj-ti/controle-acesso-veiculos/releases/tag/v0.4.0) no commit `7c0619e`; rollback exige imagem/configuração revalidadas<br>
 **Última hospedagem identificada:** frontend `67ad6b8`, módulo `/assets/index-Dqbj1ol2.js`, backend `f7ee701` preservado; AMD64, 22 migrations; promoção #686 em 15/11 às 00h52 BRT<br>
 **Situação:** MVP técnico integrado e implantado em homologação técnica; piloto observado e produção institucional permanecem pendentes
@@ -13,6 +13,19 @@ do estado implementado, prevalecem esta página, o código da `main`, as migrati
 versionadas e os checks do GitHub Actions.
 
 ## Continuidade após os merges — 15/11/2026
+
+#731/#733 foram incorporados e a #661 foi encerrada após os critérios de gate
+e documentação efetiva. #672 foi sincronizado com a main por merge normal no
+head `e7b25c2`, preservando todos os arquivos frontend; 68 testes focados, lint
+e build passaram independentemente. A suíte completa anterior 908/72 é de
+Raíssa em `53ead9b`. Os checks do novo SHA ainda executavam na última consulta.
+
+#704/569648f permanece draft por aceitação de Transporte. #705/5cd9f5e recebeu
+sua base atualizada, mas o Quality Gate terminou por ausência de CodeQL: default
+setup não analisa PR para base de feature não protegida. #734/#735 acrescenta
+diagnóstico imediato e mantém o bloqueio. Não é um scanner aprovado nem achado
+de vulnerabilidade; o filho precisa do pai aceito/incorporado, retarget para main
+e análise do novo contexto. Não usar bypass ou merge prematuro como solução.
 
 José incorporou #722/#725/#729. A proteção efetiva exige `Quality Gate` do
 GitHub Actions (`app_id=15368`) e branch atualizada (`strict=true`). A revisão
@@ -26,9 +39,9 @@ a promoção ao site e o reteste público continuam na #686. A hospedagem
 identificada permanece frontend `67ad6b8` e backend `f7ee701`.
 
 O #729 incorporou o mapa de 17 solicitações dos professores e CAV-01 a CAV-28.
-A #727 acompanha limites de tentativas/recuperação. Code Quality retornou nove
-notes de Reliability e três de manutenção; #731 corrige os três imports de
-testes, ainda aguardando incorporação e novo scan da main. Os dois indicadores
+A #727 acompanha limites de tentativas/recuperação. Code Quality agora retorna somente nove
+notes de Reliability. Os três imports de manutenção tratados no #731 foram
+incorporados e não aparecem mais na consulta atual. Os dois indicadores
 estão Good na captura fornecida por José. Isso não é declaração de ausência de
 vulnerabilidades nem aceite do critério acadêmico acima de Good.
 

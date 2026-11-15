@@ -314,3 +314,13 @@ Projects #43 mantém histórico e privacidade, com visões filtradas para trabal
 ativo. #731 trata três imports de manutenção; não declara nota nova da main.
 A hospedagem identificada permanece `67ad6b8`/`f7ee701`. Consulte
 [Status do Projeto](Status-do-Projeto) para limites e próximos passos. Refs #732.
+
+### Continuidade de revisão — 15/11/2026
+
+Main `8e6b070` incorpora #731/#733. A consulta atual de Code Quality não apresenta
+mais os três notes de manutenção; nove de Reliability permanecem. #672/e7b25c2
+recebeu sincronização regular e 68 testes focados, lint/build independentes.
+#704/#705 mantêm aceite de Transporte pendente; a espera por CodeQL no filho
+empilhado foi diagnosticada na #734/#735, sem retirar o scanner. Nenhum novo
+deploy foi feito. Fontes, limites e autoria em [Status do Projeto](Status-do-Projeto).
+Refs #734.
