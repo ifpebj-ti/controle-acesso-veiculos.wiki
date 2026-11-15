@@ -1,10 +1,10 @@
 # Status do Projeto
 
-**Versão do documento:** 1.57<br>
+**Versão do documento:** 1.58<br>
 **Data de referência:** 15 de novembro de 2026<br>
-**Main de referência:** `2fdcbfc` — após #668/#711; — inclui #567/#592/#494/#596, #530/#474/#707 e #695/#696/#697/#700/#701<br>
+**Main de referência:** `2fdcbfc` — após #668/#711; inclui #567/#592/#494/#596, #530/#474/#707 e #695/#696/#697/#700/#701<br>
 **Release estável publicada:** tag anotada [`v0.4.0`](https://github.com/ifpebj-ti/controle-acesso-veiculos/releases/tag/v0.4.0) no commit `7c0619e`; rollback exige imagem/configuração revalidadas<br>
-**Última hospedagem identificada:** composição frontend/backend `f7ee701`, AMD64, 22 migrations, promoção #686 em 14/11; 24 verificações autenticadas HTTPS após implantação<br>
+**Última hospedagem identificada:** frontend `67ad6b8`, módulo `/assets/index-Dqbj1ol2.js`, backend `f7ee701` preservado; AMD64, 22 migrations; promoção #686 em 15/11 às 00h52 BRT<br>
 **Situação:** MVP técnico integrado e implantado em homologação técnica; piloto observado e produção institucional permanecem pendentes
 
 Esta página é a referência canônica do estado atual. Os documentos detalhados
@@ -16,8 +16,24 @@ versionadas e os checks do GitHub Actions.
 
 José incorporou #668 e #711. A main 2fdcbfc contém reativação Local segura e a
 matriz documental atualizada. O #672 continua em revisão para concluir sua
-aceitação na UI. A composição instalada f7ee701 já inclui os dois lados do fluxo,
-com 22 migrations. A release publicada continua 0.4.0.
+aceitação na UI. A composição instalada 67ad6b8 já inclui os dois lados do fluxo,
+com backend f7ee701 e 22 migrations. A release publicada continua 0.4.0.
+
+A composição frontend `67ad6b8` acrescentou #716/#717/#719 aos candidatos
+#672/#702/#704/#705. Foram 966 testes em 79 arquivos, lint/build e CI Containers
+com matriz AMD64/ARM64, smoke integrado e baseline ZAP concluídos com sucesso.
+As imagens locais AMD64 receberam Trivy sem HIGH/CRITICAL e SBOM externo.
+Após a promoção, nove verificações autenticadas HTTPS de contratos passaram.
+Backup de 110106 bytes foi restaurado separadamente, com 22 migrations e 13
+tabelas de negócio. Essa restauração no mesmo host não comprova backup externo/PITR.
+
+A pedido de José, foi preparada uma conta fictícia exclusiva de Transporte com
+janela local de duas horas, até 15/11 às 03h01 BRT. Sete verificações reais passaram,
+incluindo troca inicial de senha, relatórios, auditoria e negação da gestão de
+contas. O cadastro normal continua criando operadores Google; a fixture recebeu
+preparação de manutenção auditada, restrita ao endereço sintético autorizado.
+Contas compartilhadas e perfis reais foram preservados. A validação UI por Raíssa
+continua pendente. O acesso temporário de infraestrutura foi encerrado.
 
 O #611/c08aff9 recebeu incidentes/proveniência persistidos, importação transacional,
 conferência independente, fila paginada, endpoints autenticados, DI e migration

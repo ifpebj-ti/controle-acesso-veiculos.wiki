@@ -1,15 +1,17 @@
 # 🚗 Controle de Acesso de Veículos
 
 > **Estado conferido em 15/11/2026 — após merges #668/#711.** Main `2fdcbfc`.
-> A hospedagem recebeu a composição de ensaio `f7ee701`, incluindo explicitamente
-> #668/#672/#702/#704/#705. Backend/frontend AMD64 conferidos, 22 migrations,
-> Google habilitado, backup restaurado em banco separado e rollback preparado.
-> A release publicada é `0.4.0`; `0.5.0` permanece draft na #686.
-> Passaram 961 testes frontend, 521 backend, 42 verificações locais de serviços
-> reais/API e 24 verificações autenticadas HTTPS de consulta/reativação. UI HTTPS dos incrementos segue
-> pendente. Relatos locais de tablet/Narrador mantêm autoria e snapshots de Raíssa.
+> Homologação com frontend candidato `67ad6b8` e backend `f7ee701`, preservado.
+> A composição inclui #672/#702/#704/#705/#716/#717/#719 para ensaio integrado.
+> Passaram 966 testes frontend, lint/build e a matriz CI Containers AMD64/ARM64,
+> incluindo smoke e baseline ZAP. Nove consultas autenticadas HTTPS passaram após
+> a promoção. Os ensaios humanos anteriores mantêm seus autores e snapshots.
+> Google habilitado, 22 migrations, backup restaurado em banco separado e rollback
+> preparado. Uma conta fictícia de Transporte tem janela local até 15/11 às 03h01
+> em Brasília, com sete verificações reais da API. Credenciais ficam fora da Wiki.
+> A release publicada é `0.4.0`; `0.5.0` permanece draft nas #686/#713.
 > O backend de papel #611/c08aff9 acrescenta persistência/API em candidato, com
-> 607 testes e cobertura de linhas de 93,60%; interface #712 e implantação pendentes.
+> 607 testes e cobertura de linhas de 93,60%. Interface #712 e implantação pendentes.
 > Consultar [Status do Projeto](Status-do-Projeto) para critérios e dependências.
 
 A main já contém a separação Google/Administrador (#474) e a gestão de perfis
