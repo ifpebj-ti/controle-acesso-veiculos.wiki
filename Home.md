@@ -1,6 +1,6 @@
 # 🚗 Controle de Acesso de Veículos
 
-> **Estado conferido em 15/11/2026 — após merges #717/#716/#719/#702.** Main `8e223d3`.
+> **Estado conferido em 15/11/2026 — após merge #721.** Main `b2b922b`.
 > Homologação com frontend candidato `67ad6b8` e backend `f7ee701`, preservado.
 > A composição inclui #672/#702/#704/#705/#716/#717/#719 para ensaio integrado.
 > Passaram 966 testes frontend, lint/build e a matriz CI Containers AMD64/ARM64,
@@ -12,6 +12,10 @@
 > A release publicada é `0.4.0`; `0.5.0` permanece draft nas #686/#713.
 > O backend de papel #611/c08aff9 acrescenta persistência/API em candidato, com
 > 607 testes e cobertura de linhas de 93,60%. Interface #712 e implantação pendentes.
+> A revisão de segurança preparou #722 (gate com ensaios reais) e #725
+> (redirects, frames e cache no Nginx). A configuração obrigatória do gate e
+> a promoção da correção de borda continuam em acompanhamento. O balanço #729
+> relaciona os 28 achados e as listas dos professores.
 > Consultar [Status do Projeto](Status-do-Projeto) para critérios e dependências.
 
 A main já contém a separação Google/Administrador (#474) e a gestão de perfis

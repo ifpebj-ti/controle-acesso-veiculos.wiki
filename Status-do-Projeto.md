@@ -1,8 +1,8 @@
 # Status do Projeto
 
-**Versão do documento:** 1.59<br>
+**Versão do documento:** 1.60<br>
 **Data de referência:** 15 de novembro de 2026<br>
-**Main de referência:** `8e223d3` — após #717/#716/#719/#702; inclui #567/#592/#494/#596, #530/#474/#707 e #695/#696/#697/#700/#701<br>
+**Main de referência:** `b2b922b` — após #721; inclui #567/#592/#494/#596, #530/#474/#707 e #695/#696/#697/#700/#701<br>
 **Release estável publicada:** tag anotada [`v0.4.0`](https://github.com/ifpebj-ti/controle-acesso-veiculos/releases/tag/v0.4.0) no commit `7c0619e`; rollback exige imagem/configuração revalidadas<br>
 **Última hospedagem identificada:** frontend `67ad6b8`, módulo `/assets/index-Dqbj1ol2.js`, backend `f7ee701` preservado; AMD64, 22 migrations; promoção #686 em 15/11 às 00h52 BRT<br>
 **Situação:** MVP técnico integrado e implantado em homologação técnica; piloto observado e produção institucional permanecem pendentes
@@ -13,6 +13,18 @@ do estado implementado, prevalecem esta página, o código da `main`, as migrati
 versionadas e os checks do GitHub Actions.
 
 ## Continuidade após os merges — 15/11/2026
+
+José incorporou #721, atualizando README e prontidão. O #722/3aaf169 recebeu
+ensaios reais de aprovação por código, documento, falha e cancelamento. A #726
+mede essa entrega técnica e a #661 acompanha a ativação posterior na proteção.
+A leitura atual confirmou uma revisão obrigatória e ausência de checks obrigatórios.
+
+A consulta pública de 15/11 confirmou redirect /api com HTTP/8080, frames
+múltiplos no CSRF e ausência de cache explícito no HTML/bundle. O #725/10abedc
+corrige o Nginx e passou no ensaio real local de cinco comportamentos. O smoke
+integrado com API real passou. A promoção pública continua na #686.
+O #729 documenta as listas acadêmicas e CAV-01 a CAV-28, com a #727 para limites
+de tentativa/recuperação local. A hospedagem identificada segue 67ad6b8/f7ee701.
 
 José incorporou #717/#716/#719/#702, com main atual `8e223d3`. O catálogo visual
 de categorias, o cabeçalho de troca obrigatória, o destino após troca de senha e
