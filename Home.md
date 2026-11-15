@@ -302,3 +302,15 @@ A evidência e a atualização das matrizes estão no
 #613/3a5b00f recebeu revisão independente, mas sua interface continua candidata.
 O site não recebeu revisão de correções nem papel. Backup externo, TLS operado,
 observabilidade, carga e aceite institucional continuam separados.
+
+### Governança e segurança após os merges — 15/11/2026
+
+Main `2fe61b1` incorpora #722/#725/#729. O gate agora é obrigatório no fluxo
+normal, com branch atualizada e revisão preservada; a exceção administrativa
+anterior continua explícita. O Nginx corrigido aguarda promoção e reteste do
+site na #686. O mapa atualizado das solicitações e CAV-01 a CAV-28 está em
+[balanço de entregas e segurança](https://github.com/ifpebj-ti/controle-acesso-veiculos/blob/2fe61b1/docs/validation/professor-delivery-security-status-2026-11-15.md).
+Projects #43 mantém histórico e privacidade, com visões filtradas para trabalho
+ativo. #731 trata três imports de manutenção; não declara nota nova da main.
+A hospedagem identificada permanece `67ad6b8`/`f7ee701`. Consulte
+[Status do Projeto](Status-do-Projeto) para limites e próximos passos. Refs #732.

@@ -1,8 +1,8 @@
 # Status do Projeto
 
-**Versão do documento:** 1.60<br>
+**Versão do documento:** 1.61<br>
 **Data de referência:** 15 de novembro de 2026<br>
-**Main de referência:** `b2b922b` — após #721; inclui #567/#592/#494/#596, #530/#474/#707 e #695/#696/#697/#700/#701<br>
+**Main de referência:** `2fe61b1` — após #722/#725/#729; mantém os incrementos anteriores<br>
 **Release estável publicada:** tag anotada [`v0.4.0`](https://github.com/ifpebj-ti/controle-acesso-veiculos/releases/tag/v0.4.0) no commit `7c0619e`; rollback exige imagem/configuração revalidadas<br>
 **Última hospedagem identificada:** frontend `67ad6b8`, módulo `/assets/index-Dqbj1ol2.js`, backend `f7ee701` preservado; AMD64, 22 migrations; promoção #686 em 15/11 às 00h52 BRT<br>
 **Situação:** MVP técnico integrado e implantado em homologação técnica; piloto observado e produção institucional permanecem pendentes
@@ -14,17 +14,28 @@ versionadas e os checks do GitHub Actions.
 
 ## Continuidade após os merges — 15/11/2026
 
-José incorporou #721, atualizando README e prontidão. O #722/3aaf169 recebeu
-ensaios reais de aprovação por código, documento, falha e cancelamento. A #726
-mede essa entrega técnica e a #661 acompanha a ativação posterior na proteção.
-A leitura atual confirmou uma revisão obrigatória e ausência de checks obrigatórios.
+José incorporou #722/#725/#729. A proteção efetiva exige `Quality Gate` do
+GitHub Actions (`app_id=15368`) e branch atualizada (`strict=true`). A revisão
+obrigatória e demais regras foram preservadas. Administradores ainda possuem a
+exceção anterior (`enforce_admins=false`); não confundir o fluxo normal protegido
+com eliminação de toda possibilidade de bypass. Rastreabilidade #661/#732.
 
-A consulta pública de 15/11 confirmou redirect /api com HTTP/8080, frames
-múltiplos no CSRF e ausência de cache explícito no HTML/bundle. O #725/10abedc
-corrige o Nginx e passou no ensaio real local de cinco comportamentos. O smoke
-integrado com API real passou. A promoção pública continua na #686.
-O #729 documenta as listas acadêmicas e CAV-01 a CAV-28, com a #727 para limites
-de tentativa/recuperação local. A hospedagem identificada segue 67ad6b8/f7ee701.
+O Nginx corrigido está na main pelo #725: redirect relativo, único DENY no CSRF,
+cache explícito e 404 de asset ausente. As validações locais e da CI passaram;
+a promoção ao site e o reteste público continuam na #686. A hospedagem
+identificada permanece frontend `67ad6b8` e backend `f7ee701`.
+
+O #729 incorporou o mapa de 17 solicitações dos professores e CAV-01 a CAV-28.
+A #727 acompanha limites de tentativas/recuperação. Code Quality retornou nove
+notes de Reliability e três de manutenção; #731 corrige os três imports de
+testes, ainda aguardando incorporação e novo scan da main. Os dois indicadores
+estão Good na captura fornecida por José. Isso não é declaração de ausência de
+vulnerabilidades nem aceite do critério acadêmico acima de Good.
+
+O Projects #43 permanece privado, com visões de trabalho aberto separadas do
+histórico completo. O inventário inicial tinha 400 itens e 43 abertos, sem
+itens encerrados nas colunas de execução. Nada foi apagado para reduzir a
+contagem e nenhum aceite institucional foi inferido. Rastreabilidade #732.
 
 José incorporou #717/#716/#719/#702, com main atual `8e223d3`. O catálogo visual
 de categorias, o cabeçalho de troca obrigatória, o destino após troca de senha e
