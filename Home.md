@@ -1,6 +1,6 @@
 # 🚗 Controle de Acesso de Veículos
 
-> **Estado conferido em 15/11/2026 — após merges #668/#711.** Main `2fdcbfc`.
+> **Estado conferido em 15/11/2026 — após merges #717/#716/#719/#702.** Main `8e223d3`.
 > Homologação com frontend candidato `67ad6b8` e backend `f7ee701`, preservado.
 > A composição inclui #672/#702/#704/#705/#716/#717/#719 para ensaio integrado.
 > Passaram 966 testes frontend, lint/build e a matriz CI Containers AMD64/ARM64,

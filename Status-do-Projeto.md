@@ -1,8 +1,8 @@
 # Status do Projeto
 
-**Versão do documento:** 1.58<br>
+**Versão do documento:** 1.59<br>
 **Data de referência:** 15 de novembro de 2026<br>
-**Main de referência:** `2fdcbfc` — após #668/#711; inclui #567/#592/#494/#596, #530/#474/#707 e #695/#696/#697/#700/#701<br>
+**Main de referência:** `8e223d3` — após #717/#716/#719/#702; inclui #567/#592/#494/#596, #530/#474/#707 e #695/#696/#697/#700/#701<br>
 **Release estável publicada:** tag anotada [`v0.4.0`](https://github.com/ifpebj-ti/controle-acesso-veiculos/releases/tag/v0.4.0) no commit `7c0619e`; rollback exige imagem/configuração revalidadas<br>
 **Última hospedagem identificada:** frontend `67ad6b8`, módulo `/assets/index-Dqbj1ol2.js`, backend `f7ee701` preservado; AMD64, 22 migrations; promoção #686 em 15/11 às 00h52 BRT<br>
 **Situação:** MVP técnico integrado e implantado em homologação técnica; piloto observado e produção institucional permanecem pendentes
@@ -13,6 +13,15 @@ do estado implementado, prevalecem esta página, o código da `main`, as migrati
 versionadas e os checks do GitHub Actions.
 
 ## Continuidade após os merges — 15/11/2026
+
+José incorporou #717/#716/#719/#702, com main atual `8e223d3`. O catálogo visual
+de categorias, o cabeçalho de troca obrigatória, o destino após troca de senha e
+a orientação do Google estão incorporados. #672/#704/#705 continuam em revisão.
+A composição hospedada segue frontend `67ad6b8` e backend `f7ee701`.
+
+Consulta autenticada em 15/11 retornou zero alertas abertos nos endpoints de
+Dependabot e code scanning. A classificação acadêmica de Code Quality mantém
+sua conferência própria no portal.
 
 José incorporou #668 e #711. A main 2fdcbfc contém reativação Local segura e a
 matriz documental atualizada. O #672 continua em revisão para concluir sua
