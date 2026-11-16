@@ -324,3 +324,12 @@ recebeu sincronização regular e 68 testes focados, lint/build independentes.
 empilhado foi diagnosticada na #734/#735, sem retirar o scanner. Nenhum novo
 deploy foi feito. Fontes, limites e autoria em [Status do Projeto](Status-do-Projeto).
 Refs #734.
+
+### Backend e tooling preparados — 15/11/2026
+
+Main `5056dde` incorpora #735/#672. #704/#705 foram sincronizados por Raíssa;
+a revisão independente do filho passou 99 testes. A aceitação autenticada de
+Transporte continua pendente. #515 está ready no recorte técnico #736, sem
+encerrar a carga OCI #502. Backend de papel #611/a296427 passou 607 testes;
+o aceite técnico #737 não substitui UI #712 nem exercício #100. Sem mudança
+na VM. Consulte [Status do Projeto](Status-do-Projeto). Refs #736/#737.

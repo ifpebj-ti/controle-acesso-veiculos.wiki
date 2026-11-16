@@ -1,8 +1,8 @@
 # Status do Projeto
 
-**Versão do documento:** 1.62<br>
+**Versão do documento:** 1.63<br>
 **Data de referência:** 15 de novembro de 2026<br>
-**Main de referência:** `8e6b070` — após #731/#733; mantém os incrementos anteriores<br>
+**Main de referência:** `5056dde` — após #735/#672; mantém os incrementos anteriores<br>
 **Release estável publicada:** tag anotada [`v0.4.0`](https://github.com/ifpebj-ti/controle-acesso-veiculos/releases/tag/v0.4.0) no commit `7c0619e`; rollback exige imagem/configuração revalidadas<br>
 **Última hospedagem identificada:** frontend `67ad6b8`, módulo `/assets/index-Dqbj1ol2.js`, backend `f7ee701` preservado; AMD64, 22 migrations; promoção #686 em 15/11 às 00h52 BRT<br>
 **Situação:** MVP técnico integrado e implantado em homologação técnica; piloto observado e produção institucional permanecem pendentes
@@ -13,6 +13,28 @@ do estado implementado, prevalecem esta página, o código da `main`, as migrati
 versionadas e os checks do GitHub Actions.
 
 ## Continuidade após os merges — 15/11/2026
+
+José incorporou #735/#672; reativação Local/Google e diagnóstico da base CodeQL
+estão na main. #704/8f492b4 recebeu a main atual por merge regular e passou
+959 testes/77 arquivos segundo Raíssa, lint/build e checks consultados. Mantém
+draft por aceite autenticado de Transporte. #705/dba7d0b recebeu o pai e preservou
+a reativação na resolução de AdminPage. Revisão independente passou 99 testes
+em cinco arquivos; a análise CodeQL do filho continua bloqueada por sua base
+não protegida. Não incorporar o pai prematuramente para produzir verde.
+
+#515/32a9438 separa a entrega técnica k6 na #736 da execução OCI na #502. O
+head passou 52 testes CI, seis guardas PowerShell e quatro inspeções nativas
+sem tráfego; 16 checks aprovados/dois skips. Está ready para revisão técnica.
+A carga local anterior mantém fonte 8b61ccd e 975 requisições; não é teste na
+nuvem. A matriz candidata propõe carga parcial, 12/17 ou 71% ±5 pontos; a
+fotografia da main permanece a anterior até a incorporação dessa evidência.
+
+#611/a296427 recebeu main 5056dde preservando o backend byte-equivalente.
+A repetição completa passou 607/607 após iniciar Docker. O ensaio inicial com
+Docker desligado falhou na criação das fixtures; não foi escondido nem tratado
+como regressão comprovada. #737 separa aceite técnico, enquanto #100/#712
+conservam tela, integração, exercício e promoção. Nenhuma migration foi aplicada
+na VM. A composição anterior com correções d23ed42 conserva sua evidência própria.
 
 #731/#733 foram incorporados e a #661 foi encerrada após os critérios de gate
 e documentação efetiva. #672 foi sincronizado com a main por merge normal no
