@@ -343,3 +343,13 @@ autorizada de uma fixture exclusiva de Transporte, com acesso privado e mesmas
 imagens, para os ensaios de Raíssa. #745 prepara o contrato Todos de eventos,
 com 526 testes Release, ainda sem instalação. Veja [Status do Projeto](Status-do-Projeto).
 Refs #743/#744/#686.
+
+### Ensaios revisados e PRs prontos — 17/11/2026
+
+#704 recebeu evidências autenticadas HTTPS e está ready, aguardando atualização
+da base e revisão humana. #745 e #611 também foram regularizados para revisão
+técnica após os checks. #705 mantém o bloqueio CodeQL no contexto empilhado.
+A fixture exclusiva de Transporte foi desativada após expiração/encerramento,
+preservando o histórico. Sem novo merge ou versão instalada pelo agente.
+Escopo, autoria e pendências em [Status do Projeto](Status-do-Projeto).
+Refs #689/#703/#744/#737.

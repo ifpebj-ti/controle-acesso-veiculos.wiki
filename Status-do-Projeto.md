@@ -1,7 +1,7 @@
 # Status do Projeto
 
-**Versão do documento:** 1.64<br>
-**Data de referência:** 16 de novembro de 2026<br>
+**Versão do documento:** 1.65<br>
+**Data de referência:** 17 de novembro de 2026<br>
 **Main de referência:** `0253de8` — após #515; mantém os incrementos anteriores<br>
 **Release estável publicada:** tag anotada [`v0.4.0`](https://github.com/ifpebj-ti/controle-acesso-veiculos/releases/tag/v0.4.0) no commit `7c0619e`; rollback exige imagem/configuração revalidadas<br>
 **Última hospedagem identificada:** frontend `67ad6b8`, módulo `/assets/index-Dqbj1ol2.js`, backend `f7ee701` preservado; AMD64, 22 migrations; promoção #686 em 15/11 às 00h52 BRT<br>
@@ -11,6 +11,35 @@ Esta página é a referência canônica do estado atual. Os documentos detalhado
 preservam decisões e evolução acadêmica, mas, quando um trecho histórico divergir
 do estado implementado, prevalecem esta página, o código da `main`, as migrations
 versionadas e os checks do GitHub Actions.
+
+## Revisão de prontidão — 17/11/2026
+
+Os relatos humanos e a execução HTTPS de Raíssa foram conferidos separadamente
+dos ensaios locais. #704/8f492b4 passou para ready/Closes #689, com 20 checks
+aprovados/seis skips e escopo técnico aceito para revisão. O candidato observado
+foi 67ad6b8/f7ee701, não a implantação do head inteiro. Privacidade para dados
+reais permanece na revisão institucional. O PR está BEHIND porque não contém
+main 0253de8; sincronizar após o lote coordenado e conferir o novo contexto.
+
+#705/dba7d0b preserva draft/Refs #703 pela análise CodeQL ausente na base do pai.
+Os ensaios HTTPS registraram relatórios preenchidos, auditoria, acesso negado a
+contas, eventos e logout. Ciclos completos não executados não foram declarados
+aprovados, nem transformados em nova exigência implícita deste recorte. Depois
+de o pai aceito/incorporado, retarget para main, sincronização normal e checks.
+
+#745/18ac17e e #611/abcbb6c agora estão ready/Closes #744 e #737, respectivamente.
+Foram conferidos os checks dos SHAs atuais: 20/6 e 19/6 sucessos/skips, sem
+falha ou pendência. Os 526 testes Release do contrato e 607 do backend de papel
+conservam as fontes já registradas; não foram repetidos apenas para regularizar
+metadados. #743 continua para frontend do filtro, #100/#712 para contingência
+integrada e observada. Nada foi incorporado ou implantado pelo agente.
+
+A janela dedicada de Transporte expirou após os testes, e a fixture exclusiva
+foi desativada pelo endpoint administrativo com leitura de confirmação. Histórico
+e contas reais/compartilhadas preservados. A credencial antiga não deve ser usada.
+Os problemas #743 e #746 conservam tarefas próprias; não foram ocultados pelo
+aceite do recorte de permissões. A main permanece 0253de8 e a última hospedagem
+identificada permanece 67ad6b8/f7ee701 com 22 migrations.
 
 ## Conferência de 16/11/2026
 
