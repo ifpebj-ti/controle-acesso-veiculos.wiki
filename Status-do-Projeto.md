@@ -1,8 +1,8 @@
 # Status do Projeto
 
-**Versão do documento:** 1.65<br>
+**Versão do documento:** 1.66<br>
 **Data de referência:** 17 de novembro de 2026<br>
-**Main de referência:** `0253de8` — após #515; mantém os incrementos anteriores<br>
+**Main de referência:** `6e89320` — após #745/#611/#704; mantém os incrementos anteriores<br>
 **Release estável publicada:** tag anotada [`v0.4.0`](https://github.com/ifpebj-ti/controle-acesso-veiculos/releases/tag/v0.4.0) no commit `7c0619e`; rollback exige imagem/configuração revalidadas<br>
 **Última hospedagem identificada:** frontend `67ad6b8`, módulo `/assets/index-Dqbj1ol2.js`, backend `f7ee701` preservado; AMD64, 22 migrations; promoção #686 em 15/11 às 00h52 BRT<br>
 **Situação:** MVP técnico integrado e implantado em homologação técnica; piloto observado e produção institucional permanecem pendentes
@@ -11,6 +11,20 @@ Esta página é a referência canônica do estado atual. Os documentos detalhado
 preservam decisões e evolução acadêmica, mas, quando um trecho histórico divergir
 do estado implementado, prevalecem esta página, o código da `main`, as migrations
 versionadas e os checks do GitHub Actions.
+
+## Após a incorporação do pré-cadastro — 17/11/2026
+
+José incorporou #745, #611 e #704, incluindo o contrato `status=all`, o backend
+aditivo de papel e a interface de pré-cadastro na main 6e89320. Incorporação não
+atualiza a VM: a última hospedagem identificada permanece 67ad6b8/f7ee701, com
+22 migrations. A UI de papel #712 e o frontend do filtro #743 seguem separados.
+
+#705 foi retargeted para main após o pai incorporado e recebeu merge regular
+sem conflitos, head f8e66b9. O frontend permaneceu byte-equivalente a dba7d0b.
+Passaram 99 testes focados, 52 testes CI, lint/build e diff check. O novo contexto
+é elegível ao CodeQL; manter draft/Refs #703 até conferir o resultado real e
+os demais checks deste SHA. Nada de scanner/proteção foi desabilitado. Não houve
+novo ensaio físico, mutação de conta ou implantação nesta sincronização.
 
 ## Revisão de prontidão — 17/11/2026
 

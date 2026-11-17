@@ -353,3 +353,11 @@ A fixture exclusiva de Transporte foi desativada após expiração/encerramento,
 preservando o histórico. Sem novo merge ou versão instalada pelo agente.
 Escopo, autoria e pendências em [Status do Projeto](Status-do-Projeto).
 Refs #689/#703/#744/#737.
+
+### Pré-cadastro incorporado — 17/11/2026
+
+Main `6e89320` inclui #745/#611/#704. #705 agora está sobre main em f8e66b9,
+sem mudança do frontend na sincronização; 99 testes focados, 52 testes CI e
+lint/build passaram. Aguarda CodeQL/checks do novo contexto. O site não foi
+atualizado pelo merge; fontes e limites em [Status do Projeto](Status-do-Projeto).
+Refs #689/#703.
