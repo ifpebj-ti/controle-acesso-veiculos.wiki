@@ -1,8 +1,8 @@
 # Status do Projeto
 
-**Versão do documento:** 1.66<br>
+**Versão do documento:** 1.67<br>
 **Data de referência:** 17 de novembro de 2026<br>
-**Main de referência:** `6e89320` — após #745/#611/#704; mantém os incrementos anteriores<br>
+**Main de referência:** `506d06f` — após #745/#611/#704/#705; mantém os incrementos anteriores<br>
 **Release estável publicada:** tag anotada [`v0.4.0`](https://github.com/ifpebj-ti/controle-acesso-veiculos/releases/tag/v0.4.0) no commit `7c0619e`; rollback exige imagem/configuração revalidadas<br>
 **Última hospedagem identificada:** frontend `67ad6b8`, módulo `/assets/index-Dqbj1ol2.js`, backend `f7ee701` preservado; AMD64, 22 migrations; promoção #686 em 15/11 às 00h52 BRT<br>
 **Situação:** MVP técnico integrado e implantado em homologação técnica; piloto observado e produção institucional permanecem pendentes
@@ -12,19 +12,25 @@ preservam decisões e evolução acadêmica, mas, quando um trecho histórico di
 do estado implementado, prevalecem esta página, o código da `main`, as migrations
 versionadas e os checks do GitHub Actions.
 
-## Após a incorporação do pré-cadastro — 17/11/2026
+## Transporte incorporado e qualidade em revisão — 17/11/2026
 
-José incorporou #745, #611 e #704, incluindo o contrato `status=all`, o backend
-aditivo de papel e a interface de pré-cadastro na main 6e89320. Incorporação não
-atualiza a VM: a última hospedagem identificada permanece 67ad6b8/f7ee701, com
-22 migrations. A UI de papel #712 e o frontend do filtro #743 seguem separados.
+José incorporou #705, head revisado f8e66b9, na main 506d06f. Os 19 checks
+aplicáveis passaram, com seis skips, incluindo CodeQL e Quality Gate. A navegação
+e as ações do Transporte foram incorporadas; contas e permissões continuam
+exclusivas do Administrador. Os ensaios anteriores preservam snapshot e autoria.
 
-#705 foi retargeted para main após o pai incorporado e recebeu merge regular
-sem conflitos, head f8e66b9. O frontend permaneceu byte-equivalente a dba7d0b.
-Passaram 99 testes focados, 52 testes CI, lint/build e diff check. O novo contexto
-é elegível ao CodeQL; manter draft/Refs #703 até conferir o resultado real e
-os demais checks deste SHA. Nada de scanner/proteção foi desabilitado. Não houve
-novo ensaio físico, mutação de conta ou implantação nesta sincronização.
+A main também inclui #745 (consulta explícita status=all), #611 (backend aditivo
+de papel) e #704 (pré-cadastro). Incorporação não atualiza a VM: a última
+hospedagem identificada permanece 67ad6b8/f7ee701, com 22 migrations. A UI de
+papel #712, o filtro frontend #743 e a confirmação PDF Google #699 continuam
+separados. Não há nova implantação ou nova homologação por esta atualização.
+
+O painel Code Quality apresentou Maintainability e Reliability Fair, com cinco
+apontamentos novos acompanhados na #747. A correção candidata não comprova
+recuperação da nota antes da incorporação e nova análise da main. Os nove
+apontamentos anteriores permanecem triados separadamente, sem suprimir scanners.
+
+Os parágrafos seguintes são fotografias históricas e não substituem este estado.
 
 ## Revisão de prontidão — 17/11/2026
 

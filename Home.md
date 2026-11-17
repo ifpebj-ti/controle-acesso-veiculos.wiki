@@ -361,3 +361,13 @@ sem mudança do frontend na sincronização; 99 testes focados, 52 testes CI e
 lint/build passaram. Aguarda CodeQL/checks do novo contexto. O site não foi
 atualizado pelo merge; fontes e limites em [Status do Projeto](Status-do-Projeto).
 Refs #689/#703.
+
+### Transporte incorporado — 17/11/2026
+
+José incorporou #705 na main `506d06f`, após os 19 checks aplicáveis aprovados.
+As funções de negócio do Transporte preservam a gestão de contas exclusiva do
+Administrador. A última hospedagem identificada permanece `67ad6b8/f7ee701`;
+merge não altera automaticamente a VM. O filtro frontend #743, o papel #712 e
+a confirmação PDF Google #699 seguem separados. A #747 acompanha cinco novos
+apontamentos de Code Quality; a nota Fair ainda não foi declarada corrigida.
+Consulte [Status do Projeto](Status-do-Projeto) para o estado e os limites atuais.
