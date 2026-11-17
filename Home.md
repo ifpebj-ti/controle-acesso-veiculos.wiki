@@ -333,3 +333,13 @@ Transporte continua pendente. #515 está ready no recorte técnico #736, sem
 encerrar a carga OCI #502. Backend de papel #611/a296427 passou 607 testes;
 o aceite técnico #737 não substitui UI #712 nem exercício #100. Sem mudança
 na VM. Consulte [Status do Projeto](Status-do-Projeto). Refs #736/#737.
+
+### Ensaio de Transporte preparado — 16/11/2026
+
+Main `0253de8` incorpora o tooling k6 #515; carga permanece parcial e OCI segue
+na #502. A VM foi identificada diretamente como frontend `67ad6b8`/backend
+`f7ee701`, com #704/#705 na composição e 22 migrations. Foi reaberta a janela
+autorizada de uma fixture exclusiva de Transporte, com acesso privado e mesmas
+imagens, para os ensaios de Raíssa. #745 prepara o contrato Todos de eventos,
+com 526 testes Release, ainda sem instalação. Veja [Status do Projeto](Status-do-Projeto).
+Refs #743/#744/#686.

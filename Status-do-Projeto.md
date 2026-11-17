@@ -1,8 +1,8 @@
 # Status do Projeto
 
-**Versão do documento:** 1.63<br>
-**Data de referência:** 15 de novembro de 2026<br>
-**Main de referência:** `5056dde` — após #735/#672; mantém os incrementos anteriores<br>
+**Versão do documento:** 1.64<br>
+**Data de referência:** 16 de novembro de 2026<br>
+**Main de referência:** `0253de8` — após #515; mantém os incrementos anteriores<br>
 **Release estável publicada:** tag anotada [`v0.4.0`](https://github.com/ifpebj-ti/controle-acesso-veiculos/releases/tag/v0.4.0) no commit `7c0619e`; rollback exige imagem/configuração revalidadas<br>
 **Última hospedagem identificada:** frontend `67ad6b8`, módulo `/assets/index-Dqbj1ol2.js`, backend `f7ee701` preservado; AMD64, 22 migrations; promoção #686 em 15/11 às 00h52 BRT<br>
 **Situação:** MVP técnico integrado e implantado em homologação técnica; piloto observado e produção institucional permanecem pendentes
@@ -11,6 +11,35 @@ Esta página é a referência canônica do estado atual. Os documentos detalhado
 preservam decisões e evolução acadêmica, mas, quando um trecho histórico divergir
 do estado implementado, prevalecem esta página, o código da `main`, as migrations
 versionadas e os checks do GitHub Actions.
+
+## Conferência de 16/11/2026
+
+José incorporou #515. A evidência local k6 está na main: carga passa a parcial,
+com 8 critérios atendidos, 8 parciais e 1 pendente na matriz de 17; 12/17 ou
+70,6% ±5 pontos. Não houve carga na OCI, medição de pico real ou conclusão da
+#502. A régua funcional provisória continua 87% ±8 pontos.
+
+A identificação direta da VM confirmou frontend `67ad6b8`, backend `f7ee701`,
+22 migrations, imagens saudáveis e Google habilitado. O SHA-256 do módulo público
+index-Dqbj1ol2.js foi igual ao arquivo do container. As interfaces de #704/#705
+estão na composição; os heads novos dos PRs não foram apresentados como instalados.
+Por autorização explícita, foi reaberta uma janela de duas horas para uma fixture
+Local fictícia exclusiva de Transporte, até 17/11 às 00h40 BRT. Somente o backend
+foi recriado com a mesma imagem e configuração limitada; demais containers,
+mounts e variáveis preservados. Credencial entregue em arquivo privado, sem
+identidade/credencial no GitHub. Não houve nova versão ou migration na VM.
+
+A API validou autenticação de Transporte, pré-cadastro, acessos abertos, auditoria
+e os dois relatórios com 200; gestão de contas recebeu 403. Raíssa conserva a
+responsabilidade pelo ensaio HTTPS da interface. Os resultados anteriores dela
+foram locais e identificaram o defeito Todos de eventos na #743.
+
+#744/#745 prepara representação explícita `status=all`, preservando active/default,
+totais e paginação; combinações ambíguas recebem 400. A suíte Release passou
+526 testes com PostgreSQL e build estrito. O contrato ainda não está implantado;
+a #743 continua para a integração frontend. #611 foi sincronizado com main
+0253de8, preservando o backend testado, e aguarda checks atuais antes da
+regularização técnica da #737. #100/#712 e #607/#613 conservam seus limites.
 
 ## Continuidade após os merges — 15/11/2026
 
