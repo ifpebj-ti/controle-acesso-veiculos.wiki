@@ -1,6 +1,6 @@
 # Status do Projeto
 
-**Versão do documento:** 1.73<br>
+**Versão do documento:** 1.74<br>
 **Data de referência:** 18 de novembro de 2026<br>
 **Main de referência:** `a4ffcc5` — após #764/#767<br>
 **Release estável publicada:** [v0.5.0](https://github.com/ifpebj-ti/controle-acesso-veiculos/releases/tag/v0.5.0), fonte `eaccd72`, publicação CI 44234320324 concluída<br>
@@ -11,6 +11,31 @@ Esta página é a referência canônica do estado atual. Os documentos detalhado
 preservam decisões e evolução acadêmica, mas, quando um trecho histórico divergir
 do estado implementado, prevalecem esta página, o código da `main`, as migrations
 versionadas e os checks do GitHub Actions.
+
+## Reteste de borda e continuidade — 18/11/2026, 13h23 BRT
+
+A aplicação permanece na release 0.5.0/eaccd72, com os mesmos containers e 23
+migrations. Somente Referrer-Policy do Caddy foi alinhada a no-referrer. Backup,
+comparação estrutural, validação pelo Caddy instalado e reteste público passaram:
+redirect relativo, DENY único, cache e política de referência única. Providers
+continua googleEnabled=true; isso não é nova autenticação do titular. Acesso
+administrativo temporário encerrado. Evidência candidata no
+[PR #774](https://github.com/ifpebj-ti/controle-acesso-veiculos/pull/774), sem afirmar
+incorporação à main ou aceite do professor.
+
+#769 e #770 estão ready com 20 e 18 checks aprovados nos heads 225c5e4/6213f87.
+Ordem: #769, atualizar a base do #770 por merge regular, #770. #773 trata caminhos
+controlados de fixtures (15 testes Windows), sem remover catches; o efeito em
+Code Quality depende de análise da main incorporada. #776 reconcilia o balanço
+acadêmico: 8 critérios atendidos, 8 parciais e 1 pendente, aproximadamente 71% ±5
+pontos na régua 1/0,5/0. As novas propostas permanecem identificadas como PRs.
+
+Raíssa relatou tablet físico no #613/d18ebe3, Galaxy Tab S10 FE Plus/Chrome,
+com respostas simuladas locais e seis etapas aprovadas. Esse relato não prova
+API/HTTPS. A integração #607/#613 continua pendente; preservar autor e snapshot
+sem pedir repetição automática. CAV-04/05/06 (#727), demais pendências de relatório,
+carga OCI, observabilidade, gestão protegida dos containers e recuperação externa
+continuam necessários. O relatório não está integralmente encerrado.
 
 ## Continuidade após #764/#767 — 18/11/2026
 
@@ -23,7 +48,8 @@ próxima entrega, ainda sujeitos aos checks/revisão; não alteram a 0.5.0.
 Builds locais AMD64 de backend/frontend em 73dacf4 conferiram os novos rótulos;
 a CI do head final comprova as arquiteturas separadamente. A automação passou
 66 testes dos helpers de CI e uma leitura real dos manifests 0.5.0, sem mutações.
-A correção nova #613/d18ebe3 de Raíssa continua draft por integração HTTPS/tablet.
+A correção #613/d18ebe3 continua draft por integração HTTPS. O relato posterior
+de tablet local/simulado está identificado no complemento atual acima.
 Não houve nova aceitação institucional ou aumento automático dos percentuais.
 
 ## Release publicada e promovida — 18/11/2026

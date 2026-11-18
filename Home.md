@@ -16,6 +16,31 @@
 > notas: #763. Interface de papel, revisão de correções e PDF Google pendentes.
 > Consultar [Status do Projeto](Status-do-Projeto).
 
+## Reteste de borda e continuidade — 18/11/2026, 13h23 BRT
+
+A aplicação permanece na release 0.5.0/eaccd72, com os mesmos containers e 23
+migrations. Somente Referrer-Policy do Caddy foi alinhada a no-referrer. Backup,
+comparação estrutural, validação pelo Caddy instalado e reteste público passaram:
+redirect relativo, DENY único, cache e política de referência única. Providers
+continua googleEnabled=true; isso não é nova autenticação do titular. Acesso
+administrativo temporário encerrado. Evidência candidata no
+[PR #774](https://github.com/ifpebj-ti/controle-acesso-veiculos/pull/774), sem afirmar
+incorporação à main ou aceite do professor.
+
+#769 e #770 estão ready com 20 e 18 checks aprovados nos heads 225c5e4/6213f87.
+Ordem: #769, atualizar a base do #770 por merge regular, #770. #773 trata caminhos
+controlados de fixtures (15 testes Windows), sem remover catches; o efeito em
+Code Quality depende de análise da main incorporada. #776 reconcilia o balanço
+acadêmico: 8 critérios atendidos, 8 parciais e 1 pendente, aproximadamente 71% ±5
+pontos na régua 1/0,5/0. As novas propostas permanecem identificadas como PRs.
+
+Raíssa relatou tablet físico no #613/d18ebe3, Galaxy Tab S10 FE Plus/Chrome,
+com respostas simuladas locais e seis etapas aprovadas. Esse relato não prova
+API/HTTPS. A integração #607/#613 continua pendente; preservar autor e snapshot
+sem pedir repetição automática. CAV-04/05/06 (#727), demais pendências de relatório,
+carga OCI, observabilidade, gestão protegida dos containers e recuperação externa
+continuam necessários. O relatório não está integralmente encerrado.
+
 ### Complemento de dependências — 18/11/2026
 
 O npm audit independente confirmou 12 HIGH derivados de um único advisory de
