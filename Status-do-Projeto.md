@@ -1,10 +1,10 @@
 # Status do Projeto
 
-**Versão do documento:** 1.71<br>
+**Versão do documento:** 1.72<br>
 **Data de referência:** 18 de novembro de 2026<br>
-**Main de referência:** `1801e0b` — após #757/#738/#739; mantém os incrementos anteriores<br>
-**Release estável publicada:** tag anotada [`v0.4.0`](https://github.com/ifpebj-ti/controle-acesso-veiculos/releases/tag/v0.4.0) no commit `7c0619e`; rollback exige imagem/configuração revalidadas<br>
-**Última hospedagem identificada:** frontend `67ad6b8`, módulo `/assets/index-Dqbj1ol2.js`, backend `f7ee701` preservado; AMD64, 22 migrations; promoção #686 em 15/11 às 00h52 BRT<br>
+**Main de referência:** `8089eb4` — após #754/#742/#759<br>
+**Release estável publicada:** [v0.5.0](https://github.com/ifpebj-ti/controle-acesso-veiculos/releases/tag/v0.5.0), fonte `eaccd72`, publicação CI 44234320324 concluída<br>
+**Hospedagem confirmada:** frontend/backend GHCR 0.5.0, fonte `eaccd72`, AMD64, módulo `/assets/index-B66Y0A-1.js`, 23 migrations; promoção em 18/11 às 01h28 BRT<br>
 **Situação:** MVP técnico integrado e implantado em homologação técnica; piloto observado e produção institucional permanecem pendentes
 
 Esta página é a referência canônica do estado atual. Os documentos detalhados
@@ -12,7 +12,38 @@ preservam decisões e evolução acadêmica, mas, quando um trecho histórico di
 do estado implementado, prevalecem esta página, o código da `main`, as migrations
 versionadas e os checks do GitHub Actions.
 
-## Preparação 0.5.0 pronta para revisão humana — 18/11/2026
+## Release publicada e promovida — 18/11/2026
+
+> **Estado confirmado em 18/11/2026 — após #754/#742/#759.** Main `8089eb4`.
+> Release [v0.5.0](https://github.com/ifpebj-ti/controle-acesso-veiculos/releases/tag/v0.5.0)
+> publicada e instalada na homologação, fonte `eaccd72`, frontend/backend GHCR
+> fixados por digest, AMD64 e 23 migrations. O pipeline de publicação passou
+> para AMD64/ARM64. Proveniência assinada e quatro SBOMs conferidos.
+> Backup restaurado em banco separado, SQL ensaiado duas vezes e rollback
+> preparado. Dados, PostgreSQL, Google e chaveiro preservados. Passaram 46
+> verificações HTTPS da API e o roteiro HTTP de redirect, frames e cache.
+> O Bastion temporário foi encerrado; a exceção local fictícia expirada não foi
+> reaberta. Login Google pelo titular após esta promoção permanece confirmação
+> separada; não houve novo tablet, Narrador, carga ou aceite institucional.
+> Evidência documental no [PR #764](https://github.com/ifpebj-ti/controle-acesso-veiculos/pull/764),
+> ainda em revisão. Rótulos internos das imagens: #761; padrão automático das
+> notas: #763. Interface de papel, revisão de correções e PDF Google pendentes.
+> Consultar [Status do Projeto](Status-do-Projeto).
+
+Backend digest: `sha256:1534ee794f47772299d85f396257f9e7043ba0151678fdb72fbb1a4397abb2f8`.
+Frontend digest: `sha256:805b4585ef3568f9b797ece0cf784b6db0500da4e11812498752609758e973c8`.
+Os digests e a proveniência assinada identificam a fonte; rótulos internos
+herdados das bases não são prova da versão da aplicação. A #761 registra a
+correção para próxima versão. Notas públicas seguem o padrão resumido anterior
+com ambos os comandos Docker, sem mover a tag ou as imagens.
+
+A régua provisória permanece em 13/15 capacidades equivalentes, cerca de
+87% ±8 pontos, e 12/17 critérios da Unidade 2, cerca de 71% ±5 pontos. A
+promoção não encerra backup externo, PITR, observabilidade operada, renovação
+TLS, carga OCI ou piloto observado. Nenhuma nova aceitação foi inferida.
+
+## Fotografia anterior — preparação 0.5.0 pronta para revisão em 18/11/2026
+
 
 O #754/41f49fa foi regularizado para ready/Closes #713, com 11 checks aprovados
 e dois skips no head da preparação. O lote escolhido corresponde ao código

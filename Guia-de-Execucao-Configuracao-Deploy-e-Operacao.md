@@ -2,17 +2,18 @@
 
 ## Estado de referência em 18/11/2026
 
-A release publicada continua v0.4.0. O PR #754 prepara 0.5.0 a partir do lote
-incorporado e inclui plano da passagem de 22 para 23 migrations. A hospedagem
-identificada mantém 67ad6b8/f7ee701. A próxima promoção precisa de imagens
-versionadas verificadas, configuração protegida, backup e recuperação.
+A release 0.5.0 foi publicada e promovida em 18/11, fonte eaccd72, com imagens
+GHCR fixadas por digest e 23 migrations. Backup restaurado, SQL transacional,
+46 verificações HTTPS e controles HTTP do frontend passaram. PostgreSQL,
+segredos e chaveiro foram preservados. A montagem Nginx antiga foi retirada;
+a configuração publicada passou a valer. Acesso temporário Bastion encerrado.
 
 Novos commits na main não atualizam automaticamente a VM. O fluxo revisado
 prepara changelog e PR, depois cria tag imutável e publica imagens condicionadas
 aos gates. Correções compatíveis seguintes podem usar 0.5.1, 0.5.2 e posteriores.
 
 Consulte [Status do Projeto](Status-do-Projeto) e o
-[balanço documental em revisão](https://github.com/ifpebj-ti/controle-acesso-veiculos/pull/759).
+[registro da promoção em revisão](https://github.com/ifpebj-ti/controle-acesso-veiculos/pull/764).
 
 Os trechos datados abaixo conservam o levantamento e as evidências históricas.
 

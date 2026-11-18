@@ -1,5 +1,23 @@
 # 🚗 Controle de Acesso de Veículos
 
+> **Estado confirmado em 18/11/2026 — após #754/#742/#759.** Main `8089eb4`.
+> Release [v0.5.0](https://github.com/ifpebj-ti/controle-acesso-veiculos/releases/tag/v0.5.0)
+> publicada e instalada na homologação, fonte `eaccd72`, frontend/backend GHCR
+> fixados por digest, AMD64 e 23 migrations. O pipeline de publicação passou
+> para AMD64/ARM64. Proveniência assinada e quatro SBOMs conferidos.
+> Backup restaurado em banco separado, SQL ensaiado duas vezes e rollback
+> preparado. Dados, PostgreSQL, Google e chaveiro preservados. Passaram 46
+> verificações HTTPS da API e o roteiro HTTP de redirect, frames e cache.
+> O Bastion temporário foi encerrado; a exceção local fictícia expirada não foi
+> reaberta. Login Google pelo titular após esta promoção permanece confirmação
+> separada; não houve novo tablet, Narrador, carga ou aceite institucional.
+> Evidência documental no [PR #764](https://github.com/ifpebj-ti/controle-acesso-veiculos/pull/764),
+> ainda em revisão. Rótulos internos das imagens: #761; padrão automático das
+> notas: #763. Interface de papel, revisão de correções e PDF Google pendentes.
+> Consultar [Status do Projeto](Status-do-Projeto).
+
+### Fotografia histórica — 15/11/2026
+
 > **Estado conferido em 15/11/2026 — após merge #721.** Main `b2b922b`.
 > Homologação com frontend candidato `67ad6b8` e backend `f7ee701`, preservado.
 > A composição inclui #672/#702/#704/#705/#716/#717/#719 para ensaio integrado.

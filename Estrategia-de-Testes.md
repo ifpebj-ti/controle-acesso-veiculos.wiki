@@ -11,8 +11,13 @@ A carga local #515 registrou 975 requisições, zero erro/429 e thresholds
 aprovados. A carga OCI com recursos medidos permanece na #502. CodeQL, ZAP e
 Trivy conservam escopos distintos. Evidências históricas abaixo mantêm suas fontes.
 
+A promoção 0.5.0 passou 46/46 verificações HTTPS, sem gravações de negócio, e
+o roteiro HTTP dos controles de redirect, frames, cache e recursos ausentes.
+O banco restaurado passou duas aplicações do SQL 22→23. Isso não substitui
+ensaio real de Google pelo titular, tablet, Narrador, carga OCI ou piloto.
+
 Consulte [Status do Projeto](Status-do-Projeto) e o
-[balanço documental em revisão](https://github.com/ifpebj-ti/controle-acesso-veiculos/pull/759).
+[registro da promoção em revisão](https://github.com/ifpebj-ti/controle-acesso-veiculos/pull/764).
 
 Os trechos datados abaixo conservam o levantamento e as evidências históricas.
 
