@@ -16,6 +16,16 @@
 > notas: #763. Interface de papel, revisão de correções e PDF Google pendentes.
 > Consultar [Status do Projeto](Status-do-Projeto).
 
+### Complemento de dependências — 18/11/2026
+
+O npm audit independente confirmou 12 HIGH derivados de um único advisory de
+picomatch 4.0.7 na cadeia de ferramentas. O audit omit=dev retornou zero.
+O frontend final usa Nginx/dist; o risco do build continua na [#765](https://github.com/ifpebj-ti/controle-acesso-veiculos/issues/765).
+O [advisory oficial](https://github.com/advisories/GHSA-fc5q-39xc-vjpf) ainda
+não indicava versão corrigida na consulta. Não foi aplicado downgrade, fork
+ou bypass. A consulta ao Dependabot continuou com zero alertas abertos;
+isso não invalida o resultado diferente do audit de ferramentas.
+
 ### Fotografia histórica — 15/11/2026
 
 > **Estado conferido em 15/11/2026 — após merge #721.** Main `b2b922b`.

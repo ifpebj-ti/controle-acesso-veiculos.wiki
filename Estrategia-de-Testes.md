@@ -19,6 +19,16 @@ ensaio real de Google pelo titular, tablet, Narrador, carga OCI ou piloto.
 Consulte [Status do Projeto](Status-do-Projeto) e o
 [registro da promoção em revisão](https://github.com/ifpebj-ti/controle-acesso-veiculos/pull/764).
 
+### Complemento de dependências — 18/11/2026
+
+O npm audit independente confirmou 12 HIGH derivados de um único advisory de
+picomatch 4.0.7 na cadeia de ferramentas. O audit omit=dev retornou zero.
+O frontend final usa Nginx/dist; o risco do build continua na [#765](https://github.com/ifpebj-ti/controle-acesso-veiculos/issues/765).
+O [advisory oficial](https://github.com/advisories/GHSA-fc5q-39xc-vjpf) ainda
+não indicava versão corrigida na consulta. Não foi aplicado downgrade, fork
+ou bypass. A consulta ao Dependabot continuou com zero alertas abertos;
+isso não invalida o resultado diferente do audit de ferramentas.
+
 Os trechos datados abaixo conservam o levantamento e as evidências históricas.
 
 > **Cobertura publicada em 13/11/2026 — #697/#706.** O gate da main `8b61ccd`
