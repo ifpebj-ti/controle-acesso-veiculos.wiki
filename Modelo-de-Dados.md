@@ -10,7 +10,7 @@ com backup e recuperação revisados. Pessoa, Veiculo e seus vínculos continuam
 reutilizados no pré-cadastro.
 
 Consulte [Status do Projeto](Status-do-Projeto) e o
-[balanço versionado](https://github.com/ifpebj-ti/controle-acesso-veiculos/blob/main/docs/validation/presentation-status-2026-11-18.md).
+[balanço documental em revisão](https://github.com/ifpebj-ti/controle-acesso-veiculos/pull/759).
 
 Os trechos datados abaixo conservam o levantamento e as evidências históricas.
 

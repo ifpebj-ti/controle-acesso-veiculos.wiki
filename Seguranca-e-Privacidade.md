@@ -13,7 +13,7 @@ O reteste público confirmou login/readiness 200 e Google habilitado. Redirect
 da configuração revisada. O relatório sanitizado versionado acompanha os 28 IDs.
 
 Consulte [Status do Projeto](Status-do-Projeto) e o
-[balanço versionado](https://github.com/ifpebj-ti/controle-acesso-veiculos/blob/main/docs/validation/presentation-status-2026-11-18.md).
+[balanço documental em revisão](https://github.com/ifpebj-ti/controle-acesso-veiculos/pull/759).
 
 Os trechos datados abaixo conservam o levantamento e as evidências históricas.
 

@@ -12,7 +12,7 @@ prepara changelog e PR, depois cria tag imutável e publica imagens condicionada
 aos gates. Correções compatíveis seguintes podem usar 0.5.1, 0.5.2 e posteriores.
 
 Consulte [Status do Projeto](Status-do-Projeto) e o
-[balanço versionado](https://github.com/ifpebj-ti/controle-acesso-veiculos/blob/main/docs/validation/presentation-status-2026-11-18.md).
+[balanço documental em revisão](https://github.com/ifpebj-ti/controle-acesso-veiculos/pull/759).
 
 Os trechos datados abaixo conservam o levantamento e as evidências históricas.
 

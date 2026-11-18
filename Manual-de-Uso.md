@@ -14,7 +14,7 @@ aba de relatórios. A hospedagem identificada é 67ad6b8/f7ee701; a disponibilid
 desses novos recortes depende da promoção. A preparação 0.5.0 está no #754.
 
 Consulte [Status do Projeto](Status-do-Projeto) e o
-[balanço versionado](https://github.com/ifpebj-ti/controle-acesso-veiculos/blob/main/docs/validation/presentation-status-2026-11-18.md).
+[balanço documental em revisão](https://github.com/ifpebj-ti/controle-acesso-veiculos/pull/759).
 
 Os trechos datados abaixo conservam o levantamento e as evidências históricas.
 
