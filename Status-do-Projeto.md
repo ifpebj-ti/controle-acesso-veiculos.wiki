@@ -1,6 +1,6 @@
 # Status do Projeto
 
-**Versão do documento:** 1.70<br>
+**Versão do documento:** 1.71<br>
 **Data de referência:** 18 de novembro de 2026<br>
 **Main de referência:** `1801e0b` — após #757/#738/#739; mantém os incrementos anteriores<br>
 **Release estável publicada:** tag anotada [`v0.4.0`](https://github.com/ifpebj-ti/controle-acesso-veiculos/releases/tag/v0.4.0) no commit `7c0619e`; rollback exige imagem/configuração revalidadas<br>
@@ -11,6 +11,20 @@ Esta página é a referência canônica do estado atual. Os documentos detalhado
 preservam decisões e evolução acadêmica, mas, quando um trecho histórico divergir
 do estado implementado, prevalecem esta página, o código da `main`, as migrations
 versionadas e os checks do GitHub Actions.
+
+## Preparação 0.5.0 pronta para revisão humana — 18/11/2026
+
+O #754/41f49fa foi regularizado para ready/Closes #713, com 11 checks aprovados
+e dois skips no head da preparação. O lote escolhido corresponde ao código
+incorporado da main 1801e0b. O changelog foi reconciliado e datado de 18/11.
+A publicação das imagens continua condicionada ao pipeline da tag, com promoção
+na #686. O #742/bbfb67f passou 14 checks e o #759/03b287b passou dez checks.
+
+A ordem sugerida prioriza #754 para iniciar a publicação da versão revisada,
+seguida das atualizações opcionais #742/#759, observando as proteções de base.
+A execução de containers da main ainda tinha frontend ARM64 em andamento na
+conferência registrada; os demais builds/scans e smoke já haviam passado.
+A regularização da preparação não foi apresentada como conclusão dessa matriz.
 
 ## Apresentação, dependências e documentação — 18/11/2026
 

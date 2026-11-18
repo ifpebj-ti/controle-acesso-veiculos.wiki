@@ -394,3 +394,10 @@ e dependências. A CI frontend passou 978 testes. Arquitetura, dados, requisitos
 manual, testes, segurança e implantação receberam referências atuais. O quadro
 #43 foi reconciliado e a preparação 0.5.0 segue no #754. O
 [Status do Projeto](Status-do-Projeto) distingue a main, os candidatos e a hospedagem.
+
+### Release 0.5.0 pronta para revisão humana
+
+O #754/41f49fa está ready e usa Closes #713, com os checks obrigatórios da
+preparação aprovados. Sua incorporação aciona o fluxo revisado de tag/publicação.
+A conferência das imagens e a promoção seguem na #686. #742 e #759 também
+concluíram os checks dos respectivos heads. Consulte [Status do Projeto](Status-do-Projeto).
