@@ -371,3 +371,11 @@ merge não altera automaticamente a VM. O filtro frontend #743, o papel #712 e
 a confirmação PDF Google #699 seguem separados. A #747 acompanha cinco novos
 apontamentos de Code Quality; a nota Fair ainda não foi declarada corrigida.
 Consulte [Status do Projeto](Status-do-Projeto) para o estado e os limites atuais.
+
+### Qualidade e release em preparação — 17/11/2026
+
+Main `202b787` incorpora #750/#749. Cinco apontamentos de qualidade foram
+encerrados e a consulta atual conserva nove achados note. #751/#752 receberam
+revisão técnica independente. O PR #754 prepara o changelog da 0.5.0 e permanece
+draft para fechamento do lote e revisão. A hospedagem identificada continua
+`67ad6b8/f7ee701`, com 22 migrations. Consulte [Status do Projeto](Status-do-Projeto).

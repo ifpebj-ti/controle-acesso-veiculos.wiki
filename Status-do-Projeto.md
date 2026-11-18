@@ -1,8 +1,8 @@
 # Status do Projeto
 
-**Versão do documento:** 1.67<br>
+**Versão do documento:** 1.68<br>
 **Data de referência:** 17 de novembro de 2026<br>
-**Main de referência:** `506d06f` — após #745/#611/#704/#705; mantém os incrementos anteriores<br>
+**Main de referência:** `202b787` — após #750/#749; mantém os incrementos anteriores<br>
 **Release estável publicada:** tag anotada [`v0.4.0`](https://github.com/ifpebj-ti/controle-acesso-veiculos/releases/tag/v0.4.0) no commit `7c0619e`; rollback exige imagem/configuração revalidadas<br>
 **Última hospedagem identificada:** frontend `67ad6b8`, módulo `/assets/index-Dqbj1ol2.js`, backend `f7ee701` preservado; AMD64, 22 migrations; promoção #686 em 15/11 às 00h52 BRT<br>
 **Situação:** MVP técnico integrado e implantado em homologação técnica; piloto observado e produção institucional permanecem pendentes
@@ -12,25 +12,33 @@ preservam decisões e evolução acadêmica, mas, quando um trecho histórico di
 do estado implementado, prevalecem esta página, o código da `main`, as migrations
 versionadas e os checks do GitHub Actions.
 
-## Transporte incorporado e qualidade em revisão — 17/11/2026
+## Qualidade corrigida e preparação de release — 17/11/2026
 
-José incorporou #705, head revisado f8e66b9, na main 506d06f. Os 19 checks
-aplicáveis passaram, com seis skips, incluindo CodeQL e Quality Gate. A navegação
-e as ações do Transporte foram incorporadas; contas e permissões continuam
-exclusivas do Administrador. Os ensaios anteriores preservam snapshot e autoria.
+José incorporou #750 e #749 na main 202b787. A análise posterior encerrou os
+cinco apontamentos de qualidade tratados na #747. Permanecem nove achados note
+na consulta da API de Code Quality. A nota visual deve ser conferida no painel.
+A correção passou 612 testes backend/PostgreSQL e 52 testes CI antes do merge.
 
-A main também inclui #745 (consulta explícita status=all), #611 (backend aditivo
-de papel) e #704 (pré-cadastro). Incorporação não atualiza a VM: a última
-hospedagem identificada permanece 67ad6b8/f7ee701, com 22 migrations. A UI de
-papel #712, o filtro frontend #743 e a confirmação PDF Google #699 continuam
-separados. Não há nova implantação ou nova homologação por esta atualização.
+#704/#705 já estão incorporados. A interface do filtro Todos #751/916e2b2 e
+os filtros próprios de relatórios #752/ba5555f receberam revisão técnica
+independente, com 27 e 23 testes focados aprovados respectivamente. Lint/build
+e diff passaram em ambos; a formatação dos seis arquivos do #752 foi conferida.
+Os ensaios completos e de navegador publicados por Raíssa mantêm sua autoria,
+fonte e limites. Incorporação continua sujeita à revisão humana.
 
-O painel Code Quality apresentou Maintainability e Reliability Fair, com cinco
-apontamentos novos acompanhados na #747. A correção candidata não comprova
-recuperação da nota antes da incorporação e nova análise da main. Os nove
-apontamentos anteriores permanecem triados separadamente, sem suprimir scanners.
+O workflow de preparação 44226073859 gerou a proposta 0.5.0 em d6bf1b5,
+PR #754 draft, a partir da main 202b787 e com changelog datado de 17/11/2026.
+Novos merges devem ser reconciliados antes de fechar a composição e a revisão.
+O merge dessa preparação aciona o fluxo existente de tag imutável e publicação
+condicionada das imagens. Publicação e promoção seguem acompanhadas na #686.
 
-Os parágrafos seguintes são fotografias históricas e não substituem este estado.
+A última hospedagem identificada continua 67ad6b8/f7ee701, com 22 migrations.
+A main contém o backend de papel e sua migration aditiva, cuja promoção exige
+revisar o avanço para 23 migrations, backup e recuperação. A interface de papel
+#712, a confirmação PDF Google #699 e a revisão #607/#613 seguem em andamento.
+CAV-04/05/06 continuam na #727. O complemento documental está no PR #755.
+
+Os parágrafos seguintes conservam as fotografias históricas.
 
 ## Revisão de prontidão — 17/11/2026
 
