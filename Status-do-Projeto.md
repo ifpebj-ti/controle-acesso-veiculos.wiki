@@ -1,8 +1,8 @@
 # Status do Projeto
 
-**Versão do documento:** 1.68<br>
-**Data de referência:** 17 de novembro de 2026<br>
-**Main de referência:** `202b787` — após #750/#749; mantém os incrementos anteriores<br>
+**Versão do documento:** 1.69<br>
+**Data de referência:** 18 de novembro de 2026<br>
+**Main de referência:** `3b9644b` — após #751/#752/#755; mantém os incrementos anteriores<br>
 **Release estável publicada:** tag anotada [`v0.4.0`](https://github.com/ifpebj-ti/controle-acesso-veiculos/releases/tag/v0.4.0) no commit `7c0619e`; rollback exige imagem/configuração revalidadas<br>
 **Última hospedagem identificada:** frontend `67ad6b8`, módulo `/assets/index-Dqbj1ol2.js`, backend `f7ee701` preservado; AMD64, 22 migrations; promoção #686 em 15/11 às 00h52 BRT<br>
 **Situação:** MVP técnico integrado e implantado em homologação técnica; piloto observado e produção institucional permanecem pendentes
@@ -11,6 +11,27 @@ Esta página é a referência canônica do estado atual. Os documentos detalhado
 preservam decisões e evolução acadêmica, mas, quando um trecho histórico divergir
 do estado implementado, prevalecem esta página, o código da `main`, as migrations
 versionadas e os checks do GitHub Actions.
+
+## Eventos e filtros de relatórios incorporados — 18/11/2026
+
+José incorporou #751, #752 e #755 na main 3b9644b. O filtro Todos envia
+status=all e os relatórios preservam filtros próprios por tipo, compartilhando
+o período. Suas evidências locais conservam os respectivos snapshots e autores.
+A preparação #754 foi sincronizada por merge normal e reconciliada em 107849e,
+com as entradas incorporadas na seção 0.5.0. Mantém draft pelo fechamento do lote.
+
+A correção de isolamento de testes #757 passou os checks no snapshot 2f34c55 e
+recebeu sincronização em 238bd0d com esta main, mantendo o mesmo código backend.
+O novo contexto precisa concluir seus checks. Depois de incorporá-la, atualizar
+os Dependabot selecionados por merge normal, incluindo o #742 que registrou a
+falha de contagem 3/4 da fixture. A ordem de revisão segue #757, dependências
+prontas e preparação #754. #740/#741 requerem migração coordenada para .NET 11.
+
+O reteste público de 18/11 registrado no #755 confirmou login/readiness 200 e
+Google habilitado. O bundle conserva o hash identificado. Redirect /api para
+HTTP/8080, cache e política de referência continuam acompanhados na promoção
+#686. A conferência administrativa de imagens/banco mantém a última identidade
+67ad6b8/f7ee701 e 22 migrations. O plano da próxima promoção considera 23.
 
 ## Qualidade corrigida e preparação de release — 17/11/2026
 

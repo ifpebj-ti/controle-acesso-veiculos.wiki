@@ -379,3 +379,10 @@ encerrados e a consulta atual conserva nove achados note. #751/#752 receberam
 revisão técnica independente. O PR #754 prepara o changelog da 0.5.0 e permanece
 draft para fechamento do lote e revisão. A hospedagem identificada continua
 `67ad6b8/f7ee701`, com 22 migrations. Consulte [Status do Projeto](Status-do-Projeto).
+
+### Eventos e relatórios incorporados — 18/11/2026
+
+Main `3b9644b` inclui #751/#752/#755. O próximo recorte é #757, seguido das
+atualizações de dependências revisadas e do fechamento da preparação #754.
+O changelog de 0.5.0 foi reconciliado com os merges. O estado de hospedagem,
+retestes públicos e migrations está em [Status do Projeto](Status-do-Projeto).
