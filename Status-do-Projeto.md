@@ -1,8 +1,8 @@
 # Status do Projeto
 
-**Versão do documento:** 1.72<br>
+**Versão do documento:** 1.73<br>
 **Data de referência:** 18 de novembro de 2026<br>
-**Main de referência:** `8089eb4` — após #754/#742/#759<br>
+**Main de referência:** `a4ffcc5` — após #764/#767<br>
 **Release estável publicada:** [v0.5.0](https://github.com/ifpebj-ti/controle-acesso-veiculos/releases/tag/v0.5.0), fonte `eaccd72`, publicação CI 44234320324 concluída<br>
 **Hospedagem confirmada:** frontend/backend GHCR 0.5.0, fonte `eaccd72`, AMD64, módulo `/assets/index-B66Y0A-1.js`, 23 migrations; promoção em 18/11 às 01h28 BRT<br>
 **Situação:** MVP técnico integrado e implantado em homologação técnica; piloto observado e produção institucional permanecem pendentes
@@ -12,9 +12,23 @@ preservam decisões e evolução acadêmica, mas, quando um trecho histórico di
 do estado implementado, prevalecem esta página, o código da `main`, as migrations
 versionadas e os checks do GitHub Actions.
 
+## Continuidade após #764/#767 — 18/11/2026
+
+Os documentos da promoção e o exemplo Compose 0.5.0 foram incorporados.
+A hospedagem mantém a release eaccd72: esses merges não fizeram novo deploy.
+O #769 implementa metadados OCI da aplicação; o #770 mantém notas resumidas
+revisáveis e confere manifests antes da publicação. Ambos são candidatos para
+próxima entrega, ainda sujeitos aos checks/revisão; não alteram a 0.5.0.
+
+Builds locais AMD64 de backend/frontend em 73dacf4 conferiram os novos rótulos;
+a CI do head final comprova as arquiteturas separadamente. A automação passou
+66 testes dos helpers de CI e uma leitura real dos manifests 0.5.0, sem mutações.
+A correção nova #613/d18ebe3 de Raíssa continua draft por integração HTTPS/tablet.
+Não houve nova aceitação institucional ou aumento automático dos percentuais.
+
 ## Release publicada e promovida — 18/11/2026
 
-> **Estado confirmado em 18/11/2026 — após #754/#742/#759.** Main `8089eb4`.
+> **Estado confirmado em 18/11/2026 — após #764/#767.** Main `a4ffcc5`.
 > Release [v0.5.0](https://github.com/ifpebj-ti/controle-acesso-veiculos/releases/tag/v0.5.0)
 > publicada e instalada na homologação, fonte `eaccd72`, frontend/backend GHCR
 > fixados por digest, AMD64 e 23 migrations. O pipeline de publicação passou
@@ -25,8 +39,8 @@ versionadas e os checks do GitHub Actions.
 > O Bastion temporário foi encerrado; a exceção local fictícia expirada não foi
 > reaberta. Login Google pelo titular após esta promoção permanece confirmação
 > separada; não houve novo tablet, Narrador, carga ou aceite institucional.
-> Evidência documental no [PR #764](https://github.com/ifpebj-ti/controle-acesso-veiculos/pull/764),
-> ainda em revisão. Rótulos internos das imagens: #761; padrão automático das
+> Evidência documental no [registro incorporado](https://github.com/ifpebj-ti/controle-acesso-veiculos/blob/main/docs/validation/release-050-rollout-2026-11-18.md),
+> após #764/#767. Rótulos internos das imagens: #761; padrão automático das
 > notas: #763. Interface de papel, revisão de correções e PDF Google pendentes.
 > Consultar [Status do Projeto](Status-do-Projeto).
 

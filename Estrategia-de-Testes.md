@@ -17,7 +17,7 @@ O banco restaurado passou duas aplicações do SQL 22→23. Isso não substitui
 ensaio real de Google pelo titular, tablet, Narrador, carga OCI ou piloto.
 
 Consulte [Status do Projeto](Status-do-Projeto) e o
-[registro da promoção em revisão](https://github.com/ifpebj-ti/controle-acesso-veiculos/pull/764).
+[registro da promoção](https://github.com/ifpebj-ti/controle-acesso-veiculos/blob/main/docs/validation/release-050-rollout-2026-11-18.md).
 
 ### Complemento de dependências — 18/11/2026
 
