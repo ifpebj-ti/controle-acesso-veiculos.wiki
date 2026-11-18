@@ -1,5 +1,21 @@
 # Estratégia de Testes
 
+## Estado de referência em 18/11/2026
+
+A CI frontend da main 1801e0b aprovou 978 testes em 80 arquivos. O backend em
+13b5fd5 passou na CI e seu diretório src/backend é byte-equivalente ao da main
+1801e0b; os snapshots revisados de #738/#757 passaram 612 testes. As revisões
+focadas #751/#752 mantêm 27/23 testes e autoria própria.
+
+A carga local #515 registrou 975 requisições, zero erro/429 e thresholds
+aprovados. A carga OCI com recursos medidos permanece na #502. CodeQL, ZAP e
+Trivy conservam escopos distintos. Evidências históricas abaixo mantêm suas fontes.
+
+Consulte [Status do Projeto](Status-do-Projeto) e o
+[balanço versionado](https://github.com/ifpebj-ti/controle-acesso-veiculos/blob/main/docs/validation/presentation-status-2026-11-18.md).
+
+Os trechos datados abaixo conservam o levantamento e as evidências históricas.
+
 > **Cobertura publicada em 13/11/2026 — #697/#706.** O gate da main `8b61ccd`
 > passou na execução 43343801016. O backend mede 8938/9559 linhas, **93,50%**,
 > com testes e migrations geradas excluídos. Domain 92,59%, Application 94,72%,

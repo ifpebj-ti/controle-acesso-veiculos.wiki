@@ -1,5 +1,23 @@
 # Manual de Uso
 
+## Estado de referência em 18/11/2026
+
+Para a portaria, pesquisar a placa/nome pode oferecer um pré-cadastro elegível
+ou sugestão diária; confirmar condutor e objetivo antes de registrar a entrada.
+O histórico de movimentos é preservado. Transporte e Administrador mantêm o
+pré-cadastro. Google autentica os operadores previamente autorizados; somente
+Administrador gerencia contas e perfis. As contas fictícias temporárias exigem
+uma janela válida coordenada com a equipe.
+
+A main inclui Todos em eventos com ativos/cancelados e filtros próprios em cada
+aba de relatórios. A hospedagem identificada é 67ad6b8/f7ee701; a disponibilidade
+desses novos recortes depende da promoção. A preparação 0.5.0 está no #754.
+
+Consulte [Status do Projeto](Status-do-Projeto) e o
+[balanço versionado](https://github.com/ifpebj-ti/controle-acesso-veiculos/blob/main/docs/validation/presentation-status-2026-11-18.md).
+
+Os trechos datados abaixo conservam o levantamento e as evidências históricas.
+
 > **Referência operacional de 13/11/2026 — #706.** A hospedagem conhecida usa
 > frontend `7dd02a6` e backend `812b71e`. As APIs de cadastro e funções ampliadas
 > do Transporte estão na main `8b61ccd`, com interfaces candidatas #704/#705.

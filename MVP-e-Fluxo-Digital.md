@@ -1,5 +1,18 @@
 # MVP e Fluxo Digital — Controle de Acesso de Veículos
 
+## Estado de referência em 18/11/2026
+
+A main 1801e0b incorpora as interfaces #702/#704/#705 e as correções de eventos
+#751 e relatórios #752. A portaria confirma condutor e objetivo antes de registrar
+cada entrada sugerida. Transporte opera os fluxos de negócio e consulta auditoria.
+Gestão de contas e perfis pertence ao Administrador. A fila de revisão e a UI
+para transcrição do papel continuam incrementos em desenvolvimento.
+
+Consulte [Status do Projeto](Status-do-Projeto) e o
+[balanço versionado](https://github.com/ifpebj-ti/controle-acesso-veiculos/blob/main/docs/validation/presentation-status-2026-11-18.md).
+
+Os trechos datados abaixo conservam o levantamento e as evidências históricas.
+
 ## Incremento veicular confirmado em 12/11 e incorporado à main
 
 A main `8b61ccd` contém doze categorias, incluindo Aluno, Terceirizado e Federal.
@@ -14,8 +27,7 @@ sugestão diária expira na meia-noite local, preservando o histórico de movime
 
 Transporte recebe funções de negócio de operação, eventos, relatórios e leitura
 de auditoria. Administrador governa contas, perfis e credenciais. A confirmação
-PDF de Transporte Google está na #699. As interfaces são os candidatos
-#702/#704/#705. O estado de integração e promoção está no [Status](Status-do-Projeto).
+PDF de Transporte Google está na #699. As interfaces #702/#704/#705 estão incorporadas. O estado de integração e promoção está no [Status](Status-do-Projeto).
 
 > **Revisão de 31/10/2026 — Issue #545:** Fluxos veiculares dos Formulários 01/02, eventos e relatórios administrativos já estão integrados. Google real e interface de perfis ainda estão em validação; pedestres, LPR e cancelas continuam fora do MVP. As propostas de agosto abaixo preservam o levantamento, sem sobrepor o estado atual.
 > Estado consolidado e fontes: [Status do Projeto](Status-do-Projeto) e

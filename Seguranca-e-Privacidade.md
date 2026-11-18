@@ -1,5 +1,22 @@
 # Segurança e Privacidade
 
+## Estado de referência em 18/11/2026
+
+Os endpoints consultados em 18/11 retornaram zero alertas abertos de
+Code Scanning e Dependabot. Code Quality conserva nove apontamentos note;
+a nota visual do portal exige conferência própria. CAV-04/05/06 seguem na #727.
+Recuperação de contas #668/#672 e matriz do Transporte #705 estão incorporadas.
+A confirmação de exportação para identidade Google continua na #699.
+
+O reteste público confirmou login/readiness 200 e Google habilitado. Redirect
+/api para HTTP/8080, cache e política de referência ainda aguardam a promoção
+da configuração revisada. O relatório sanitizado versionado acompanha os 28 IDs.
+
+Consulte [Status do Projeto](Status-do-Projeto) e o
+[balanço versionado](https://github.com/ifpebj-ti/controle-acesso-veiculos/blob/main/docs/validation/presentation-status-2026-11-18.md).
+
+Os trechos datados abaixo conservam o levantamento e as evidências históricas.
+
 ## Cadastro e autorização — main 8b61ccd, revisão de 13/11/2026
 
 O nascimento conferido é utilizado no cadastro do condutor para a regra de
@@ -385,7 +402,7 @@ temporária ao titular. Ainda precisa ser definido ou observado:
 |---|---|---|
 | Porteiro | Registrar entrada, registrar saída e consultar dados operacionais necessários | Confirmado para o MVP |
 | Vigilante | Operar integralmente a portaria durante a cobertura e realizar correção descritiva | Confirmado para o MVP |
-| Setor de Transporte | Supervisionar e consultar históricos; corrigir campos descritivos com justificativa e auditoria; gerir frota e motoristas | Confirmado no backend; interface pendente na #274 |
+| Setor de Transporte | Operar fluxos de negócio, manter cadastros/eventos e consultar relatórios/auditoria | Matriz e interface incorporadas; contas e perfis exclusivos do Administrador |
 | Setor de Segurança | Consultar informações relacionadas a atividades, restrições e ocorrências, se aprovadas | Preliminar |
 | SEGAI | Consultar ou gerenciar dados de veículos de residentes, se esse fluxo for aprovado | Preliminar |
 | Administrador | Gerenciar contas, perfis, autorizações de eventos, parâmetros e configurações técnicas | Confirmado para a manutenção de eventos; demais responsabilidades em validação |

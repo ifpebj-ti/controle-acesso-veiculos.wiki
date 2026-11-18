@@ -1,8 +1,8 @@
 # Status do Projeto
 
-**Versão do documento:** 1.69<br>
+**Versão do documento:** 1.70<br>
 **Data de referência:** 18 de novembro de 2026<br>
-**Main de referência:** `3b9644b` — após #751/#752/#755; mantém os incrementos anteriores<br>
+**Main de referência:** `1801e0b` — após #757/#738/#739; mantém os incrementos anteriores<br>
 **Release estável publicada:** tag anotada [`v0.4.0`](https://github.com/ifpebj-ti/controle-acesso-veiculos/releases/tag/v0.4.0) no commit `7c0619e`; rollback exige imagem/configuração revalidadas<br>
 **Última hospedagem identificada:** frontend `67ad6b8`, módulo `/assets/index-Dqbj1ol2.js`, backend `f7ee701` preservado; AMD64, 22 migrations; promoção #686 em 15/11 às 00h52 BRT<br>
 **Situação:** MVP técnico integrado e implantado em homologação técnica; piloto observado e produção institucional permanecem pendentes
@@ -11,6 +11,24 @@ Esta página é a referência canônica do estado atual. Os documentos detalhado
 preservam decisões e evolução acadêmica, mas, quando um trecho histórico divergir
 do estado implementado, prevalecem esta página, o código da `main`, as migrations
 versionadas e os checks do GitHub Actions.
+
+## Apresentação, dependências e documentação — 18/11/2026
+
+#757/#738/#739 foram incorporados por José. A CI frontend da main 1801e0b
+passou 978 testes em 80 arquivos. O backend da main é byte-equivalente à fonte
+13b5fd5 aprovada no CI Backend. As execuções de containers canceladas em fontes
+anteriores foram substituídas por uma execução da fonte mais recente.
+
+O #742 foi sincronizado em bbfb67f e concluiu seus 14 checks com sucesso,
+incluindo a regressão de histórico que havia falhado. A preparação #754 foi
+atualizada para incorporar o lote e as entradas de dependências no changelog.
+A documentação de prontidão é revisada no #759. O inventário mecânico leu
+105 Markdown do repositório e os 26 Markdown desta Wiki em UTF-8. A revisão
+semântica priorizou as páginas atualizadas, preservando os registros históricos.
+
+O Projects #43 teve cinco classificações reconciliadas com as issues. A #703
+passou para Done e quatro encerramentos não planejados foram classificados
+como Not planned. As visões ativas preservam o histórico separado.
 
 ## Eventos e filtros de relatórios incorporados — 18/11/2026
 

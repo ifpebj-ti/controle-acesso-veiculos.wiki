@@ -1,5 +1,19 @@
 # Modelo de Dados — Controle de Acesso de Veículos
 
+## Estado de referência em 18/11/2026
+
+A main 1801e0b contém 23 migrations. AddPaperReconciliation acrescenta
+incidentes_contingencia e reconciliacoes_contingencia, com referências,
+restrições e índices. A última conferência administrativa da hospedagem registra
+22 migrations. A aplicação da migration aditiva pertence à próxima promoção,
+com backup e recuperação revisados. Pessoa, Veiculo e seus vínculos continuam
+reutilizados no pré-cadastro.
+
+Consulte [Status do Projeto](Status-do-Projeto) e o
+[balanço versionado](https://github.com/ifpebj-ti/controle-acesso-veiculos/blob/main/docs/validation/presentation-status-2026-11-18.md).
+
+Os trechos datados abaixo conservam o levantamento e as evidências históricas.
+
 ## Estado físico da main em 13/11/2026
 
 A main `8b61ccd` possui **22 migrations**. As duas novas migrations aditivas do

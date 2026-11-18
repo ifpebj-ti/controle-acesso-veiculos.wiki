@@ -386,3 +386,11 @@ Main `3b9644b` inclui #751/#752/#755. O próximo recorte é #757, seguido das
 atualizações de dependências revisadas e do fechamento da preparação #754.
 O changelog de 0.5.0 foi reconciliado com os merges. O estado de hospedagem,
 retestes públicos e migrations está em [Status do Projeto](Status-do-Projeto).
+
+### Preparação da apresentação de 18/11/2026
+
+Main `1801e0b` inclui os incrementos de eventos, relatórios, isolamento de testes
+e dependências. A CI frontend passou 978 testes. Arquitetura, dados, requisitos,
+manual, testes, segurança e implantação receberam referências atuais. O quadro
+#43 foi reconciliado e a preparação 0.5.0 segue no #754. O
+[Status do Projeto](Status-do-Projeto) distingue a main, os candidatos e a hospedagem.

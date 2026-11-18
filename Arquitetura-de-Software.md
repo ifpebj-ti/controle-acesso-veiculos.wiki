@@ -1,5 +1,19 @@
 # Arquitetura de Software — arc42
 
+## Estado de referência em 18/11/2026
+
+A main 1801e0b mantém o monólito modular e incorpora pré-cadastro, sugestões,
+funções de negócio do Transporte, consulta de eventos e filtros por relatório.
+A contingência de papel acrescenta domínio/aplicação, persistência e endpoints
+com revisão independente. As interfaces de revisão/papel conservam suas pendências.
+A matriz de autorização versionada e o código atual prevalecem sobre propostas
+históricas abaixo.
+
+Consulte [Status do Projeto](Status-do-Projeto) e o
+[balanço versionado](https://github.com/ifpebj-ti/controle-acesso-veiculos/blob/main/docs/validation/presentation-status-2026-11-18.md).
+
+Os trechos datados abaixo conservam o levantamento e as evidências históricas.
+
 ## Contratos incorporados em 13/11/2026 — #706
 
 A main `8b61ccd` mantém o monólito modular. CampusDrivers acrescenta o caso de uso
@@ -258,7 +272,7 @@ flowchart LR
 | Motorista institucional | É associado à viagem institucional | Confirmado |
 | Porteiro | Cria e encerra registros operacionais conforme permissão | Preliminar |
 | Vigilante | Dá continuidade a registros e consulta veículos presentes conforme permissão | Preliminar |
-| Setor de Transporte | Consulta os históricos geral e institucional e realiza correção descritiva supervisionada, sem operar entradas, saídas ou encerramentos excepcionais | Confirmado para o MVP no backend; interface pendente na #274 |
+| Setor de Transporte | Opera acessos e utilizações, mantém pré-cadastro/frota/motoristas/eventos e consulta relatórios/auditoria | Matriz e interface incorporadas; confirmação PDF Google na #699 |
 | Setor de Segurança | Pode fornecer informações externas sobre eventos e restrições | Informado |
 | SEGAI | Pode participar de fluxo futuro relacionado a residentes | Informado |
 | Administrador | Gerencia contas, perfis e parâmetros técnicos | Proposta |

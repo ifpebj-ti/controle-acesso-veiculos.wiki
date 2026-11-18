@@ -1,5 +1,21 @@
 # Guia de Execução, Configuração, Deploy e Operação
 
+## Estado de referência em 18/11/2026
+
+A release publicada continua v0.4.0. O PR #754 prepara 0.5.0 a partir do lote
+incorporado e inclui plano da passagem de 22 para 23 migrations. A hospedagem
+identificada mantém 67ad6b8/f7ee701. A próxima promoção precisa de imagens
+versionadas verificadas, configuração protegida, backup e recuperação.
+
+Novos commits na main não atualizam automaticamente a VM. O fluxo revisado
+prepara changelog e PR, depois cria tag imutável e publica imagens condicionadas
+aos gates. Correções compatíveis seguintes podem usar 0.5.1, 0.5.2 e posteriores.
+
+Consulte [Status do Projeto](Status-do-Projeto) e o
+[balanço versionado](https://github.com/ifpebj-ti/controle-acesso-veiculos/blob/main/docs/validation/presentation-status-2026-11-18.md).
+
+Os trechos datados abaixo conservam o levantamento e as evidências históricas.
+
 > **Atualização de 10/11/2026 — #658:** backend `2689402` promovido pela #657,
 > frontend `7dd02a6` preservado; não são imagens de uma nova release estável.
 > Fonte, arquivo e ID da imagem foram conferidos, com scan/SBOM e rollback.
