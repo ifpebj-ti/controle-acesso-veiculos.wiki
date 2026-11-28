@@ -1,8 +1,8 @@
 # Status do Projeto
 
-**Versão do documento:** 1.74<br>
-**Data de referência:** 18 de novembro de 2026<br>
-**Main de referência:** `a4ffcc5` — após #764/#767<br>
+**Versão do documento:** 1.75<br>
+**Data de referência:** 28 de novembro de 2026<br>
+**Main de referência:** `fccc58b` — após #769/#770<br>
 **Release estável publicada:** [v0.5.0](https://github.com/ifpebj-ti/controle-acesso-veiculos/releases/tag/v0.5.0), fonte `eaccd72`, publicação CI 44234320324 concluída<br>
 **Hospedagem confirmada:** frontend/backend GHCR 0.5.0, fonte `eaccd72`, AMD64, módulo `/assets/index-B66Y0A-1.js`, 23 migrations; promoção em 18/11 às 01h28 BRT<br>
 **Situação:** MVP técnico integrado e implantado em homologação técnica; piloto observado e produção institucional permanecem pendentes
@@ -11,6 +11,24 @@ Esta página é a referência canônica do estado atual. Os documentos detalhado
 preservam decisões e evolução acadêmica, mas, quando um trecho histórico divergir
 do estado implementado, prevalecem esta página, o código da `main`, as migrations
 versionadas e os checks do GitHub Actions.
+
+## Atualização de 28/11/2026
+
+#769 e #770 foram incorporados. O bundle público conferido em 28/11
+corresponde ao registro da release 0.5.0; o verificador HTTP voltou a aprovar
+redirecionamento, frames, cache, recurso estático ausente e Referrer-Policy.
+
+A CI da main fccc58b mediu 93,67% das linhas escritas à mão e 87,25% de
+ramificações no Cobertura mesclado, que inclui código gerado. O relatório
+separado dos professores indica 95,7% de linhas e 84,6% de ramificações.
+Percentuais e recortes estão detalhados no
+[balanço em revisão](https://github.com/ifpebj-ti/controle-acesso-veiculos/pull/776).
+
+O candidato [#792](https://github.com/ifpebj-ti/controle-acesso-veiculos/pull/792)
+com Nginx 1.30.8 passou os scans AMD64/ARM64 e o smoke integrado. Os PRs
+#783/#793 (versão da interface), #794 (badges) e #795 (testes de sessão)
+são incrementos da próxima entrega. A primeira publicação dos badges
+depende de uma execução verde da main com #794 incorporado.
 
 ## Reteste de borda e continuidade — 18/11/2026, 13h23 BRT
 

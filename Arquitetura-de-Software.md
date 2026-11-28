@@ -1,8 +1,8 @@
 # Arquitetura de Software — arc42
 
-## Estado de referência em 18/11/2026
+## Estado de referência em 28/11/2026
 
-A main 1801e0b mantém o monólito modular e incorpora pré-cadastro, sugestões,
+A main fccc58b mantém o monólito modular e incorpora pré-cadastro, sugestões,
 funções de negócio do Transporte, consulta de eventos e filtros por relatório.
 A contingência de papel acrescenta domínio/aplicação, persistência e endpoints
 com revisão independente. As interfaces de revisão/papel conservam suas pendências.
@@ -10,7 +10,7 @@ A matriz de autorização versionada e o código atual prevalecem sobre proposta
 históricas abaixo.
 
 Consulte [Status do Projeto](Status-do-Projeto) e o
-[balanço documental em revisão](https://github.com/ifpebj-ti/controle-acesso-veiculos/pull/759).
+[registro da promoção 0.5.0](https://github.com/ifpebj-ti/controle-acesso-veiculos/blob/main/docs/validation/release-050-rollout-2026-11-18.md).
 
 Os trechos datados abaixo conservam o levantamento e as evidências históricas.
 
@@ -879,8 +879,8 @@ flowchart TD
 flowchart LR
     Usuario[Navegador] -->|HTTPS| Borda[OCI Load Balancer e WAF]
     Borda --> Proxy[Caddy e Nginx na origem privada]
-    Proxy --> Frontend[Frontend React 0.4.0]
-    Proxy --> API[API 0.4.0 com ajuste temporário de proxy]
+    Proxy --> Frontend[Frontend React 0.5.0]
+    Proxy --> API[API ASP.NET Core 0.5.0]
     API --> Banco[(PostgreSQL privado)]
     API --> Auditoria[Auditoria transacional no PostgreSQL]
     Banco -.-> Backup[Backup externo e restauração pendentes]
@@ -890,7 +890,7 @@ flowchart LR
 ```
 
 O diagrama representa a implantação conhecida, não alta disponibilidade ou
-produção institucional. A main está adiante das imagens 0.4.0; promoção exige
+produção institucional. A main está adiante das imagens 0.5.0; promoção exige
 release compatível, configuração de segredos e rollback conjunto. O Bastion é
 canal de administração temporário, não rota pública do usuário.
 
