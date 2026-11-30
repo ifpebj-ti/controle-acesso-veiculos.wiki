@@ -12,6 +12,11 @@ correções (#607) e a configuração inicial de observabilidade (#508). A revis
 precisa da interface #613, validação integrada e plano de migrations.
 A observabilidade ainda exige provisionamento e validação na OCI.
 
+O #811 incorporou os testes unitários da revisão de correções na main `056f5aa`.
+O código incorporado é idêntico ao candidato `549e8cf`, aprovado na CI Linux
+com 825 testes. A medição isolada de Application obteve 91,82% de linhas e
+90,70% de ramificações. [Evidência do PR](https://github.com/ifpebj-ti/controle-acesso-veiculos/actions/runs/46475601965).
+
 ### Incorporação posterior em 30/11/2026
 
 Os PRs #805 e #802 entraram na main `b97a801`. A tag `v0.5.1` aponta para
