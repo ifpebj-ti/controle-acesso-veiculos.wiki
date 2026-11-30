@@ -1,5 +1,17 @@
 # Status do Projeto
 
+### Release publicada em 30/11/2026
+
+A [0.5.1](https://github.com/ifpebj-ti/controle-acesso-veiculos/releases/tag/v0.5.1)
+foi publicada a partir de `b97a801`. Os manifests do frontend/backend no GHCR
+foram conferidos em AMD64 e ARM64. A conferência pública da homologação ainda
+identificou o frontend da 0.5.0 com login e readiness disponíveis.
+
+A main `4f2a75b` inclui mudanças posteriores, entre elas o backend da revisão de
+correções (#607) e a configuração inicial de observabilidade (#508). A revisão
+precisa da interface #613, validação integrada e plano de migrations.
+A observabilidade ainda exige provisionamento e validação na OCI.
+
 ### Incorporação posterior em 30/11/2026
 
 Os PRs #805 e #802 entraram na main `b97a801`. A tag `v0.5.1` aponta para
