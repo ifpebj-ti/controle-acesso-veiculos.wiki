@@ -1,5 +1,18 @@
 # 🚗 Controle de Acesso de Veículos
 
+### Situação em 30/11/2026
+
+Main de referência: `bdb62a14`. Os PRs #774, #792, #794 e #776 foram incorporados:
+política de referência consistente, atualização da imagem base Nginx, automação
+dos badges e atualização da documentação de entrega. Os badges consultados
+mostraram 96,7% de linhas e 87,2% de ramificações na medição automatizada do
+backend. Consulte a [metodologia no repositório](https://github.com/ifpebj-ti/controle-acesso-veiculos#readme).
+
+A homologação pública respondeu com TLS válido, disponibilidade da API,
+provedor Google habilitado e o bundle conhecido da 0.5.0. A proposta 0.5.1
+segue em [#802](https://github.com/ifpebj-ti/controle-acesso-veiculos/pull/802).
+A publicação das imagens e a promoção à VM exigem evidências próprias.
+
 > **Estado confirmado em 18/11/2026 — após #764/#767.** Main `a4ffcc5`.
 > Release [v0.5.0](https://github.com/ifpebj-ti/controle-acesso-veiculos/releases/tag/v0.5.0)
 > publicada e instalada na homologação, fonte `eaccd72`, frontend/backend GHCR
