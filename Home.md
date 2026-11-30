@@ -1,5 +1,13 @@
 # 🚗 Controle de Acesso de Veículos
 
+### Incorporação posterior em 30/11/2026
+
+Os PRs #805 e #802 entraram na main `b97a801`. A tag `v0.5.1` aponta para
+essa fonte. A [esteira da tag](https://github.com/ifpebj-ti/controle-acesso-veiculos/actions/runs/46460939802)
+registra a verificação e a publicação das imagens. A última conferência pública
+ainda encontrou o frontend da 0.5.0. A promoção à VM tem validação e evidência
+próprias.
+
 ### Situação em 30/11/2026
 
 Main de referência: `bdb62a14`. Os PRs #774, #792, #794 e #776 foram incorporados:
