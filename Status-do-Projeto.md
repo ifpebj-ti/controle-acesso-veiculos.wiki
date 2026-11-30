@@ -8,6 +8,8 @@ registra a verificação e a publicação das imagens. A última conferência p�
 ainda encontrou o frontend da 0.5.0. A promoção à VM tem validação e evidência
 próprias.
 
+O PR #803 incorporou a [revisão de arquitetura e o roteiro de homologação](https://github.com/ifpebj-ti/controle-acesso-veiculos/blob/main/docs/validation/architecture-and-homologation-2026-11-30.md) na main 0b4c6ac.
+
 ### Situação em 30/11/2026
 
 Main de referência: `bdb62a14`. Os PRs #774, #792, #794 e #776 foram incorporados:
