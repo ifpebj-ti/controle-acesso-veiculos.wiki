@@ -17,6 +17,8 @@ O código incorporado é idêntico ao candidato `549e8cf`, aprovado na CI Linux
 com 825 testes. A medição isolada de Application obteve 91,82% de linhas e
 90,70% de ramificações. [Evidência do PR](https://github.com/ifpebj-ti/controle-acesso-veiculos/actions/runs/46475601965).
 
+O #809 atualizou a [instalação da 0.5.1](https://github.com/ifpebj-ti/controle-acesso-veiculos/blob/main/README.md#imagens-versionadas) e corrigiu o changelog na main b337069. O reteste público ainda encontrou o frontend da 0.5.0, com login e readiness HTTP 200.
+
 ### Incorporação posterior em 30/11/2026
 
 Os PRs #805 e #802 entraram na main `b97a801`. A tag `v0.5.1` aponta para
