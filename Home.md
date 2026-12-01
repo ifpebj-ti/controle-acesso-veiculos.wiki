@@ -1,5 +1,12 @@
 # 🚗 Controle de Acesso de Veículos
 
+### Login e rodapé incorporados
+
+A main ae72a85 reúne o rodapé com versão de build (#783), o layout de
+login (#784) e o foco após erro no retorno Google (#787). A composição local
+passou em 113 testes focados e no build. A homologação consultada ainda servia
+o frontend da 0.5.0, e a release publicada mais recente era a 0.5.1.
+
 ### Release publicada em 30/11/2026
 
 A [0.5.1](https://github.com/ifpebj-ti/controle-acesso-veiculos/releases/tag/v0.5.1)
