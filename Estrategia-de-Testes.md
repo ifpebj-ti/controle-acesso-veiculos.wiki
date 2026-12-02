@@ -1,5 +1,15 @@
 # Estratégia de Testes
 
+## Evidência de referência em 02/12/2026
+
+O [PR #811](https://github.com/ifpebj-ti/controle-acesso-veiculos/pull/811)
+registrou 825 testes aprovados no CI Linux e cobertura de 91,82% de linhas
+e 90,70% de ramificações na camada Application. Consulte a
+[estratégia versionada](https://github.com/ifpebj-ti/controle-acesso-veiculos/blob/main/docs/development/test-coverage.md)
+para os recortes e a [#499](https://github.com/ifpebj-ti/controle-acesso-veiculos/issues/499)
+para a cobertura dos fluxos críticos. Os resultados abaixo são históricos.
+
+
 ## Estado de referência em 18/11/2026
 
 A CI frontend da main 1801e0b aprovou 978 testes em 80 arquivos. O backend em

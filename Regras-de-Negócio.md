@@ -1,5 +1,14 @@
 # Regras de Negócio
 
+## Autorização de entrada geral em revisão
+
+A [#823](https://github.com/ifpebj-ti/controle-acesso-veiculos/issues/823) restringe
+a criação de entradas pelo Setor de Transporte e preserva consulta e saída.
+A proposta está em validação com frontend e backend. Use a
+[matriz versionada de permissões](https://github.com/ifpebj-ti/controle-acesso-veiculos/blob/main/docs/architecture/transport-authorization-matrix.md)
+e confirme a versão observada no [Status do Projeto](Status-do-Projeto) antes de orientar um ensaio.
+
+
 ## Incremento veicular confirmado em 12/11 e incorporado à main
 
 A main `8b61ccd` contém doze categorias, incluindo Aluno, Terceirizado e Federal.

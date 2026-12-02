@@ -1,5 +1,15 @@
 # Segurança e Privacidade
 
+## Triagem de 02/12/2026
+
+O [alerta #11](https://github.com/ifpebj-ti/controle-acesso-veiculos/security/dependabot/11)
+foi encerrado após o #814. Os avisos #13 e #14 são acompanhados na
+[#824](https://github.com/ifpebj-ti/controle-acesso-veiculos/issues/824).
+O verificador público confirmou TLS válido e prontidão da homologação. A
+automação de renovação continua na [#509](https://github.com/ifpebj-ti/controle-acesso-veiculos/issues/509).
+Para estado de implantação e privacidade operacional, consulte o [Status do Projeto](Status-do-Projeto).
+
+
 ## Estado de referência em 18/11/2026
 
 Os endpoints consultados em 18/11 retornaram zero alertas abertos de
