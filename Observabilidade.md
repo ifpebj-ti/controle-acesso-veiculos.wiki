@@ -1,5 +1,13 @@
 # Observabilidade
 
+## Consulta de 01/12/2026
+
+A [verificação na OCI](https://github.com/ifpebj-ti/controle-acesso-veiculos/issues/500)
+confirmou amostras recentes de CPU e memória. O objeto de log consultado era do
+WAF. Coleta de stdout, métricas HTTP e traces da aplicação ainda estão em acompanhamento.
+O procedimento versionado está no [guia de observabilidade](https://github.com/ifpebj-ti/controle-acesso-veiculos/blob/main/docs/operations/observability.md).
+
+
 > **Revisão de 31/10/2026 — Issue #545:** Instrumentação OTLP existe; collector, retenção, alertas e resposta operada seguem pendentes na #500 e no candidato #508. Readiness 200 não substitui monitoramento de CPU, memória, disco e incidentes.
 > Estado consolidado e fontes: [Status do Projeto](Status-do-Projeto) e
 > [Auditoria da Wiki](Auditoria-da-Wiki-2026-10-31).

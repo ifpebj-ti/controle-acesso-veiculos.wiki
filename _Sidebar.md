@@ -1,38 +1,21 @@
-**Controle de Acesso de Veículos**
+**Comece aqui**
 
 - [Início](Home)
-- [Estado atual e pendências](Status-do-Projeto)
-- [Progresso por área](Progresso-por-Area-2026-11-01)
+- [Estado atual](Status-do-Projeto)
 - [Manual de uso](Manual-de-Uso)
 
-**Produto e processo**
+**Operação**
 
-- [Visão do projeto](Visao-do-Projeto)
-- [Requisitos e backlog](Requisitos-e-Backlog)
-- [Regras de negócio](Regras-de-Negócio)
-- [MVP e fluxo digital](MVP-e-Fluxo-Digital)
-- [Concorrentes — análise base](Analise-de-Concorrencia)
-- [Referências e melhorias atuais](Referencias-de-Produto-e-Melhorias)
-
-**Arquitetura e segurança**
-
-- [Arquitetura arc42](Arquitetura-de-Software)
-- [Modelo de dados](Modelo-de-Dados)
-- [Stack](Decisão-de-Stack-Tecnológica)
-- [Ferramentas](Matriz-de-Ferramentas-Técnicas)
-- [Segurança e privacidade](Seguranca-e-Privacidade)
-- [Ameaças STRIDE](Modelagem-de-Ameaças)
-- [Desenvolvimento seguro](Guia-de-Boas-Praticas-de-Desenvolvimento-Seguro)
-
-**Operação e qualidade**
-
-- [Execução e deploy](Guia-de-Execucao-Configuracao-Deploy-e-Operacao)
-- [Retenção e continuidade](Retencao-Backup-e-Continuidade)
+- [Deploy e operação](Guia-de-Execucao-Configuracao-Deploy-e-Operacao)
+- [Backup e continuidade](Retencao-Backup-e-Continuidade)
 - [Observabilidade](Observabilidade)
-- [Estratégia de testes](Estrategia-de-Testes)
-- [Auditoria documental](Auditoria-da-Wiki-2026-10-31)
 
-**Levantamento histórico**
+**Projeto**
 
-- [Processo manual da portaria](Processo-Atual-da-Portaria)
-- [Ata da reunião](Ata-da-Reunião-com-o-Setor-de-Transporte)
+- [Visão e escopo](Visao-do-Projeto)
+- [Backlog](Requisitos-e-Backlog)
+- [Regras de negócio](Regras-de-Negócio)
+- [Arquitetura](Arquitetura-de-Software)
+- [Segurança e privacidade](Seguranca-e-Privacidade)
+- [Testes](Estrategia-de-Testes)
+- [Índice completo](https://github.com/ifpebj-ti/controle-acesso-veiculos/blob/main/docs/README.md)

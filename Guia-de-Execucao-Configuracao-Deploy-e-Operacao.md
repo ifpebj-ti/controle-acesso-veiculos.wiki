@@ -1,5 +1,15 @@
 # Guia de Execução, Configuração, Deploy e Operação
 
+## Ponto de partida em 02/12/2026
+
+A [v0.5.1 publicada](https://github.com/ifpebj-ti/controle-acesso-veiculos/releases/tag/v0.5.1)
+é a referência de instalação disponível no registro de releases. A versão
+observada na VM e as pendências de promoção estão no [Estado do Projeto](Status-do-Projeto).
+Para recuperar a homologação, use o [guia de deploy versionado](https://github.com/ifpebj-ti/controle-acesso-veiculos/blob/main/docs/operations/versioned-container-deployment.md)
+e acompanhe o ensaio na [#815](https://github.com/ifpebj-ti/controle-acesso-veiculos/issues/815).
+Os procedimentos abaixo preservam snapshots anteriores.
+
+
 ## Estado de referência em 18/11/2026
 
 A release 0.5.0 foi publicada e promovida em 18/11, fonte eaccd72, com imagens

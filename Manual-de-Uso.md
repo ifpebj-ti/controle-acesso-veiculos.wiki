@@ -1,5 +1,17 @@
 # Manual de Uso
 
+## Comece aqui
+
+Use a [homologação](https://dat.ernandescosta.me/login) para os ensaios
+autorizados. Porteiro, Vigilante e Setor de Transporte entram pelo Google com
+uma conta previamente autorizada. O Administrador usa o acesso local separado.
+
+Consulte o [Estado do Projeto](Status-do-Projeto) para saber o que já está
+hospedado. A mudança de permissão de entrada para Transporte está em validação
+na [#823](https://github.com/ifpebj-ti/controle-acesso-veiculos/issues/823).
+Os registros datados abaixo descrevem as versões que estavam em uso na época.
+
+
 ## Estado de referência em 18/11/2026
 
 Para a portaria, pesquisar a placa/nome pode oferecer um pré-cadastro elegível

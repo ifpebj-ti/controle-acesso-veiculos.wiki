@@ -1,5 +1,14 @@
 # Retenção, Backup e Continuidade
 
+## Exercício de recuperação de dezembro
+
+O [ensaio de 01/12](https://github.com/ifpebj-ti/controle-acesso-veiculos/issues/815)
+incluiu recuperação de Git e Wiki e restauração isolada de um dump criptografado
+fora da VM. A execução integrada com dados fictícios e imagens já disponíveis
+levou 24,78 segundos. O exercício de até 60 minutos ainda requer abertura
+independente da cópia, recuperação ponta a ponta e medição da perda de dados.
+
+
 > **Revisão de 31/10/2026 — Issue #545:** A homologação OCI está provisionada; bucket/Vault de backup e exercício externo ainda não estão comprovados. Retenção de cinco anos é direção operacional, não prova de base legal nem descarte automatizado. Mantidos RPO/RTO como metas, sem declarar tempos atingidos.
 > Estado consolidado e fontes: [Status do Projeto](Status-do-Projeto) e
 > [Auditoria da Wiki](Auditoria-da-Wiki-2026-10-31).
