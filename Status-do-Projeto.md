@@ -1,21 +1,22 @@
 # Status do Projeto
 
-## Estado conferido em 04/12/2026
+## Estado conferido em 05/12/2026
 
-| Camada | Evidência |
+| Camada | Evid?ncia |
 | --- | --- |
-| Código incorporado | `main` em `16b2b46`, incluindo #818 (nulidade) e #826 (`minimatch`). |
-| Release estável publicada | [v0.5.1](https://github.com/ifpebj-ti/controle-acesso-veiculos/releases/tag/v0.5.1), com imagens AMD64 e ARM64. |
-| Homologação pública | [Login](https://dat.ernandescosta.me/login) respondeu HTTP 200, a API estava saudável e o frontend apresentou o bundle identificado na 0.5.0. |
-| Segurança de dependências | Os alertas #11, #13 e #14 foram baixados. As consultas de Dependabot e Code Scanning de 04/12 retornaram zero alertas abertos. |
-| Segunda Unidade | Checklist detalhado em revisão no [#817](https://github.com/ifpebj-ti/controle-acesso-veiculos/pull/817): 18 atendidos, 14 parciais e 3 pendentes em 35 itens, ou 71,4% ponderados. |
+| C?digo incorporado | `main` em `226244e`. O [#845](https://github.com/ifpebj-ti/controle-acesso-veiculos/pull/845) corrige CAV-16 e CAV-25 no c?digo. O [#844](https://github.com/ifpebj-ti/controle-acesso-veiculos/pull/844) registra a promo??o e as evid?ncias. |
+| Release publicada | [v0.6.0](https://github.com/ifpebj-ti/controle-acesso-veiculos/releases/tag/v0.6.0), com imagens AMD64 e ARM64. |
+| Homologa??o p?blica | A VM est? na v0.6.0. Passaram 50 cen?rios HTTPS e houve confirma??o de uma recarga no perfil Porteiro. [Registro da promo??o](https://github.com/ifpebj-ti/controle-acesso-veiculos/blob/226244ef992ae9c9e5d77dd0563107852bd9de72/docs/validation/release-060-rollout-2026-12-05.md) |
+| Seguran?a | A consulta de 05/12 retornou zero alertas abertos no Dependabot e no Code Scanning. O reteste hospedado de CAV-16 e CAV-25 depende da promo??o do pr?ximo patch. |
+| Segunda Unidade | 19 atendidos, 14 parciais e 2 pendentes em 35 itens. Na r?gua que d? meio ponto a cada item parcial, o ?ndice ? 74,3%. [Checklist datado](https://github.com/ifpebj-ti/controle-acesso-veiculos/blob/226244ef992ae9c9e5d77dd0563107852bd9de72/docs/validation/unit-2-checklist-2026-12-01.md) |
 
 ## Frentes em andamento
 
-- **Homologação dos perfis** — [#162](https://github.com/ifpebj-ti/controle-acesso-veiculos/issues/162). A [#823](https://github.com/ifpebj-ti/controle-acesso-veiculos/issues/823) separa o registro de entrada geral da consulta e da saída para Transporte. O backend candidato está no #825. A validação conjunta com o frontend ainda está pendente.
-- **Recuperação em até 60 minutos** — [#815](https://github.com/ifpebj-ti/controle-acesso-veiculos/issues/815). Git, Wiki e a cópia do PostgreSQL foram restaurados isoladamente. O ensaio com a aplicação inteira levou 24,78 segundos em uma stack local com dados fictícios e imagens já disponíveis. As cópias de Git e Wiki foram renovadas em 04/12. A comprovação do cenário completo requer abertura em destino independente, segundo operador e medição da perda de dados.
-- **Visibilidade da operação** — [#500](https://github.com/ifpebj-ti/controle-acesso-veiculos/issues/500), [#501](https://github.com/ifpebj-ti/controle-acesso-veiculos/issues/501) e [#502](https://github.com/ifpebj-ti/controle-acesso-veiculos/issues/502). A OCI tem métricas básicas recentes de CPU/memória. Traces da aplicação, painel protegido e ensaio de carga na OCI continuam pendentes.
-- **Recuperação e renovação contínuas** — [#311](https://github.com/ifpebj-ti/controle-acesso-veiculos/issues/311), [#312](https://github.com/ifpebj-ti/controle-acesso-veiculos/issues/312) e [#509](https://github.com/ifpebj-ti/controle-acesso-veiculos/issues/509). Armazenamento protegido com acesso independente, PITR e automação da renovação TLS seguem acompanhados.
+- **Homologa??o dos perfis** ? A restri??o de entrada geral para Transporte faz parte da v0.6.0. O ensaio integrado local dos quatro perfis foi registrado na [#823](https://github.com/ifpebj-ti/controle-acesso-veiculos/issues/823). A homologa??o acompanhada no ambiente p?blico continua na [#162](https://github.com/ifpebj-ti/controle-acesso-veiculos/issues/162).
+- **Corre??es e conting?ncia** ? Os backends est?o na release. A interface auditada de corre??es e a integra??o da confer?ncia de papel seguem nas issues [#610](https://github.com/ifpebj-ti/controle-acesso-veiculos/issues/610) e [#712](https://github.com/ifpebj-ti/controle-acesso-veiculos/issues/712).
+- **Recupera??o em at? 60 minutos** ? A equipe verificou a restaura??o local de Git e Wiki e do dump cifrado de corte. A abertura independente da c?pia pela segunda operadora e a medi??o de recupera??o integral continuam na [#815](https://github.com/ifpebj-ti/controle-acesso-veiculos/issues/815).
+- **Visibilidade da opera??o** ? Traces, recebimento dos logs da aplica??o, painel protegido e medi??o pelo caminho p?blico seguem nas issues [#500](https://github.com/ifpebj-ti/controle-acesso-veiculos/issues/500), [#501](https://github.com/ifpebj-ti/controle-acesso-veiculos/issues/501) e [#502](https://github.com/ifpebj-ti/controle-acesso-veiculos/issues/502).
+- **Recupera??o e renova??o cont?nuas** ? Armazenamento protegido com acesso independente, PITR e renova??o automatizada de TLS seguem nas issues [#311](https://github.com/ifpebj-ti/controle-acesso-veiculos/issues/311), [#312](https://github.com/ifpebj-ti/controle-acesso-veiculos/issues/312) e [#509](https://github.com/ifpebj-ti/controle-acesso-veiculos/issues/509).
 
 ## Fontes
 
