@@ -1,13 +1,13 @@
 # Status do Projeto
 
-## Estado conferido em 05/12/2026
+## Estado conferido em 06/12/2026
 
 | Camada | Evid?ncia |
 | --- | --- |
-| C?digo incorporado | `main` em `226244e`. O [#845](https://github.com/ifpebj-ti/controle-acesso-veiculos/pull/845) corrige CAV-16 e CAV-25 no c?digo. O [#844](https://github.com/ifpebj-ti/controle-acesso-veiculos/pull/844) registra a promo??o e as evid?ncias. |
-| Release publicada | [v0.6.0](https://github.com/ifpebj-ti/controle-acesso-veiculos/releases/tag/v0.6.0), com imagens AMD64 e ARM64. |
-| Homologa??o p?blica | A VM est? na v0.6.0. Passaram 50 cen?rios HTTPS e houve confirma??o de uma recarga no perfil Porteiro. [Registro da promo??o](https://github.com/ifpebj-ti/controle-acesso-veiculos/blob/226244ef992ae9c9e5d77dd0563107852bd9de72/docs/validation/release-060-rollout-2026-12-05.md) |
-| Seguran?a | A consulta de 05/12 retornou zero alertas abertos no Dependabot e no Code Scanning. O reteste hospedado de CAV-16 e CAV-25 depende da promo??o do pr?ximo patch. |
+| C?digo incorporado | `main` em `2d2cd0b`. O [#850](https://github.com/ifpebj-ti/controle-acesso-veiculos/pull/850) prepara a release com as corre??es CAV-16 e CAV-25 do #845. |
+| Release publicada | [v0.6.1](https://github.com/ifpebj-ti/controle-acesso-veiculos/releases/tag/v0.6.1), com imagens AMD64 e ARM64 e atesta??es verificadas. |
+| Homologa??o p?blica | A VM est? na v0.6.1 desde 01h08 de 06/12 (Fortaleza). A promo??o preservou PostgreSQL e as 25 migrations. Passaram 55 verifica??es HTTPS, incluindo prontid?o, login local, sess?o e o contrato revisado de erros. [Acompanhamento da opera??o](https://github.com/ifpebj-ti/controle-acesso-veiculos/issues/382) |
+| Seguran?a | A consulta de 06/12 retornou zero alertas abertos no Dependabot e no Code Scanning. As verifica??es HTTPS de CAV-16 e CAV-25 passaram na v0.6.1. O reteste do avaliador segue separado. |
 | Segunda Unidade | 19 atendidos, 14 parciais e 2 pendentes em 35 itens. Na r?gua que d? meio ponto a cada item parcial, o ?ndice ? 74,3%. [Checklist datado](https://github.com/ifpebj-ti/controle-acesso-veiculos/blob/226244ef992ae9c9e5d77dd0563107852bd9de72/docs/validation/unit-2-checklist-2026-12-01.md) |
 
 ## Frentes em andamento
