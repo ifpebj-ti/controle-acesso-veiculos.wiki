@@ -8,7 +8,7 @@
 | Release publicada | [v0.6.1](https://github.com/ifpebj-ti/controle-acesso-veiculos/releases/tag/v0.6.1), com imagens AMD64 e ARM64 e atestações verificadas. |
 | Homologação pública | A VM est? na v0.6.1 desde 01h08 de 06/12 (Fortaleza). A promoção preservou PostgreSQL e as 25 migrations. Passaram 55 verificações HTTPS, incluindo prontidão, login local, sessão e o contrato revisado de erros. [Acompanhamento da operação](https://github.com/ifpebj-ti/controle-acesso-veiculos/issues/382) |
 | Segurança | Na consulta da noite de 06/12, o Dependabot tinha um alerta baixo de dependência de desenvolvimento e o Code Scanning tinha zero alertas abertos. A correção do minimatch est? no [#854](https://github.com/ifpebj-ti/controle-acesso-veiculos/pull/854). As verificações HTTPS de CAV-16 e CAV-25 passaram na v0.6.1. |
-| Segunda Unidade | 19 atendidos, 14 parciais e 2 pendentes em 35 itens. Na régua que dá meio ponto a cada item parcial, o índice ? 74,3%. [Checklist datado](https://github.com/ifpebj-ti/controle-acesso-veiculos/blob/226244ef992ae9c9e5d77dd0563107852bd9de72/docs/validation/unit-2-checklist-2026-12-01.md) |
+| Segunda Unidade | 19 atendidos, 14 parciais e 2 pendentes em 35 itens. Na régua que dá meio ponto a cada item parcial, o índice é 74,3%. [Checklist datado](https://github.com/ifpebj-ti/controle-acesso-veiculos/blob/226244ef992ae9c9e5d77dd0563107852bd9de72/docs/validation/unit-2-checklist-2026-12-01.md) |
 
 ## Frentes em andamento
 
