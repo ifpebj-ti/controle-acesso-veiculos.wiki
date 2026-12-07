@@ -4,10 +4,10 @@
 
 | Camada | Evid?ncia |
 | --- | --- |
-| C?digo incorporado | `main` em `2d2cd0b`. O [#850](https://github.com/ifpebj-ti/controle-acesso-veiculos/pull/850) prepara a release com as corre??es CAV-16 e CAV-25 do #845. |
+| C?digo incorporado | `main` em `5646987`. O [#852](https://github.com/ifpebj-ti/controle-acesso-veiculos/pull/852) corrigiu a manuten??o de caches. A simula??o do workflow incorporado passou. |
 | Release publicada | [v0.6.1](https://github.com/ifpebj-ti/controle-acesso-veiculos/releases/tag/v0.6.1), com imagens AMD64 e ARM64 e atesta??es verificadas. |
 | Homologa??o p?blica | A VM est? na v0.6.1 desde 01h08 de 06/12 (Fortaleza). A promo??o preservou PostgreSQL e as 25 migrations. Passaram 55 verifica??es HTTPS, incluindo prontid?o, login local, sess?o e o contrato revisado de erros. [Acompanhamento da opera??o](https://github.com/ifpebj-ti/controle-acesso-veiculos/issues/382) |
-| Seguran?a | A consulta de 06/12 retornou zero alertas abertos no Dependabot e no Code Scanning. As verifica??es HTTPS de CAV-16 e CAV-25 passaram na v0.6.1. O reteste do avaliador segue separado. |
+| Seguran?a | Na consulta da noite de 06/12, o Dependabot tinha um alerta baixo de depend?ncia de desenvolvimento e o Code Scanning tinha zero alertas abertos. A corre??o do minimatch est? no [#854](https://github.com/ifpebj-ti/controle-acesso-veiculos/pull/854). As verifica??es HTTPS de CAV-16 e CAV-25 passaram na v0.6.1. |
 | Segunda Unidade | 19 atendidos, 14 parciais e 2 pendentes em 35 itens. Na r?gua que d? meio ponto a cada item parcial, o ?ndice ? 74,3%. [Checklist datado](https://github.com/ifpebj-ti/controle-acesso-veiculos/blob/226244ef992ae9c9e5d77dd0563107852bd9de72/docs/validation/unit-2-checklist-2026-12-01.md) |
 
 ## Frentes em andamento
