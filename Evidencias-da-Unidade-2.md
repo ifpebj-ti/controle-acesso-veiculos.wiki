@@ -31,3 +31,24 @@ Referência da Weekly 19, em 09/12/2026. O [checklist técnico de 08/12](https:/
 | Recuperação independente | Raíssa restaurou Git, Wiki, banco e aplicação em **6 min 11 s**, dentro da meta de 60 min. Foram confirmados prontidão, login, leitura, gravação fictícia e auditoria. A perda de dados permaneceu indeterminada. [#815](https://github.com/ifpebj-ti/controle-acesso-veiculos/issues/815#issuecomment-7497325895) |
 
 Os ensaios hospedados de [correções](https://github.com/ifpebj-ti/controle-acesso-veiculos/pull/613), [auditoria](https://github.com/ifpebj-ti/controle-acesso-veiculos/pull/645) e [foto Google](https://github.com/ifpebj-ti/controle-acesso-veiculos/issues/859) aguardam URLs separadas e confirmação dos perfis autorizados.
+
+## Roteiro da demonstração em 09/12/2026
+
+1. Abra a [Home da Wiki](Home) e apresente o processo de portaria,
+   a equipe e o recorte de veículos. Use a
+   [Visão do Projeto](Visao-do-Projeto) para mostrar o contexto.
+2. Na [homologação HTTPS](https://dat.ernandescosta.me/login), mostre a
+   versão no rodapé após entrar em uma sessão de teste autorizada.
+   Confira acessos em aberto e, com dados fictícios, demonstre entrada,
+   saída e histórico. A gestão de contas é do Administrador.
+3. No GitHub, compare a [main de referência](https://github.com/ifpebj-ti/controle-acesso-veiculos/commit/85f5ffde)
+   com a [release publicada v0.7.1](https://github.com/ifpebj-ti/controle-acesso-veiculos/releases/tag/v0.7.1)
+   e com a versão da demonstração. Os PRs #923, #918 e #920 entraram depois
+   da v0.7.1. Mostre os checks do código e da imagem no
+   [resumo da esteira](https://github.com/ifpebj-ti/controle-acesso-veiculos/actions/runs/48342230371).
+4. Explique a recuperação independente de 6 min 11 s e mostre a
+   [evidência do ensaio](https://github.com/ifpebj-ti/controle-acesso-veiculos/issues/815#issuecomment-7497325895).
+   A medição de perda de dados segue pendente.
+5. Encerre com os próximos passos da
+   [continuidade do projeto](Status-do-Projeto#continuidade-após-a-apresentação).
+   A régua interna da Unidade 2 se mantém em 80,0%.
