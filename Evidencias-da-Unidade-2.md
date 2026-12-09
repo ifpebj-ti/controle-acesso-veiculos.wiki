@@ -9,7 +9,7 @@ Referência da Weekly 19, em 09/12/2026. O [checklist técnico de 08/12](https:/
 | Estratégia de testes e manual | [Estratégia](Estrategia-de-Testes), [Manual de Uso](Manual-de-Uso) e [guia da homologação v0.6.1](https://github.com/ifpebj-ti/controle-acesso-veiculos/blob/0d610f6/docs/validation/homologation-v061-quick-guide.md). Os roteiros individuais dos quatro perfis passaram na v0.6.1 segundo os relatos registrados. O aceite de operação em pico, passagem de turno e frota segue na [#162](https://github.com/ifpebj-ti/controle-acesso-veiculos/issues/162). |
 | História, PR, testes, pipeline e homologação | A [história #823](https://github.com/ifpebj-ti/controle-acesso-veiculos/issues/823) vincula a regra de entrada de Transporte às mudanças no [frontend #838](https://github.com/ifpebj-ti/controle-acesso-veiculos/pull/838) e na [API #825](https://github.com/ifpebj-ti/controle-acesso-veiculos/pull/825). Os [checks do #838](https://github.com/ifpebj-ti/controle-acesso-veiculos/pull/838/checks) passaram. No [ensaio da v0.6.1](https://github.com/ifpebj-ti/controle-acesso-veiculos/issues/162#issuecomment-7495083935), Transporte consultou e encerrou um acesso fictício e confirmou o bloqueio de nova entrada. |
 | Maintainability e Reliability | Em 09/12, a API de Code Quality retornou zero achados abertos. A classificação **acima de Good** nas duas métricas ainda precisa ser confirmada no [painel de qualidade](https://github.com/ifpebj-ti/controle-acesso-veiculos/security/quality). |
-| Tags, releases e changelog | A automação de [tag](https://github.com/ifpebj-ti/controle-acesso-veiculos/actions/runs/47548694211) e [publicação](https://github.com/ifpebj-ti/controle-acesso-veiculos/actions/runs/47548709005) foi exercitada na v0.6.1. A [v0.7.1](https://github.com/ifpebj-ti/controle-acesso-veiculos/releases/tag/v0.7.1) é a última release publicada nesta conferência. A versão observada em homologação é a v0.6.1. |
+| Tags, releases e changelog | A automação de [tag](https://github.com/ifpebj-ti/controle-acesso-veiculos/actions/runs/47548694211) e [publicação](https://github.com/ifpebj-ti/controle-acesso-veiculos/actions/runs/47548709005) foi exercitada na v0.6.1. A [v0.7.2](https://github.com/ifpebj-ti/controle-acesso-veiculos/releases/tag/v0.7.2) é a última release publicada nesta conferência. A versão observada em homologação é a v0.6.1. |
 
 ## Segurança
 
@@ -41,11 +41,9 @@ Os ensaios hospedados de [correções](https://github.com/ifpebj-ti/controle-ace
    versão no rodapé após entrar em uma sessão de teste autorizada.
    Confira acessos em aberto e, com dados fictícios, demonstre entrada,
    saída e histórico. A gestão de contas é do Administrador.
-3. No GitHub, compare a [main de referência](https://github.com/ifpebj-ti/controle-acesso-veiculos/commit/85f5ffde)
-   com a [release publicada v0.7.1](https://github.com/ifpebj-ti/controle-acesso-veiculos/releases/tag/v0.7.1)
-   e com a versão da demonstração. Os PRs #923, #918 e #920 entraram depois
-   da v0.7.1. Mostre os checks do código e da imagem no
-   [resumo da esteira](https://github.com/ifpebj-ti/controle-acesso-veiculos/actions/runs/48342230371).
+3. No GitHub, compare a [main de referência](https://github.com/ifpebj-ti/controle-acesso-veiculos/commit/e6cbe70)
+   com a release [v0.7.2](https://github.com/ifpebj-ti/controle-acesso-veiculos/releases/tag/v0.7.2), fonte `29043cf`, e com a versão da demonstração.
+   Mostre a [execução de publicação](https://github.com/ifpebj-ti/controle-acesso-veiculos/actions/runs/48351807353). Os PRs #929 e #930 entraram depois da tag.
 4. Explique a recuperação independente de 6 min 11 s e mostre a
    [evidência do ensaio](https://github.com/ifpebj-ti/controle-acesso-veiculos/issues/815#issuecomment-7497325895).
    A medição de perda de dados segue pendente.

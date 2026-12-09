@@ -43,11 +43,13 @@ O cliente inicial é Eurico Lopes, do Setor de Transporte.
 
 ## Apresentação e continuidade
 
-- A main `85f5ffd` inclui a correção da imagem backend (#923) e as correções de
-  operação e histórico da frota (#918 e #920).
-- A [release v0.7.1](https://github.com/ifpebj-ti/controle-acesso-veiculos/releases/tag/v0.7.1)
-  tem imagens para AMD64 e ARM64. A última implantação identificada na VM é a
-  **v0.6.1**. Veja as fontes e os próximos passos no [Estado do Projeto](Status-do-Projeto).
+- A main `e6cbe70` inclui a referência de recuperação do banco (#929) e novos
+  testes do cadastro de condutores (#930), incorporados após a tag.
+- A release [v0.7.2](https://github.com/ifpebj-ti/controle-acesso-veiculos/releases/tag/v0.7.2), fonte `29043cf`, inclui as correções de imagem
+  backend (#923), acessos em aberto (#915) e frota (#918 e #920). As
+  imagens para AMD64 e ARM64 foram conferidas no registro. A última
+  implantação identificada na VM é a **v0.6.1**. Veja o
+  [Estado do Projeto](Status-do-Projeto).
 - A Segunda Unidade está em **80,0% na régua interna de 35 critérios**. O
   [índice acadêmico](https://github.com/ifpebj-ti/controle-acesso-veiculos/blob/main/docs/validation/academic-delivery-index.md)
   organiza materiais das duas unidades e evidências para a apresentação.

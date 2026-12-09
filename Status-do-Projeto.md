@@ -4,8 +4,8 @@
 
 | Camada | Evidência |
 | --- | --- |
-| Código integrado | A main `85f5ffd` contém [#923](https://github.com/ifpebj-ti/controle-acesso-veiculos/pull/923), [#918](https://github.com/ifpebj-ti/controle-acesso-veiculos/pull/918) e [#920](https://github.com/ifpebj-ti/controle-acesso-veiculos/pull/920). A correção de imagem passou nos scans das duas arquiteturas no PR. A [CI de contêineres da main](https://github.com/ifpebj-ti/controle-acesso-veiculos/actions/runs/48342230371) tem evidência própria. |
-| Release publicada | [v0.7.1](https://github.com/ifpebj-ti/controle-acesso-veiculos/releases/tag/v0.7.1), fonte `3546285`, com imagens AMD64 e ARM64. Os três merges acima entraram depois dessa publicação. |
+| Código integrado | A main `e6cbe70` inclui [#929](https://github.com/ifpebj-ti/controle-acesso-veiculos/pull/929) e [#930](https://github.com/ifpebj-ti/controle-acesso-veiculos/pull/930), ambos depois da tag v0.7.2. |
+| Release publicada | [v0.7.2](https://github.com/ifpebj-ti/controle-acesso-veiculos/releases/tag/v0.7.2), fonte `29043cf`, publicada em 09/12. A [execução de publicação](https://github.com/ifpebj-ti/controle-acesso-veiculos/actions/runs/48351807353) terminou com sucesso. Os manifestos de frontend e backend incluem AMD64 e ARM64. |
 | Homologação pública | A última implantação identificada é a v0.6.1, fonte `2d2cd0b`. A prontidão e o endpoint de provedores responderam HTTP 200 em 09/12; o provedor Google retornou habilitado. [Roteiro da versão](https://github.com/ifpebj-ti/controle-acesso-veiculos/blob/main/docs/validation/homologation-v061-quick-guide.md) |
 | Segurança | A consulta de 09/12 retornou zero alertas abertos em Dependabot e Code Scanning. O [#923](https://github.com/ifpebj-ti/controle-acesso-veiculos/pull/923) corrigiu glibc no código integrado. A promoção da imagem e seu reteste na VM são etapas de operação. |
 | Recuperação | Raíssa restaurou Git, Wiki, PostgreSQL e aplicação em **6 min 11 s**, com meta de 60 min. A perda de dados ficou indeterminada por falta de referência de corte comparável. [Evidência do exercício](https://github.com/ifpebj-ti/controle-acesso-veiculos/issues/815#issuecomment-7497325895) |
