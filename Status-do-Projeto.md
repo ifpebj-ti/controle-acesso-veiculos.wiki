@@ -1,16 +1,55 @@
 # Status do Projeto
 
-## Estado conferido em 06/12/2026
+## Estado conferido em 09/12/2026
+
+| Camada | Evidência |
+| --- | --- |
+| Código integrado | A main `85f5ffd` contém [#923](https://github.com/ifpebj-ti/controle-acesso-veiculos/pull/923), [#918](https://github.com/ifpebj-ti/controle-acesso-veiculos/pull/918) e [#920](https://github.com/ifpebj-ti/controle-acesso-veiculos/pull/920). A correção de imagem passou nos scans das duas arquiteturas no PR. A [CI de contêineres da main](https://github.com/ifpebj-ti/controle-acesso-veiculos/actions/runs/48342230371) tem evidência própria. |
+| Release publicada | [v0.7.1](https://github.com/ifpebj-ti/controle-acesso-veiculos/releases/tag/v0.7.1), fonte `3546285`, com imagens AMD64 e ARM64. Os três merges acima entraram depois dessa publicação. |
+| Homologação pública | A última implantação identificada é a v0.6.1, fonte `2d2cd0b`. A prontidão e o endpoint de provedores responderam HTTP 200 em 09/12; o provedor Google retornou habilitado. [Roteiro da versão](https://github.com/ifpebj-ti/controle-acesso-veiculos/blob/main/docs/validation/homologation-v061-quick-guide.md) |
+| Segurança | A consulta de 09/12 retornou zero alertas abertos em Dependabot e Code Scanning. O [#923](https://github.com/ifpebj-ti/controle-acesso-veiculos/pull/923) corrigiu glibc no código integrado. A promoção da imagem e seu reteste na VM são etapas de operação. |
+| Recuperação | Raíssa restaurou Git, Wiki, PostgreSQL e aplicação em **6 min 11 s**, com meta de 60 min. A perda de dados ficou indeterminada por falta de referência de corte comparável. [Evidência do exercício](https://github.com/ifpebj-ti/controle-acesso-veiculos/issues/815#issuecomment-7497325895) |
+| Segunda Unidade | **80,0%** na régua técnica de 35 itens, com 22 atendidos, 12 parciais e 1 pendente. [Evidências e critérios abertos](Evidencias-da-Unidade-2) |
+
+## Continuidade após a apresentação
+
+- **Frota e qualidade:** a composição local dos PRs #918 e #920 passou em
+  1.061 testes do frontend e registrou 93,99% de linhas e 85,24% de ramificações.
+  A meta do recorte crítico completo continua na
+  [#499](https://github.com/ifpebj-ti/controle-acesso-veiculos/issues/499).
+- **Correções e auditoria:** os PRs
+  [#613](https://github.com/ifpebj-ti/controle-acesso-veiculos/pull/613) e
+  [#645](https://github.com/ifpebj-ti/controle-acesso-veiculos/pull/645)
+  aguardam o ensaio em candidato HTTPS identificado. A confirmação da foto
+  Google requer candidato e callback separados na
+  [#859](https://github.com/ifpebj-ti/controle-acesso-veiculos/issues/859).
+- **Contingência em papel:** o [#921](https://github.com/ifpebj-ti/controle-acesso-veiculos/pull/921)
+  prepara a consulta da fila, e o
+  [#813](https://github.com/ifpebj-ti/controle-acesso-veiculos/pull/813)
+  prepara o selo de situação. Cadastro de incidente, transcrição, decisão e
+  aceite integrado seguem na
+  [#712](https://github.com/ifpebj-ti/controle-acesso-veiculos/issues/712).
+- **Operação da VM:** confirmar ingestão de logs e traces, gestão protegida
+  dos contêineres e medição de carga pelo caminho público. Acompanhe
+  [#500](https://github.com/ifpebj-ti/controle-acesso-veiculos/issues/500),
+  [#501](https://github.com/ifpebj-ti/controle-acesso-veiculos/issues/501) e
+  [#502](https://github.com/ifpebj-ti/controle-acesso-veiculos/issues/502).
+- **Aceite no campus:** os quatro roteiros individuais da v0.6.1 têm
+  evidência. Ainda faltam a observação em horário de pico, a passagem de
+  turno, o ciclo de frota e a validação com os responsáveis na
+  [#162](https://github.com/ifpebj-ti/controle-acesso-veiculos/issues/162).
+
+## Fotografia histórica de 06/12/2026
 
 | Camada | Evidência |
 | --- | --- |
 | Código incorporado | `main` em `5646987`. O [#852](https://github.com/ifpebj-ti/controle-acesso-veiculos/pull/852) corrigiu a manutenção de caches. A simulação do workflow incorporado passou. |
 | Release publicada | [v0.6.1](https://github.com/ifpebj-ti/controle-acesso-veiculos/releases/tag/v0.6.1), com imagens AMD64 e ARM64 e atestações verificadas. |
-| Homologação pública | A VM est? na v0.6.1 desde 01h08 de 06/12 (Fortaleza). A promoção preservou PostgreSQL e as 25 migrations. Passaram 55 verificações HTTPS, incluindo prontidão, login local, sessão e o contrato revisado de erros. [Acompanhamento da operação](https://github.com/ifpebj-ti/controle-acesso-veiculos/issues/382) |
-| Segurança | Na consulta da noite de 06/12, o Dependabot tinha um alerta baixo de dependência de desenvolvimento e o Code Scanning tinha zero alertas abertos. A correção do minimatch est? no [#854](https://github.com/ifpebj-ti/controle-acesso-veiculos/pull/854). As verificações HTTPS de CAV-16 e CAV-25 passaram na v0.6.1. |
+| Homologação pública | A VM está na v0.6.1 desde 01h08 de 06/12 (Fortaleza). A promoção preservou PostgreSQL e as 25 migrations. Passaram 55 verificações HTTPS, incluindo prontidão, login local, sessão e o contrato revisado de erros. [Acompanhamento da operação](https://github.com/ifpebj-ti/controle-acesso-veiculos/issues/382) |
+| Segurança | Na consulta da noite de 06/12, o Dependabot tinha um alerta baixo de dependência de desenvolvimento e o Code Scanning tinha zero alertas abertos. A correção do minimatch está no [#854](https://github.com/ifpebj-ti/controle-acesso-veiculos/pull/854). As verificações HTTPS de CAV-16 e CAV-25 passaram na v0.6.1. |
 | Segunda Unidade | 19 atendidos, 14 parciais e 2 pendentes em 35 itens. Na régua que dá meio ponto a cada item parcial, o índice é 74,3%. [Checklist datado](https://github.com/ifpebj-ti/controle-acesso-veiculos/blob/226244ef992ae9c9e5d77dd0563107852bd9de72/docs/validation/unit-2-checklist-2026-12-01.md) |
 
-## Frentes em andamento
+### Pendências registradas em 06/12/2026
 
 - **Homologação dos perfis** — A restrição de entrada geral para Transporte faz parte da v0.6.0. O ensaio integrado local dos quatro perfis foi registrado na [#823](https://github.com/ifpebj-ti/controle-acesso-veiculos/issues/823). A homologação acompanhada no ambiente público continua na [#162](https://github.com/ifpebj-ti/controle-acesso-veiculos/issues/162).
 - **Correções e contingência** — Os backends estão na release. A interface auditada de correções e a integração da conferência de papel seguem nas issues [#610](https://github.com/ifpebj-ti/controle-acesso-veiculos/issues/610) e [#712](https://github.com/ifpebj-ti/controle-acesso-veiculos/issues/712).
