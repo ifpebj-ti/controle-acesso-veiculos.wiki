@@ -1,5 +1,37 @@
 # Estratégia de Testes
 
+## Executar os testes e ler os resultados
+
+Com SDK .NET 10 e Docker disponíveis, execute o backend a partir da raiz.
+O Docker é usado pelos testes de integração com PostgreSQL descartável.
+
+```sh
+dotnet test src/backend/ControleAcessoVeiculos.slnx --configuration Release
+```
+
+Para o frontend, com as versões de Node e npm indicadas no
+[README](https://github.com/ifpebj-ti/controle-acesso-veiculos/blob/0d610f6/README.md#pré-requisitos):
+
+```sh
+cd src/frontend
+npm ci
+npm test
+npm run lint
+npm run build
+npm run test:coverage
+```
+
+Antes de abrir um PR, execute os testes dos fluxos alterados, lint e build
+da área afetada. Inclua testes de integração quando mudar persistência,
+contrato ou autorização. Registre o SHA e o cenário executado no PR.
+
+Na [CI](https://github.com/ifpebj-ti/controle-acesso-veiculos/actions), confirme
+o SHA e abra os jobs relevantes. Use o TRX para localizar falhas do backend
+e os artefatos Cobertura ou Vitest para conferir linhas e ramificações.
+Compare o recorte com a [matriz de cobertura](https://github.com/ifpebj-ti/controle-acesso-veiculos/blob/main/docs/development/test-coverage.md).
+A meta acadêmica é **90% nos componentes e fluxos críticos**. Cada medição
+vale para o recorte e a versão registrados.
+
 ## Evidência de referência em 02/12/2026
 
 O [PR #811](https://github.com/ifpebj-ti/controle-acesso-veiculos/pull/811)

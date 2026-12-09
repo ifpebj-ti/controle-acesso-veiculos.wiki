@@ -18,6 +18,19 @@
 
 ## 1. Objetivo
 
+### Identificação do DAT e das referências
+
+| Produto ou solução | Identidade visual | Fonte |
+| --- | --- | --- |
+| DAT — Controle de Acesso de Veículos | <img src="https://raw.githubusercontent.com/ifpebj-ti/controle-acesso-veiculos/0d610f6/src/frontend/public/favicon.png" alt="Ícone do DAT" width="48"> | [Aplicação](https://dat.ernandescosta.me/login) |
+| DIMEP — Controle de Acesso Veicular | <img src="https://www.dimep.com.br/wp-content/uploads/2026/05/logo-footer-1.svg" alt="Marca DIMEP" width="96"> | [Solução oficial](https://www.dimep.com.br/controle-de-acesso-veicular/) |
+| Control iD — iDSecure | <img src="https://www.controlid.com.br/assets/images/logo.webp" alt="Marca Control iD" width="96"> | [Página do iDSecure](https://www.controlid.com.br/controle-de-acesso/idsecure/) |
+| Odoo — Fleet | <img src="https://odoocdn.com/openerp_website/static/src/img/assets/png/odoo_logo_tiny.png" alt="Marca Odoo" width="96"> | [Identidade oficial](https://www.odoo.com/page/brand-assets) e [documentação de Fleet](https://www.odoo.com/documentation/19.0/applications/hr/fleet.html) |
+
+As marcas identificam o DAT e três das referências de acesso veicular e
+gestão de frota. O inventário completo de soluções, com as fontes e a
+comparação, está na seção 5.
+
 O [complemento de 31/10/2026](Referencias-de-Produto-e-Melhorias) compara seis
 produtos a partir de fontes oficiais e confronta suas ideias com os contratos
 atuais do MVP. Inclui três referências adicionais (Envoy, Kisi e Parkalot) e

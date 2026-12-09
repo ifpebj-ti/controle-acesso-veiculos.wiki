@@ -867,6 +867,14 @@ A necessidade de armazenar documentos e imagens deverá ser confirmada antes da 
 - O significado exato do campo “veículo” do Formulário nº 02 ainda precisa ser confirmado.
 - A obrigatoriedade do RG ou CPF no fluxo veicular ainda precisa ser validada.
 
+### Riscos iniciais
+
+| Risco identificado | Impacto no piloto | Como tratar |
+| --- | --- | --- |
+| Regras da portaria e permissões ainda em validação | O piloto pode orientar um perfil a executar uma tarefa fora de sua responsabilidade. | Revisar as tarefas e os critérios de aceite com os responsáveis e confrontar a interface com a autorização da API. |
+| Conectividade, equipamento ou volume de pico desconhecidos | Uma indisponibilidade pode atrasar o atendimento e dificultar a passagem de turno. | Ensaiar pico e troca de turno e praticar a contingência com reconciliação rastreável. |
+| Coleta ou consulta de dados além da finalidade | Exposição de dados pessoais e dificuldade para controlar o acesso. | Minimizar campos, restringir consultas por perfil e acompanhar a [modelagem de ameaças](Modelagem-de-Ameaças). |
+
 ## 22. Questões em aberto
 
 - Quais são as regras institucionais definitivas para os Formulários nº 01 e nº 02?
@@ -932,6 +940,13 @@ A solução deverá facilitar:
 - A geração de informações para os setores autorizados.
 
 A solução deverá ser desenvolvida de forma incremental, começando pela digitalização e centralização dos registros veiculares dos Formulários nº 01 e nº 02 e permitindo evoluções futuras para autorizações avançadas, alertas, reconhecimento de placas, integração com equipamentos físicos e possível expansão para outros formulários.
+
+### Critérios verificáveis de sucesso
+
+- Na homologação, registrar a entrada e a saída de um veículo fictício e localizar no histórico os horários, a situação e a autoria.
+- Registrar saída e retorno de uma utilização institucional fictícia com motorista autorizado e quilometragem, e conferir o resultado no histórico da frota.
+- Demonstrar em sessões distintas que cada perfil consegue concluir suas tarefas previstas. Conferir, por exemplo, que Transporte registra uma saída e que o registro de entrada geral fica bloqueado para esse perfil.
+- Ensaiar a passagem de turno e o atendimento em pico com os responsáveis da operação, com registro do ambiente, da versão e dos resultados na [#162](https://github.com/ifpebj-ti/controle-acesso-veiculos/issues/162).
 
 ## 24. Origem das informações
 

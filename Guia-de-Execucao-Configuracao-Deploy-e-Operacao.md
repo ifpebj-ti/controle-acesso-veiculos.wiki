@@ -1,5 +1,15 @@
 # Guia de Execução, Configuração, Deploy e Operação
 
+## Atalhos de operação
+
+| Tarefa | Procedimento |
+| --- | --- |
+| Subir e configurar | Siga o [início rápido com Docker](https://github.com/ifpebj-ti/controle-acesso-veiculos/blob/0d610f6/README.md#início-rápido-com-docker) para o ambiente local. Na homologação, siga o [guia de implantação versionada](https://github.com/ifpebj-ti/controle-acesso-veiculos/blob/0d610f6/docs/operations/versioned-container-deployment.md) e confira a versão e os digests. |
+| Popular para demonstração | Use o [guia de dados fictícios](https://github.com/ifpebj-ti/controle-acesso-veiculos/blob/0d610f6/infrastructure/demo/README.md) no ambiente indicado pelo guia. |
+| Verificar e consultar logs | Use `docker compose ps` e `docker compose logs --tail=100` com os mesmos arquivos da stack. Confira o [login](https://dat.ernandescosta.me/login) e a [prontidão](https://dat.ernandescosta.me/api/health/ready) na homologação. |
+| Reiniciar um serviço | Na stack e no ambiente autorizados, use `docker compose restart <serviço>`. Confira novamente `docker compose ps` e a prontidão. Se precisar trocar imagem ou configuração, siga o procedimento de implantação. |
+| Diagnosticar e reverter | Se um serviço estiver indisponível, confirme containers, logs e prontidão antes de concluir a causa. Para reverter uma promoção, siga [Atualização e rollback](https://github.com/ifpebj-ti/controle-acesso-veiculos/blob/0d610f6/docs/operations/versioned-container-deployment.md#atualização-e-rollback). Para restauração, consulte [Backup e continuidade](Retencao-Backup-e-Continuidade). |
+
 ## Ponto de partida em 02/12/2026
 
 A [v0.5.1 publicada](https://github.com/ifpebj-ti/controle-acesso-veiculos/releases/tag/v0.5.1)

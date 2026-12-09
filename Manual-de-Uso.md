@@ -6,10 +6,27 @@ Use a [homologação](https://dat.ernandescosta.me/login) para os ensaios
 autorizados. Porteiro, Vigilante e Setor de Transporte entram pelo Google com
 uma conta previamente autorizada. O Administrador usa o acesso local separado.
 
-Consulte o [Estado do Projeto](Status-do-Projeto) para saber o que já está
-hospedado. A mudança de permissão de entrada para Transporte está em validação
-na [#823](https://github.com/ifpebj-ti/controle-acesso-veiculos/issues/823).
-Os registros datados abaixo descrevem as versões que estavam em uso na época.
+O roteiro abaixo corresponde à homologação **v0.6.1** (`2d2cd0b`). Confira
+a versão no menu antes de demonstrar um fluxo. Use dados fictícios. Consulte o
+[guia rápido da v0.6.1](https://github.com/ifpebj-ti/controle-acesso-veiculos/blob/0d610f6/docs/validation/homologation-v061-quick-guide.md)
+e o [Estado do Projeto](Status-do-Projeto) para verificar o ambiente.
+
+### Tarefas por perfil na homologação
+
+| Perfil | Como executar |
+| --- | --- |
+| Porteiro e Vigilante | Em **Registrar entrada**, informe placa, condutor, categoria e objetivo. Confira os dados sugeridos antes de salvar. Em **Acessos em aberto**, localize a placa, confirme **Registrar saída** e confira o resultado no **Histórico de acessos**. |
+| Setor de Transporte | Abra **Acessos em aberto**, localize o registro e selecione **Registrar saída**. Confira no **Histórico de acessos**. A entrada geral fica reservada a Porteiro, Vigilante e Administrador. |
+| Administrador | Em **Gestão técnica → Usuários e permissões**, consulte e gerencie as contas autorizadas. Abra **Trilha de auditoria** no menu lateral, aplique os filtros e expanda os estados anterior e novo quando houver dados. |
+
+Ao trocar de operador, use **Sair** e entre com a conta do próximo operador.
+A confirmação Google para exportar PDF segue na [#699](https://github.com/ifpebj-ti/controle-acesso-veiculos/issues/699).
+A revisão de correções e a apresentação da auditoria em português aguardam
+o aceite dos candidatos [#613](https://github.com/ifpebj-ti/controle-acesso-veiculos/pull/613)
+e [#645](https://github.com/ifpebj-ti/controle-acesso-veiculos/pull/645).
+O [relato do ensaio #162](https://github.com/ifpebj-ti/controle-acesso-veiculos/issues/162#issuecomment-7495083935)
+registra a saída por Transporte e o bloqueio da entrada geral. As seções
+datadas abaixo preservam o histórico do projeto.
 
 
 ## Estado de referência em 18/11/2026
@@ -66,7 +83,7 @@ Os perfis abaixo são preliminares e dependem de validação institucional:
 |---|---|
 | Porteiro | Registrar e consultar entradas e saídas durante o atendimento |
 | Vigilante | Assumir integralmente a operação da portaria durante a ausência do Porteiro |
-| Setor de Transporte | Supervisionar a portaria, consultar históricos, corrigir campos descritivos com justificativa e gerenciar frota e motoristas |
+| Setor de Transporte | Supervisionar a portaria, consultar o histórico, registrar saída de acessos abertos e gerenciar os catálogos previstos |
 | Administrador autorizado | Gerenciar usuários, autorizações de eventos e configurações permitidas |
 
 Permissões definitivas não devem ser inferidas deste manual. Elas serão documentadas após a validação dos papéis e da política de acesso.
@@ -99,11 +116,9 @@ Sua utilidade, nomenclatura e prioridade visual ainda dependem da homologação
 com os perfis operacionais na
 [Issue #162](https://github.com/ifpebj-ti/controle-acesso-veiculos/issues/162).
 
-Porteiro, Vigilante e Administrador acessam o registro e o encerramento do fluxo
-geral conforme a política atual da API. Setor de Transporte consulta o histórico
-e pode corrigir objetivo, categoria e observação mediante justificativa, mas não
-recebe operação de entrada, saída ou encerramento excepcional. A restrição visual
-orienta a navegação; a autorização efetiva continua sendo aplicada pelo servidor.
+Na v0.6.1, Porteiro, Vigilante e Administrador podem registrar uma entrada geral.
+O Setor de Transporte consulta acessos em aberto e o histórico e pode registrar
+a saída de um acesso aberto. As permissões são aplicadas pelo servidor.
 
 Carregamento, resposta vazia, indisponibilidade e acesso negado possuem estados distintos. Se uma consulta falhar, resultados anteriores são removidos, a quantidade não é apresentada como zero e a interface oferece “Tentar novamente”. Uma mensagem de lista vazia aparece apenas quando a API responde com sucesso sem itens.
 
@@ -227,9 +242,9 @@ Administrador podem pesquisar o histórico geral por período, placa, trecho do
 nome do condutor, categoria ou status. Os quatro perfis podem corrigir objetivo,
 categoria e observação mediante justificativa, sem alterar placa, condutor,
 veículo, horários, status ou autoria original. Cada correção é autorizada no
-servidor e registrada na auditoria. O Setor de Transporte continua sem permissão
-para registrar entrada, saída ou encerramento excepcional. A interface desse
-perfil foi integrada pela [Issue #274](https://github.com/ifpebj-ti/controle-acesso-veiculos/issues/274)
+servidor e registrada na auditoria. A restrição original deste recorte
+foi revisada para a v0.6.1: Transporte pode registrar a saída geral.
+A integração inicial desse perfil está na [Issue #274](https://github.com/ifpebj-ti/controle-acesso-veiculos/issues/274)
 e pelo [PR #396](https://github.com/ifpebj-ti/controle-acesso-veiculos/pull/396).
 Os exemplos executáveis estão no arquivo `ControleAcessoVeiculos.API.http` do
 repositório.
