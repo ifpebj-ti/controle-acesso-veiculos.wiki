@@ -16,6 +16,7 @@ ver a release publicada, a versão observada na VM, os candidatos e os testes pe
 | --- | --- |
 | Entender o piloto e os fluxos | [Visão do projeto](Visao-do-Projeto), [MVP](MVP-e-Fluxo-Digital), [regras de negócio](Regras-de-Negócio) |
 | Acompanhar decisões e entregas | [Backlog](Requisitos-e-Backlog), [issues abertas](https://github.com/ifpebj-ti/controle-acesso-veiculos/issues) |
+| Conferir a entrega acadêmica | [Evidências da Unidade 2](Evidencias-da-Unidade-2) |
 | Entender o código e os dados | [Arquitetura](Arquitetura-de-Software), [modelo de dados](Modelo-de-Dados), [índice versionado](https://github.com/ifpebj-ti/controle-acesso-veiculos/blob/main/docs/README.md) |
 | Operar ou recuperar a aplicação | [Deploy e operação](Guia-de-Execucao-Configuracao-Deploy-e-Operacao), [backup e continuidade](Retencao-Backup-e-Continuidade), [observabilidade](Observabilidade) |
 | Conferir segurança e testes | [Segurança e privacidade](Seguranca-e-Privacidade), [ameaças](Modelagem-de-Ameaças), [estratégia de testes](Estrategia-de-Testes) |
