@@ -11,6 +11,17 @@
 | Recuperação | Raíssa restaurou Git, Wiki, PostgreSQL e aplicação em **6 min 11 s**, com meta de 60 min. A perda de dados ficou indeterminada por falta de referência de corte comparável. [Evidência do exercício](https://github.com/ifpebj-ti/controle-acesso-veiculos/issues/815#issuecomment-7497325895) |
 | Segunda Unidade | **80,0%** na régua técnica de 35 itens, com 22 atendidos, 12 parciais e 1 pendente. [Evidências e critérios abertos](Evidencias-da-Unidade-2) |
 
+## Ensaio local de atualização e retorno
+
+No Docker Linux/AMD64, as imagens publicadas passaram na sequência **v0.6.1 →
+v0.7.2 → v0.6.1**. Em cada etapa foram conferidos a página de login, o
+arquivo do frontend, a prontidão da API e a resposta do endpoint de provedores.
+O mesmo contêiner PostgreSQL e o registro sintético persistiram durante a troca.
+O Compose de produção da release foi usado com um overlay local para arquivos
+efêmeros protegidos em volumes Linux. A validação cobre infraestrutura local,
+com Google desabilitado, sem login autenticado ou migrations. A promoção
+e a confirmação na OCI seguem na [#382](https://github.com/ifpebj-ti/controle-acesso-veiculos/issues/382).
+
 ## Continuidade após a apresentação
 
 - **Frota e qualidade:** a composição local dos PRs #918 e #920 passou em
