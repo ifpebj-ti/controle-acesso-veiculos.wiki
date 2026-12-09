@@ -43,8 +43,10 @@ O cliente inicial é Eurico Lopes, do Setor de Transporte.
 
 ## Apresentação e continuidade
 
-- A main `e6cbe70` inclui a referência de recuperação do banco (#929) e novos
+- A main `b0e96a1` inclui a referência de recuperação do banco (#929) e novos
   testes do cadastro de condutores (#930), incorporados após a tag.
+  Também foram incorporados a validação da restauração (#933), os testes
+  de relatórios (#934) e a atualização das imagens no README (#936).
 - A release [v0.7.2](https://github.com/ifpebj-ti/controle-acesso-veiculos/releases/tag/v0.7.2), fonte `29043cf`, inclui as correções de imagem
   backend (#923), acessos em aberto (#915) e frota (#918 e #920). As
   imagens para AMD64 e ARM64 foram conferidas no registro. A última

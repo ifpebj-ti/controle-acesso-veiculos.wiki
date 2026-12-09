@@ -4,7 +4,7 @@
 
 | Camada | Evidência |
 | --- | --- |
-| Código integrado | A main `e6cbe70` inclui [#929](https://github.com/ifpebj-ti/controle-acesso-veiculos/pull/929) e [#930](https://github.com/ifpebj-ti/controle-acesso-veiculos/pull/930), ambos depois da tag v0.7.2. |
+| Código integrado | A main `b0e96a1` inclui [#929](https://github.com/ifpebj-ti/controle-acesso-veiculos/pull/929) e [#930](https://github.com/ifpebj-ti/controle-acesso-veiculos/pull/930), além da validação da restauração [#933](https://github.com/ifpebj-ti/controle-acesso-veiculos/pull/933), dos testes de relatórios [#934](https://github.com/ifpebj-ti/controle-acesso-veiculos/pull/934) e da atualização do README [#936](https://github.com/ifpebj-ti/controle-acesso-veiculos/pull/936). Esses PRs entraram depois da tag v0.7.2. |
 | Release publicada | [v0.7.2](https://github.com/ifpebj-ti/controle-acesso-veiculos/releases/tag/v0.7.2), fonte `29043cf`, publicada em 09/12. A [execução de publicação](https://github.com/ifpebj-ti/controle-acesso-veiculos/actions/runs/48351807353) terminou com sucesso. Os manifestos de frontend e backend incluem AMD64 e ARM64. |
 | Homologação pública | A última implantação identificada é a v0.6.1, fonte `2d2cd0b`. A prontidão e o endpoint de provedores responderam HTTP 200 em 09/12; o provedor Google retornou habilitado. [Roteiro da versão](https://github.com/ifpebj-ti/controle-acesso-veiculos/blob/main/docs/validation/homologation-v061-quick-guide.md) |
 | Segurança | A consulta de 09/12 retornou zero alertas abertos em Dependabot e Code Scanning. O [#923](https://github.com/ifpebj-ti/controle-acesso-veiculos/pull/923) corrigiu glibc no código integrado. A promoção da imagem e seu reteste na VM são etapas de operação. |
