@@ -47,6 +47,8 @@ O cliente inicial é Eurico Lopes, do Setor de Transporte.
   testes do cadastro de condutores (#930), incorporados após a tag.
   Também foram incorporados a validação da restauração (#933), os testes
   de relatórios (#934) e a atualização das imagens no README (#936).
+- A main `f388317` incorpora a [correção de segurança do .NET](https://github.com/ifpebj-ti/controle-acesso-veiculos/pull/952)
+  e os [badges do README](https://github.com/ifpebj-ti/controle-acesso-veiculos/pull/947). A v0.7.3 está em revisão.
 - A release [v0.7.2](https://github.com/ifpebj-ti/controle-acesso-veiculos/releases/tag/v0.7.2), fonte `29043cf`, inclui as correções de imagem
   backend (#923), acessos em aberto (#915) e frota (#918 e #920). As
   imagens para AMD64 e ARM64 foram conferidas no registro. A última

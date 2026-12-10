@@ -11,6 +11,10 @@
 | Recuperação | Raíssa restaurou Git, Wiki, PostgreSQL e aplicação em **6 min 11 s**, com meta de 60 min. A perda de dados ficou indeterminada por falta de referência de corte comparável. [Evidência do exercício](https://github.com/ifpebj-ti/controle-acesso-veiculos/issues/815#issuecomment-7497325895) |
 | Segunda Unidade | **80,0%** na régua técnica de 35 itens, com 22 atendidos, 12 parciais e 1 pendente. [Evidências e critérios abertos](Evidencias-da-Unidade-2) |
 
+## Correção de segurança incorporada
+
+A main `f388317` inclui [.NET 10.0.16 e as dependências corrigidas](https://github.com/ifpebj-ti/controle-acesso-veiculos/pull/952) e os [indicadores de qualidade e segurança do README](https://github.com/ifpebj-ti/controle-acesso-veiculos/pull/947). Os scans do backend passaram nas duas arquiteturas. A [proposta v0.7.3](https://github.com/ifpebj-ti/controle-acesso-veiculos/pull/957) está em revisão. A v0.7.2 continua como a última publicação e a v0.6.1 como a última implantação confirmada.
+
 ## Ensaio local de atualização e retorno
 
 No Docker Linux/AMD64, as imagens publicadas passaram na sequência **v0.6.1 →
