@@ -1,5 +1,14 @@
 # Requisitos e Backlog
 
+## Quadro de acompanhamento no GitHub Projects
+
+O [quadro privado de Controle de Acesso de Veículos](https://github.com/orgs/ifpebj-ti/projects/43)
+é o GitHub Projects utilizado pela equipe para acompanhar o backlog. As
+[issues do repositório](https://github.com/ifpebj-ti/controle-acesso-veiculos/issues)
+registram contexto, critérios e dependências. O quadro acompanha os estados de
+trabalho, de backlog até conclusão ou encerramento sem implementação. A
+consulta ao quadro exige uma conta autorizada pela organização.
+
 ## Estado de referência em 18/11/2026
 
 #704/#705/#751/#752 estão incorporados. O pré-cadastro sugere a entrada com
