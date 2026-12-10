@@ -1,5 +1,32 @@
 # Segurança e Privacidade
 
+## LGPD aplicada ao controle de acesso veicular
+
+O DAT registra a circulação de veículos no campus, apoia a gestão da frota e
+preserva a autoria das operações. Nome, vínculo, e-mail, placa associada a uma
+pessoa e histórico de movimentação podem identificar titulares. Este mapa
+descreve os controles incorporados à `main` e orienta a revisão institucional
+para o uso de dados reais. A página [Status do Projeto](Status-do-Projeto)
+registra a versão conferida na hospedagem.
+
+| Tema | Aplicação no DAT |
+| --- | --- |
+| Finalidade e necessidade (art. 6º) | Coletar apenas o necessário para identificar o condutor e o veículo, registrar a movimentação ou administrar o acesso ao sistema. Documento pessoal permanece opcional no fluxo geral. A data de nascimento do pré-cadastro requer revisão própria de finalidade, necessidade e retenção. |
+| Acesso e segurança (arts. 6º e 46) | Usar contas individuais e permissões por perfil na API. Portaria e Vigilância consultam e registram suas operações. Transporte gerencia cadastros operacionais e tem acesso ao recorte operacional da auditoria. Administração gerencia contas, perfis e credenciais. Acesso técnico segue autorização e separação de papéis. |
+| Término, retenção e descarte (arts. 15 e 16) | O plano distingue registros operacionais, logs técnicos e backups. Cinco anos para os registros operacionais é a referência do responsável pelo processo. A tabela de temporalidade e o descarte exigem revisão arquivística e institucional, inclusive para o ciclo das cópias. |
+| Transparência e direitos (arts. 9º, 18 e 23) | Antes do uso de dados reais, confirmar a hipótese legal por finalidade, as informações a divulgar no aviso do DAT e o atendimento aos titulares. O IFPE mantém o canal institucional para orientação e exercício de direitos. |
+
+Nos testes e demonstrações, utilize dados fictícios. Evidências de falhas devem
+omitir documentos, placas identificáveis, credenciais, tokens e conteúdo de
+registros reais. Encaminhe solicitações de titulares e suspeitas de incidente
+com dados pessoais pelos canais indicados no portal do IFPE.
+
+Consulte o [plano de retenção e continuidade do DAT](https://github.com/ifpebj-ti/controle-acesso-veiculos/blob/main/docs/operations/data-retention-and-continuity.md),
+o [contrato do pré-cadastro](https://github.com/ifpebj-ti/controle-acesso-veiculos/blob/main/docs/development/campus-driver-registry-contract.md),
+a [Lei nº 13.709/2018](https://www.planalto.gov.br/ccivil_03/_ato2015-2018/2018/lei/l13709compilado.htm),
+o [guia da ANPD para o poder público](https://www.gov.br/anpd/pt-br/centrais-de-conteudo/materiais-educativos-e-publicacoes/guia_orientativo_tratamento_de_dados_pessoais_pelo_poder_publico)
+e o [portal de proteção de dados do IFPE](https://portal.ifpe.edu.br/acesso-a-informacao/protecao-de-dados-lgpd/).
+
 ## Triagem de 04/12/2026
 
 Os alertas #11, #13 e #14 do Dependabot foram baixados após #814 e #826.
