@@ -87,3 +87,18 @@ simulado, houve **zero registros faltantes** em acessos e auditoria, em uma
 janela medida de **0,262 s**. O ensaio independente anterior preserva seu RTO
 de 6 min 11 s e sua perda indeterminada. A recuperação pontual contínua
 em produção permanece na [#312](https://github.com/ifpebj-ti/controle-acesso-veiculos/issues/312).
+
+### Preparação do backup protegido e do k6
+
+O ensaio local de PITR, com recuperação em 2 s e rejeição de WAL ausente ou
+corrompido, entrou na main pelo [#981](https://github.com/ifpebj-ti/controle-acesso-veiculos/pull/981).
+O perfil baixo do k6 na v0.7.3 isolada passou com 59 requisições, p95 de 14,34 ms
+e zero respostas 429 ou falhas HTTP. As métricas p50 e p99 passaram a ser
+exportadas após o [#983](https://github.com/ifpebj-ti/controle-acesso-veiculos/pull/983).
+Esse ensaio ficou restrito ao loopback com PostgreSQL fictício.
+
+O [#985](https://github.com/ifpebj-ti/controle-acesso-veiculos/pull/985) propõe o
+comando de download pelo perfil individual de recuperação. A verificação
+local cobre integridade, destino privado e remoção de arquivos parciais. O
+provisionamento e a restauração a partir do bucket real permanecem na
+[#311](https://github.com/ifpebj-ti/controle-acesso-veiculos/issues/311).
