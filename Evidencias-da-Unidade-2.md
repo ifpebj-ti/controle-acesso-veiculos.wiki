@@ -62,3 +62,12 @@ Os ensaios hospedados de [correções](https://github.com/ifpebj-ti/controle-ace
 5. Encerre com os próximos passos da
    [continuidade do projeto](Status-do-Projeto#continuidade-após-a-apresentação).
    A régua interna da Unidade 2 se mantém em 80,0%.
+
+## Resposta ao parecer de dezembro
+
+- A [v0.7.3](https://github.com/ifpebj-ti/controle-acesso-veiculos/releases/tag/v0.7.3) foi publicada em 12/12/2026 a partir de `2f72123`, com frontend e backend em AMD64 e ARM64. A revisão da release passou pelo [#957](https://github.com/ifpebj-ti/controle-acesso-veiculos/pull/957). O estado implantado é acompanhado na [#382](https://github.com/ifpebj-ti/controle-acesso-veiculos/issues/382).
+- As [seções de LGPD](Seguranca-e-Privacidade#lgpd-aplicada-ao-controle-de-acesso-veicular) estão na Wiki. O [Projects #43](https://github.com/orgs/ifpebj-ti/projects/43) foi confirmado ativo. Os badges de Code Quality e Code Scanning estão no README e registram o estado da execução.
+- Dependabot e Code Scanning retornaram zero alertas abertos em 12/12. A classificação de Maintainability e Reliability ainda precisa ser confirmada no painel de Code Quality.
+- Os incrementos #950, #954, #959, #961, #966 e #967 entraram na main. A composição local com [#970](https://github.com/ifpebj-ti/controle-acesso-veiculos/pull/970), [#973](https://github.com/ifpebj-ti/controle-acesso-veiculos/pull/973) e [#975](https://github.com/ifpebj-ti/controle-acesso-veiculos/pull/975) mediu 90,05% de ramificações em frota e 90,33% em acessos e histórico. A conferência após a incorporação continua na [#499](https://github.com/ifpebj-ti/controle-acesso-veiculos/issues/499).
+- O [#971](https://github.com/ifpebj-ti/controle-acesso-veiculos/pull/971) registra as consultas locais de logs, métricas e traces sintéticos pelo Grafana. A ingestão na OCI permanece na [#500](https://github.com/ifpebj-ti/controle-acesso-veiculos/issues/500). Gestão de contêineres e k6 público continuam em [#501](https://github.com/ifpebj-ti/controle-acesso-veiculos/issues/501) e [#502](https://github.com/ifpebj-ti/controle-acesso-veiculos/issues/502).
+- Em PostgreSQL isolado, uma consulta e um dump que compartilharam o mesmo snapshot concordaram após a restauração. A validação do método é local e usa dados fictícios. A perda no exercício independente anterior permanece indeterminada na [#815](https://github.com/ifpebj-ti/controle-acesso-veiculos/issues/815).
