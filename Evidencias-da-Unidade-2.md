@@ -97,24 +97,24 @@ e zero respostas 429 ou falhas HTTP. As métricas p50 e p99 passaram a ser
 exportadas após o [#983](https://github.com/ifpebj-ti/controle-acesso-veiculos/pull/983).
 Esse ensaio ficou restrito ao loopback com PostgreSQL fictício.
 
-Na main `87071a9`, os quatro incrementos abaixo foram incorporados e as
-esteiras correspondentes passaram:
+Os quatro incrementos abaixo já constam na main `87071a9`. As esteiras
+correspondentes passaram em suas respectivas revisões da main:
 
 - O [#985](https://github.com/ifpebj-ti/controle-acesso-veiculos/pull/985)
   entrega o download verificado pelo perfil individual de recuperação. O
   [#990](https://github.com/ifpebj-ti/controle-acesso-veiculos/pull/990)
   separa os grupos IAM de recuperação, custódia e auditoria. O
-  [CI de backup](https://github.com/ifpebj-ti/controle-acesso-veiculos/actions/runs/49027426349)
+  [CI de backup em `ad76c91`](https://github.com/ifpebj-ti/controle-acesso-veiculos/actions/runs/49027426349)
   passou. Provisionamento e restore do bucket da OCI seguem na
   [#311](https://github.com/ifpebj-ti/controle-acesso-veiculos/issues/311).
 - O [#989](https://github.com/ifpebj-ti/controle-acesso-veiculos/pull/989)
   automatiza o ensaio PITR. O
-  [CI de recuperação](https://github.com/ifpebj-ti/controle-acesso-veiculos/actions/runs/49027458818)
+  [CI de recuperação em `3a0b493`](https://github.com/ifpebj-ti/controle-acesso-veiculos/actions/runs/49027458818)
   passou. Arquivamento WAL e alertas no ambiente hospedado seguem na
   [#312](https://github.com/ifpebj-ti/controle-acesso-veiculos/issues/312).
 - O [#991](https://github.com/ifpebj-ti/controle-acesso-veiculos/pull/991)
   verifica p50, p95 e p99 no
-  [CI do k6](https://github.com/ifpebj-ti/controle-acesso-veiculos/actions/runs/49027488415).
+  [CI do k6 em `87071a9`](https://github.com/ifpebj-ti/controle-acesso-veiculos/actions/runs/49027488415).
   O ensaio HTTPS com telemetria de borda segue na
   [#502](https://github.com/ifpebj-ti/controle-acesso-veiculos/issues/502).
 
