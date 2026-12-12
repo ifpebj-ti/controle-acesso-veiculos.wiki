@@ -97,8 +97,31 @@ e zero respostas 429 ou falhas HTTP. As métricas p50 e p99 passaram a ser
 exportadas após o [#983](https://github.com/ifpebj-ti/controle-acesso-veiculos/pull/983).
 Esse ensaio ficou restrito ao loopback com PostgreSQL fictício.
 
-O [#985](https://github.com/ifpebj-ti/controle-acesso-veiculos/pull/985) propõe o
-comando de download pelo perfil individual de recuperação. A verificação
-local cobre integridade, destino privado e remoção de arquivos parciais. O
-provisionamento e a restauração a partir do bucket real permanecem na
-[#311](https://github.com/ifpebj-ti/controle-acesso-veiculos/issues/311).
+Na main `87071a9`, os quatro incrementos abaixo foram incorporados e as
+esteiras correspondentes passaram:
+
+- O [#985](https://github.com/ifpebj-ti/controle-acesso-veiculos/pull/985)
+  entrega o download verificado pelo perfil individual de recuperação. O
+  [#990](https://github.com/ifpebj-ti/controle-acesso-veiculos/pull/990)
+  separa os grupos IAM de recuperação, custódia e auditoria. O
+  [CI de backup](https://github.com/ifpebj-ti/controle-acesso-veiculos/actions/runs/49027426349)
+  passou. Provisionamento e restore do bucket da OCI seguem na
+  [#311](https://github.com/ifpebj-ti/controle-acesso-veiculos/issues/311).
+- O [#989](https://github.com/ifpebj-ti/controle-acesso-veiculos/pull/989)
+  automatiza o ensaio PITR. O
+  [CI de recuperação](https://github.com/ifpebj-ti/controle-acesso-veiculos/actions/runs/49027458818)
+  passou. Arquivamento WAL e alertas no ambiente hospedado seguem na
+  [#312](https://github.com/ifpebj-ti/controle-acesso-veiculos/issues/312).
+- O [#991](https://github.com/ifpebj-ti/controle-acesso-veiculos/pull/991)
+  verifica p50, p95 e p99 no
+  [CI do k6](https://github.com/ifpebj-ti/controle-acesso-veiculos/actions/runs/49027488415).
+  O ensaio HTTPS com telemetria de borda segue na
+  [#502](https://github.com/ifpebj-ti/controle-acesso-veiculos/issues/502).
+
+No candidato [#955](https://github.com/ifpebj-ti/controle-acesso-veiculos/pull/955),
+um contêiner descartável sem rede utilizou sudo real e um cliente Docker
+fictício. O leitor consultou estado e resumo. O operador também reiniciou o
+frontend simulado. A política rejeitou uma conta sem grupo, argumentos,
+preservação de ambiente, shell e uso direto de Docker. O aceite acadêmico
+da alternativa e o ensaio com duas identidades pelo Bastion seguem na
+[#501](https://github.com/ifpebj-ti/controle-acesso-veiculos/issues/501).
