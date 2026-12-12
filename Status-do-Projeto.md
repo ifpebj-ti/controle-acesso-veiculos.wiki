@@ -4,6 +4,7 @@
 
 - Main em `384208c`, com incrementos de testes de autenticação, eventos, auditoria, contas, frota e acessos.
 - Release [v0.7.3](https://github.com/ifpebj-ti/controle-acesso-veiculos/releases/tag/v0.7.3) publicada a partir de `2f72123`, com .NET 10.0.16 e imagens AMD64/ARM64. O estado efetivo da VM é validado na [#382](https://github.com/ifpebj-ti/controle-acesso-veiculos/issues/382).
+- A homologação foi promovida à v0.7.3 em 12/12. Conferidos os digests e o runtime ASP.NET Core 10.0.16, com PostgreSQL preservado, 25 migrations compatíveis e restauração isolada do backup recém-capturado. Login público e prontidão responderam HTTP 200. José confirmou entrada pelo Google e continuidade como Porteiro após uma recarga.
 - Os resultados do parecer, a cobertura nos candidatos e as evidências de Grafana e recuperação estão em [Evidências da Unidade 2](Evidencias-da-Unidade-2#resposta-ao-parecer-de-dezembro).
 
 ## Estado conferido em 09/12/2026
