@@ -1,5 +1,11 @@
 # Status do Projeto
 
+## Estado conferido em 12/12/2026
+
+- Main em `384208c`, com incrementos de testes de autenticação, eventos, auditoria, contas, frota e acessos.
+- Release [v0.7.3](https://github.com/ifpebj-ti/controle-acesso-veiculos/releases/tag/v0.7.3) publicada a partir de `2f72123`, com .NET 10.0.16 e imagens AMD64/ARM64. O estado efetivo da VM é validado na [#382](https://github.com/ifpebj-ti/controle-acesso-veiculos/issues/382).
+- Os resultados do parecer, a cobertura nos candidatos e as evidências de Grafana e recuperação estão em [Evidências da Unidade 2](Evidencias-da-Unidade-2#resposta-ao-parecer-de-dezembro).
+
 ## Estado conferido em 09/12/2026
 
 | Camada | Evidência |
