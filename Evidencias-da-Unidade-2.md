@@ -76,3 +76,14 @@ Os ensaios hospedados de [correções](https://github.com/ifpebj-ti/controle-ace
 
 - A imagem publicada v0.7.3 do backend exportou um trace de `/auth/providers` e a métrica de duração da requisição. Os dois sinais foram consultados no Grafana em ambiente local com PostgreSQL fictício. O valor de query sintético não apareceu no trace. [Evidência da #500](https://github.com/ifpebj-ti/controle-acesso-veiculos/issues/500#issuecomment-7655484913)
 - Na VM, a referência do PostgreSQL e o dump usaram o mesmo snapshot. O restore isolado retornou os mesmos quatro campos em 4,04 s, sem perda dentro do ponto testado. O ensaio anterior em destino independente permanece registrado com 6 min 11 s e perda indeterminada. [Evidência da #815](https://github.com/ifpebj-ti/controle-acesso-veiculos/issues/815#issuecomment-7655473912)
+
+### Recuperação fora da OCI em 12/12/2026
+
+A [#815](https://github.com/ifpebj-ti/controle-acesso-veiculos/issues/815#issuecomment-7656326374)
+foi concluída após o restore de um dump recente da VM em um PostgreSQL isolado
+fora da OCI. Foram conferidos a integridade do arquivo e os quatro campos de
+referência. O trecho de restore do banco levou **4,11 s**. Comparado com o corte
+simulado, houve **zero registros faltantes** em acessos e auditoria, em uma
+janela medida de **0,262 s**. O ensaio independente anterior preserva seu RTO
+de 6 min 11 s e sua perda indeterminada. A recuperação pontual contínua
+em produção permanece na [#312](https://github.com/ifpebj-ti/controle-acesso-veiculos/issues/312).
