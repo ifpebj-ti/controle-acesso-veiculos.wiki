@@ -125,3 +125,23 @@ frontend simulado. A política rejeitou uma conta sem grupo, argumentos,
 preservação de ambiente, shell e uso direto de Docker. O aceite acadêmico
 da alternativa e o ensaio com duas identidades pelo Bastion seguem na
 [#501](https://github.com/ifpebj-ti/controle-acesso-veiculos/issues/501).
+
+### Backup no Object Storage e laboratório PITR em 13/12/2026
+
+- O [#992](https://github.com/ifpebj-ti/controle-acesso-veiculos/pull/992) entrou
+  na main em `f7af6008`. O [CI de infraestrutura OCI](https://github.com/ifpebj-ti/controle-acesso-veiculos/actions/runs/49123316834)
+  passou. O estado Terraform está em um bucket separado, privado e versionado.
+- A VM publicou um dump fictício e seu manifesto no bucket de backup com a
+  própria identidade. A conta administrativa baixou os objetos, conferiu
+  tamanho e SHA-256 e restaurou os dois registros esperados em PostgreSQL
+  isolado. O trecho de download e restore levou **8,23 s**. A retenção de
+  35 dias bloqueou a exclusão de um objeto fictício. O alarme de ausência
+  disparou em um ensaio sintético sem assinantes e foi desativado ao final.
+  Ainda faltam o agendamento, a entrega do alerta a um destinatário, a
+  observação do descarte após 36 dias e o aceite da operação com um único
+  titular da OCI. [Evidência da #311](https://github.com/ifpebj-ti/controle-acesso-veiculos/issues/311#issuecomment-7674185551)
+- O [#994](https://github.com/ifpebj-ti/controle-acesso-veiculos/pull/994)
+  corrigiu o digest no guia do laboratório. A execução com a imagem
+  documentada alcançou o ponto de recuperação e rejeitou WAL ausente e
+  corrompido. O arquivamento contínuo na hospedagem segue na
+  [#312](https://github.com/ifpebj-ti/controle-acesso-veiculos/issues/312).
