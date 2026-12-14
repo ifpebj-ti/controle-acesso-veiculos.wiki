@@ -29,6 +29,16 @@ A homologação executou os ensaios abaixo com a v0.7.3. A configuração do exp
 - **Descarte acelerado.** Uma sonda em bucket exclusivo de QA passa a ser
   elegível em 15/12 às 16h40 de Fortaleza. A retenção do backup real segue
   com sua verificação em janeiro. [Ensaio isolado](https://github.com/ifpebj-ti/controle-acesso-veiculos/issues/311#issuecomment-7711635650).
+### Homologação v0.7.4 e telemetria da aplicação
+
+A [v0.7.4 publicada](https://github.com/ifpebj-ti/controle-acesso-veiculos/releases/tag/v0.7.4)
+foi promovida na VM com imagens por digest. Prontidão HTTPS, provedor Google e
+login local com refresh, logout e revogação foram verificados. O PostgreSQL
+permaneceu no mesmo contêiner. O OCI APM confirmou spans reais da API e o
+OCI Logging recebeu eventos da coleta automática sanitizada. Foram
+configurados alarmes de CPU e memória. O aceite do canal de notificação
+é acompanhado separadamente.
+[Evidências operacionais](https://github.com/ifpebj-ti/controle-acesso-veiculos/issues/500#issuecomment-7715044023).
 ## Conferência do parecer em 10/12/2026
 
 - **Backlog e LGPD.** A equipe consultou o [quadro privado][project-u2] e atualizou as páginas [Requisitos e Backlog](Requisitos-e-Backlog) e [Segurança e Privacidade](Seguranca-e-Privacidade).
