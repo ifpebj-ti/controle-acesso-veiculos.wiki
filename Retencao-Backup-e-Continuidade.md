@@ -1,5 +1,23 @@
 # Retenção, Backup e Continuidade
 
+## Backup protegido e recuperação pontual em operação — 14/12/2026
+
+- **Backup lógico diário** ([#311](https://github.com/ifpebj-ti/controle-acesso-veiculos/issues/311)): publicado pela identidade da
+  VM às 03h15 de Fortaleza no bucket privado com chave do Vault e retenção de
+  35 dias. O alarme de ausência está ativo, e a entrega da notificação de teste
+  foi comprovada. A observação do descarte pelo ciclo de vida segue em
+  acompanhamento.
+- **Arquivamento contínuo de WAL** ([#312](https://github.com/ifpebj-ti/controle-acesso-veiculos/issues/312)): ativo no banco da
+  homologação desde 14/12. Os segmentos são enviados a cada 5 minutos, com
+  SHA-256 conferido, e a base física é semanal. **RPO ≤ 20 min**, dentro da
+  meta de 1 h. A restauração pontual a partir do bucket teve **RTO medido de
+  18,2 s**, com resultado idêntico ao banco no ponto escolhido.
+- **Alarmes:** atraso de WAL acima de 1 h, uploader parado por 30 min, disco do
+  banco acima de 80% e base física com mais de 8 dias.
+
+Procedimentos: [runbook do WAL](https://github.com/ifpebj-ti/controle-acesso-veiculos/blob/main/docs/operations/postgresql-wal-archive.md)
+· [ADR 0014](https://github.com/ifpebj-ti/controle-acesso-veiculos/blob/main/docs/architecture/decisions/0014-native-wal-archive-to-oci-object-storage.md).
+
 ## Exercício de recuperação de dezembro
 
 O [ensaio de 01/12](https://github.com/ifpebj-ti/controle-acesso-veiculos/issues/815)

@@ -2,6 +2,23 @@
 
 Referência da Weekly 19, em 09/12/2026. O [checklist técnico de 08/12](https://github.com/ifpebj-ti/controle-acesso-veiculos/blob/0d610f6/docs/validation/unit-2-checklist-2026-12-01.md) registra **22 atendidos, 12 parciais e 1 pendente**. O índice interno é de **80%**, atribuindo meio ponto a cada item parcial. O [índice acadêmico](https://github.com/ifpebj-ti/controle-acesso-veiculos/blob/0d610f6/docs/validation/academic-delivery-index.md) reúne as fontes dos marcos.
 
+## Fechamento operacional — 14/12/2026, noite
+
+Executado na homologação OCI com a v0.7.4, depois dos ensaios isolados. Todas
+as mudanças entraram na main pelos PRs [#1005](https://github.com/ifpebj-ti/controle-acesso-veiculos/pull/1005), [#1006](https://github.com/ifpebj-ti/controle-acesso-veiculos/pull/1006),
+[#1007](https://github.com/ifpebj-ti/controle-acesso-veiculos/pull/1007), [#1008](https://github.com/ifpebj-ti/controle-acesso-veiculos/pull/1008) e [#1009](https://github.com/ifpebj-ti/controle-acesso-veiculos/pull/1009).
+
+| Ponto do parecer | Evidência | Situação |
+| --- | --- | --- |
+| Plataforma de gestão de contêineres | **Dockhand** em modo somente leitura, escutando apenas no loopback da VM. O acesso é por túnel SSH no Bastion, com identidade individual. O Docker só é alcançado por um proxy que nega escrita, `exec`, cópia de arquivos e inspeção. Login individual 200, acesso anônimo 401 e nenhuma porta pública. A aplicação não foi reiniciada. O reinício do frontend continua pela CLI restrita. [Evidência](https://github.com/ifpebj-ti/controle-acesso-veiculos/issues/501#issuecomment-7716658256) · [ADR 0013](https://github.com/ifpebj-ti/controle-acesso-veiculos/blob/main/docs/architecture/decisions/0013-read-only-container-panel.md) · [Runbook](https://github.com/ifpebj-ti/controle-acesso-veiculos/blob/main/docs/operations/container-management-panel.md) | Implantado |
+| Observabilidade | Traces da API no APM, logs sanitizados no OCI Logging, métricas da VM e da API no Monitoring. Alarmes de CPU e memória. Uma notificação de teste identificada foi entregue (`DeliveredMessagesCount = 1`). O consumo de 24 h foi medido contra a franquia Always Free. [Evidência](https://github.com/ifpebj-ti/controle-acesso-veiculos/issues/500#issuecomment-7717936860) | Operado |
+| Recuperação pontual (PITR) | Arquivamento contínuo de WAL ativo no banco compartilhado: reinício de 8,1 s, dados idênticos, envio a cada 5 min e base física semanal. A restauração isolada a partir do bucket teve **RTO de 18,2 s** e resultado idêntico ao banco no ponto escolhido. RPO ≤ 20 min. Quatro alarmes: atraso, uploader parado, disco e base antiga. [Evidência](https://github.com/ifpebj-ti/controle-acesso-veiculos/issues/312#issuecomment-7717341118) · [ADR 0014](https://github.com/ifpebj-ti/controle-acesso-veiculos/blob/main/docs/architecture/decisions/0014-native-wal-archive-to-oci-object-storage.md) | Operado |
+| Renovação TLS | Ferramenta DNS-01 versionada (lego 5.9.0 fixado por checksum), zona OCI dedicada só ao desafio ACME e policy IAM restrita. [PR #1008](https://github.com/ifpebj-ti/controle-acesso-veiculos/pull/1008) | Aguarda a delegação DNS para emitir e ensaiar no listener |
+
+Achado de segurança tratado: a auditoria encontrou a senha do PostgreSQL como
+valor literal no ambiente do contêiner, herdada de uma criação antiga. O painel
+nega a inspeção até a migração para arquivo de segredo.
+
 ## Evidências operacionais de 14/12/2026
 
 A homologação executou os ensaios abaixo com a v0.7.3. A configuração do exportador APM e da gestão restrita entrou na main pelos PRs [#951](https://github.com/ifpebj-ti/controle-acesso-veiculos/pull/951) e [#955](https://github.com/ifpebj-ti/controle-acesso-veiculos/pull/955). Os registros de 9 e 10/12 abaixo foram preservados como fotografias históricas.
@@ -73,10 +90,10 @@ configurados alarmes de CPU e memória. O aceite do canal de notificação
 
 | Marco | Evidência e estado |
 | --- | --- |
-| Aplicação implantada em VM e contêineres | A homologação usa uma VM OCI e contêineres versionados. A [referência para demonstração](https://github.com/ifpebj-ti/controle-acesso-veiculos/blob/0d610f6/docs/validation/homologation-v061-quick-guide.md) é a v0.6.1, fonte `2d2cd0b`. |
-| Gestão de contêineres | A disponibilidade da plataforma para operação na OCI segue pendente na [#501](https://github.com/ifpebj-ti/controle-acesso-veiculos/issues/501). |
-| Métricas, logs e traces | Há métricas de VM e ensaio local de exportação OTLP. A ingestão de logs e traces da aplicação na OCI e a verificação dos alertas seguem na [#500](https://github.com/ifpebj-ti/controle-acesso-veiculos/issues/500). |
-| Carga básica | O perfil baixo do k6 em pilha isolada na VM executou 63 requisições, com p95 de 42,32 ms e zero falhas. Restam o percurso público e os demais perfis de carga. [#502](https://github.com/ifpebj-ti/controle-acesso-veiculos/issues/502#issuecomment-7441332496) |
+| Aplicação implantada em VM e contêineres | A homologação usa uma VM OCI e contêineres por digest. Desde 14/12/2026 roda a [v0.7.4](https://github.com/ifpebj-ti/controle-acesso-veiculos/releases/tag/v0.7.4), a última release publicada. |
+| Gestão de contêineres | Dockhand somente leitura via Bastion, em operação desde 14/12/2026, com a CLI restrita para o reinício do frontend. [#501](https://github.com/ifpebj-ti/controle-acesso-veiculos/issues/501#issuecomment-7716658256) |
+| Métricas, logs e traces | Métricas da VM e da API, logs sanitizados e traces no APM, com alarmes e entrega de notificação comprovada em 14/12/2026. [#500](https://github.com/ifpebj-ti/controle-acesso-veiculos/issues/500#issuecomment-7717936860) |
+| Carga básica | k6 pelo percurso público HTTPS (LB, WAF e TLS): 140 requisições 200, p95 de cerca de 82 ms. Ensaio isolado de 10.000 requisições: p95 de 4,39 ms e zero erros. [#502](https://github.com/ifpebj-ti/controle-acesso-veiculos/issues/502#issuecomment-7711480287) |
 | Recuperação independente | Raíssa restaurou Git, Wiki, banco e aplicação em **6 min 11 s**, dentro da meta de 60 min. Foram confirmados prontidão, login, leitura, gravação fictícia e auditoria. A perda de dados permaneceu indeterminada. [#815](https://github.com/ifpebj-ti/controle-acesso-veiculos/issues/815#issuecomment-7497325895) |
 
 Os ensaios hospedados de [correções](https://github.com/ifpebj-ti/controle-acesso-veiculos/pull/613), [auditoria](https://github.com/ifpebj-ti/controle-acesso-veiculos/pull/645) e [foto Google](https://github.com/ifpebj-ti/controle-acesso-veiculos/issues/859) aguardam URLs separadas e confirmação dos perfis autorizados.

@@ -4,6 +4,8 @@
 > Estado consolidado e fontes: [Status do Projeto](Status-do-Projeto) e
 > [Auditoria da Wiki](Auditoria-da-Wiki-2026-10-31).
 
+> **Atualização operacional de 14/12/2026:** o [modelo versionado](https://github.com/ifpebj-ti/controle-acesso-veiculos/blob/main/docs/security/threat-model.md) incorporou três mudanças de operação. A primeira é o painel de contêineres somente leitura, com proxy que nega escrita, `exec`, cópia de arquivos e inspeção ([#501](https://github.com/ifpebj-ti/controle-acesso-veiculos/issues/501)). A segunda é o arquivamento contínuo de WAL com validação de cabeçalho antes do envio ao bucket imutável ([#312](https://github.com/ifpebj-ti/controle-acesso-veiculos/issues/312)). A terceira é a observabilidade operada na OCI, que atualiza TM-07, TM-12 e TM-19 ([#500](https://github.com/ifpebj-ti/controle-acesso-veiculos/issues/500)). Achado tratado: senha do PostgreSQL literal no ambiente do contêiner, com inspeção bloqueada até a migração para arquivo de segredo.
+
 **Método:** STRIDE aplicado a um diagrama de fluxo de dados
 
 **Escopo:** produto, frontend, backend, banco, CI/CD, containers e operação

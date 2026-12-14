@@ -1,5 +1,19 @@
 # Status do Projeto
 
+## Estado conferido em 14/12/2026
+
+- **Homologação:** VM OCI com a [v0.7.4](https://github.com/ifpebj-ti/controle-acesso-veiculos/releases/tag/v0.7.4), a última release publicada. Prontidão HTTPS em 200.
+- **Infraestrutura da Unidade 2 em operação:**
+  - painel Dockhand somente leitura pelo Bastion ([#501](https://github.com/ifpebj-ti/controle-acesso-veiculos/issues/501));
+  - métricas, logs, traces e alertas na OCI ([#500](https://github.com/ifpebj-ti/controle-acesso-veiculos/issues/500));
+  - arquivamento contínuo de WAL com PITR medido ([#312](https://github.com/ifpebj-ti/controle-acesso-veiculos/issues/312));
+  - backup diário com alerta ([#311](https://github.com/ifpebj-ti/controle-acesso-veiculos/issues/311));
+  - k6 pelo percurso público ([#502](https://github.com/ifpebj-ti/controle-acesso-veiculos/issues/502), fechada).
+- **Pendente com data:**
+  - emissão DNS-01 e troca no listener ([#509](https://github.com/ifpebj-ti/controle-acesso-veiculos/issues/509)), que depende da delegação DNS no registrador;
+  - descarte observado da sonda de retenção (15/12 e 18/01/2027).
+- Detalhes e links: [Evidências da Unidade 2](Evidencias-da-Unidade-2).
+
 ## Estado conferido em 12/12/2026
 
 - Main em `384208c`, com incrementos de testes de autenticação, eventos, auditoria, contas, frota e acessos.

@@ -1,5 +1,32 @@
 # Observabilidade
 
+## Em operação na homologação — 14/12/2026
+
+A observabilidade da homologação usa serviços gerenciados da OCI, sem collector
+nem painel instalados na VM ([ADR 0012](https://github.com/ifpebj-ti/controle-acesso-veiculos/blob/main/docs/architecture/decisions/0012-oci-native-pilot-observability.md)).
+
+| Sinal | Onde | Retenção |
+| --- | --- | --- |
+| CPU e memória da VM | OCI Monitoring (`oci_computeagent`) | 90 dias |
+| Traces da API (amostragem de 5%) | OCI APM Always Free, no Trace Explorer | 31 dias |
+| Métricas HTTP e .NET da API | OCI Monitoring (`oracle_apm_monitoring`) | 90 dias |
+| Logs sanitizados da API | OCI Logging, com a consulta salva `cav_hml_api_http` | 30 dias |
+| Logs do WAF | OCI Logging | 30 dias |
+
+- **Painel privado:** `cav-hml-sinais-operacionais`, no OCI Console Dashboards,
+  acessível somente por IAM.
+- **Alertas:** CPU acima de 85% e memória acima de 90%, em média de 5 min, num
+  tópico exclusivo com assinatura confirmada. A notificação de teste foi
+  entregue em 14/12 ([evidência](https://github.com/ifpebj-ti/controle-acesso-veiculos/issues/500#issuecomment-7717936860)).
+- **Consumo em 24 h:**
+  - spans muito abaixo de 1.000 por hora;
+  - Logging em cerca de 1,3 MB, contra a franquia de 10 GB por mês;
+  - métricas OTLP limitadas pela franquia (`PAYLOAD_THROTTLED`), com o
+    intervalo de exportação passado para 5 min.
+
+O procedimento de resposta e os limites estão no
+[guia versionado](https://github.com/ifpebj-ti/controle-acesso-veiculos/blob/main/docs/operations/observability.md).
+
 ## Consulta de 01/12/2026
 
 A [verificação na OCI](https://github.com/ifpebj-ti/controle-acesso-veiculos/issues/500)
@@ -14,9 +41,8 @@ O procedimento versionado está no [guia de observabilidade](https://github.com/
 
 ## Estado
 
-> **Base técnica integrada em 31/08/2026 pela Issue #102 e PR #103.** A API
-> consegue exportar métricas e traces por OTLP quando configurada. Collector,
-> armazenamento, painéis, alertas e resposta operacional ainda não existem.
+> **Base técnica integrada em 31/08/2026 pela Issue #102 e PR #103.** Registro
+> histórico. A operação atual está descrita no início desta página.
 
 OpenTelemetry foi adotado como padrão vendor-neutral. A exportação permanece
 desabilitada por padrão para que desenvolvimento, testes e containers não
