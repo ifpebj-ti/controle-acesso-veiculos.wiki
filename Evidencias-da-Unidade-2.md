@@ -15,6 +15,20 @@ A homologação executou os ensaios abaixo com a v0.7.3. A configuração do exp
 | Backup | Agendamento, upload e entrega de notificação já foram observados. O arranjo com titular único foi registrado. [Agendamento e alerta](https://github.com/ifpebj-ti/controle-acesso-veiculos/issues/311#issuecomment-7710236291) · [Aceite do arranjo](https://github.com/ifpebj-ti/controle-acesso-veiculos/issues/311#issuecomment-7710765010) | Observar o descarte pelo ciclo de retenção. |
 | TLS | HTTPS público validado. Promoção e retorno ao certificado anterior testados em laboratório com cadeia, hostname, serial e HTTP conferidos. [Validação](https://github.com/ifpebj-ti/controle-acesso-veiculos/issues/509#issuecomment-7711580425) | DNS-01 automatizado e promoção e rollback no listener OCI. |
 
+### Ensaios complementares de 14/12/2026
+
+- **10.000 requisições de prontidão.** k6 em stack v0.7.3 isolada, PostgreSQL
+  fictício e nenhum tráfego público neste ensaio. Com 24 usuários virtuais, a
+  etapa final atingiu 231,91 req/s, p95 de 4,39 ms e zero erros. O limite de
+  capacidade da aplicação e dos fluxos operacionais ainda exige ensaio próprio.
+  [Resultados dos três níveis](https://github.com/ifpebj-ti/controle-acesso-veiculos/issues/502#issuecomment-7711912662).
+- **Acesso de gestão.** Sessão Bastion direta com a identidade local de
+  operação validou os comandos restritos e a negação de Docker e shell
+  privilegiado. O aceite acadêmico da interface de terminal permanece em
+  avaliação. [Identidade e escopo](https://github.com/ifpebj-ti/controle-acesso-veiculos/issues/501#issuecomment-7712102067).
+- **Descarte acelerado.** Uma sonda em bucket exclusivo de QA passa a ser
+  elegível em 15/12 às 16h40 de Fortaleza. A retenção do backup real segue
+  com sua verificação em janeiro. [Ensaio isolado](https://github.com/ifpebj-ti/controle-acesso-veiculos/issues/311#issuecomment-7711635650).
 ## Conferência do parecer em 10/12/2026
 
 - **Backlog e LGPD.** A equipe consultou o [quadro privado][project-u2] e atualizou as páginas [Requisitos e Backlog](Requisitos-e-Backlog) e [Segurança e Privacidade](Seguranca-e-Privacidade).
