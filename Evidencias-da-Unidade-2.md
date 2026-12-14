@@ -2,6 +2,19 @@
 
 Referência da Weekly 19, em 09/12/2026. O [checklist técnico de 08/12](https://github.com/ifpebj-ti/controle-acesso-veiculos/blob/0d610f6/docs/validation/unit-2-checklist-2026-12-01.md) registra **22 atendidos, 12 parciais e 1 pendente**. O índice interno é de **80%**, atribuindo meio ponto a cada item parcial. O [índice acadêmico](https://github.com/ifpebj-ti/controle-acesso-veiculos/blob/0d610f6/docs/validation/academic-delivery-index.md) reúne as fontes dos marcos.
 
+## Evidências operacionais de 14/12/2026
+
+A homologação executou os ensaios abaixo com a v0.7.3. A configuração do exportador APM e da gestão restrita entrou na main pelos PRs [#951](https://github.com/ifpebj-ti/controle-acesso-veiculos/pull/951) e [#955](https://github.com/ifpebj-ti/controle-acesso-veiculos/pull/955). Os registros de 9 e 10/12 abaixo foram preservados como fotografias históricas.
+
+| Ponto do parecer | Evidência atual | O que segue em validação |
+| --- | --- | --- |
+| Carga pública | k6 autenticado por HTTPS com 1, 3 e 5 VUs: 140 requisições com HTTP 200, todas correlacionadas com o WAF. p95 entre 81,51 e 82,50 ms. O máximo observado na VM foi 8,92% de CPU e 17,69% de memória. A fixture foi desativada, e sua sessão foi negada. [Resultados](https://github.com/ifpebj-ti/controle-acesso-veiculos/issues/502#issuecomment-7711480287) | O ensaio mede uma linha de base controlada. Uma avaliação de capacidade máxima exigiria cenário próprio. |
+| Gestão protegida | Política sudo instalada no host. O operador autorizado reiniciou somente o frontend, com recuperação do HTTPS em 6 s. Backend e PostgreSQL mantiveram seus horários de início. Leitor e conta sem grupo tiveram ações impróprias negadas. [Validação](https://github.com/ifpebj-ti/controle-acesso-veiculos/issues/501#issuecomment-7711229264) | Aceite do acesso por CLI protegido como equivalente, atribuição operacional e rollback por release. |
+| Observabilidade | Um evento real e sanitizado da API apareceu no OCI Logging. O domínio APM Always Free recebeu um span de sonda e o Trace Explorer o localizou. [Validação](https://github.com/ifpebj-ti/controle-acesso-veiculos/issues/500#issuecomment-7711579683) | Ingestão automática do backend, painel e alertas operacionais. |
+| Recuperação | Restauração pontual do PostgreSQL em 14 s com backup físico e WAL obtidos do OCI Object Storage. Recuperou os registros anteriores ao alvo e excluiu o posterior. [Validação](https://github.com/ifpebj-ti/controle-acesso-veiculos/issues/312#issuecomment-7711579034) | Arquivamento contínuo, identidade de serviço permanente, alertas e medição operacional. |
+| Backup | Agendamento, upload e entrega de notificação já foram observados. O arranjo com titular único foi registrado. [Agendamento e alerta](https://github.com/ifpebj-ti/controle-acesso-veiculos/issues/311#issuecomment-7710236291) · [Aceite do arranjo](https://github.com/ifpebj-ti/controle-acesso-veiculos/issues/311#issuecomment-7710765010) | Observar o descarte pelo ciclo de retenção. |
+| TLS | HTTPS público validado. Promoção e retorno ao certificado anterior testados em laboratório com cadeia, hostname, serial e HTTP conferidos. [Validação](https://github.com/ifpebj-ti/controle-acesso-veiculos/issues/509#issuecomment-7711580425) | DNS-01 automatizado e promoção e rollback no listener OCI. |
+
 ## Conferência do parecer em 10/12/2026
 
 - **Backlog e LGPD.** A equipe consultou o [quadro privado][project-u2] e atualizou as páginas [Requisitos e Backlog](Requisitos-e-Backlog) e [Segurança e Privacidade](Seguranca-e-Privacidade).
