@@ -8,9 +8,9 @@
   - métricas, logs, traces e alertas na OCI ([#500](https://github.com/ifpebj-ti/controle-acesso-veiculos/issues/500));
   - arquivamento contínuo de WAL com PITR medido ([#312](https://github.com/ifpebj-ti/controle-acesso-veiculos/issues/312));
   - backup diário com alerta ([#311](https://github.com/ifpebj-ti/controle-acesso-veiculos/issues/311));
+  - renovação TLS automática por DNS-01, com retorno ao certificado anterior testado no site real ([#509](https://github.com/ifpebj-ti/controle-acesso-veiculos/issues/509));
   - k6 pelo percurso público ([#502](https://github.com/ifpebj-ti/controle-acesso-veiculos/issues/502), fechada).
 - **Pendente com data:**
-  - emissão DNS-01 e troca no listener ([#509](https://github.com/ifpebj-ti/controle-acesso-veiculos/issues/509)), que depende da delegação DNS no registrador;
   - descarte observado da sonda de retenção (15/12 e 18/01/2027).
 - Detalhes e links: [Evidências da Unidade 2](Evidencias-da-Unidade-2).
 
