@@ -13,8 +13,12 @@ nem painel instalados na VM ([ADR 0012](https://github.com/ifpebj-ti/controle-ac
 | Logs sanitizados da API | OCI Logging, com a consulta salva `cav_hml_api_http` | 30 dias |
 | Logs do WAF | OCI Logging | 30 dias |
 
-- **Painel privado:** `cav-hml-sinais-operacionais`, no OCI Console Dashboards,
-  acessível somente por IAM.
+- **Painel privado:** **DAT homologação - sinais operacionais**, em Observability &
+  Management › Management Dashboards, acessível somente por IAM. São 16 gráficos
+  com dados reais: entrada pelo Load Balancer e pelo WAF, latência, exceções e
+  memória da API, CPU e memória da VM, disco do banco, atraso do WAL, heartbeat
+  do publicador, idade do backup-base e spans do APM. Ele foi criado em 15/12/2026
+  ([#1013](https://github.com/ifpebj-ti/controle-acesso-veiculos/pull/1013)).
 - **Alertas:** CPU acima de 85% e memória acima de 90%, em média de 5 min, num
   tópico exclusivo com assinatura confirmada. A notificação de teste foi
   entregue em 14/12 ([evidência](https://github.com/ifpebj-ti/controle-acesso-veiculos/issues/500#issuecomment-7717936860)).
