@@ -43,9 +43,9 @@ A homologação executou os ensaios abaixo com a v0.7.3. A configuração do exp
   operação validou os comandos restritos e a negação de Docker e shell
   privilegiado. O aceite acadêmico da interface de terminal permanece em
   avaliação. [Identidade e escopo](https://github.com/ifpebj-ti/controle-acesso-veiculos/issues/501#issuecomment-7712102067).
-- **Descarte acelerado.** Uma sonda em bucket exclusivo de QA passa a ser
-  elegível em 15/12 às 16h40 de Fortaleza. A retenção do backup real segue
-  com sua verificação em janeiro. [Ensaio isolado](https://github.com/ifpebj-ti/controle-acesso-veiculos/issues/311#issuecomment-7711635650).
+- **Descarte acelerado.** A sonda no bucket exclusivo de QA ficou elegível
+  em 15/12 às 16h40 de Fortaleza. Às 21h15, a OCI já a tinha descartado.
+  A retenção do backup real segue com sua verificação em 18/01/2027 (#1017). [Ensaio isolado](https://github.com/ifpebj-ti/controle-acesso-veiculos/issues/311#issuecomment-7711635650).
 ### Homologação v0.7.4 e telemetria da aplicação
 
 A [v0.7.4 publicada](https://github.com/ifpebj-ti/controle-acesso-veiculos/releases/tag/v0.7.4)
